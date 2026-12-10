@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad | Bolívar en Cifras</title>
+<script src="../../../../recursos/tableros/echarts-5.5.0.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+__ESTILO_TABLEROS__
+</style>
+<style>
+/* T2 · CSS */
+:root {
+  --teal: #067d86;
+  --plum: #6a54a3;
+  --sin-dato: #8791b7;
+  --anio-actual: #2d2d83;
+  --anio-comparado: #a96313;
+}
+p { margin: 0; }
+.filtros { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; padding-inline: 12px; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pestanas a { padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+.pestanas a[aria-current] { color: white; background: var(--brand); text-decoration: none; }
+.nota-grafico { margin-top: 6px; color: var(--secondary); font-size: .8125rem; }
+.filtros-demografia { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+.filtros .campo { min-width: 0; }
+#buscar-municipio { width: min(210px, 100%); }
+#arma { width: min(190px, 100%); }
+#reiniciar {
+  grid-column: 3; align-self: start; justify-self: end; display: grid; place-items: center;
+  min-width: 42px; min-height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 10px;
+  color: var(--brand); background: var(--surface); cursor: pointer;
+}
+#reiniciar:hover { background: var(--soft); }
+.kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.con-ayuda { position: relative; }
+.titulo-ayuda { padding: 0; border: 0; background: transparent; color: inherit; font: inherit;
+  letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: help; }
+.titulo-ayuda:hover, .titulo-ayuda:focus-visible { text-decoration: underline dotted; text-underline-offset: 3px; }
+.ayuda {
+  position: absolute; z-index: 4; inset: 100% auto auto 0; width: min(20rem, calc(100vw - 48px));
+  padding: 10px 12px; border-radius: 8px; box-shadow: var(--shadow);
+  background: var(--navy); color: white; font: 400 .875rem/1.45 var(--body);
+  letter-spacing: normal; text-transform: none; visibility: hidden;
+}
+.con-ayuda:not([data-cerrada]):is(:hover, :focus-within) .ayuda { visibility: visible; }
+.kpi:last-child .ayuda { inset-inline: auto 0; }
+#graficos-sin-red[hidden] { display: none; }
+@media (max-width: 800px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis .kpi:last-child { grid-column: 1 / -1; }
+  .kpi:last-child .ayuda { inset-inline: 0 auto; }
+  .kpi:nth-child(even) .ayuda { inset-inline: auto 0; }
+}
+@media (max-width: 690px) {
+  .filtros { grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; }
+  .filtros-demografia { grid-column: 1; gap: 8px; }
+  .filtros-demografia .campo { flex: 1 1 calc(50% - 4px); }
+  .filtros-demografia .campo-municipio, .filtros-demografia .campo-arma { flex-basis: 100%; }
+  #reiniciar { grid-column: 2; }
+  #buscar-municipio, #arma { width: 100%; }
+  .kpi h2 { min-height: 2.5em; }
+}
+/* [T3:css] */
+.cabecera-mapas { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 5px 12px; }
+.contexto-mapa { color: var(--secondary); font-size: .875rem; text-align: right; }
+.cabecera-mapas .titulo-ayuda { white-space: nowrap; }
+.subtitulo { margin: 4px 0 7px; color: var(--secondary); font-size: .875rem; }
+.botones-mapa { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px; margin: 7px 0; }
+.botones-mapa button { min-height: 32px; padding: 3px 7px; border: 1px solid #c6cde5; border-radius: 8px;
+  color: var(--ink); background: var(--surface); font: 600 .78rem var(--body); cursor: pointer; }
+.botones-mapa button:hover { border-color: var(--brand); }
+.botones-mapa button[aria-pressed="true"] { color: white; background: var(--brand); border-color: var(--brand); }
+.nota-paleta { color: var(--secondary); font-size: .8125rem; text-align: center; }
+.zona-mapa { position: relative; }
+.grafico.mapa { height: 447px; }
+.ficha-mapa {
+  position: absolute; z-index: 2; inset: 12px auto auto 0; width: min(46%, 225px);
+  padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.zona-mapa:has(.grafico[hidden]) .ficha-mapa { position: static; width: min(100%, 260px); }
+.ficha-mapa h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.ficha-mapa .valor-ficha { display: block; margin-top: 8px; font-size: 1.35rem; line-height: 1.15; }
+.ficha-mapa .lectura-ficha { margin: 6px 0 8px; font-size: .8125rem; }
+.ficha-mapa dl { margin: 0; }
+.ficha-mapa dl div { border-top: 1px solid var(--line); padding-block: 3px; }
+.ficha-mapa dt, .ficha-mapa dd { font-size: .75rem; }
+.ficha-mapa dd { margin: 0; font-weight: 700; }
+@media (max-width: 690px) {
+  .grafico.mapa { height: 385px; }
+  .zona-mapa { display: flex; flex-direction: column; }
+  .ficha-mapa { order: -1; position: static; width: 100%; margin-top: 4px; padding: 10px; box-shadow: none; }
+}
+/* T4 · CSS: paneles, leyendas, grilla, tablas y pie */
+.kpis { grid-auto-rows: 1fr; }
+.grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(560px, 1fr); gap: 16px; margin-bottom: 16px; }
+.panel-flex { display: flex; flex-direction: column; }
+.panel-flex > .grafico { flex: 1 1 315px; height: auto; min-height: 315px; }
+.grafico { width: 100%; height: 365px; }
+.leyenda { display: flex; gap: 5px 13px; flex-wrap: wrap; min-height: 24px; font-size: .875rem; color: var(--secondary); }
+.leyenda span::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--marca-color); border-radius: 50%; margin-right: 5px; }
+.ficha-barra { max-width: min(240px, calc(100vw - 76px)); white-space: normal; line-height: 1.4; }
+.tablar { overflow: auto; max-height: 425px; margin-top: 7px; scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--secondary); padding: 4px 0; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th { color: var(--secondary); position: sticky; top: 0; background: var(--surface); }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+tbody th { font-weight: 600; }
+tfoot th, tfoot td { font-weight: 700; }
+.fuentes-tablero { padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; text-align: left; }
+.fuentes-tablero p + p { margin-top: 3px; }
+@media (max-width: 800px) {
+  .grilla { grid-template-columns: 1fr; }
+  .panel-flex > .grafico { flex: none; height: 340px; min-height: 0; }
+}
+@media (max-width: 690px) {
+  .grafico { height: 340px; }
+  .panel-flex > .grafico { height: 340px; }
+  .cabecera-mapas { grid-template-columns: minmax(0, 1fr); }
+  .contexto-mapa { text-align: left; }
+}
+/* [T6:css] */
+#ranking { min-height: 315px; }
+/* [T7:css] */
+/* [T8:css] */
+.zona-historico { position: relative; }
+.panel-flex > .zona-historico { flex: 1 1 auto; display: flex; flex-direction: column; }
+.zona-historico > #historico { flex: 1 1 300px; height: auto; min-height: 300px; }
+.anios-historico { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-inline: 54px 15px; }
+.anios-historico button { min-height: 36px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  color: var(--secondary); font: 600 .8125rem var(--body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.anios-historico button:hover, .anios-historico button:focus-visible { color: var(--brand); background: var(--soft); }
+.anios-historico button[aria-pressed="true"] { color: white; background: var(--brand); }
+.anio-corto { display: none; }
+.zona-historico:has(#historico[hidden]) .anios-historico { margin-inline: 0; }
+.ficha-anio { position: absolute; z-index: 3; top: 6px; width: min(300px, 58%); padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); pointer-events: none; }
+.ficha-anio[hidden] { display: none; }
+.ficha-anio[data-lado="derecha"] { right: 15px; }
+.ficha-anio[data-lado="izquierda"] { left: 62px; }
+.ficha-anio h3 { margin: 0 0 2px; font: 700 1rem/1.25 var(--display); }
+.ficha-anio .subtitulo { margin: 0 0 6px; }
+.ficha-anio dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin: 6px 0; }
+.ficha-anio dt, .ficha-anio .lectura-ficha { color: var(--secondary); font-size: .8125rem; }
+.ficha-anio dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mini-meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; height: 70px; margin-top: 8px; }
+.mini-meses span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px;
+  height: 100%; color: var(--secondary); font-size: .6875rem; }
+.mini-meses i { display: block; width: 100%; height: var(--h); min-height: 2px; border-radius: 2px 2px 0 0; background: var(--teal); opacity: .6; }
+.mini-meses .max i { background: var(--anio-actual); opacity: 1; }
+.mini-meses .min i { background: var(--anio-comparado); opacity: 1; }
+.mini-meses .vacio i { background: var(--line); opacity: 1; }
+.solo-lectura { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 690px) {
+  .ficha-anio[data-lado] { inset: auto 0 36px; width: 100%; }
+  .zona-historico > #historico { min-height: 270px; }
+}
+@media (max-width: 520px) {
+  .anio-largo { display: none; }
+  .anio-corto { display: inline; }
+}
+</style>
+</head>
+<body>
+__CABECERA_SITIO__
+<main class="wrap" id="principal" tabindex="-1">
+  <div class="cabecera">
+    <h1>SEGURIDAD</h1>
+  </div>
+  <nav class="pestanas" aria-label="Delitos">
+    <a href="#homicidios" id="enlace-homicidios">Homicidios</a>
+    <a href="#hurtos" id="enlace-hurtos">Hurtos</a>
+    <a href="#extorsiones" id="enlace-extorsiones">Extorsiones</a>
+  </nav>
+  <div class="filtros" aria-label="Filtros de seguridad" role="group">
+    <div class="filtros-demografia">
+      <div class="campo campo-municipio">
+        <label for="buscar-municipio">Municipio</label>
+        <div class="selector-municipio">
+          <input id="municipio" type="hidden" value="todos">
+          <input class="busqueda-municipio" id="buscar-municipio" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-municipio" placeholder="Buscar municipio" autocomplete="off">
+          <ul class="resultados-municipio" id="resultados-municipio" role="listbox" aria-label="Municipios de Bolívar" hidden></ul>
+        </div>
+      </div>
+      <div class="campo campo-anio"><label for="anio">Año</label><select id="anio"></select></div>
+      <div class="campo campo-genero"><label for="genero">Género</label><select id="genero"></select></div>
+      <div class="campo campo-arma"><label for="arma">Tipo de arma o medio</label><select id="arma"></select></div>
+    </div>
+    <button id="reiniciar" type="button" aria-label="Restablecer filtros" title="Restablecer filtros">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11a9 9 0 1 1 2.6 7M3 5v6h6"/>
+      </svg>
+    </button>
+  </div>
+  <p class="corte" id="corte" role="status"></p>
+  <p class="corte" id="graficos-sin-red" hidden>Los gráficos requieren cargar ECharts. Las cifras y tablas se pueden consultar en esta página.</p>
+  <p class="panel resumen-filtros" id="resumen" aria-live="polite"></p>
+  <section class="kpis" id="kpis" aria-label="Indicadores del periodo"></section>
+  <div class="grilla">
+    <section class="panel" aria-labelledby="nombre-mapa">
+      <div class="cabecera-mapas">
+        <h2 class="con-ayuda" id="titulo-mapa"><button type="button" class="titulo-ayuda" id="nombre-mapa" aria-describedby="ayuda-mapa">Mapa por municipio</button><span class="ayuda" role="tooltip" id="ayuda-mapa">Cero significa que la Policía no reportó casos para esa combinación dentro del periodo cubierto. El mapa conserva los 46 municipios al elegir uno. Tasa por 100.000 = casos ÷ población proyectada del año × 100.000.</span></h2>
+        <p class="contexto-mapa" id="contexto-mapa"></p>
+      </div>
+      <p class="subtitulo">Elige un municipio en el mapa o en el filtro para ver su ficha.</p>
+      <div class="botones-mapa" id="botones-mapa" role="group" aria-label="Medida del mapa">
+        <button type="button" id="boton-mapa-tasa" data-medida="tasa" aria-pressed="true" aria-controls="mapa ficha-mapa">Tasa por 100.000</button>
+        <button type="button" id="boton-mapa-casos" data-medida="casos" aria-pressed="false" aria-controls="mapa ficha-mapa">Casos</button>
+      </div>
+      <div class="zona-mapa">
+        <div id="mapa" class="grafico mapa" role="img" aria-label="Tasa por 100.000 habitantes en los 46 municipios de Bolívar" aria-describedby="nota-paleta"></div>
+        <aside id="ficha-mapa" class="ficha-mapa" aria-label="Datos del municipio seleccionado" aria-live="polite" hidden></aside>
+      </div>
+      <p class="nota-paleta" id="nota-paleta">Los tonos más oscuros indican valores mayores.</p>
+    </section>
+    <section class="panel panel-flex" aria-labelledby="nombre-ranking">
+      <h2 class="con-ayuda"><button type="button" class="titulo-ayuda" id="nombre-ranking" aria-describedby="ayuda-ranking">Ranking por tipo de arma o medio</button><span class="ayuda" role="tooltip" id="ayuda-ranking">Casos de la selección según el arma o medio registrado, de mayor a menor. El porcentaje divide los casos de cada medio entre todos los casos del mismo territorio, año, género y delito. «Sin empleo de armas» es un medio registrado. «No reportado» y «Sin dato» indican que el registro no identifica el medio: se muestran al final, en gris, y suman al total. El ranking no cambia con el filtro de arma, solo resalta la barra elegida; pulsa una barra para filtrar por ese medio.</span></h2>
+      <p class="subtitulo" id="contexto-ranking"></p>
+      <div id="ranking" class="grafico" role="img" aria-label="Casos por tipo de arma o medio" aria-describedby="contexto-ranking nota-ranking"></div>
+      <p class="nota-grafico" id="nota-ranking" aria-live="polite"></p>
+      <div class="tablar" tabindex="0" role="region" aria-label="Casos por tipo de arma o medio" hidden><table id="tabla-ranking"></table></div>
+    </section>
+    <section class="panel panel-flex" aria-labelledby="nombre-edad">
+      <h2 class="con-ayuda"><button type="button" class="titulo-ayuda" id="nombre-edad" aria-describedby="ayuda-edad">Perfil de las víctimas</button><span class="ayuda" role="tooltip" id="ayuda-edad">Casos por género y grupo de edad publicados por la Policía. No incluye los casos con género o edad «Sin dato»: la nota bajo el gráfico indica cuántos se excluyen, y por eso el perfil puede sumar menos que el total de casos. Elige una barra para filtrar por género. El grupo de 0 a 14 años no permite identificar por separado a los menores de 10, y el de 18 años y más no se puede dividir en décadas con estos datos.</span></h2>
+      <p class="subtitulo" id="contexto-edad"></p>
+      <div class="leyenda" id="leyenda-edad" aria-hidden="true"></div>
+      <div id="edad" class="grafico" role="img" aria-label="Casos por género y grupo de edad" aria-describedby="contexto-edad nota-edad"></div>
+      <p class="nota-grafico" id="nota-edad" aria-live="polite"></p>
+      <div class="tablar" tabindex="0" role="region" aria-label="Casos por género y grupo de edad" hidden><table id="tabla-edad"></table></div>
+    </section>
+    <section class="panel panel-flex" aria-labelledby="nombre-historico">
+      <h2 class="con-ayuda"><button type="button" class="titulo-ayuda" id="nombre-historico" aria-describedby="ayuda-historico">Histórico por año</button><span class="ayuda" role="tooltip" id="ayuda-historico">Casos registrados por la Policía en cada año con el municipio, género y arma elegidos; no cambia con el filtro Año, que solo resalta el año elegido. Al pasar el cursor, enfocar o tocar un año se ve su desglose por meses. Pulsa un año para filtrar todo el tablero por él. El año con rombo y asterisco es parcial: termina en el corte de la fuente y no es comparable con un año completo; su mensaje lo compara con el mismo tramo del año anterior.</span></h2>
+      <p class="subtitulo" id="contexto-historico"></p>
+      <p class="subtitulo" id="instruccion-historico">Pasa el cursor, enfoca o toca un año para ver su detalle mensual. Pulsa un año para filtrar el tablero.</p>
+      <div class="zona-historico" id="zona-historico">
+        <div id="historico" class="grafico" role="img" aria-label="Casos por año" aria-describedby="contexto-historico instruccion-historico"></div>
+        <div class="anios-historico" id="anios-historico" role="group" aria-label="Años del histórico"></div>
+        <div class="ficha-anio" id="ficha-anio" role="tooltip" hidden></div>
+      </div>
+      <div class="tablar" tabindex="0" role="region" aria-label="Casos por año y mes" hidden><table id="tabla-historico"></table></div>
+    </section>
+  </div>
+  <footer class="fuentes-tablero" aria-label="Fuentes del tablero">
+    <p><strong>Fuente</strong> · Policía Nacional · Estadística Delictiva · DANE · Proyecciones de población · Marco Geoestadístico Nacional 2025.</p>
+  </footer>
+</main>
+
+<script id="datos-seguridad" type="application/json">/*__DATA__*/null</script>
+<script>
+"use strict";
+__CONTROLES_TABLEROS__
+const insumos = JSON.parse(document.getElementById('datos-seguridad').textContent);
+const {municipios, generos, armas, edades, poblacion, geo, datos, anios} = insumos;
+const $ = id => document.getElementById(id);
+const filtros = ['anio','municipio','genero','arma'];
+const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const enteros = new Intl.NumberFormat('es-CO');
+const decimales = new Intl.NumberFormat('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1});
+const texto = valor => valor == null ? 'Sin dato' : enteros.format(valor);
+const decimal = valor => valor == null ? 'Sin dato' : decimales.format(valor);
+const diferencia = (n, formato=texto) => `${n > 0 ? '+' : ''}${formato(n)}`;
+const porcentaje = n => n == null ? 'Sin dato' : `${decimal(n)} %`;
+const nombres = Object.fromEntries(municipios);
+const ceroMes = () => Array(12).fill(0);
+const diasMes = (anio, mes) => new Date(Date.UTC(anio,mes,0)).getUTCDate();
+const fechaCorta = dia => `${dia % 100} ${meses[Math.floor(dia/100)-1].toLowerCase()}`;
+const diaMes = fecha => +fecha.slice(5).replace('-','');
+const mediosReportados = armas.map((nombre, i) => [nombre, i]).filter(([nombre]) => !['Sin dato', 'No reportado'].includes(nombre));
+const elegirMunicipio = comboboxMunicipal({
+  campo: $('buscar-municipio'), lista: $('resultados-municipio'), oculto: $('municipio'),
+  opciones: [['todos', 'Bolívar completo'], ...municipios],
+  alElegir: () => actualizar()
+});
+const etiquetasGenero = new Map(generos.map((g,i) => [g, i]));
+
+const delitos = {
+  homicidios:  { nombre: 'Homicidios',  singular: 'homicidio',  tasa: 'Tasa de homicidios por 100.000 habitantes' },
+  hurtos:      { nombre: 'Hurtos',      singular: 'hurto',      tasa: 'Tasa de hurtos por 100.000 habitantes' },
+  extorsiones: { nombre: 'Extorsiones', singular: 'extorsión',  tasa: 'Tasa de extorsiones por 100.000 habitantes' }
+};
+let delito = 'homicidios';
+const delitoDeRuta = () => {
+  const clave = location.hash.slice(1);
+  return Object.hasOwn(delitos, clave) && Object.hasOwn(datos, clave) ? clave : 'homicidios';
+};
+const generosFiltro = generos.map((nombre, i) => [i, nombre]).filter(([, nombre]) => nombre !== 'Sin dato');
+const armasPorDelito = Object.fromEntries(Object.entries(datos).map(([clave, d]) =>
+  [clave, new Set(Object.values(d.casos).flat().filter(f => f[5] > 0).map(f => f[3]))]));
+
+function opciones(id, pares, valor) {
+  const select = $(id);
+  select.replaceChildren(...pares.map(([clave, nombre]) => new Option(nombre, clave)));
+  select.value = valor ?? pares[0][0];
+}
+
+function iniciarFiltros() {
+  opciones('anio', [...anios].reverse().map(a => [a, a]));
+  elegirMunicipio('todos');
+  opciones('genero', [['todos', 'Todos'], ...generosFiltro]);
+  opcionesArma();               // conserva o reinicia arma, ver abajo
+}
+
+function opcionesArma() {
+  const disponibles = [...armasPorDelito[delito]].sort((a, b) => armas[a].localeCompare(armas[b], 'es'));
+  const previa = $('arma').value;
+  const conservar = previa !== '' && disponibles.includes(+previa);
+  opciones('arma', [['todos', 'Todos los medios'], ...disponibles.map(i => [i, armas[i]])],
+    conservar ? previa : 'todos');
+}
+
+function cambiarSeccion() {
+  delito = delitoDeRuta();
+  for (const clave of Object.keys(delitos)) {
+    const enlace = $('enlace-' + clave);
+    if (clave === delito) enlace.setAttribute('aria-current', 'page'); else enlace.removeAttribute('aria-current');
+  }
+  opcionesArma();
+  actualizar();
+}
+
+function contar(fuentes, anio, periodos, genero, arma) {
+  const lugares = municipios.map(() => ({casos:0,medios:armas.map(() => 0),mes:ceroMes(),perfil:edades.map(() => generos.map(() => 0))}));
+  for (const [clave, fuente] of fuentes) {
+    const periodo = periodos[clave];
+    if (!periodo) continue;
+    for (const [dia, municipio, g, a, edad, cantidad] of fuente.casos[anio] ?? []) {
+      if (dia < periodo.inicio || dia > periodo.fin || (genero !== 'todos' && g !== +genero)) continue;
+      const lugar = lugares[municipio];
+      lugar.medios[a] += cantidad;
+      if (arma !== 'todos' && a !== +arma) continue;
+      lugar.casos += cantidad;
+      lugar.mes[Math.floor(dia/100) - 1] += cantidad;
+      lugar.perfil[edad][g] += cantidad;
+    }
+  }
+  return lugares;
+}
+
+function cobertura(fuentes, anio) {
+  return Object.fromEntries(fuentes.map(([clave, fuente]) => {
+    const inicio = +fuente.inicio.slice(0,4), fin = +fuente.fin.slice(0,4);
+    const periodo = anio < inicio || anio > fin ? null : {
+      inicio: anio === inicio ? diaMes(fuente.inicio) : 101,
+      fin: anio === fin ? diaMes(fuente.fin) : 1231
+    };
+    return [clave, periodo];
+  }));
+}
+
+function mismaVentana(actual, alternativa) {
+  return Object.fromEntries(Object.entries(actual).map(([clave, periodo]) => {
+    const anterior = alternativa[clave];
+    if (!periodo || !anterior || anterior.inicio > periodo.inicio || anterior.fin < periodo.fin) return [clave, null];
+    return [clave, periodo];
+  }));
+}
+
+function agrega(lugares) {
+  const total = {casos:0,medios:armas.map(() => 0),mes:ceroMes(),perfil:edades.map(() => generos.map(() => 0))};
+  for (const lugar of lugares) {
+    total.casos += lugar.casos;
+    lugar.medios.forEach((valor, i) => total.medios[i] += valor);
+    lugar.mes.forEach((valor, i) => total.mes[i] += valor);
+    lugar.perfil.forEach((fila,e) => fila.forEach((valor,g) => total.perfil[e][g] += valor));
+  }
+  return total;
+}
+
+function tasa(casos, habitantes) {
+  return casos != null && habitantes > 0 ? casos / habitantes * 100000 : null;
+}
+
+function periodoTexto(periodos, anio) {
+  if (periodos.length === 0) return `${anio} · sin cobertura`;
+  const rangos = new Set(periodos.map(p => `${p.inicio}-${p.fin}`));
+  if (rangos.size > 1) return `${anio} · cortes por delito`;
+  const [{inicio, fin}] = periodos;
+  return inicio === 101 && fin === 1231 ? `${anio} · año completo` : `${fechaCorta(inicio)}–${fechaCorta(fin)} ${anio} · parcial`;
+}
+
+function escapar(valor) {
+  return String(valor).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}
+
+function tarjeta(id, titulo, valor, lectura, cambio, definicion) {
+  return '<article class="kpi"><h2 class="con-ayuda"><button class="titulo-ayuda" type="button" aria-describedby="ayuda-' + id + '">' + escapar(titulo) +
+    '</button><span class="ayuda" role="tooltip" id="ayuda-' + id + '">' + escapar(definicion) + '</span></h2><p class="valor">' + valor +
+    '</p><p class="detalle">' + escapar(lectura) + '</p>' + (cambio ? '<p class="detalle">' + cambio + '</p>' : '') + '</article>';
+}
+
+function variacion(valor, anterior, anio, formato, unidad) {
+  return valor == null || anterior == null ? 'Sin periodo comparable anterior' : `${diferencia(valor-anterior,formato)}${unidad} frente al mismo periodo de ${anio-1}`;
+}
+
+function tabla(id, titulos, filas, numericas, titulo, pie=null) {
+  const tabla = $(id);
+  tabla.replaceChildren();
+  tabla.createCaption().textContent = titulo;
+  const cabecera = tabla.createTHead().insertRow();
+  for (const [i,nombre] of titulos.entries()) {
+    const celda = document.createElement('th');
+    celda.scope = 'col';
+    celda.className = numericas.includes(i) ? 'num' : '';
+    celda.textContent = nombre;
+    cabecera.append(celda);
+  }
+  function fila(cuerpo, valores) {
+    const linea = cuerpo.insertRow();
+    for (const [i,valor] of valores.entries()) {
+      const celda = document.createElement(i === 0 ? 'th' : 'td');
+      if (i === 0) celda.scope = 'row';
+      celda.className = numericas.includes(i) ? 'num' : '';
+      celda.textContent = valor;
+      linea.append(celda);
+    }
+  }
+  const cuerpo = tabla.createTBody();
+  for (const valores of filas) fila(cuerpo, valores);
+  if (pie) fila(tabla.createTFoot(), pie);
+}
+
+const charts = {};
+// En celular la ficha municipal se apila sobre el mapa, que queda centrado.
+const fichaApilada = matchMedia('(max-width: 690px)');
+const base = {
+  animationDurationUpdate: 220,
+  animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  textStyle: { fontFamily: 'Figtree, Segoe UI, sans-serif', color: '#475079' }
+};
+const ticks = { color: '#475079' };
+let medidaMapa = 'tasa';
+
+if (window.echarts) {
+  echarts.registerMap('bolivar', geo);
+} else {
+  $('graficos-sin-red').hidden = false;
+  document.querySelectorAll('.grafico, .leyenda, .nota-paleta').forEach((elemento) => { elemento.hidden = true; });
+  document.querySelectorAll('.tablar').forEach((elemento) => { elemento.hidden = false; });
+}
+
+function prepararGrafico(id, alPulsar) {
+  if (!window.echarts || charts[id]) return;
+  const grafico = charts[id] = echarts.init($(id));
+  new ResizeObserver(() => {
+    if ($(id).clientWidth) grafico.resize();
+  }).observe($(id));
+  if (alPulsar) grafico.on('click', alPulsar);
+}
+const coloresGenero = { Masculino: '#067d86', Femenino: '#6a54a3' };
+const ordenEdades = new Intl.Collator('es', { numeric: true });
+const edadesPerfil = edades.map((nombre, i) => [nombre, i]).filter(([nombre]) => nombre !== 'Sin dato')
+  .sort(([a], [b]) => ordenEdades.compare(a, b));
+const generosPerfil = generos.map((nombre, i) => [nombre, i]).filter(([nombre]) => nombre !== 'Sin dato');
+const puntoLeyenda = (nombre, color, discontinua = false) => '<span' + (discontinua ? ' class="discontinua"' : '') +
+  ' style="--marca-color:' + color + '">' + escapar(nombre) + '</span>';
+const colorGenero = (nombre) => coloresGenero[nombre] ?? '#8791b7';
+
+const medidasMapa = { tasa: { nombre: 'Tasa por 100.000', formato: decimal }, casos: { nombre: 'Casos', formato: texto } };
+
+function seleccionarEnMapa({ name }) {
+  if (!Object.hasOwn(nombres, name)) return;
+  elegirMunicipio($('municipio').value === name ? 'todos' : name);
+  actualizar();
+}
+
+function habitantesEn(cifras, codigo) {
+  if (codigo !== 'todos') return cifras[codigo];
+  const porMunicipio = municipios.map(([c]) => cifras[c]);
+  return porMunicipio.every(Number.isFinite) ? porMunicipio.reduce((suma, n) => suma + n, 0) : null;
+}
+
+function mostrarMapa(filas, seleccionado) {
+  if (!charts.mapa) return;
+  const { formato } = medidasMapa[medidaMapa];
+  const valores = filas.map((f) => f[medidaMapa]).filter(Number.isFinite);
+  const maximo = Math.max(1, ...valores);
+  const elegido = seleccionado !== 'todos' && !fichaApilada.matches;
+  charts.mapa.setOption({
+    ...base,
+    tooltip: { show: false },
+    visualMap: { show: valores.length > 0, min: 0, max: maximo, itemWidth: 13, itemHeight: 65, orient: 'horizontal',
+      left: 'center', bottom: 2, text: [formato(maximo), formato(0)], calculable: false,
+      inRange: { color: escalaMunicipal }, outOfRange: { color: municipioSinDato }, textStyle: ticks },
+    series: [{ type: 'map', map: 'bolivar', nameProperty: 'cod_divipola', selectedMode: false,
+      layoutCenter: [elegido ? '74%' : '50%', '46%'], layoutSize: elegido ? '82%' : '90%',
+      itemStyle: { borderColor: '#fff', borderWidth: 1, areaColor: municipioSinDato },
+      emphasis: { label: { show: false }, itemStyle: { borderColor: bordeMunicipio, borderWidth: 2 } },
+      data: filas.map((f) => ({
+        name: f.codigo, value: f[medidaMapa] ?? '-',
+        itemStyle: {
+          ...(f[medidaMapa] == null ? { areaColor: municipioSinDato } : {}),
+          ...(f.codigo === seleccionado ? { borderColor: bordeMunicipio, borderWidth: 2.5 } : {})
+        }
+      })) }]
+  }, true);
+}
+
+function presentarFichaMunicipal(ficha, detalle) {
+  ficha.hidden = !detalle;
+  if (!detalle) { ficha.replaceChildren(); return; }
+  const { titulo, contexto, nombre, cifra, lectura, filas } = detalle;
+  ficha.innerHTML = '<h3>' + escapar(titulo) + '</h3><p class="subtitulo">' + escapar(contexto) +
+    '</p><p>' + escapar(nombre) + '</p><strong class="valor-ficha">' + escapar(cifra) +
+    '</strong><p class="lectura-ficha">' + escapar(lectura) +
+    '</p><dl>' + filas.map(([n, c]) => '<div><dt>' + escapar(n) + '</dt><dd>' + escapar(c) + '</dd></div>').join('') + '</dl>';
+}
+
+// contexto = {anio, periodo, hay, totalBolivar, tasaBolivar}
+function fichaMapa(codigo, filas, contexto) {
+  const ficha = $('ficha-mapa');
+  const f = filas.find((fila) => fila.codigo === codigo);
+  if (codigo === 'todos' || !f) return presentarFichaMunicipal(ficha, null);
+  const { anio, periodo, hay, totalBolivar, tasaBolivar } = contexto;
+  const participacion = f.casos != null && totalBolivar > 0 ? f.casos / totalBolivar * 100 : null;
+  const esTasa = medidaMapa === 'tasa';
+  let lectura = 'Sin cobertura para calcular este indicador con los filtros elegidos.';
+  if (hay && esTasa && f.tasa != null) {
+    lectura = decimal(f.tasa) + ' casos por cada 100.000 habitantes.' + (tasaBolivar != null ? ' En Bolívar, la tasa es de ' + decimal(tasaBolivar) + '.' : '');
+  } else if (hay && !esTasa && participacion != null) {
+    lectura = 'Equivale al ' + porcentaje(participacion) + ' de los casos de Bolívar con los mismos filtros.';
+  }
+  const filasFicha = [
+    esTasa ? ['Casos', texto(f.casos)] : ['Tasa por 100.000', decimal(f.tasa)],
+    ['Casos ' + (anio - 1) + ' (mismo tramo)', texto(f.previo)],
+    ['Población proyectada', texto(f.poblacion)],
+    ...(esTasa ? [['% de los casos de Bolívar', porcentaje(participacion)]] : [])
+  ];
+  presentarFichaMunicipal(ficha, {
+    titulo: nombres[codigo], contexto: periodo, nombre: medidasMapa[medidaMapa].nombre,
+    cifra: esTasa ? decimal(f.tasa) : texto(f.casos), lectura, filas: filasFicha
+  });
+}
+
+/* [T6:js] */
+const colorRanking = { base: '#067d86', faltante: '#8791b7', elegido: '#2d2d83' };
+const mediosFaltantes = ['No reportado', 'Sin dato'];   // en este orden, al final
+
+function fichaBarra(titulo, cifra, lectura) {
+  return '<div class="ficha-barra"><strong>' + escapar(titulo) + '</strong><br>' +
+    escapar(cifra) + '<br>' + escapar(lectura) + '</div>';
+}
+
+function filasRanking(medios) {            // medios = actual.medios (por índice de arma)
+  const total = medios.reduce((a, b) => a + b, 0);
+  const todas = armas.map((nombre, i) => ({ nombre, i, casos: medios[i] })).filter(f => f.casos > 0);
+  const reportados = todas.filter(f => !mediosFaltantes.includes(f.nombre))
+    .sort((a, b) => b.casos - a.casos || a.nombre.localeCompare(b.nombre, 'es'));
+  const faltantes = mediosFaltantes.flatMap(n => todas.filter(f => f.nombre === n));
+  return { total, filas: [...reportados, ...faltantes].map(f => ({ ...f, faltante: mediosFaltantes.includes(f.nombre),
+    pct: total > 0 ? f.casos / total * 100 : null })) };
+}
+
+function renderizarRanking(ctx) {
+  const { total, filas } = filasRanking(ctx.actual.medios);
+  const elegido = ctx.arma === 'todos' ? null : +ctx.arma;
+  $('contexto-ranking').textContent = ctx.contexto;     // incluye territorio, periodo, delito y filtros
+  $('ranking').setAttribute('aria-label', ctx.perfil.nombre + ' por tipo de arma o medio en ' + ctx.alcance);
+  $('nota-ranking').textContent = !ctx.hay ? 'Sin cobertura para esta selección.' : total === 0 ? 'No hay casos con esta selección.' :
+    elegido === null ? 'Total: ' + texto(total) + ' casos.' :
+    'Se muestran todos los medios; el filtro de arma solo resalta «' + armas[elegido] + '» (' + texto(ctx.actual.medios[elegido]) +
+    ' de ' + texto(total) + ' casos).';
+  if (!charts.ranking) {
+    tabla('tabla-ranking', ['Arma o medio', 'Casos', '% del total'],
+      filas.map(f => [f.nombre, texto(f.casos), porcentaje(f.pct)]), [1, 2], ctx.contexto,
+      ['Total', texto(total), total > 0 ? porcentaje(100) : 'Sin dato']);
+    return;
+  }
+  const maximo = Math.max(1, ...filas.map(f => f.casos));
+  const compacto = fichaApilada.matches;
+  charts.ranking.setOption({ ...base,
+    grid: { left: compacto ? 112 : 150, right: 24, top: 8, bottom: 8 },
+    tooltip: { trigger: 'item', confine: true, triggerOn: 'mousemove|click',
+      formatter: ({ name, value, data }) => fichaBarra(name,
+        `${texto(value)} de ${texto(total)} casos (${porcentaje(data.pct)})`,
+        data.faltante ? 'En estos casos el registro no identifica el arma o medio.' :
+          `Proporción de casos con este medio en ${ctx.alcance}, según el año, el género y el delito seleccionados.`) },
+    xAxis: { type: 'value', show: false, max: maximo * 1.42 },
+    yAxis: { type: 'category', inverse: true, data: filas.map(f => f.nombre), axisTick: { show: false },
+      axisLabel: { ...ticks, width: compacto ? 100 : 138, overflow: 'break', interval: 0 } },
+    series: [{ type: 'bar', barMaxWidth: 26,
+      label: { show: true, position: 'right', color: '#475079', formatter: ({ value, data }) => `${texto(value)} · ${porcentaje(data.pct)}` },
+      data: filas.map(f => {
+        const esElegido = f.i === elegido;
+        const tenue = elegido !== null && !f.faltante && !esElegido;   // atenuada con el filtro de arma activo
+        return { name: f.nombre, value: f.casos, pct: f.pct, faltante: f.faltante, itemStyle: {
+          color: f.faltante ? colorRanking.faltante : esElegido ? colorRanking.elegido : colorRanking.base,
+          opacity: tenue ? .35 : 1,
+          ...(esElegido && f.faltante ? { borderColor: colorRanking.elegido, borderWidth: 2 } : {}) } };
+      }) }]
+  }, true);
+}
+/* [T7:js] */
+function renderizarPerfil(ctx) {
+  const { actual, genero, hay } = ctx;
+  const seleccion = generosPerfil.filter(([, g]) => genero === 'todos' || g === +genero);
+  const filas = edadesPerfil.map(([nombre, e]) => ({ nombre, e, porGenero: seleccion.map(([, g]) => hay ? actual.perfil[e][g] : null) }));
+  const enPerfil = filas.reduce((s, f) => s + f.porGenero.reduce((a, n) => a + (n ?? 0), 0), 0);
+  const excluidos = hay ? actual.casos - enPerfil : 0;      // sin dato de género y/o de edad, bajo los demás filtros
+  $('contexto-edad').textContent = ctx.contexto;
+  $('leyenda-edad').innerHTML = seleccion.map(([nombre]) => puntoLeyenda(nombre, colorGenero(nombre))).join('');
+  $('nota-edad').textContent = !hay ? 'Sin cobertura para esta selección.' :
+    excluidos === 0 ? 'No hay casos sin dato de género o edad en esta selección. El perfil incluye los ' + texto(enPerfil) + ' casos.' :
+    'Se excluyen ' + texto(excluidos) + ' casos sin dato de género o de edad (' + porcentaje(excluidos / actual.casos * 100) + ' de los ' +
+    texto(actual.casos) + ' casos de la selección). El perfil incluye ' + texto(enPerfil) + '.';
+  if (!charts.edad) {
+    tabla('tabla-edad', ['Grupo de edad', ...seleccion.map(([n]) => n)],
+      filas.map(f => [f.nombre, ...f.porGenero.map(n => hay ? texto(n) : 'Sin cobertura')]), seleccion.map((_, i) => i + 1),
+      ctx.contexto + (excluidos ? ` · ${texto(excluidos)} casos excluidos del perfil` : ''),
+      ['Total del perfil', ...seleccion.map((_, i) => hay ? texto(filas.reduce((s, f) => s + f.porGenero[i], 0)) : 'Sin cobertura')]);
+    return;
+  }
+  charts.edad.setOption({ ...base,
+    grid: { left: 116, right: 32, top: 16, bottom: 28 },
+    tooltip: { trigger: 'item', confine: true, triggerOn: 'mousemove|click',
+      formatter: ({ name, seriesName, value, dataIndex }) => {
+        const casos = Math.abs(value);
+        const totalEdad = filas[dataIndex].porGenero.reduce((total, n) => total + (n ?? 0), 0);
+        return fichaBarra(`${name} · ${seriesName}`, `${texto(casos)} ${casos === 1 ? 'caso' : 'casos'}`,
+          genero === 'todos' && totalEdad ? `${porcentaje(casos / totalEdad * 100)} de los ${texto(totalEdad)} casos de este grupo de edad.` :
+            `Casos de este grupo de edad con el género seleccionado en ${ctx.alcance}.`);
+      } },
+    xAxis: { type: 'value', minInterval: 1, splitNumber: 4, axisLabel: { ...ticks, hideOverlap: true, formatter: n => texto(Math.abs(n)) } },
+    yAxis: { type: 'category', data: edadesPerfil.map(([n]) => n), inverse: true, axisLabel: { ...ticks, width: 108, overflow: 'truncate' } },
+    series: seleccion.map(([nombre, g], k) => ({ type: 'bar', name: nombre, stack: 'genero', barMaxWidth: 23,
+      itemStyle: { color: colorGenero(nombre) }, data: filas.map(f => (f.porGenero[k] ?? 0) * (nombre === 'Masculino' ? -1 : 1)) }))
+  }, true);
+}
+/* [T8:js] */
+const colorHistorico = { linea: '#067d86', elegido: '#2d2d83', rombo: '#2d2d83', banda: 'rgba(135,145,183,.14)' };
+let filasHistorico = [];            // resultado cacheado
+let claveHistorico = null;
+let anioFicha = null;               // año cuyo mensaje está abierto
+let ctxHistorico = null;
+
+const sumar = (valores) => valores.reduce((a, b) => a + (b ?? 0), 0);
+const etiquetaAnio = (f) => f.completo ? String(f.anio) : f.anio + '*';
+const intervaloTexto = (f) => f.completo ? f.anio + ' · año completo' :
+  f.anio + ' · ' + fechaCorta(f.periodo.inicio) + '–' + fechaCorta(f.periodo.fin) + ' · parcial';
+
+function calcularHistorico(ctx) {
+  const { delito, idx, genero, arma, fuentes } = ctx;
+  const clave = [delito, idx, genero, arma].join('|');
+  if (clave === claveHistorico) return filasHistorico;
+  filasHistorico = anios.flatMap((a) => {
+    const periodos = cobertura(fuentes, a);
+    const p = periodos[delito];
+    if (!p) return [];
+    const lugares = contar(fuentes, a, periodos, genero, arma);
+    const agg = idx < 0 ? agrega(lugares) : lugares[idx];
+    const cubierto = (m) => p.inicio <= m * 100 + 31 && p.fin >= m * 100 + 1;
+    const completoMes = (m) => p.inicio <= m * 100 + 1 && p.fin >= m * 100 + diasMes(a, m);
+    const mismo = mismaVentana(periodos, cobertura(fuentes, a - 1));       // mismo tramo del año anterior
+    let previo = null;
+    if (mismo[delito]) {
+      const lp = contar(fuentes, a - 1, mismo, genero, arma);
+      previo = (idx < 0 ? agrega(lp) : lp[idx]).casos;
+    }
+    return [{ anio: a, periodo: p, completo: p.inicio === 101 && p.fin === 1231, total: agg.casos, previo,
+      meses: agg.mes.map((n, i) => cubierto(i + 1) ? n : null),
+      completos: agg.mes.map((_, i) => completoMes(i + 1)) }];
+  });
+  claveHistorico = clave;
+  return filasHistorico;
+}
+
+function estadisticasAnio(f) {
+  const cubiertos = f.meses.flatMap((n, i) => n === null ? [] : [i]);
+  const base = cubiertos.filter(i => f.completos[i]);
+  const usar = base.length ? base : cubiertos;
+  const masMenos = (mejor) => usar.reduce((m, i) => mejor(f.meses[i], f.meses[m]) ? i : m, usar[0]);
+  const segundo = cubiertos.filter(i => i >= 6);
+  return {
+    max: masMenos((a, b) => a > b), min: masMenos((a, b) => a < b),
+    promedio: usar.length ? sumar(usar.map(i => f.meses[i])) / usar.length : null,
+    s1: sumar(f.meses.slice(0, 6)), s2: sumar(f.meses.slice(6)),
+    s2Completo: f.completo, s2Meses: segundo.length ? meses[segundo[0]] + '–' + meses[segundo.at(-1)].toLowerCase() : null
+  };
+}
+
+function fichaAnioHTML(f) {                // devuelve el HTML del mensaje (todo escapado)
+  const ctx = ctxHistorico;
+  const titulo = '<h3>' + escapar(intervaloTexto(f)) + '</h3><p class="subtitulo">' + escapar(ctx.alcance + ' · ' + ctx.perfil.nombre +
+    (ctx.filtrosActivos.length ? ' · ' + ctx.filtrosActivos.join(' · ') : '')) + '</p>';
+  if (f.total === 0) return titulo + '<p class="lectura-ficha">Sin casos con estos filtros en este año.</p>';
+  const e = estadisticasAnio(f);
+  const pct = (n) => porcentaje(n / f.total * 100);
+  const filaS2 = f.completo ? ['2.º semestre', texto(e.s2) + ' (' + pct(e.s2) + ')'] :
+    e.s2Meses ? [e.s2Meses + ' (parcial)', texto(e.s2) + ' (' + pct(e.s2) + ')'] : null;
+  const maxValor = Math.max(1, ...f.meses.map(n => n ?? 0));
+  const barras = f.meses.map((n, i) => '<span class="' + (n === null ? 'vacio' : i === e.max ? 'max' : i === e.min ? 'min' : '') + '" title="' +
+    escapar(meses[i] + ': ' + (n === null ? 'sin cobertura' : texto(n) + (f.completos[i] ? '' : ' (parcial)'))) + '"><i style="--h:' +
+    (n === null ? 4 : Math.max(4, Math.round(n / maxValor * 100))) + '%"></i>' + meses[i][0] + (n !== null && !f.completos[i] ? '*' : '') + '</span>').join('');
+  const lectura = f.previo === null ? 'Sin periodo anterior equivalente para comparar.' : f.completo ?
+    'Frente a ' + (f.anio - 1) + ': ' + diferencia(f.total - f.previo) + ' casos' + (f.previo > 0 ? ' (' + diferencia(Math.round((f.total / f.previo - 1) * 1000) / 10, decimal) + ' %)' : '') + '.' :
+    'Mismo tramo de ' + (f.anio - 1) + ' (' + fechaCorta(f.periodo.inicio) + '–' + fechaCorta(f.periodo.fin) + '): ' + texto(f.previo) + ' casos; ' +
+      diferencia(f.total - f.previo) + (f.previo > 0 ? ' (' + diferencia(Math.round((f.total / f.previo - 1) * 1000) / 10, decimal) + ' %)' : '') + '.';
+  return titulo + '<dl>' +
+    '<div><dt>Total</dt><dd>' + texto(f.total) + ' casos</dd></div>' +
+    '<div><dt>Promedio mensual</dt><dd>' + decimal(e.promedio) + '</dd></div>' +
+    '<div><dt>Mes con más casos</dt><dd>' + meses[e.max] + ' · ' + texto(f.meses[e.max]) + '</dd></div>' +
+    '<div><dt>Mes con menos casos</dt><dd>' + meses[e.min] + ' · ' + texto(f.meses[e.min]) + '</dd></div>' +
+    '<div><dt>1.er semestre</dt><dd>' + texto(e.s1) + ' (' + pct(e.s1) + ')</dd></div>' +
+    (filaS2 ? '<div><dt>' + escapar(filaS2[0]) + '</dt><dd>' + escapar(filaS2[1]) + '</dd></div>' : '') +
+    '</dl><div class="mini-meses" aria-hidden="true">' + barras + '</div>' +
+    '<p class="lectura-ficha">' + escapar(lectura) + '</p>' +
+    '<p class="solo-lectura">Casos por mes: ' + f.meses.map((n, i) => meses[i] + ' ' + (n === null ? 'sin cobertura' : texto(n))).join(', ') + '.</p>';
+}
+
+function mostrarFichaAnio(a) {
+  const f = filasHistorico.find(x => x.anio === a);
+  if (!f) return;
+  anioFicha = a;
+  const ficha = $('ficha-anio');
+  ficha.innerHTML = fichaAnioHTML(f);
+  const i = filasHistorico.indexOf(f);
+  ficha.dataset.lado = i <= 2 ? 'derecha' : 'izquierda';   // lejos del punto señalado
+  ficha.hidden = false;
+}
+function ocultarFichaAnio() { anioFicha = null; $('ficha-anio').hidden = true; }
+function seleccionarAnioHistorico(a) {
+  if (String($('anio').value) === String(a)) return;
+  $('anio').value = a;
+  actualizar();                               // vuelve a llamar a renderizarHistorico
+}
+
+function renderizarHistorico(ctx) {
+  ctxHistorico = ctx;
+  const filas = calcularHistorico(ctx);
+  const parciales = filas.filter(f => !f.completo);
+  $('contexto-historico').textContent = [ctx.alcance, ctx.perfil.nombre, filas[0]?.anio + '–' + filas.at(-1)?.anio,
+    ...ctx.filtrosActivos].join(' · ') + (parciales.length ? ' · *' + parciales.map(f => f.anio + ' parcial: ' + fechaCorta(f.periodo.inicio) + '–' +
+    fechaCorta(f.periodo.fin)).join('; ') + '.' : '');
+  $('historico').setAttribute('aria-label', 'Casos de ' + ctx.perfil.singular + ' por año en ' + ctx.alcance);
+  // botones de año (se recrean solo si cambia la lista de años o el delito)
+  const contenedor = $('anios-historico');
+  const clavesAnios = filas.map(f => f.anio).join(',');
+  if (contenedor.dataset.anios !== clavesAnios + '|' + ctx.delito) {
+    contenedor.dataset.anios = clavesAnios + '|' + ctx.delito;
+    contenedor.replaceChildren(...filas.map(f => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.anio = f.anio; b.setAttribute('aria-describedby', 'ficha-anio');
+      b.innerHTML = '<span class="anio-largo">' + etiquetaAnio(f) + '</span><span class="anio-corto">' + etiquetaAnio(f).slice(2) + '</span>';
+      return b;
+    }));
+  }
+  for (const b of contenedor.children) {
+    const f = filas.find(x => x.anio === +b.dataset.anio);
+    b.setAttribute('aria-pressed', String(f.anio === ctx.anio));
+    b.setAttribute('aria-label', intervaloTexto(f) + ', ' + texto(f.total) + ' casos. Pulsa para filtrar el tablero por este año.');
+  }
+  if (anioFicha !== null) mostrarFichaAnio(anioFicha);          // refresca si está abierto
+  if (!charts.historico) {
+    tabla('tabla-historico', ['Año', 'Total', ...meses, 'Periodo'],
+      filas.map(f => [etiquetaAnio(f), texto(f.total), ...f.meses.map(texto), f.completo ? 'Año completo' : 'Parcial']),
+      [1, ...meses.map((_, i) => i + 2)], ctx.contexto.split(' · ').filter((_, k) => k !== 1).join(' · '));
+    return;
+  }
+  const sel = filas.findIndex(f => f.anio === ctx.anio);
+  charts.historico.setOption({ ...base,
+    grid: { left: 54, right: 15, top: 30, bottom: 12 },
+    tooltip: { show: false },
+    xAxis: { type: 'category', data: filas.map(etiquetaAnio), axisLabel: { show: false }, axisTick: { alignWithLabel: true } },
+    yAxis: { type: 'value', min: 0, minInterval: 1, axisLabel: { ...ticks, formatter: texto }, splitLine: { lineStyle: { color: '#e2e6f2' } } },
+    series: [
+      { type: 'line', name: 'Casos', showAllSymbol: true, symbolSize: 10,
+        // el año elegido, si es completo, se resalta con un punto mayor y de color #2d2d83
+        data: filas.map((f, k) => !f.completo ? null : k === sel
+          ? { value: f.total, symbolSize: 14, itemStyle: { color: colorHistorico.elegido } } : f.total),
+        lineStyle: { width: 2, color: colorHistorico.linea }, itemStyle: { color: colorHistorico.linea },
+        label: { show: true, position: 'top', color: '#475079', formatter: ({ value }) => texto(value) },
+        emphasis: { scale: 1.3 },
+        markLine: sel >= 0 ? { symbol: 'none', silent: true, label: { show: false }, lineStyle: { color: colorHistorico.elegido, type: 'dashed' },
+          data: [{ xAxis: etiquetaAnio(filas[sel]) }] } : undefined,
+        markArea: parciales.length ? { silent: true, itemStyle: { color: colorHistorico.banda },
+          data: parciales.map(f => [{ xAxis: etiquetaAnio(f) }, { xAxis: etiquetaAnio(f) }]) } : undefined },
+      { type: 'scatter', name: 'Casos (parcial)', symbol: 'diamond', symbolSize: 14, itemStyle: { color: colorHistorico.rombo },
+        data: filas.map(f => f.completo ? null : f.total),
+        label: { show: true, position: 'top', color: '#475079', formatter: ({ value }) => texto(value) + '*' } }
+    ]
+  }, true);
+}
+
+function actualizar() {
+  const [anioValor, municipio, genero, arma] = filtros.map(id => $(id).value);
+  const anio = +anioValor;
+  const perfil = delitos[delito];
+  const fuentes = [[delito, datos[delito]]];
+  const periodos = cobertura(fuentes,anio);
+  const anterior = mismaVentana(periodos,cobertura(fuentes,anio-1));
+  const disponibles = Object.values(periodos).filter(Boolean);
+  const comparable = disponibles.length > 0 && fuentes.every(([clave])=> !periodos[clave] || anterior[clave]);
+  const actualPorMunicipio = contar(fuentes,anio,periodos,genero,arma);
+  const anteriorPorMunicipio = contar(fuentes,anio-1,anterior,genero,arma);
+  const idx = municipios.findIndex(([codigo]) => codigo === municipio);
+  const actual = idx < 0 ? agrega(actualPorMunicipio) : actualPorMunicipio[idx];
+  const previo = idx < 0 ? agrega(anteriorPorMunicipio) : anteriorPorMunicipio[idx];
+  const periodo = periodoTexto(disponibles,anio);
+  const actuales = poblacion[anio] ?? {};
+  const anteriores = poblacion[anio-1] ?? {};
+  const hay = disponibles.length > 0;
+  const parcial = disponibles.some(p => p.inicio !== 101 || p.fin !== 1231);
+
+  const habitantes = (cifras) => habitantesEn(cifras, municipio);
+  const casos = hay ? actual.casos : null;
+  const casosPrevios = comparable ? previo.casos : null;
+  const tasaActual = tasa(casos,habitantes(actuales));
+  const tasaPrevia = tasa(casosPrevios,habitantes(anteriores));
+  const totalMedios = actual.medios.reduce((a,b) => a+b,0);
+  const totalMediosPrevios = previo.medios.reduce((a,b) => a+b,0);
+  const lider = mediosReportados.reduce((mejor, [,i]) =>
+    actual.medios[i] > (actual.medios[mejor] ?? 0) ? i : mejor, null);
+  const medio = arma === 'todos' ? lider : Number(arma);
+  const usoMedio = medio !== null && totalMedios > 0 ? actual.medios[medio] / totalMedios * 100 : null;
+  const usoPrevio = comparable && medio !== null && totalMediosPrevios > 0 ? previo.medios[medio] / totalMediosPrevios * 100 : null;
+  const alcance = idx < 0 ? 'Bolívar' : nombres[municipio];
+  const contextoCorto = 'En ' + anio + ', en ' + alcance + ',';
+  const tipoCaso = (n) => (n === 1 ? 'caso' : 'casos') + ' de ' + perfil.singular;
+  const filtrosActivos = [genero === 'todos' ? '' : 'Género: ' + generos[genero], arma === 'todos' ? '' : 'Arma o medio: ' + armas[arma]].filter(Boolean);
+  const alcanceFiltros = filtrosActivos.length ? ' ' + filtrosActivos.join(' · ') + '.' : '';
+
+  $('corte').textContent = `${perfil.nombre}: ${hay ? periodoTexto(disponibles, anio) : anio + ' · sin cobertura'}${parcial ? '. El comparativo usa el mismo tramo de ' + (anio - 1) + '.' : ''}`;
+  const lecturaCasos = hay ? contextoCorto + ' hubo ' + texto(casos) + ' ' + tipoCaso(casos) + ' registrados.' :
+    contextoCorto + ' los filtros seleccionados quedaron sin cobertura.';
+  const lecturaTasa = tasaActual == null ? contextoCorto + ' faltan datos para calcular la tasa.' :
+    contextoCorto + ' hubo ' + decimal(tasaActual) + ' casos de ' + perfil.singular + ' por cada 100.000 habitantes.' + alcanceFiltros;
+  $('resumen').textContent = lecturaCasos + alcanceFiltros + (parcial ? ' Periodo parcial.' : '');
+  const lecturaMedio = usoMedio === null ? contextoCorto + ' la selección no tiene casos con los que calcular esta proporción.' :
+    contextoCorto + ' “' + armas[medio] + '” corresponde a ' + texto(actual.medios[medio]) + ' de ' + texto(totalMedios) + ' casos.';
+  $('kpis').innerHTML =
+    tarjeta('kpi-casos', 'Total de casos', texto(casos), lecturaCasos + alcanceFiltros, variacion(casos, casosPrevios, anio, texto, ' casos'),
+      'Suma de la cantidad registrada por la Policía para este delito con los filtros aplicados. Son denuncias y registros de la Policía: existe subregistro, especialmente en hurtos y extorsiones.') +
+    tarjeta('kpi-tasa', perfil.tasa, decimal(tasaActual), lecturaTasa, variacion(tasaActual, tasaPrevia, anio, decimal, ' por 100.000 hab.'),
+      'Casos de ' + perfil.singular + ' de la selección ÷ población total proyectada del territorio y del mismo año × 100.000. Población usada: ' + texto(habitantes(actuales)) + '. En municipios pequeños, pocos casos pueden cambiar mucho la tasa. En un periodo parcial, la tasa corresponde al tramo observado.') +
+    tarjeta('kpi-medio', arma === 'todos' ? 'Arma o medio más frecuente' : 'Proporción del arma o medio seleccionado', porcentaje(usoMedio), lecturaMedio,
+      usoMedio === null ? '' : variacion(usoMedio, usoPrevio, anio, decimal, ' puntos porcentuales'),
+      'Casos del arma o medio indicado ÷ todos los casos del mismo año, municipio, género y delito × 100. Se incluyen los casos con medio faltante en el total. Si se eligen todos los medios, la tarjeta muestra el medio identificado más frecuente.');
+
+  const filas = municipios.map(([codigo,nombre],i) => {
+    const c = hay ? actualPorMunicipio[i].casos : null;
+    const p = comparable ? anteriorPorMunicipio[i].casos : null;
+    return {codigo,nombre,casos:c,tasa:tasa(c,actuales[codigo]),previo:p,poblacion:actuales[codigo]};
+  });
+  const totalBolivar = hay ? agrega(actualPorMunicipio).casos : null;
+  const tasaBolivar = tasa(totalBolivar, habitantesEn(actuales, 'todos'));
+  const filtrosContexto = [alcance, periodo, perfil.nombre, ...filtrosActivos];
+  $('contexto-mapa').textContent = filtrosContexto.join(' · ');
+  for (const boton of document.querySelectorAll('#botones-mapa button')) {
+    boton.setAttribute('aria-pressed', boton.dataset.medida === medidaMapa);
+  }
+  $('mapa').setAttribute('aria-label', medidasMapa[medidaMapa].nombre + ' en los 46 municipios de Bolívar');
+  fichaMapa(municipio, filas, { anio, periodo, hay, totalBolivar, tasaBolivar });
+  mostrarMapa(filas, municipio);
+
+  const ctx = { delito, perfil, fuente: datos[delito], fuentes, anio, municipio, idx, genero, arma, alcance,
+    periodo, periodos, hay, casos, actual, filtrosActivos, contexto: filtrosContexto.join(' · ') };
+  renderizarRanking(ctx);
+  renderizarPerfil(ctx);
+  renderizarHistorico(ctx);
+}
+
+prepararGrafico('mapa', seleccionarEnMapa);
+for (const boton of document.querySelectorAll('#botones-mapa button')) {
+  boton.addEventListener('click', () => { medidaMapa = boton.dataset.medida; actualizar(); });
+}
+prepararGrafico('edad', ({ seriesName, event }) => {
+  if (event?.event?.zrByTouch) return;
+  const genero = etiquetasGenero.get(seriesName);
+  if (genero == null) return;
+  $('genero').value = $('genero').value === String(genero) ? 'todos' : genero;
+  actualizar();
+});
+/* [T6:init] */
+prepararGrafico('ranking', ({ name, event }) => {
+  if (event?.event?.zrByTouch) return;
+  const i = armas.indexOf(name);
+  if (i < 0 || !$('arma').querySelector(`option[value="${i}"]`)) return;
+  $('arma').value = $('arma').value === String(i) ? 'todos' : String(i);
+  actualizar();
+});
+iniciarFiltros();
+for (const id of ['anio', 'genero', 'arma']) $(id).addEventListener('change', actualizar);
+$('reiniciar').addEventListener('click', () => {
+  medidaMapa = 'tasa';
+  $('arma').replaceChildren();
+  iniciarFiltros();
+  actualizar();
+});
+const principal = $('principal');
+principal.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && !$('ficha-anio').hidden && evento.target.closest('#zona-historico')) { ocultarFichaAnio(); return; }
+  const ayuda = evento.target.closest('.con-ayuda');
+  if (ayuda && evento.key === 'Escape') ayuda.dataset.cerrada = '';
+});
+principal.addEventListener('focusout', (evento) => {
+  const ayuda = evento.target.closest('.con-ayuda');
+  if (ayuda) delete ayuda.dataset.cerrada;
+});
+principal.addEventListener('pointerout', (evento) => {
+  const ayuda = evento.target.closest('.con-ayuda');
+  if (ayuda && !ayuda.contains(evento.relatedTarget)) delete ayuda.dataset.cerrada;
+});
+fichaApilada.addEventListener('change', actualizar);
+window.addEventListener('hashchange', cambiarSeccion);
+/* [T8:init] */
+prepararGrafico('historico', ({ name }) => seleccionarAnioHistorico(parseInt(name, 10)));
+if (charts.historico) {
+  charts.historico.on('mouseover', ({ componentType, name }) => { if (componentType === 'series') mostrarFichaAnio(parseInt(name, 10)); });
+  charts.historico.on('globalout', ocultarFichaAnio);
+}
+const anios$ = $('anios-historico');
+anios$.addEventListener('pointerenter', (e) => { const b = e.target.closest('button'); if (b) mostrarFichaAnio(+b.dataset.anio); }, true);
+anios$.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'touch') mostrarFichaAnio(+b.dataset.anio); });
+anios$.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') ocultarFichaAnio(); }, true);
+anios$.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b) mostrarFichaAnio(+b.dataset.anio); });
+anios$.addEventListener('focusout', ocultarFichaAnio);
+anios$.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) seleccionarAnioHistorico(+b.dataset.anio); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#zona-historico')) ocultarFichaAnio(); });
+cambiarSeccion();
+</script>
+</body>
+</html>

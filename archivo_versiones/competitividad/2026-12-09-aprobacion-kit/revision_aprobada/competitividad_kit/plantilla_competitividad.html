@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitividad · Bolívar en cifras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../../../recursos/tableros/mercado_laboral_kit/vendor/echarts.min.js"></script>
+<script src="../../../recursos/tableros/mercado_laboral_kit/bec.js"></script>
+<style>
+/* Bolívar en Cifras · Competitividad. Misma marca (tipografía y paleta), composición propia:
+   una franja oscura de entrada con el «skyline» de los territorios, y debajo piezas que se leen sin tablas. */
+:root {
+  --bg: #F5F7FB; --surface: #FFFFFF; --band: #F1F5FA; --soft: #EAF1F8;
+  --ink: #2D2727; --ink2: #475569; --muted: #66728A; --line: #DDE3EC; --line2: #C6D1E0;
+  --brand: #0B3777; --foco: #FC8900; --foco-t: #D96A00; --oro: #FFB600; --otros: #A9C3E8;
+  --t0: #0B3777; --t1: #1493A3; --t2: #2F5E9E; --t3: #6F95CF; --t4: #A9C3E8; --neg: #D96A00;
+  --gas: #FC8900; --gas-t: #D96A00; --s4: #FFF0DB; --dn-bg: #E3ECF8; --dn-ink: #0B3777;
+  --heat0: #EAF1F8; --heat1: #1493A3;
+  --shadow: 0 18px 40px rgba(112,144,176,.12);
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body); font-variant-numeric: tabular-nums; overflow-x: hidden; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+a { color: var(--brand); }
+[hidden] { display: none !important; }
+
+/* ---- cabecera y pestañas ---- */
+.top .wrap { padding-top: 24px; padding-bottom: 12px; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.eyebrow b { color: var(--ink); letter-spacing: .02em; text-transform: none; font-size: 13px; margin-left: 10px; }
+h1 { font: 700 clamp(30px, 4.4vw, 46px)/1.05 var(--f-display); margin: 0 0 14px; letter-spacing: -.02em; }
+.temas { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 12px; margin: 0 0 4px; max-width: 100%; overflow-x: auto; }
+.temas button { font: 600 15px var(--f-body); min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--ink2); padding: 6px 16px; cursor: pointer; white-space: nowrap; }
+.temas button:hover { color: var(--ink); }
+.temas button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(21,26,59,.12); }
+.temas button small { font-weight: 500; opacity: .7; margin-left: 4px; }
+
+/* ---- filtros ---- */
+.barra { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.filtros { padding-top: 10px; padding-bottom: 10px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.campo { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.campo label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.campo select { font: 600 14px var(--f-body); min-height: 38px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 34px 8px 12px; cursor: pointer; appearance: none; max-width: 100%;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6690' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.campo select:hover { border-color: var(--brand); }
+.corte { margin: 0 0 0 auto; font-size: 13px; color: var(--ink2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.reset { font: 600 14px var(--f-body); color: var(--brand); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 38px; }
+.cambio { color: var(--foco-t); font-weight: 600; }
+
+/* ---- franja de entrada (oscura) ---- */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 36px; padding: 22px 26px 14px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); max-width: min(1180px, calc(100% - 32px)); }
+.hero-t { min-width: 0; }
+.hero-et { font: 600 12px/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.hero-nom { font: 700 clamp(22px, 2.6vw, 30px)/1.1 var(--f-display); margin: 0 0 2px; }
+.puesto { display: flex; align-items: baseline; gap: 14px; line-height: .9; margin: 2px 0 10px; flex-wrap: wrap; }
+.puesto b { font: 700 clamp(80px, 10vw, 130px)/.85 var(--f-display); letter-spacing: -.04em; color: var(--gas); }
+.puesto span { font: 600 22px var(--f-body); color: var(--ink2); }
+.hero-cifras { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 14px; }
+.pastilla { font: 700 14px/1 var(--f-body); padding: 8px 12px; border-radius: 999px; background: var(--soft); color: var(--ink); white-space: nowrap; }
+.pastilla small { font-weight: 500; opacity: .75; margin-left: 5px; }
+.pastilla.sube { background: var(--dn-bg); color: var(--dn-ink); }
+.pastilla.baja { background: var(--s4); color: #6B3A00; }
+.hero-lect { font-size: 16.5px; color: var(--ink2); margin: 0 0 18px; max-width: 52ch; }
+.hero-lect b { color: var(--ink); }
+.sky { height: 300px; width: 100%; }
+.hero-pie { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); padding: 4px 0 0; }
+
+/* ---- secciones ---- */
+.sec { margin: 30px 0 0; }
+.sec-cab { margin: 0 0 12px; }
+.sec-cab h2 { font: 700 clamp(22px, 2.6vw, 28px)/1.1 var(--f-display); margin: 0; letter-spacing: -.02em; }
+.sec-cab p { margin: 4px 0 0; color: var(--ink2); font-size: 14.5px; max-width: 74ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 20px; min-width: 0; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.dos.rosa { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.rosa-g { height: 470px; width: 100%; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); margin: 0 0 4px; align-items: center; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.leyenda i.c { border-radius: 50%; } .leyenda i.d { transform: rotate(45deg); width: 9px; height: 9px; margin-right: 8px; border-radius: 1px; }
+.nota { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+/* ---- fortalezas y retos ---- */
+.duo { display: grid; grid-template-rows: auto auto auto; gap: 10px; align-content: start; }
+.duo h3 { font: 700 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tk { position: relative; text-align: left; border: 0; border-radius: 14px; padding: 12px 12px 12px 14px; cursor: pointer; font: inherit; color: var(--ink); background: var(--soft); display: flex; flex-direction: column; gap: 2px; }
+.tk b { font: 700 34px/1 var(--f-display); letter-spacing: -.03em; }
+.tk span { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+.tk small { font-size: 12px; color: var(--ink2); }
+.tk.f { background: linear-gradient(160deg, #D5EFF2, #EAF6F8); } .tk.f b { color: var(--t1); }
+.tk.r { background: linear-gradient(160deg, #FCE6CC, #FDF3E6); } .tk.r b { color: var(--foco-t); }
+.tk:hover { outline: 2px solid var(--brand); }
+.tk[aria-pressed="true"] { outline: 2px solid var(--ink); }
+
+/* ---- selector de pilar ---- */
+.pils-fila { display: flex; gap: 10px 14px; align-items: flex-start; margin: 0 0 14px; }
+.pils-l { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+.pils { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.pils button { font: 600 13.5px var(--f-body); border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink2); border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.pils button i { width: 9px; height: 9px; border-radius: 50%; }
+.pils button:hover { border-color: var(--brand); color: var(--ink); }
+.pils button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* ---- escalera de indicadores ---- */
+.zoom { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 18px; align-items: start; }
+.zoom.sin-mapa { grid-template-columns: minmax(0, 1fr); }
+.zoom-mapa { height: 640px; width: 100%; }
+.zoom-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 6px; }
+.zoom-t h3 { font: 700 22px/1.15 var(--f-display); margin: 0; letter-spacing: -.01em; }
+.zoom-t span { color: var(--ink2); font-size: 14px; }
+.sub { margin: 14px 0 2px; padding: 8px 12px; background: var(--band); border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font: 700 13.5px var(--f-body); }
+.sub small { font-weight: 500; color: var(--ink2); }
+.ind { display: grid; grid-template-columns: minmax(150px, 5fr) minmax(150px, 5fr) 64px minmax(64px, 2fr); gap: 4px 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.ind:last-child { border-bottom: 0; }
+.ind-n { position: relative; font-size: 14px; line-height: 1.25; }
+.ind-n .tp { cursor: help; border: 0; border-bottom: 1px dotted var(--line2); padding: 0; background: transparent; color: inherit; text-align: left; font: inherit; }
+.ind-n .tip, .ayuda .tip { position: absolute; left: 0; top: calc(100% + 4px); z-index: 40; width: min(380px, 80vw); padding: 10px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12.5px; line-height: 1.45; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s; }
+.ind-n:hover .tip, .ind-n:focus-within .tip, .ind-n.abierta .tip, .ayuda:hover .tip, .ayuda:focus-within .tip { opacity: 1; visibility: visible; pointer-events: auto; }
+.ind svg { display: block; width: 100%; height: 26px; overflow: visible; }
+.ins { display: inline-block; min-width: 52px; text-align: center; font: 700 14px/1 var(--f-body); padding: 6px 8px; border-radius: 8px; white-space: nowrap; }
+.ins.a { background: var(--t1); color: #fff; } .ins.m { background: var(--soft); color: var(--ink); } .ins.b { background: #FBDDBC; color: #6B3A00; } .ins.n { background: none; color: var(--muted); font-weight: 600; }
+.ind-v { text-align: right; font: 600 13.5px var(--f-body); color: var(--ink2); }
+.ind-v small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.ayuda { position: relative; display: inline-block; }
+.ayuda .tp { cursor: help; border-bottom: 1px dotted var(--line2); }
+.ayuda .i { display: inline-block; width: 15px; height: 15px; margin-left: 7px; border: 1.5px solid var(--line2); border-radius: 50%; font: 700 10px/12px var(--f-body); text-align: center; color: var(--muted); vertical-align: middle; }
+.cab-esc { display: grid; grid-template-columns: minmax(150px, 5fr) minmax(150px, 5fr) 64px minmax(64px, 2fr); gap: 4px 14px; font: 600 11.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 4px 6px; border-bottom: 2px solid var(--line); }
+.cab-esc span:nth-child(3) { text-align: center; } .cab-esc span:nth-child(4) { text-align: right; }
+
+/* ---- comparador de ciudades ---- */
+.sr { position: absolute; left: -9999px; }
+.cmp-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; }
+.cmp-a { display: inline-flex; align-items: center; gap: 8px; font: 700 17px var(--f-body); }
+.cmp-a i { width: 14px; height: 14px; border-radius: 50%; background: var(--gas); display: inline-block; }
+.cmp-bi { width: 14px; height: 14px; border-radius: 50%; background: var(--brand); display: inline-block; margin-right: -6px; }
+.cmp-vs { color: var(--muted); font-size: 14px; }
+.cmp-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.cmp-res > div { background: var(--band); border-radius: 12px; padding: 10px 14px; }
+.cmp-res b { display: block; font: 700 30px/1.05 var(--f-display); } .cmp-res span { font-size: 13px; color: var(--ink2); }
+.cmp-cab, .cmp-f { display: grid; grid-template-columns: minmax(130px, 1fr) 420px minmax(120px, 1fr); gap: 4px 16px; justify-content: space-between; align-items: center; }
+.cmp-cab { font: 600 11.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 6px; border-bottom: 2px solid var(--line); }
+.cmp-f { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 8px 6px; font: inherit; text-align: left; cursor: pointer; color: var(--ink); }
+.cmp-f:hover, .cmp-f[aria-pressed="true"] { background: var(--soft); }
+.cmp-f svg { width: 100%; height: 30px; display: block; }
+.cmp-p { font: 600 14px var(--f-body); display: flex; align-items: center; gap: 8px; } .cmp-p i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cmp-r { font-size: 13px; color: var(--ink2); text-align: right; } .cmp-r .b { color: var(--brand); font-weight: 700; } .cmp-r .a { color: var(--gas-t); font-weight: 700; }
+@media (max-width: 1000px) { .cmp-cab { display: none; } .cmp-f { grid-template-columns: minmax(110px, 1fr) minmax(0, 1fr) 120px; } }
+@media (max-width: 767px) { .cmp-res { grid-template-columns: minmax(0, 1fr); } .cmp-cab { display: none; } .cmp-f { grid-template-columns: minmax(0, 1fr); } .cmp-r { text-align: left; } }
+/* ---- tapiz / río ---- */
+.tapiz { width: 100%; }
+.rio { height: 560px; width: 100%; }
+.scroll { overflow-x: auto; }
+.proximamente { text-align: center; padding: 56px 20px; }
+.proximamente h3 { font: 700 26px var(--f-display); margin: 0 0 8px; }
+.proximamente p { max-width: 62ch; margin: 0 auto 6px; color: var(--ink2); }
+
+footer { margin: 30px 0 0; padding-bottom: 40px; color: var(--ink2); font-size: 13px; }
+footer p { margin: 0 0 6px; max-width: 118ch; } footer b { color: var(--ink); font-weight: 600; }
+.alerta-carga { background: #FFF6E8; color: #6B3A00; border: 1px solid #F5C77E; padding: 10px 14px; border-radius: 10px; margin: 12px 0; }
+
+@media (max-width: 1000px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .dos, .dos.rosa, .zoom { grid-template-columns: minmax(0, 1fr); }
+  .rosa-g { height: 420px; } .zoom-mapa { height: 380px; }
+}
+@media (max-width: 767px) {
+  .barra { position: static; }
+  .campo { flex: 1 1 100%; } .campo label { min-width: 80px; } .campo select { flex: 1; }
+  .corte { margin-left: 0; }
+  .cols3 { grid-template-columns: minmax(0, 1fr); }
+  .tk { flex-direction: row; align-items: baseline; gap: 12px; } .tk b { font-size: 28px; min-width: 56px; }
+  .ind { grid-template-columns: minmax(0, 1fr) 64px; } .ind svg { grid-column: 1 / -1; grid-row: 2; } .ind-v { grid-column: 1 / -1; text-align: left; }
+  .cab-esc { display: none; }
+  .sky { height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.top .wrap { max-width: 1180px; }
+.top h1 { text-transform: uppercase; }
+.temas { border-radius: 100px; background: rgba(255,255,255,.14); }
+.temas button { border-radius: 100px; }
+.barra { margin-bottom: 18px; border: 0; background: transparent; }
+.filtros { max-width: 1180px; min-width: 0; padding: 12px; gap: 12px; flex-wrap: nowrap; border: 1.5px solid #FC8900; border-radius: 20px; background: #fff; box-shadow: 0 18px 40px rgba(112,144,176,.08); }
+.filtros-campos { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.campo { min-width: 0; }
+.campo label { color: var(--brand); letter-spacing: 0; text-transform: none; }
+.campo select { min-width: 0; max-width: 100%; border: 1.5px solid #FC8900; border-radius: 100px; }
+.csv, .reset { width: 40px; height: 40px; flex: none; display: inline-grid; place-items: center; padding: 8px; border: 1.5px solid #FC8900; border-radius: 50%; background: #fff; color: #0B3777; cursor: pointer; text-decoration: none; }
+.csv svg, .reset svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.csv:hover, .reset:hover { background: #FFF4E6; border-color: #D96A00; }
+.csv:focus-visible, .reset:focus-visible, .temas button:focus-visible, .pils button:focus-visible, .tk:focus-visible, .cmp-f:focus-visible, .tp:focus-visible { outline: 3px solid #FFB600; outline-offset: 2px; }
+.sec.panel { padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 18px 40px rgba(112,144,176,.12); }
+.revela { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.revela.visto { opacity: 1; transform: none; }
+.sec-cab h2 { color: #0B3777; font: 700 1.15rem/1.35 var(--f-body); letter-spacing: 0; }
+.card { border-radius: 16px; box-shadow: none; }
+.rosa-g { height: 440px; }
+.zoom-mapa { height: 460px; }
+.tooltip-bec { box-sizing: border-box; width: min(260px, calc(100vw - 28px)); padding: 10px 12px; border: 1px solid #FC8900; border-radius: 12px; background: #FFF4E6; color: #2D2727; font: 400 11px/1.4 'IBM Plex Sans',system-ui,sans-serif; box-shadow: 0 10px 26px rgba(11,55,119,.18); white-space: normal; overflow-wrap: anywhere; }
+.tooltip-bec__tag { display: inline-block; margin: 0 6px 5px 0; padding: 2px 6px; border-radius: 5px; background: #FC8900; color: #fff; font-size: .62rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tooltip-bec__title { display: block; color: #0B3777; font-size: .82rem; }
+.tooltip-bec p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.tooltip-bec p b { color: #0B3777; }
+.clave { display: block; margin: 8px 0 12px; padding: 10px 14px; border-left: 3px solid #FC8900; border-radius: 12px; background: #FFF4E6; color: #2D2727; font-size: .86rem; line-height: 1.45; overflow-wrap: anywhere; }
+.clave::before { content: "Dato clave"; display: inline-block; margin: 0 8px 0 0; padding: 3px 7px; border-radius: 6px; background: #FC8900; color: #fff; font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+.clave b { color: #0B3777; }
+.clave.nuevo { animation: destello .9s ease-out; }
+@keyframes destello { 0% { background: #FFE0B8; transform: scale(.99); } 100% { background: #FFF4E6; transform: scale(1); } }
+.ind-n .tip { width: min(320px, calc(100vw - 32px)); max-height: min(320px, 52vh); overflow: auto; border: 1px solid #FC8900; border-radius: 12px; background: #FFF4E6; color: #2D2727; box-shadow: 0 10px 26px rgba(11,55,119,.18); font: 400 12px/1.45 'IBM Plex Sans',system-ui,sans-serif; }
+.ind-n .tip::before { content: "Definición formal"; display: block; margin-bottom: 5px; color: #0B3777; font-weight: 700; }
+.tk.f { background: #EAF1F8; } .tk.f b { color: #0B3777; }
+.tk.r { background: #FFF0DB; } .tk.r b { color: #D96A00; }
+.tk:hover { outline-color: #FC8900; }
+.pils button[aria-pressed="true"] { background: #0B3777; border-color: #0B3777; }
+@media (max-width: 767px) {
+  .filtros { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "csv reset" "fields fields"; align-items: center; }
+  .filtros .csv { grid-area: csv; justify-self: start; }
+  .filtros .reset { grid-area: reset; justify-self: end; }
+  .filtros-campos { grid-area: fields; display: grid; grid-template-columns: minmax(0,1fr); width: 100%; gap: 8px; }
+  .filtros .campo { flex: initial; width: 100%; }
+  .campo label { min-width: 0; }
+  .campo select { width: 100%; }
+  .sec.panel { padding: 14px; }
+  .card { padding: 14px; }
+  .rosa-g { height: 380px; }
+  .zoom-mapa { height: 380px; }
+  .hero .wrap { padding: 18px 16px 12px; }
+  .ind-n.abierta .tip { position: fixed; top: auto; left: 16px; right: 16px; bottom: 16px; width: auto; max-height: 48vh; }
+}
+@media (prefers-reduced-motion: reduce) { .revela { opacity: 1; transform: none; transition: none; } .clave.nuevo { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Índices territoriales</p>
+    <h1>Competitividad</h1>
+    <div class="temas" role="tablist" aria-label="Índice">
+      <button role="tab" id="tab-idc" aria-controls="p-idc" data-tema="idc" aria-selected="true">Índice departamental</button>
+      <button role="tab" id="tab-icc" aria-controls="p-icc" data-tema="icc" aria-selected="false">Índice de ciudades</button>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap filtros" role="group" aria-label="Filtros">
+    <button class="csv" id="descargarCsv" type="button" aria-label="Descargar los datos de la edición seleccionada en CSV" title="Descarga todos los territorios e indicadores de la edición seleccionada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+    <div class="filtros-campos">
+      <div class="campo" data-en="idc"><label for="fDep">Departamento</label><select id="fDep"></select></div>
+      <div class="campo" data-en="icc"><label for="fCiu">Ciudad</label><select id="fCiu"></select></div>
+      <div class="campo" data-en="idc icc"><label for="fAnio">Edición</label><select id="fAnio"></select></div>
+    </div>
+    <button class="reset" id="reset" type="button" aria-label="Restablecer todos los filtros" title="Restablecer todos los filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+    <span class="sr" id="corte" aria-live="polite"></span>
+  </div>
+</div>
+
+<noscript><p class="wrap alerta-carga">Esta página necesita JavaScript para dibujar los gráficos.</p></noscript>
+
+<!-- ============ Índice departamental / Índice de ciudades (misma anatomía) ============ -->
+<div id="p-idc" role="tabpanel" aria-labelledby="tab-idc" data-ix="1"></div>
+<div id="p-icc" role="tabpanel" aria-labelledby="tab-icc" data-ix="1" hidden></div>
+<main class="wrap" id="pie">
+  <footer>
+    <p id="pieComo"></p>
+    <p id="fuente"></p>
+    <p style="margin-top:12px;color:var(--muted)">Bolívar en cifras · Departamento de Investigaciones Económicas, Cámara de Comercio de Cartagena</p>
+  </footer>
+</main>
+
+<script>
+const D = /*__DATA__*/null;
+if (typeof echarts === 'undefined') {
+  document.getElementById('pie').insertAdjacentHTML('afterbegin', '<p class="alerta-carga" role="alert">No se pudo cargar la librería de gráficos (se descarga de cdnjs.cloudflare.com; revisa la conexión).</p>');
+  throw new Error('ECharts no disponible');
+}
+const FUENTE = '"IBM Plex Sans", system-ui, sans-serif';
+echarts.registerTheme('ccc', { textStyle: { fontFamily: FUENTE }, color: ['#0B3777', '#FC8900', '#1493A3', '#2F5E9E', '#D96A00', '#6F95CF', '#A9C3E8'] });
+echarts.registerMap('colombia', D.geo);
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const fmtV = v => v == null ? 'sin dato' : Math.abs(v) >= 1000 ? miles(v, 0) : Math.abs(v) >= 100 ? miles(v, 1) : Math.abs(v) >= 1 ? miles(v, 2) : miles(v, 3);
+const tip = () => ({ confine: true, backgroundColor: '#FFF4E6', borderColor: '#FC8900', borderWidth: 1, padding: 0, textStyle: { color: '#2D2727', fontFamily: FUENTE, fontSize: 11 }, extraCssText: 'border-radius:12px;box-shadow:0 10px 26px rgba(11,55,119,.18);white-space:normal;overflow-wrap:anywhere' });
+const MOVIMIENTO = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const DUR = MOVIMIENTO ? 1000 : 0;
+const DATO_FUENTE = 'Consejo Privado de Competitividad y Universidad del Rosario';
+const fichaDato = (titulo, periodo, valor, unidad, definicion, descripcion, interpretacion, fuente = DATO_FUENTE) => BEC.tooltip({ titulo, periodo, valor, unidad, definicion, descripcion, interpretacion, fuente });
+const clave = (id, texto) => { const el = $(id); if (el && BEC && BEC.actualizarClave) BEC.actualizarClave(el, texto); };
+const posicionFicha = (p, params, dom, rect, size) => { const [w,h]=size.viewSize,[cw,ch]=size.contentSize; return [p[0]>w/2?8:Math.max(8,w-cw-8),p[1]>h/2?8:Math.max(8,h-ch-8)]; };
+const CH = {};
+function grafico(id, onClick) {
+  if (!CH[id]) {
+    CH[id] = echarts.init($(id), 'ccc', { renderer: 'svg' });
+    const ch = CH[id], set = ch.setOption.bind(ch);
+    ch.setOption = (o, ...args) => set({ ...BEC.animacion(), textStyle: { fontFamily: FUENTE }, color: ['#0B3777', '#FC8900', '#1493A3', '#2F5E9E', '#D96A00', '#6F95CF', '#A9C3E8'], animationDurationUpdate: 700, animationEasingUpdate: 'cubicInOut', ...o }, ...args);
+    if (onClick) CH[id].on('click', p => { CH[id].dispatchAction({ type: 'hideTip' }); setTimeout(() => onClick(p), 0); });
+  }
+  return CH[id];
+}
+
+/* ---------- datos: índices por año, territorio y código ---------- */
+const CORTO = { INS: 'Instituciones', INF: 'Infraestructura', TIC: 'Adopción TIC', AMB: 'Ambiente', SAL: 'Salud', EDU: 'Educación básica', EDS: 'Educación superior', NEG: 'Entorno de negocios', LAB: 'Mercado laboral', FIN: 'Sistema financiero', TAM: 'Tamaño del mercado', SOF: 'Sofisticación', INN: 'Innovación' };
+const FACTORES = { 'Condiciones habilitantes': '#1493A3', 'Capital humano': '#2F5E9E', 'Eficiencia de los mercados': '#FC8900', 'Ecosistema innovador': '#6F95CF' };
+const K = {};
+for (const k of ['idc', 'icc']) {
+  const d = D[k], cat = {};
+  d.cat.forEach(c => cat[c[0]] = { cod: c[0], nivel: c[1], nom: c[2], pil: c[3], sub: c[4], fac: c[5], inv: c[6] === 'Sí', per: c[7], def: c[8] });
+  const X = {};
+  d.rows.forEach(r => { const y = d.anios[r[1]], t = d.terr[r[0]], c = d.cat[r[2]][0]; ((X[y] = X[y] || {})[t] = X[y][t] || {})[c] = [r[3], r[4], r[5]]; });
+  K[k] = { d, cat, X, n: d.n, anios: d.anios, pil: d.cat.filter(c => c[1] === 'Pilar').map(c => c[0]),
+    nomT: k === 'idc' ? c => D.nom[c] : c => D.icc.ciudades[c][0],
+    caribe: k === 'idc' ? c => D.caribe.includes(c) : c => D.icc.ciudades[c][2] === 1,
+    sing: k === 'idc' ? 'departamento' : 'ciudad', plur: k === 'idc' ? 'departamentos' : 'ciudades', sigla: k.toUpperCase() };
+}
+const g = (k, y, t, c) => (K[k].X[y] && K[k].X[y][t] && K[k].X[y][t][c]) || null;
+const puntaje = (k, y, t, c) => { const v = g(k, y, t, c); return v ? v[0] : null; };
+const puesto = (k, y, t, c) => { const v = g(k, y, t, c); return v ? v[1] : null; };
+const terrs = (k, y) => Object.keys(K[k].X[y] || {});
+const nGen = (k, y) => terrs(k, y).filter(t => puesto(k, y, t, 'GENERAL') != null).length;
+const nEn = (k, y, c) => terrs(k, y).filter(t => puesto(k, y, t, c) != null).length;
+const mediana = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null; };
+const f1 = v => v == null ? '—' : miles(v, 2);
+
+/* ---------- estado ---------- */
+const INICIAL = { tema: 'idc', dep: '13', ciu: '13001', ciu2: '08001', y: K.idc.anios[K.idc.anios.length - 1], pil: 'INS' };
+const S = Object.assign({}, INICIAL);
+const TEMAS = ['idc', 'icc'];
+const foco = k => k === 'idc' ? S.dep : S.ciu;
+
+function opciones(sel, pares) { $(sel).innerHTML = pares.map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + '</option>').join(''); }
+function initFiltros() {
+  opciones('fDep', K.idc.d.terr.map(c => [c, K.idc.nomT(c)]).sort((a, b) => (a[0] !== '13') - (b[0] !== '13') || a[1].localeCompare(b[1], 'es')));
+  opciones('fCiu', K.icc.d.terr.map(c => [c, K.icc.nomT(c)]).sort((a, b) => (a[0] !== '13001') - (b[0] !== '13001') || a[1].localeCompare(b[1], 'es')));
+  opciones('fAnio', K.idc.anios.slice().reverse().map(a => [a, a]));
+  const m = { fDep: 'dep', fCiu: 'ciu', fAnio: 'y' };
+  Object.entries(m).forEach(([id, key]) => $(id).onchange = e => { S[key] = key === 'y' ? +e.target.value : e.target.value; render(); });
+  document.querySelectorAll('[data-tema]').forEach(t => t.onclick = () => { S.tema = t.dataset.tema; render(); });
+}
+function leerHash() {
+  const h = new URLSearchParams(location.hash.slice(1)), v = k => h.get(k);
+  if (TEMAS.includes(v('t'))) S.tema = v('t');
+  if (K.idc.d.terr.includes(v('d'))) S.dep = v('d');
+  if (K.icc.d.terr.includes(v('c'))) S.ciu = v('c');
+  if (K.icc.d.terr.includes(v('c2'))) S.ciu2 = v('c2');
+  if (K.idc.anios.includes(+v('y'))) S.y = +v('y');
+  if (K.idc.pil.includes(v('p'))) S.pil = v('p');
+}
+function escribirHash() { history.replaceState(null, '', '#' + new URLSearchParams({ t: S.tema, d: S.dep, c: S.ciu, c2: S.ciu2, y: S.y, p: S.pil })); }
+let tAviso;
+function avisar(msg) { const c = $('corte'); c.textContent = msg; clearTimeout(tAviso); tAviso = setTimeout(() => { c.textContent = ''; }, 2600); }
+function descargarActual() {
+  const k = S.tema, d = K[k].d, yi = d.anios.indexOf(S.y);
+  const filas = d.rows.filter(r => r[1] === yi).map(r => {
+    const c = d.cat[r[2]], codigo = d.terr[r[0]];
+    return [K[k].sigla, codigo, K[k].nomT(codigo), S.y, c[0], c[1], c[2], c[3], c[4], c[5], r[3], r[4], r[5]];
+  });
+  const columnas = ['Indice', 'Codigo DIVIPOLA', 'Territorio', 'Edicion', 'Codigo de indicador', 'Nivel', 'Indicador', 'Codigo de pilar', 'Codigo de subpilar', 'Factor', 'Puntaje', 'Puesto', 'Valor original publicado'];
+  const csv = [columnas, ...filas].map(row => row.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'competitividad_' + k.toUpperCase() + '_' + S.y + '.csv'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
+function pintarEstado() {
+  $('descargarCsv').onclick = descargarActual;
+  $('reset').onclick = () => { ['tema', 'dep', 'ciu', 'ciu2', 'y', 'pil'].forEach(k => S[k] = INICIAL[k]); render(); avisar('Se restablecieron los filtros.'); };
+  escribirHash();
+}
+function elegir(tipo, valor, etiqueta) { S[tipo] = valor; render(); avisar(etiqueta); }
+
+/* ---------- anatomía de una pestaña (IDC e ICC comparten piezas, cambian las formas) ---------- */
+function armar(k) {
+  const t = K[k], cont = $('p-' + k), id = x => x + '_' + k;
+  const mapa = k === 'idc';
+  cont.innerHTML =
+    '<section class="hero"><div class="wrap">' +
+      '<div class="hero-t"><p class="hero-et" id="' + id('heroEt') + '"></p><h2 class="hero-nom" id="' + id('heroNom') + '"></h2>' +
+        '<div class="puesto"><b id="' + id('heroPuesto') + '"></b><span id="' + id('heroDe') + '"></span></div>' +
+        '<div class="hero-cifras" id="' + id('heroCifras') + '"></div><p class="hero-lect clave" role="status" aria-live="polite" id="' + id('heroLect') + '"></p></div>' +
+      '<div><div class="sky" id="' + id('sky') + '" role="img"></div></div>' +
+    '</div></section>' +
+    '<main class="wrap">' +
+    '<section class="sec panel"><div class="sec-cab"><h2>Los 13 pilares</h2><p>Cada pétalo es un pilar: cuanto más largo, más puntaje (de 0 a 10). El rombo marca la mediana de los ' + t.n + ' y el número, el puesto.</p></div>' +
+      '<div class="dos rosa"><div class="card"><p class="clave" role="status" aria-live="polite" id="' + id('kRosa') + '"></p><div class="leyenda" id="' + id('leyRosa') + '"></div><div class="rosa-g" id="' + id('rosa') + '" role="img"></div></div>' +
+      '<div class="card"><div class="duo"><h3 id="' + id('fortT') + '"></h3><div class="cols3" id="' + id('fort') + '"></div><div><h3 id="' + id('retoT') + '" style="margin-bottom:10px"></h3><div class="cols3" id="' + id('reto') + '"></div></div></div></div></div></section>' +
+    '<section class="sec panel"><div class="sec-cab"><h2>Zoom a un pilar</h2><p>Elige un pilar y mira sus subpilares e indicadores.</p></div>' +
+      '<div class="pils-fila"><span class="pils-l">Pilar</span><div class="pils" id="' + id('pils') + '" role="group" aria-label="Pilar"></div></div>' +
+      '<div class="zoom' + (mapa ? '' : ' sin-mapa') + '">' + (mapa ? '<div class="card"><p class="clave" role="status" aria-live="polite" id="' + id('kMapa') + '"></p><div class="zoom-mapa" id="' + id('mapa') + '" role="img"></div></div>' : '') +
+      '<div class="card"><div class="zoom-t"><h3 id="' + id('zoomT') + '"></h3><span id="' + id('zoomS') + '"></span></div><p class="clave" role="status" aria-live="polite" id="' + id('kZoom') + '"></p><div class="cab-esc"><span>Indicador</span><span>Dónde están los ' + t.n + '</span><span>Puesto</span><span>Valor</span></div><div id="' + id('esc') + '"></div></div></div></section>' +
+    (mapa ? '' :
+      '<section class="sec panel"><div class="sec-cab"><h2>Compara dos ciudades</h2><p>Elige otra ciudad y mira cómo está cada una en los 13 pilares.</p></div>' +
+        '<div class="card"><div class="cmp-sel"><span class="cmp-a"><i></i><b id="cmpA"></b></span><span class="cmp-vs">frente a</span><i class="cmp-bi"></i><div class="campo"><label for="fCiu2" class="sr">Segunda ciudad</label><select id="fCiu2"></select></div></div>' +
+        '<div class="cmp-res" id="cmpRes"></div><p class="clave" role="status" aria-live="polite" id="kComp"></p><div class="cmp-cab"><span>Pilar</span><div id="cmpEje"></div><span>Puntaje y puesto</span></div><div id="cmpFilas"></div></div></section>') +
+    '</main>';
+}
+armar('idc'); armar('icc');
+
+const sufx = (k, x) => x + '_' + k;
+const $k = (k, x) => $(x + '_' + k);
+
+function colorGrupo(k, t, f) { return t === f ? cssv('--foco') : K[k].caribe(t) ? cssv('--t2') : cssv('--otros'); }
+
+/* --- franja de entrada: texto + skyline --- */
+function pintarHero(k) {
+  const t = K[k], y = S.y, f = foco(k), nm = t.nomT(f), N = nGen(k, y), yi = t.anios[0];
+  const p = puesto(k, y, f, 'GENERAL'), s = puntaje(k, y, f, 'GENERAL'), p0 = puesto(k, yi, f, 'GENERAL'), s0 = puntaje(k, yi, f, 'GENERAL');
+  $k(k, 'heroEt').textContent = t.sigla + ' ' + y + ' · puesto entre ' + N + ' ' + t.plur;
+  $k(k, 'heroNom').textContent = nm;
+  $k(k, 'sky').setAttribute('aria-label', 'Puntaje general del ' + t.sigla + ' en ' + y + ', comparación de ' + N + ' ' + t.plur + '.');
+  $k(k, 'heroPuesto').textContent = p == null ? '—' : p;
+  $k(k, 'heroDe').textContent = 'de ' + N;
+  const lista = terrs(k, y).filter(x => puesto(k, y, x, 'GENERAL') != null).sort((a, b) => puesto(k, y, a, 'GENERAL') - puesto(k, y, b, 'GENERAL'));
+  const lider = lista[0], ult = lista[lista.length - 1];
+  let ch = '<span class="pastilla">' + f1(s) + '<small>de 10 puntos</small></span>';
+  if (y !== yi && s != null && s0 != null) { const d = s - s0; ch += '<span class="pastilla ' + (d >= 0 ? 'sube' : 'baja') + '">' + (d >= 0 ? '▲ +' : '▼ ') + miles(d, 2) + '<small>puntos desde ' + yi + '</small></span>'; }
+  if (y !== yi && p != null && p0 != null) { const d = p0 - p; ch += '<span class="pastilla ' + (d > 0 ? 'sube' : d < 0 ? 'baja' : '') + '">' + (d > 0 ? '▲ ' + d + (d === 1 ? ' puesto' : ' puestos') : d < 0 ? '▼ ' + (-d) + (d === -1 ? ' puesto' : ' puestos') : 'mismo puesto') + '<small>' + (d === 0 ? 'que en ' : 'frente a ') + yi + '</small></span>'; }
+  $k(k, 'heroCifras').innerHTML = ch;
+  // pilar más fuerte y más débil
+  const pl = t.pil.map(c => ({ c, r: puesto(k, y, f, c) })).filter(o => o.r != null).sort((a, b) => a.r - b.r);
+  const best = pl[0], worst = pl[pl.length - 1];
+  clave(sufx(k, 'heroLect'), best ? nm + ': su pilar más fuerte es ' + CORTO[best.c] + ' (puesto ' + best.r + ') y el más débil es ' + CORTO[worst.c] + ' (puesto ' + worst.r + '). ' + (p === 1 ? 'Ocupa el primer lugar general.' : 'Lidera ' + t.nomT(lider) + ' con ' + f1(puntaje(k, y, lider, 'GENERAL')) + ' puntos.') : nm + ': sin dato general para la edición ' + y + '.');
+  const ch1 = grafico(sufx(k, 'sky'), q => { if (q.data && q.data.t) elegir(k === 'idc' ? 'dep' : 'ciu', q.data.t, 'Elegido: ' + t.nomT(q.data.t)); });
+  ch1.setOption({ animationDuration: DUR, animationDurationUpdate: 700, grid: { left: 0, right: 0, top: 30, bottom: 0 },
+    tooltip: { ...tip(), trigger: 'item', triggerOn: 'mousemove|click', position: posicionFicha, formatter: q => { const r = q.data; const rank = puesto(k, y, r.t, 'GENERAL'); return fichaDato(t.nomT(r.t), y, f1(r.value), 'puntos', 'Puntaje general del índice en una escala de 0 a 10.', 'La altura de la barra compara el puntaje general de cada ' + t.sing + '.', 'Puesto ' + rank + ' de ' + N + ' en la edición seleccionada.'); } },
+    xAxis: { type: 'category', data: lista.map(x => t.nomT(x)), axisLine: { lineStyle: { color: cssv('--line2') } }, axisTick: { show: false }, axisLabel: { show: false } },
+    yAxis: { type: 'value', min: 0, max: 10, show: false },
+    series: [{ type: 'bar', barWidth: '78%', data: lista.map(x => ({ t: x, value: puntaje(k, y, x, 'GENERAL'),
+        itemStyle: { color: x === f ? cssv('--gas') : t.caribe(x) ? cssv('--t2') : cssv('--otros'), borderRadius: [3, 3, 0, 0] },
+        label: { show: x === f || t.caribe(x), position: 'top', rotate: 90, align: 'left', verticalAlign: 'middle', distance: 6, fontSize: 11.5, fontWeight: x === f ? 800 : 600, color: x === f ? cssv('--gas-t') : cssv('--t1'), formatter: () => t.nomT(x).replace('Archipiélago de San Andrés', 'San Andrés').replace(' de Indias', '') } })) }] }, true);
+}
+
+/* --- rosa de pilares + fortalezas y retos --- */
+function pintarRosa(k) {
+  const t = K[k], y = S.y, f = foco(k), nm = t.nomT(f), pils = t.pil;
+  const med = pils.map(p => mediana(terrs(k, y).map(x => puntaje(k, y, x, p))));
+  const fac = p => FACTORES[t.cat[p].fac] || cssv('--brand');
+  $k(k, 'rosa').setAttribute('aria-label', 'Puntaje de ' + nm + ' en los 13 pilares del índice, edición ' + y + '.');
+  $k(k, 'leyRosa').innerHTML = Object.entries(FACTORES).map(([n, c]) => '<span><i style="background:' + c + '"></i>' + esc(n) + '</span>').join('') + '<span><i class="d" style="background:' + cssv('--ink') + '"></i>mediana</span>';
+  const chR = grafico(sufx(k, 'rosa'), q => { const p = q.name && pils.includes(q.name) ? q.name : (q.data && q.data.p); if (p) elegir('pil', p, 'Pilar: ' + CORTO[p]); });
+  chR.setOption({ animationDuration: DUR, animationDurationUpdate: 700,
+    tooltip: { ...tip(), trigger: 'item', triggerOn: 'mousemove|click', position: posicionFicha, formatter: q => { const p = q.data && q.data.p; if (!p) return ''; const r = puesto(k, y, f, p), pt = puntaje(k, y, f, p); return fichaDato(t.cat[p].nom, y, pt == null ? 'Sin dato' : f1(pt), 'puntos', 'Puntaje del pilar en una escala de 0 a 10; un valor mayor representa mejor desempeño.', 'El gráfico compara el territorio seleccionado con la mediana de ' + t.n + ' ' + t.plur + '.', (r == null ? 'Sin puesto publicado.' : 'Puesto ' + r + ' de ' + nEn(k, y, p) + '.') + ' Mediana: ' + f1(med[pils.indexOf(p)]) + ' puntos.'); } },
+    polar: { radius: ['12%', '66%'], center: ['50%', '52%'] },
+    angleAxis: { type: 'category', data: pils, startAngle: 90, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { interval: 0, fontSize: 12, color: cssv('--ink2'), lineHeight: 15, formatter: (v) => { const r = puesto(k, y, f, v); return CORTO[v].replace(' ', '\n') + '\n{r|' + (r == null ? 's.d.' : '#' + r) + '}'; }, rich: { r: { fontWeight: 800, fontSize: 13, color: cssv('--ink') } } } },
+    radiusAxis: { min: 0, max: 10, axisLabel: { show: false }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: cssv('--line') } } },
+    series: [
+      { type: 'bar', coordinateSystem: 'polar', barCategoryGap: '14%', data: pils.map(p => ({ p, value: puntaje(k, y, f, p), itemStyle: { color: fac(p), opacity: p === S.pil ? 1 : .8, borderColor: p === S.pil ? cssv('--foco') : 'transparent', borderWidth: p === S.pil ? 2 : 0 } })) },
+      { type: 'scatter', coordinateSystem: 'polar', symbol: 'diamond', symbolSize: 11, z: 5, data: pils.map((p, i) => ({ p, value: [med[i], p] })), itemStyle: { color: cssv('--ink'), borderColor: '#fff', borderWidth: 1.5 } }] }, true);
+  const lista = pils.map(p => ({ p, r: puesto(k, y, f, p), s: puntaje(k, y, f, p), n: nEn(k, y, p) })).filter(o => o.r != null).sort((a, b) => a.r - b.r);
+  clave(sufx(k, 'kRosa'), lista.length ? nm + ' destaca en ' + CORTO[lista[0].p] + ' (puesto ' + lista[0].r + ' de ' + lista[0].n + ') y tiene su mayor reto en ' + CORTO[lista[lista.length - 1].p] + ' (puesto ' + lista[lista.length - 1].r + ').' : nm + ': sin resultados comparables por pilar en ' + y + '.');
+  const tk = (o, cls) => '<button type="button" class="tk ' + cls + '" data-p="' + o.p + '" aria-pressed="' + (o.p === S.pil) + '"><b>#' + o.r + '</b><span>' + esc(CORTO[o.p]) + '</span><small>' + f1(o.s) + ' puntos · de ' + o.n + '</small></button>';
+  $k(k, 'fortT').textContent = 'Sus 3 mayores fortalezas';
+  $k(k, 'fort').innerHTML = lista.slice(0, 3).map(o => tk(o, 'f')).join('');
+  $k(k, 'retoT').textContent = 'Sus 3 mayores retos';
+  $k(k, 'reto').innerHTML = lista.slice(-3).reverse().map(o => tk(o, 'r')).join('');
+  $('p-' + k).querySelectorAll('.tk').forEach(b => b.onclick = () => elegir('pil', b.dataset.p, 'Pilar: ' + CORTO[b.dataset.p]));
+}
+
+/* --- ICC: comparador de dos ciudades --- */
+function pintarComp(k) {
+  const t = K[k], y = S.y, a = S.ciu, b = S.ciu2, na = t.nomT(a), nb = t.nomT(b);
+  const sel = $('fCiu2');
+  if (!sel.options.length) opciones('fCiu2', K.icc.d.terr.map(c => [c, K.icc.nomT(c)]).sort((x, z) => x[1].localeCompare(z[1], 'es')));
+  sel.value = b; sel.onchange = e => { S.ciu2 = e.target.value; render(); };
+  $('cmpA').textContent = na;
+  const W = 420, xs = v => 8 + (W - 16) * v / 10;
+  const filas = t.pil.map(p => ({ p, sa: puntaje(k, y, a, p), sb: puntaje(k, y, b, p), ra: puesto(k, y, a, p), rb: puesto(k, y, b, p), n: nEn(k, y, p) }));
+  filas.forEach(o => o.d = o.sa != null && o.sb != null ? o.sa - o.sb : null);
+  filas.sort((u, v) => (v.d == null) - (u.d == null) || (v.d || 0) - (u.d || 0));
+  const gA = filas.filter(o => o.d != null && o.d > 0.005).length, gB = filas.filter(o => o.d != null && o.d < -0.005).length, sd = filas.filter(o => o.d == null).length;
+  const pa = puesto(k, y, a, 'GENERAL'), pb = puesto(k, y, b, 'GENERAL'), N = nGen(k, y);
+  $('cmpRes').innerHTML = a === b ? '<div style="grid-column:1/-1"><span>Elige una ciudad distinta para comparar.</span></div>' :
+    '<div><b style="color:var(--gas-t)">' + gA + ' de 13</b><span>pilares en que ' + esc(na) + ' va por delante</span></div>' +
+    '<div><b style="color:var(--brand)">' + gB + ' de 13</b><span>pilares en que ' + esc(nb) + ' va por delante' + (sd ? ' (' + sd + ' sin dato en alguna)' : '') + '</span></div>' +
+    '<div><b>#' + pa + ' y #' + pb + '</b><span>puesto general de ' + esc(na) + ' y de ' + esc(nb) + ' entre ' + N + ' ciudades · ' + f1(puntaje(k, y, a, 'GENERAL')) + ' y ' + f1(puntaje(k, y, b, 'GENERAL')) + ' puntos</span></div>';
+  const mejor = filas.filter(o => o.d != null).sort((x,z) => z.d - x.d)[0];
+  clave('kComp', a === b ? 'Selecciona dos ciudades distintas para comparar sus puntajes y puestos en los 13 pilares.' : mejor ? na + ' aventaja a ' + nb + ' en ' + gA + ' pilares; ' + nb + ' va delante en ' + gB + '. La mayor brecha favorece a ' + (mejor.d >= 0 ? na : nb) + ' en ' + CORTO[mejor.p] + '.' : 'No hay datos comparables para estas ciudades en ' + y + '.');
+  const ejeX = v => (8 + (W - 16) * v / 10) / W * 100;
+  $('cmpEje').innerHTML = '<div style="position:relative;height:16px">' + [0, 2.5, 5, 7.5, 10].map(v => '<span style="position:absolute;left:' + ejeX(v) + '%;transform:translateX(-50%);font-size:11.5px;color:var(--muted)">' + (v === 0 || v === 10 ? v : v === 5 ? 5 : '') + '</span>').join('') + '</div>';
+  $('cmpFilas').innerHTML = filas.map(o => {
+    let svg = '<svg viewBox="0 0 ' + W + ' 30" role="img" aria-label="' + esc(CORTO[o.p]) + '"><line x1="8" x2="' + (W - 8) + '" y1="15" y2="15" stroke="' + cssv('--line2') + '" stroke-width="1.5"/>' + [0, 2.5, 5, 7.5, 10].map(v => '<line x1="' + xs(v).toFixed(1) + '" x2="' + xs(v).toFixed(1) + '" y1="' + (v % 5 ? 11 : 6) + '" y2="' + (v % 5 ? 19 : 24) + '" stroke="' + cssv('--line2') + '"/>').join('');
+    if (o.sa != null && o.sb != null) svg += '<line x1="' + xs(o.sa).toFixed(1) + '" x2="' + xs(o.sb).toFixed(1) + '" y1="15" y2="15" stroke="' + (o.d >= 0 ? cssv('--gas') : cssv('--brand')) + '" stroke-width="5" stroke-linecap="round" opacity=".35"/>';
+    if (o.sb != null) svg += '<circle cx="' + xs(o.sb).toFixed(1) + '" cy="15" r="8" fill="' + cssv('--brand') + '" stroke="#fff" stroke-width="2"><title>' + esc(nb) + ': ' + f1(o.sb) + '</title></circle>';
+    if (o.sa != null) svg += '<circle cx="' + xs(o.sa).toFixed(1) + '" cy="15" r="8" fill="' + cssv('--gas') + '" stroke="#fff" stroke-width="2"><title>' + esc(na) + ': ' + f1(o.sa) + '</title></circle>';
+    svg += '</svg>';
+    const rk = (r, c) => r == null ? '<span>s.d.</span>' : '<span class="' + c + '">#' + r + '</span>';
+    return '<button type="button" class="cmp-f" data-p="' + o.p + '" aria-pressed="' + (o.p === S.pil) + '"><span class="cmp-p"><i style="background:' + (FACTORES[t.cat[o.p].fac] || '#999') + '"></i>' + esc(CORTO[o.p]) + '</span>' + svg +
+      '<span class="cmp-r">' + rk(o.ra, 'a') + ' · ' + rk(o.rb, 'b') + ' <small>de ' + o.n + '</small><br><small>' + (o.sa == null ? 's.d.' : f1(o.sa)) + ' · ' + (o.sb == null ? 's.d.' : f1(o.sb)) + ' pts</small></span></button>'; }).join('');
+  $('cmpFilas').querySelectorAll('.cmp-f').forEach(bt => bt.onclick = () => elegir('pil', bt.dataset.p, 'Pilar: ' + CORTO[bt.dataset.p]));
+}
+
+/* --- zoom al pilar: mapa (IDC) y escalera de indicadores --- */
+function strip(k, ind, y, f) {
+  const t = K[k], W = 220, xs = x => 6 + (W - 12) * x / 10;
+  const pts = terrs(k, y).map(x => [x, puntaje(k, y, x, ind)]).filter(a => a[1] != null);
+  const med = mediana(pts.map(a => a[1]));
+  const dot = (x, s, r, c, o) => '<circle cx="' + xs(s).toFixed(1) + '" cy="13" r="' + r + '" fill="' + c + '" opacity="' + o + '"><title>' + esc(t.nomT(x)) + ': ' + f1(s) + '</title></circle>';
+  let svg = '<svg viewBox="0 0 ' + W + ' 26" role="img" aria-label="Puntaje de cada ' + t.sing + '"><line x1="6" x2="' + (W - 6) + '" y1="13" y2="13" stroke="' + cssv('--line2') + '" stroke-width="1.5"/>';
+  svg += '<line x1="' + xs(med).toFixed(1) + '" x2="' + xs(med).toFixed(1) + '" y1="5" y2="21" stroke="' + cssv('--ink') + '" stroke-width="1.5" stroke-dasharray="2 2"/>';
+  pts.filter(a => a[0] !== f && !t.caribe(a[0])).forEach(a => svg += dot(a[0], a[1], 3.4, cssv('--otros'), .8));
+  pts.filter(a => a[0] !== f && t.caribe(a[0])).forEach(a => svg += dot(a[0], a[1], 4.2, cssv('--t2'), 1));
+  const m = pts.find(a => a[0] === f); if (m) svg += '<circle cx="' + xs(m[1]).toFixed(1) + '" cy="13" r="8.5" fill="' + cssv('--foco') + '" stroke="#fff" stroke-width="2"><title>' + esc(t.nomT(f)) + ': ' + f1(m[1]) + '</title></circle>';
+  return svg + '</svg>';
+}
+function badge(k, y, f, c) {
+  const r = puesto(k, y, f, c), n = nEn(k, y, c);
+  if (r == null) return '<span class="ins n">sin dato</span>';
+  const cl = r <= n / 3 ? 'a' : r <= 2 * n / 3 ? 'm' : 'b';
+  return '<span class="ins ' + cl + '">#' + r + '<small style="font-weight:500;opacity:.7"> /' + n + '</small></span>';
+}
+function pintarZoom(k) {
+  const t = K[k], y = S.y, f = foco(k), nm = t.nomT(f), p = S.pil;
+  $k(k, 'pils').innerHTML = t.pil.map(c => '<button type="button" data-p="' + c + '" aria-pressed="' + (c === p) + '"><i style="background:' + (FACTORES[t.cat[c].fac] || '#999') + '"></i>' + esc(CORTO[c]) + '</button>').join('');
+  $k(k, 'pils').querySelectorAll('button').forEach(b => b.onclick = () => elegir('pil', b.dataset.p, 'Pilar: ' + CORTO[b.dataset.p]));
+  const rP = puesto(k, y, f, p), sP = puntaje(k, y, f, p);
+  $k(k, 'zoomT').textContent = t.cat[p].nom + (rP != null ? ' · puesto ' + rP + ' de ' + nEn(k, y, p) : '');
+  $k(k, 'zoomS').textContent = sP != null ? nm + ': ' + f1(sP) + ' puntos' : nm + ' no tiene dato en este pilar';
+  clave(sufx(k, 'kZoom'), nm + ': ' + (sP == null ? 'sin dato' : f1(sP) + ' puntos') + ' en ' + t.cat[p].nom + (rP == null ? ', sin puesto publicado.' : ', puesto ' + rP + ' de ' + nEn(k, y, p) + ' en ' + y + '.'));
+  const subs = [...new Set(Object.values(t.cat).filter(c => c.pil === p && c.nivel === 'Indicador').map(c => c.sub))];
+  const html = subs.map(sc => {
+    const inds = Object.values(t.cat).filter(c => c.nivel === 'Indicador' && c.pil === p && c.sub === sc);
+    const cab = sc ? '<div class="sub"><span>' + esc(t.cat[sc].nom) + '</span><small>' + (puesto(k, y, f, sc) != null ? 'puesto ' + puesto(k, y, f, sc) + ' de ' + nEn(k, y, sc) + ' · ' + f1(puntaje(k, y, f, sc)) + ' puntos' : 'sin dato') + '</small></div>' : '';
+    return cab + inds.map(c => { const v = g(k, y, f, c.cod);
+      const tp = esc(c.def || c.nom) + (c.inv ? '<br><i>Indicador inverso: un valor menor es mejor.</i>' : '') + (c.per ? '<br>Años usados: ' + esc(c.per) + '.' : '');
+      return '<div class="ind"><div class="ind-n"><button type="button" class="tp" aria-expanded="false" aria-describedby="def_' + k + '_' + c.cod + '" aria-label="Mostrar definición formal: ' + esc(c.nom) + '">' + esc(c.nom) + '</button><div class="tip" role="tooltip" id="def_' + k + '_' + c.cod + '">' + tp + '</div></div>' + strip(k, c.cod, y, f) + '<div style="text-align:center">' + badge(k, y, f, c.cod) + '</div><div class="ind-v">' + (v && v[2] != null ? fmtV(v[2]) : '—') + '<small>' + (v ? f1(v[0]) + ' pts' : '') + '</small></div></div>'; }).join('');
+  }).join('');
+  $k(k, 'esc').innerHTML = html || '<p class="nota">Este pilar no tiene indicadores publicados.</p>';
+  $k(k, 'esc').querySelectorAll('.ind-n .tp').forEach(bt => bt.onclick = () => { const box = bt.closest('.ind-n'), abrir = bt.getAttribute('aria-expanded') !== 'true'; box.classList.toggle('abierta', abrir); bt.setAttribute('aria-expanded', String(abrir)); });
+  if (k === 'idc') {
+    const dat = terrs(k, y).map(x => ({ name: x, value: puntaje(k, y, x, p), itemStyle: x === f ? { borderColor: cssv('--foco'), borderWidth: 3 } : {} })).filter(d => d.value != null);
+    const vals = dat.map(d => d.value);
+    const ch = grafico(sufx(k, 'mapa'), q => { if (q.name) elegir('dep', q.name, 'Elegido: ' + t.nomT(q.name)); });
+    $k(k, 'mapa').setAttribute('aria-label', 'Mapa de puntajes departamentales para el pilar ' + t.cat[p].nom + ', edición ' + y + '.');
+    ch.setOption({ animation: MOVIMIENTO, animationDuration: DUR, animationDurationUpdate: 700,
+      title: { text: CORTO[p] + ', puntaje ' + y, left: 'center', top: 0, textStyle: { fontSize: 13.5, fontWeight: 700, color: cssv('--ink'), fontFamily: FUENTE } },
+      tooltip: { ...tip(), trigger: 'item', triggerOn: 'mousemove|click', alwaysShowContent: true, position: posicionFicha, formatter: q => { if (!q.name) return ''; const rank = puesto(k, y, q.name, p); return fichaDato(t.nomT(q.name), y, q.value == null ? 'Sin dato' : f1(q.value), 'puntos', 'Puntaje del pilar en una escala de 0 a 10; un valor mayor representa mejor desempeño.', 'El mapa muestra los departamentos en ' + t.cat[p].nom + '.', rank == null ? 'No tiene puesto publicado en este pilar.' : 'Puesto ' + rank + ' de ' + nEn(k, y, p) + '.'); } },
+      visualMap: { min: Math.min(...vals), max: Math.max(...vals), calculable: false, orient: 'horizontal', left: 'center', bottom: 4, itemWidth: 12, itemHeight: 120, text: ['más', 'menos'], textStyle: { color: cssv('--muted'), fontSize: 12 }, inRange: { color: [cssv('--heat0'), cssv('--t3'), cssv('--heat1')] } },
+      series: [{ type: 'map', map: 'colombia', nameProperty: 'DPTO', roam: false, selectedMode: false, top: 24, bottom: 36, aspectScale: 1, layoutCenter: ['50%', '50%'], layoutSize: '112%', itemStyle: { borderColor: '#fff', borderWidth: .6, areaColor: cssv('--soft') }, emphasis: { label: { show: false }, itemStyle: { areaColor: cssv('--oro') } }, data: dat }] }, true);
+    clave(sufx(k, 'kMapa'), nm + ': ' + (sP == null ? 'sin dato' : f1(sP) + ' puntos') + ' y puesto ' + (rP == null ? 'sin publicar' : rP + ' de ' + nEn(k, y, p)) + ' en ' + t.cat[p].nom + ', edición ' + y + '. El mapa permite seleccionar otro departamento.');
+    const indiceSeleccionado = dat.findIndex(d => d.name === f);
+    if (indiceSeleccionado >= 0) ch.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: indiceSeleccionado });
+  }
+}
+
+function pintarPestana(k) { pintarHero(k); pintarRosa(k); if (k === 'icc') pintarComp(k); pintarZoom(k); }
+
+/* ---------- cabecera, pie y render ---------- */
+function pintarPie() {
+  const ed = S.y;
+  const como = { idc: 'El puntaje va de 0 a 10 (10 = mejor) y el puesto de 1 (el más competitivo) hacia abajo. Los indicadores en los que un valor menor es mejor (desempleo, mortalidad…) ya vienen invertidos en el puntaje. Cada edición del Consejo Privado de Competitividad recalcula toda la serie, por eso se usa siempre la edición más reciente completa y los puntajes de años anteriores pueden diferir de los publicados en su momento.',
+    icc: 'El puntaje va de 0 a 10 (10 = mejor). El ICC mide 44 ciudades; el pilar de sofisticación y diversificación solo existe para las 32 capitales, y las demás quedan sin puesto en ese pilar. El «valor» de cada indicador es el que publica el Consejo ya winsorizado e imputado, no el dato crudo de la fuente. Cada edición recalcula toda la serie.' }[S.tema];
+  const fu = { idc: 'Índice Departamental de Competitividad (IDC), edición ' + K.idc.anios[K.idc.anios.length - 1] + ', 33 territorios, ' + K.idc.anios[0] + '–' + K.idc.anios[K.idc.anios.length - 1] + '. Fuente: Consejo Privado de Competitividad y Universidad del Rosario (compite.com.co).',
+    icc: 'Índice de Competitividad de Ciudades (ICC), edición ' + K.icc.anios[K.icc.anios.length - 1] + ', 44 ciudades, ' + K.icc.anios[0] + '–' + K.icc.anios[K.icc.anios.length - 1] + '. Fuente: Consejo Privado de Competitividad y Universidad del Rosario (compite.com.co).' }[S.tema];
+  $('pieComo').innerHTML = como ? '<b>Cómo leer las cifras.</b> ' + como : '';
+  $('fuente').innerHTML = '<b>Fuente.</b> ' + esc(fu);
+}
+function render() {
+  Object.values(CH).forEach(c => c.dispatchAction({ type: 'hideTip' }));
+  TEMAS.forEach(t => { const on = t === S.tema; $('p-' + t).hidden = !on; $('tab-' + t).setAttribute('aria-selected', on); });
+  document.querySelectorAll('.campo[data-en]').forEach(c => c.hidden = !c.dataset.en.split(' ').includes(S.tema));
+  $('fDep').value = S.dep; $('fCiu').value = S.ciu; $('fAnio').value = S.y;
+  pintarPestana(S.tema);
+  pintarPie(); pintarEstado();
+  Object.values(CH).forEach(c => c.getDom().offsetParent && c.resize());
+}
+initFiltros(); leerHash(); render(); BEC.init();
+window.addEventListener('hashchange', () => { leerHash(); render(); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+</script>
+</body>
+</html>

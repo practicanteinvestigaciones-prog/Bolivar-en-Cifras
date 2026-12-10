@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Indicadores de licencias, costos y edificaciones en Bolívar.">
+  <title>Construcción · Bolívar en Cifras</title>
+  <link rel="stylesheet" href="../../../recursos/tableros/construccion_kit/vendor/fuentes.css">
+  <link rel="stylesheet" href="../../../recursos/tableros/construccion_kit/cabecera.css">
+  <link rel="stylesheet" href="../../../recursos/tableros/construccion_kit/estilos_bec.css">
+  <style>
+    .tablero-bec .portada { min-height:228px; }
+    .tablero-bec .portada .hero { max-width:1440px; }
+    .tablero-bec .hero-txt { max-width:680px; }
+    .tablero-bec .portada h1 { max-width:700px; }
+    .tablero-bec .paisaje { width:46%; min-width:360px; max-width:610px; opacity:.82; }
+    .tablero-bec .construction-tabs { display:flex; gap:10px; margin:16px 0 4px; }
+    .tablero-bec .construction-tabs button { font:600 .88rem/1.2 'IBM Plex Sans',system-ui,sans-serif; color:var(--brand); background:#fff; border:1.5px solid var(--linea); border-radius:100px; padding:10px 19px; cursor:pointer; transition:transform .25s,background .25s,color .25s,border-color .25s; }
+    .tablero-bec .construction-tabs button:hover { transform:translateY(-2px); border-color:var(--acento); }
+    .tablero-bec .construction-tabs button[aria-selected="true"] { background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 8px 18px rgba(11,55,119,.16); }
+    .tablero-bec .construction-tabs button:focus-visible,.tablero-bec .tab-link:focus-visible { outline:3px solid var(--acento); outline-offset:3px; }
+    .tablero-bec .filtros { display:flex; align-items:center; justify-content:flex-start; gap:10px 16px; padding:12px; background:#fff; border-radius:18px; box-shadow:0 18px 40px rgba(112,144,176,.12); }
+    .tablero-bec .filtros label { font-size:.8rem; gap:6px; }
+    .tablero-bec .filtros select { min-width:100px; max-width:180px; font-size:.84rem; padding:6px 28px 6px 12px; }
+    .tablero-bec .filtros .filtros-acciones { display:flex; gap:7px; align-items:center; }
+    .tablero-bec .dynamic-filters { display:contents; }
+    .tablero-bec .filtros #resetFilters { margin-left:auto; }
+    .tablero-bec .section-view[hidden] { display:none!important; }
+    .tablero-bec .panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .tablero-bec .unit-tag { font-size:.72rem; font-weight:600; color:var(--gris); background:var(--fondo); padding:5px 9px; border-radius:999px; white-space:nowrap; }
+    .tablero-bec .warning { background:#FFF4E6; border-left:4px solid var(--acento); border-radius:10px; padding:10px 12px; margin:8px 0 14px; color:var(--texto); font-size:.82rem; line-height:1.5; }
+    .tablero-bec .warning[hidden] { display:none!important; }
+    .tablero-bec .filtros-help { width:100%; color:var(--gris); font-size:.72rem; margin:-2px 0 0 4px; }
+    .tablero-bec .dos { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tablero-bec .chart-slot { min-width:0; }
+    .tablero-bec .chart-slot .graf { height:360px; }
+    .tablero-bec .chart-slot.wide .graf { height:390px; }
+    .tablero-bec .indice a { font-size:.78rem; }
+    .tablero-bec .indice a[aria-current="location"] { background:#FFF4E6; border-color:#FFD1A1; color:var(--serie2); font-weight:600; }
+    .tablero-bec .source-note { border-top:1px solid var(--linea); padding-top:16px; margin-top:18px; }
+    .tablero-bec .empty-message { color:var(--gris); padding:28px 12px; text-align:center; }
+    .tablero-bec footer { max-width:1180px; margin:0 auto; padding:0 16px 28px; color:var(--gris); font-size:.74rem; }
+    .tablero-bec .metric-small { font-size:1.28rem!important; }
+    @media(max-width:1100px) { .tablero-bec .filtros { position:static; } .tablero-bec .dos { grid-template-columns:1fr; } }
+    @media(max-width:760px) { .tablero-bec .portada .hero { align-items:flex-start; } .tablero-bec .paisaje { min-width:220px; width:58%; opacity:.5; } }
+    @media(max-width:620px) {
+      .tablero-bec .construction-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+      .tablero-bec .construction-tabs button { padding:9px 6px; font-size:.75rem; }
+      .tablero-bec .filtros { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .tablero-bec .filtros label { display:flex; flex-direction:column; align-items:flex-start; min-width:0; gap:4px; }
+      .tablero-bec .filtros label select { width:100%; min-width:0; max-width:none; }
+      .tablero-bec .filtros .filtros-acciones { grid-column:1; grid-row:1; margin:0; justify-content:flex-start; }
+      .tablero-bec .filtros #resetFilters { grid-column:2; grid-row:1; justify-self:end; margin:0; }
+      .tablero-bec .filtros-help { grid-column:1/-1; margin:0; }
+      .tablero-bec .chart-slot .graf,.tablero-bec .chart-slot.wide .graf { height:330px; }
+      .tablero-bec .panel-heading { flex-direction:column; }
+      .tablero-bec .unit-tag { white-space:normal; }
+    }
+    @media(prefers-reduced-motion:reduce) { .tablero-bec .construction-tabs button { transition:none; } }
+  </style>
+  <script defer src="../../../recursos/tableros/construccion_kit/vendor/echarts.min.js"></script>
+  <script defer src="../../../recursos/tableros/construccion_kit/cabecera.js"></script>
+  <script defer src="../../../recursos/tableros/construccion_kit/bec.js"></script>
+  <script>window.CONSTRUCCION_DATA=__DATA__;</script>
+  <script defer src="../../../codigo/construccion/construccion.js"></script>
+</head>
+<body>
+__HEADER__
+<div class="tablero-bec">
+  <header class="portada">
+    <div class="hero">
+      <div class="hero-txt">
+        <div class="ante">Indicadores económicos</div>
+        <h1>Construcción</h1>
+        <p>Licencias aprobadas, costos de edificación y obras censadas en Bolívar.</p>
+      </div>
+      <svg class="paisaje" viewBox="0 0 560 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <g class="capa" data-par=".08" fill="#04183A" opacity=".62">
+          <path d="M0 178H560V190H0z"/><path d="M26 178V111h54v67zm65 0V80h72v98zm81 0v-52h52v52zm67 0V68h64v110zm76 0v-39h44v39zm55 0V92h70v86zm79 0v-62h78v62z"/>
+          <path d="M104 99h9v13h-9zm21 0h9v13h-9zm-21 25h9v13h-9zm21 0h9v13h-9zm133-5h10v13h-10zm20 0h10v13h-10zm-20 24h10v13h-10zm20 0h10v13h-10zm122-25h10v13h-10zm22 0h10v13h-10zm-22 23h10v13h-10zm22 0h10v13h-10z" fill="#FFB600" opacity=".48"/>
+        </g>
+        <g class="capa grua" data-par=".18" fill="none" stroke="#FC8900" stroke-width="2.4" stroke-linecap="round">
+          <path d="M360 174V35m-16 139h32m-25-114h18m-9-20 9 20m-9-20-9 20m-42-7h104m-62 0-31 22m31-22 30 22m-30-22v18"/>
+          <path d="M478 176V55m-14 121h28m-21-97h14m-7-17 7 17m-7-17-7 17m-35-7h85m-52 0-25 18m25-18 25 18m-25-18v16" opacity=".75"/>
+        </g>
+        <g class="capa" data-par=".26" fill="#FFB600" opacity=".7"><circle cx="305" cy="46" r="13"/><circle cx="320" cy="42" r="2"/><circle cx="340" cy="54" r="2"/></g>
+      </svg>
+    </div>
+  </header>
+  <div class="marco">
+    <nav class="indice" aria-label="Navegación de secciones">
+      <span class="tit">En este tablero</span>
+      <a class="tab-link activo" href="#panel-licencias" data-target="licencias"><span class="n">1</span>Licencias</a>
+      <a class="tab-link" href="#panel-costos" data-target="costos"><span class="n">2</span>Costos de construcción</a>
+      <a class="tab-link" href="#panel-edificaciones" data-target="edificaciones"><span class="n">3</span>Edificaciones</a>
+    </nav>
+    <main>
+      <div class="construction-tabs" role="tablist" aria-label="Secciones del indicador">
+        <button type="button" role="tab" id="tab-licencias" aria-controls="panel-licencias" aria-selected="true" data-tab="licencias">Licencias</button>
+        <button type="button" role="tab" id="tab-costos" aria-controls="panel-costos" aria-selected="false" data-tab="costos">Costos de construcción</button>
+        <button type="button" role="tab" id="tab-edificaciones" aria-controls="panel-edificaciones" aria-selected="false" data-tab="edificaciones">Edificaciones</button>
+      </div>
+      <div class="filtros" id="filtros" aria-label="Filtros del tablero">
+        <div class="filtros-acciones">
+          <button class="accion-filtro" id="downloadCsv" type="button" aria-label="Descargar CSV de los datos filtrados" title="Descarga los registros completos de esta sección con los filtros aplicados.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+          </button>
+        </div>
+        <div id="dynamicFilters" class="dynamic-filters"></div>
+        <button class="accion-filtro" id="resetFilters" type="button" aria-label="Restablecer filtros" title="Restablecer filtros de esta sección">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v5h5M5 12a7 7 0 1 0 2-5"/></svg>
+        </button>
+        <div class="filtros-help" id="filterHelp">El año 2025 se muestra como último año completo disponible.</div>
+      </div>
+      <div class="warning" id="partialWarning" role="note" hidden></div>
+
+      <section class="section-view" id="panel-licencias" role="tabpanel" aria-labelledby="tab-licencias" data-view="licencias">
+        <div class="tarjetas" id="kpisLicencias"></div>
+        <section class="panel" id="area-aprobada">
+          <div class="panel-heading"><div><h2>Área aprobada para construcción</h2><p class="sub">Área autorizada en las licencias del año y los filtros seleccionados.</p></div><span class="unit-tag">Metros cuadrados</span></div>
+          <div class="clave" id="keyLicArea" role="status" aria-live="polite">Suma del área aprobada para los filtros vigentes.</div>
+          <div class="chart-slot wide"><div class="graf" id="chartLicArea" role="img" aria-label="Área aprobada para construcción por destino"></div></div>
+        </section>
+        <div class="dos">
+          <section class="panel" id="viviendas-aprobadas">
+            <div class="panel-heading"><div><h2>Unidades de vivienda aprobadas por tipo</h2><p class="sub">Clasificación VIS, VIP y No VIS registrada en ELIC.</p></div><span class="unit-tag">Unidades</span></div>
+            <div class="clave" id="keyLicVivienda" role="status" aria-live="polite">Unidades aprobadas para vivienda por clasificación VIS.</div>
+            <div class="chart-slot"><div class="graf" id="chartLicVivienda" role="img" aria-label="Unidades de vivienda aprobadas por tipo"></div></div>
+          </section>
+          <section class="panel" id="licencias-destino">
+            <div class="panel-heading"><div><h2>Licencias aprobadas por destino</h2><p class="sub">Distribución de las licencias por uso autorizado.</p></div><span class="unit-tag">Licencias</span></div>
+            <div class="clave" id="keyLicDestino" role="status" aria-live="polite">Licencias aprobadas agregadas por destino.</div>
+            <div class="chart-slot"><div class="graf" id="chartLicDestino" role="img" aria-label="Licencias aprobadas por destino"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section-view" id="panel-costos" role="tabpanel" aria-labelledby="tab-costos" data-view="costos" hidden>
+        <div class="tarjetas" id="kpisCostos"></div>
+        <div class="warning" id="costsWarning" role="note"></div>
+        <section class="panel" id="variacion-icoced">
+          <div class="panel-heading"><div><h2>Variación anual del ICOCED</h2><p class="sub">Cambio del índice frente al mismo mes del año anterior.</p></div><span class="unit-tag">Porcentaje</span></div>
+          <div class="clave" id="keyCostTotal" role="status" aria-live="polite">Variación anual calculada a partir del número índice mensual.</div>
+          <div class="chart-slot wide"><div class="graf" id="chartCostTotal" role="img" aria-label="Variación anual mensual del ICOCED"></div></div>
+        </section>
+        <div class="dos">
+          <section class="panel" id="costos-grupo">
+            <div class="panel-heading"><div><h2>Variación anual por grupos de costos</h2><p class="sub">Variación reportada para el periodo seleccionado.</p></div><span class="unit-tag">Porcentaje</span></div>
+            <div class="clave" id="keyCostGroup" role="status" aria-live="polite">Variación anual por grupo de costos.</div>
+            <div class="chart-slot"><div class="graf" id="chartCostGroup" role="img" aria-label="Variación anual por grupos de costos"></div></div>
+          </section>
+          <section class="panel" id="insumos-mayor-variacion">
+            <div class="panel-heading"><div><h2>10 insumos con mayor variación anual</h2><p class="sub">Ordenados por la variación reportada por DANE.</p></div><span class="unit-tag">Porcentaje</span></div>
+            <div class="clave" id="keyCostInputs" role="status" aria-live="polite">Los diez insumos con mayor variación anual.</div>
+            <div class="chart-slot"><div class="graf" id="chartCostInputs" role="img" aria-label="Diez insumos con mayor variación anual de costos"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section-view" id="panel-edificaciones" role="tabpanel" aria-labelledby="tab-edificaciones" data-view="edificaciones" hidden>
+        <div class="tarjetas" id="kpisEdificaciones"></div>
+        <section class="panel" id="area-censada-total">
+          <div class="panel-heading"><div><h2>Área censada total</h2><p class="sub">Corte del IV trimestre de cada año.</p></div><span class="unit-tag">Metros cuadrados</span></div>
+          <div class="clave" id="keyEdArea" role="status" aria-live="polite">Área construida registrada por el CEED en el corte anual.</div>
+          <div class="chart-slot wide"><div class="graf" id="chartEdArea" role="img" aria-label="Área censada total por municipio a través del tiempo"></div></div>
+        </section>
+        <div class="dos">
+          <section class="panel" id="area-por-estado">
+            <div class="panel-heading"><div><h2>Área censada por estado de la obra</h2><p class="sub">Composición del área para el año y los filtros seleccionados.</p></div><span class="unit-tag">Metros cuadrados</span></div>
+            <div class="clave" id="keyEdState" role="status" aria-live="polite">Área censada distribuida por estado de obra.</div>
+            <div class="chart-slot"><div class="graf" id="chartEdState" role="img" aria-label="Área censada por estado de la obra"></div></div>
+          </section>
+          <section class="panel" id="area-en-proceso">
+            <div class="panel-heading"><div><h2>Área en proceso por destino</h2><p class="sub">Área de obras clasificadas como “Proceso”, desglosada por destino.</p></div><span class="unit-tag">Metros cuadrados</span></div>
+            <div class="clave" id="keyEdProcess" role="status" aria-live="polite">Área de obras en proceso por destino.</div>
+            <div class="chart-slot"><div class="graf" id="chartEdProcess" role="img" aria-label="Área en proceso por destino"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel source-note" id="metodologia">
+        <h2>Alcance y metodología</h2>
+        <p class="nota">Las licencias corresponden al área y las unidades aprobadas (ELIC); el censo de edificaciones (CEED) registra área construida y estado de las obras en el IV trimestre. No son medidas intercambiables. El ICOCED es un índice de costos, no un valor monetario de obra. El archivo de ELIC no conserva el mes en esta tabla procesada; 2026 aparece con cobertura menor que años completos y requiere confirmar el corte exacto en el anexo DANE.</p>
+        <p class="nota">La selección “Todos los municipios” suma registros municipales reportados en la fuente; no implica que el censo CEED cubra todos los municipios de Bolívar. El ICOCED usa dominios geográficos de DANE (incluye Cartagena AU), no municipios.</p>
+        <p class="nota">Fuentes: DANE, Estadística de Licencias de Construcción (ELIC), Índice de Costos de la Construcción de Edificaciones (ICOCED), Censo de Edificaciones (CEED). Los datos corresponden a las copias disponibles en el proyecto y pueden requerir actualización antes de publicación.</p>
+      </section>
+    </main>
+  </div>
+  <footer>Bolívar en Cifras · Construcción · Tablero en revisión</footer>
+</div>
+</body>
+</html>

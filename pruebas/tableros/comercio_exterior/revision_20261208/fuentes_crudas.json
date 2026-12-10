@@ -1,0 +1,26 @@
+{
+  "exp": {
+    "archivo": "ExpBol2018-2026.csv",
+    "filas": 385183,
+    "diferencias_mensuales_usd_tras_correcciones_documentadas": {},
+    "coincidencias_correcciones": [
+      0,
+      0
+    ],
+    "meses": 104,
+    "conciliacion_mensual": true,
+    "diferencias_sin_correccion_usd": {}
+  },
+  "imp": {
+    "archivo": "ImpBol2018-2026.csv",
+    "filas": 483085,
+    "diferencias_mensuales_usd_tras_correcciones_documentadas": {},
+    "coincidencias_correcciones": [
+      0,
+      0
+    ],
+    "meses": 103,
+    "conciliacion_mensual": true,
+    "diferencias_sin_correccion_usd": {}
+  }
+}

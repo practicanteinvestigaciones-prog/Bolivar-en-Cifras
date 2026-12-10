@@ -1,0 +1,11 @@
+/.python/
+/.venv/
+/dist/
+/test-results/
+/.compilacion.lock
+/.compilacion-*/
+__pycache__/
+.pytest_cache/
+
+# Registros temporales locales
+debug.log

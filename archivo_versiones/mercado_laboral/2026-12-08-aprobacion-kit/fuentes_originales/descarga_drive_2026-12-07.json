@@ -1,0 +1,62 @@
+{
+  "fecha_descarga": "2026-12-07",
+  "archivos": [
+    {
+      "id": "1xsqwI4s1nnWbWD3cCjBP_DcRFugpiJYx",
+      "title": "plantilla_mercado_laboral_v3c.html",
+      "mime_type": "text/html",
+      "size": "104703",
+      "url": "https://drive.google.com/file/d/1xsqwI4s1nnWbWD3cCjBP_DcRFugpiJYx/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1xsqwI4s1nnWbWD3cCjBP_DcRFugpiJYx/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-07T14:26:19.134Z",
+      "parent_ids": null,
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "md5_checksum": "b39cb47294f13b63bc0674e076c455b4"
+    },
+    {
+      "id": "1b-zeX7Sc7fsWv6tKbdBvjqQeYI-ntUB5",
+      "title": "build_mercado_laboral_v3c.py",
+      "mime_type": "text/x-python",
+      "size": "9304",
+      "url": "https://drive.google.com/file/d/1b-zeX7Sc7fsWv6tKbdBvjqQeYI-ntUB5/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1b-zeX7Sc7fsWv6tKbdBvjqQeYI-ntUB5/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-07T14:26:17.379Z",
+      "parent_ids": null,
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "md5_checksum": "ed767048bd327f6e49058fdb4ebf8c4f"
+    },
+    {
+      "id": "1JwTblfLU9F9x20HKudj_1WObXeTQoQf-",
+      "title": "mercado_laboral_v3c.html",
+      "mime_type": "text/html",
+      "size": "1607270",
+      "url": "https://drive.google.com/file/d/1JwTblfLU9F9x20HKudj_1WObXeTQoQf-/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1JwTblfLU9F9x20HKudj_1WObXeTQoQf-/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-07T14:05:54.161Z",
+      "parent_ids": null,
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "md5_checksum": "5583b07c35dd9015ccf60671b200b70e"
+    }
+  ]
+}

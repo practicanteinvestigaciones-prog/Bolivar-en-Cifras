@@ -1,0 +1,269 @@
+VARIANTE DEMOGRAFIA | KIT 1.8
+En los recuadros Dato clave mostrar solo la definicion formal; mantener las lecturas variables como descripciones accesibles del grafico. En la piramide poblacional, usar pasos de 1450 ms y transicion de 1150 ms, respetando movimiento reducido en el resto del tablero. La reproduccion solicitada con el boton se anima incluso con esa preferencia activa. Solo aplica a Demografia.
+
+VARIANTE DE DEMOGRAFIA | 8-DIC-2026
+Demografia omite el contenedor lateral En este tablero; la portada permanece a todo el ancho y el contenido usa el ancho disponible del marco (maximo 1440 px). Esta decision aplica solo a Demografia y no elimina la navegacion de otros tableros.
+
+VARIANTE DE MAPA MUNICIPAL | KIT 1.9 | 9-DIC-2026
+En mapas municipales interactivos, hacer clic en un municipio lo centra y acerca automaticamente; un segundo clic en el mismo municipio devuelve la vista completa y conserva la seleccion y su ficha. Elegir otro municipio cambia el foco al nuevo territorio. Si existe buscador municipal, elegir alli un municipio aplica el mismo acercamiento. No agregar un boton separado de acercar/alejar. Animar el cambio de centro y escala durante 1800 ms con easing cubicInOut; respetar movimiento reducido y mantener el mapa usable en movil, sin desbordamiento horizontal. La extension del acercamiento debe dejar visible el municipio y el contexto suficiente para orientarse. Aplicada en revision a Seguridad el 9-dic-2026.
+
+SISTEMA VISUAL — BOLÍVAR EN CIFRAS
+ACTUALIZACIÓN 8-DIC-2026 · Demografía se alinea con los tableros aprobados:
+portada a todo el ancho antes del marco de contenido, sin rótulo territorial
+bajo el título; marco de 1440 px con columna lateral de 210 px desde 1100 px;
+navegación horizontal debajo de la portada en móvil. CSV encima de Restablecer
+al extremo derecho del contenedor de filtros, también en móvil. Tarjetas con
+etiqueta sin mayúsculas forzadas, cifra azul, periodo/unidad y cambio compacto;
+la lectura extensa se conserva en la ayuda. Paneles sin borde, radio de 20 px,
+controles pill naranjas y escala cartográfica de azules del kit. Mantener los
+cinco indicadores de población y los cuatro de registros vitales existentes.
+
+ACTUALIZACIÓN 8-DIC-2026 · Variante Mercado laboral: dentro del contenedor
+de filtros, colocar las acciones apiladas al extremo derecho, Descargar CSV
+arriba y Restablecer filtros abajo. Conservar este orden y alineación en móvil,
+reorganizando los campos a su izquierda sin desbordamiento. Usar el grupo
+.filtros-acciones-verticales; mantener nombres accesibles, ayudas y foco visible.
+En la portada de Mercado laboral se retira el rótulo de territorio y año debajo
+del nombre del indicador; la selección se identifica en filtros y secciones.
+Esta variante tiene prioridad sobre el orden general CSV izquierda / reset derecha.
+
+Versión 1.7 · Composición de Demografía alineada con aprobados · 8-dic-2026
+
+REGLA ACTUAL DE MARCA Y CABECERA
+La marca con el icono de barras y el texto Bolívar en Cifras aparece únicamente
+en la cabecera principal, en sustitución de la marca anterior. No se repite
+encima del título del indicador ni dentro de la portada azul. Esta indicación
+sustituye la ubicación de la marca que tenía la referencia v3c original.
+marca_cabecera.html y marca_cabecera.css contienen el recurso reutilizable.
+Las barras de esta marca en cabecera entran en 1200 ms, con retardos de
+80/160/240 ms, y se desactivan cuando se solicita movimiento reducido.
+El fondo azul del bloque mantiene el contraste del texto blanco y dorado sobre
+la cabecera blanca. Los menús Inicio, Sociales, Económicos y Comercio exterior
+conservan su estructura, enlaces, interacción y comportamiento con teclado.
+La cabecera vigente se toma de Bolivar-en-Cifras.html.html. El CSS del cuerpo
+se limita a .tablero-bec para evitar que las reglas globales header la alteren.
+No dupliques la marca ni añadas DIE u otras siglas a la nueva cabecera.
+
+PROPÓSITO
+Estandarizar otros tableros con la misma identidad visual y movimiento.
+Abre plantilla.html: contiene la paleta, componentes y animaciones funcionando.
+Sus cifras son ficticias. No contiene microdatos ni lógica estadística de GEIH.
+La plantilla fuente y el tablero originales permanecen intactos.
+
+ARCHIVOS
+bec.css: CSS extraído literalmente de la referencia, conservando su cascada.
+bec.js: utilidades reutilizables de movimiento y tema de gráficos.
+ejemplo.js: series ficticias y conexiones de botones; reemplazar al integrar.
+plantilla.html: base visual, catálogo de componentes y ejemplo ejecutable.
+tokens.json: colores, tipografía, dimensiones y tiempos en formato estructurado.
+paisaje-cartagena.svg: ilustración vectorial extraída, sin datos estadísticos.
+vendor/: ECharts 5.5.0 y fuentes descargadas para uso local cuando disponibles.
+dependencias.json: origen y huellas de los recursos descargados.
+procedencia.json: referencia original y huella, para identificar su versión.
+plantilla_fuente.html: fuente editable de la demostración, con cabecera común.
+cabecera.html, cabecera.css y cabecera.js: copia local de la cabecera vigente.
+estilos_bec.css: bec.css encapsulado en .tablero-bec, generado automáticamente.
+construir_kit.py: regenera plantilla.html y la cabecera con archivos locales,
+sin descargas. Fuera del proyecto reutiliza los archivos de cabecera incluidos.
+La extracción original de v1 se conserva en archivo_versiones/kit_diseno/.
+
+IDENTIDAD QUE DEBE CONSERVARSE
+Azul institucional #0B3777: títulos, cifras principales, serie primaria.
+Naranja #FC8900: énfasis, selección, acciones y serie destacada.
+Dorado #FFB600: territorio y detalles de la portada.
+Naranja oscuro #D96A00: segunda serie cálida y textos de selección.
+Turquesa #1493A3: contraste complementario; no equivale siempre a un valor malo.
+Azules secundarios #2F5E9E, #6F95CF, #A9C3E8: categorías relacionadas.
+Texto #2D2727; secundario #66728A; líneas #DDE3EC; fondo #F5F7FB.
+Fondos de cambio #E3ECF8 y #DDF2F4. La referencia los llama sube/baja;
+el significado favorable o desfavorable depende del indicador, no del color.
+No usar una paleta diferente en cada gráfico ni rojo/verde por defecto.
+
+Portada: degradado a 120 grados #072A5E → #0B3777 (45 %) → #1B4E95.
+Texto blanco, territorio dorado, título con subrayado naranja de 64 × 4 px.
+La versión v3c efectiva usa borde inferior recto con remate curvo de fondo;
+una regla posterior anula el borde redondeado inicial del CSS.
+
+TIPOGRAFÍA
+IBM Plex Sans, pesos 400, 500, 600, 700. Alternativa de respaldo system-ui.
+Números tabulares para que las cifras no desplacen el contenido al cambiar.
+Tamaño raíz habitual del navegador: 16 px; mantener rem para adaptabilidad.
+Título: 1,9 rem; móvil 1,5 rem. Territorio: 2,4 rem; móvil 1,7 rem.
+Título de panel: 1,15 rem / 700. Valor KPI: 1,55 rem / 700; móvil 1,25 rem.
+Etiqueta KPI: 0,8 rem / 600. Subtítulo: 0,86 rem y altura de línea 1,45.
+Notas: 0,76 rem y altura de línea 1,5. Tabla: 0,82 rem.
+Conservar el formato numérico es-CO y mostrar unidad/periodo en cada gráfico.
+
+COMPOSICIÓN
+Marco máximo 1440 px. Menú lateral 210 px desde 1100 px de ancho.
+Sin menú lateral, main máximo 1180 px. Padding horizontal principal 16 px.
+Panel: fondo blanco, radio 20 px, padding 18/18/14 px, margen inferior 18 px.
+Tarjeta: fondo blanco, radio 20 px, padding 14 × 16 px.
+Sombra compartida: 0 18px 40px rgba(112,144,176,.12).
+Tarjetas: seis columnas, tres hasta 1000 px, dos hasta 620 px; gap 12 px.
+Gráficos a dos columnas: proporción 1,15fr / 1fr, gap 18 px; una hasta 1000 px.
+Filtros centrados, etiquetas al lado, select blanco con borde naranja 1,5 px
+y radio 100 px. Sticky desde 621 px; en móvil la primera etiqueta ocupa fila.
+No imponer una anchura mínima a los selects que genere scroll horizontal.
+Gráfico estándar 380 px; móvil 340 px; alto 460 px (móvil 520 px).
+La navegación cambia de lateral a botones horizontales en pantallas pequeñas.
+
+ANIMACIONES EXACTAS DE LA REFERENCIA
+Icono de barras: escala vertical desde cero, 900 ms, cubic-bezier(.2,.8,.2,1),
+retardos CSS por nth-of-type de 80/160/240 ms (el orden incluye el rectángulo base).
+Tarjeta al pasar cursor: -4 px vertical, 250 ms ease, sombra más marcada.
+Revelado de sección: desde +26 px y opacidad cero, 700 ms; opacidad ease,
+transform cubic-bezier(.2,.7,.2,1). Se activa una vez al entrar en pantalla.
+Contadores: 900 ms, interpolación cúbica de salida desde el valor anterior.
+Dato clave: destello 900 ms, ease-out, fondo #FFE0B8 → #FFF4E6,
+escala .99 → 1. Se dispara cuando cambia el contenido.
+Gráficos: entrada 1000 ms cubicOut; retardo min(índice,30) × 35 ms.
+Actualización: 700 ms cubicInOut. Mapa: actualización particular de 900 ms.
+Acercamiento a municipio seleccionado: 1800 ms cubicInOut; segundo clic sobre
+el mismo municipio vuelve a la extensión completa sin quitar su selección.
+Cuadrícula de 100: entrada 500 ms backOut, retardo índice × 12 ms.
+Puntos/personas: opacidad y escala .4 → 1 en 350 ms, retardo índice × 90 ms.
+Punto activo: pulso 1,6 s ease-in-out infinito, escala 1 → 1,18 → 1.
+Silueta geográfica: trazado SVG 1800 ms ease con stroke-dasharray/offset.
+Grúas del paisaje: trazado 2400 ms ease, retardo 300 ms.
+Olas: 26 y 38 segundos lineales, una en sentido inverso; -720 px horizontal.
+Canoa: 4 segundos ease-in-out, giro -1,5/+1,5 grados y desplazamiento -2 px.
+Aves: 14 segundos ease-in-out alternado, desplazamiento -60/-6 px.
+Parallax: scroll limitado a 400 px; cada capa se desplaza por data-par
+(.05, .12, .2 y .28); ejecución limitada a requestAnimationFrame.
+Resize de gráficos: debounce 150 ms.
+
+El runtime implementa el núcleo genérico. El mapa, silueta y cuadrícula de 100
+son patrones específicos: sus tiempos están documentados, no se simulan como
+un mapa ni un Sankey ficticio dentro de la plantilla. Los gráficos de ejemplo
+son barras y líneas. El paisaje inline sí conserva sus animaciones.
+
+APIS REUTILIZABLES
+Después de cargar bec.js:
+  BEC.init()
+  BEC.cuenta(elemento, valor, formateadorOpcional, duracionOpcional)
+  BEC.actualizarClave(elemento, texto)
+  BEC.puntos(elemento, total, activos)
+  BEC.grafico('id-del-grafico', opcionesECharts)
+  BEC.C / BEC.FONT / BEC.fmt(valor, decimales) / BEC.animacion()
+
+Registrar el evento bec:visible en un panel permite redibujar sus gráficos
+al revelarse. Para datos reales, la aplicación propietaria controla la lectura,
+las fórmulas, el tratamiento de faltantes y las reglas de publicación.
+
+INTEGRACIÓN EN UN TABLERO EXISTENTE
+1. Guardar una copia del tablero destino.
+2. Cargar bec.css después de los resets; revisar las reglas globales body,
+   header, select, table y footer: este CSS aplica a toda la página.
+   Si se incrusta en un portal con otro diseño, encapsularlo en iframe o
+   preparar una versión con prefijo de selectores antes de mezclar estilos.
+3. Aplicar las clases de esta plantilla a los componentes correspondientes.
+4. Mantener la jerarquía portada → filtros → KPI → secciones → metodología.
+5. Integrar BEC.grafico para que las opciones de estilo sean compartidas.
+6. Reemplazar ejemplo.js por el controlador propio y conectar datos reales.
+7. Eliminar los ejemplos ilustrativos antes de publicar.
+8. Actualizar nombre, filtros, fuente, responsable y fecha de versión.
+
+QUÉ PUEDE CAMBIAR
+Tema y título; número y contenido de indicadores; filtros; unidades; tipos
+de gráficos; territorio y silueta; paisaje de portada; textos metodológicos.
+Si todos los tableros son de Bolívar, se puede mantener el paisaje de Cartagena.
+Si cambian de región, no conservar una ilustración que identifique otro lugar.
+Mantener la misma composición, contraste, paleta, tipo y nivel de movimiento.
+El usuario indicó utilizar la marca de barras del kit en la cabecera común.
+Esta decisión identifica la interfaz; no añade una declaración de oficialidad
+institucional ni autoriza a incorporar siglas o marcas diferentes.
+
+ACCESIBILIDAD Y DIFERENCIAS RESPECTO DEL CÓDIGO FUENTE
+El kit mantiene el CSS original e integra mejoras defensivas en el runtime:
+cancelación del contador anterior al actualizar rápidamente, API explícita para
+el destello (evita observar todos los cambios del body), aria-current en el menú,
+respuesta a cambios de prefers-reduced-motion y respeto estricto de esa
+preferencia en los gráficos. No altera la estética base ni los datos originales.
+La plantilla añade foco visible y desactiva el salto hover con movimiento reducido.
+No usar naranja con texto blanco pequeño como único mensaje crítico: revisar
+contraste y acompañar los estados con etiquetas. La fidelidad no sustituye
+la revisión de accesibilidad del tablero final.
+
+PAISAJE Y DEPENDENCIAS
+Usar el SVG INLINE dentro del header para conservar las clases y el parallax;
+ponerlo como img solo conserva la ilustración estática, no las reglas CSS del
+documento padre ni el movimiento de capas. paisaje-cartagena.svg es esa base
+vectorial estática. La versión inline animada está en plantilla.html.
+Las dependencias descargadas permiten abrir localmente el ejemplo sin CDN;
+si alguna descarga falló, revisar dependencias.json y la referencia del HTML.
+La licencia de fuente, cuando pudo descargarse, se conserva en vendor/.
+ECharts incluye su cabecera de licencia en el archivo distribuido.
+
+VALIDACIÓN ANTES DE ESTANDARIZAR
+Revisar 1440 px de escritorio y 390 px de móvil; sin scroll horizontal.
+Verificar que filtros caben y se leen; tarjetas no cortan cifras; ejes no
+ocultan etiquetas; menú resalta sección; animaciones no bloquean interacción;
+movimiento reducido funciona; cambio repetido de filtros no deja un valor viejo;
+la tabla y notas conservan contenido accesible; fuentes y gráficos cargan.
+Conservar tokens.json como referencia versionada y evitar cambios de color o
+tipografía aislados en cada nuevo tablero.
+
+
+ACTUALIZACIÓN DE ESTANDARIZACIÓN · DICIEMBRE DE 2026
+La cabecera compartida vigente es la de Bolivar-en-Cifras.html.html y contiene
+Inicio, Sociales, Económicos y Comercio exterior. Usa marca_cabecera.html y
+marca_cabecera.css; la marca completa aparece una sola vez en esa cabecera.
+No repitas el nombre institucional sobre el título ni dentro de la portada.
+
+La portada del indicador presenta el título en MAYÚSCULAS, alineado a la
+izquierda. Mantiene texto blanco, territorio dorado y subrayado naranja sobre
+degradado azul. No agrega a la portada textos de fuente que deban figurar al
+final del HTML. La alineación se fija en el componente .portada para impedir
+que las reglas flex generales del header centren o compriman el hero.
+
+Agrupa los filtros en un solo contenedor y mantenlos en una fila en escritorio
+cuando el ancho permita leerlos. Los controles son píldoras con borde naranja
+y etiquetas explícitas. Si el tablero ya ofrece descarga CSV y restablecimiento,
+representa descarga con icono compacto a la izquierda y restablecimiento con
+icono compacto a la derecha; ambos con nombre accesible, ayuda y foco visible.
+En móvil adapta el grupo sin scroll horizontal de página, recortes ni pérdida
+de orden. Conserva filtros y acciones ya existentes.
+
+Las descripciones e interpretaciones de gráficos usan el tratamiento compacto
+de Dato clave; no añadas el rótulo "Lectura del dato". Incluye elemento, periodo,
+valor, unidad, descripción e interpretación basada en los filtros activos.
+Ofrece la misma información con ratón, teclado y toque sin reemplazar las
+acciones que ya ejecutan puntos, barras, actividades o municipios.
+
+Al incorporar o corregir una regla compartida, actualiza GUIA_DE_USO.txt,
+PROMPT_PARA_OTROS_TABLEROS.txt y tokens.json. Actualiza también plantilla_fuente.html
+y regenera plantilla.html/estilos_bec.css con construir_kit.py. Registra la
+fecha y la decisión en el historial de versiones del kit. No edites solo una
+copia de un tablero y dejes divergente la plantilla reutilizable.
+
+Historial: 2026-12-07 · marca trasladada a cabecera compartida; portada alineada
+a la izquierda; filtros agrupados y controles pill; tooltips compactos tipo
+Dato clave; fuentes al final del HTML.
+
+
+CONTRATO OBLIGATORIO DE FILTROS Y DESCARGA CSV
+Cada tablero debe ofrecer descarga CSV y restablecimiento de filtros como iconos compactos dentro del mismo contenedor: CSV a la izquierda y restablecer a la derecha. Ambos necesitan nombre accesible (aria-label), ayuda visible al pasar el cursor, foco visible y operación por teclado. Los filtros temáticos quedan agrupados entre las acciones; en escritorio se mantienen en una fila cuando quepan y en móvil se reorganizan sin desbordamiento ni cortes.
+La descarga incluye todos los registros disponibles para la vista y los filtros vigentes, con el detalle que conserva la fuente; no se limita a los elementos visibles, al top de un gráfico ni a una tabla paginada. Debe respetar el significado de cada filtro, incluido Año cuando este limita la vista. Si un gráfico conserva una serie histórica completa aunque haya un año seleccionado para otros componentes, exporta esa serie según la lógica existente y explica claramente su alcance. No inventes desagregaciones que la fuente no contiene.
+El CSV debe identificar territorio, periodo, dimensiones, indicador, valor y unidad; incluir campos de clasificación que permitan reutilizar los datos; usar encabezados claros y codificación UTF-8 compatible con hojas de cálculo. Mantén intactos datos, fórmulas, metodología y fuentes. Proporciona en la ayuda del icono el alcance de la descarga cuando no sea obvio.
+Historial: 2026-12-07 · descarga CSV completa bajo filtros vigentes y acciones de filtros con iconos accesibles en todos los tableros.
+
+
+VARIANTE PARA COMERCIO EXTERIOR ? KIT 1.4
+En Comercio Exterior se conserva un solo contenedor de filtros. Por la cantidad de
+controles, sus dos acciones se apilan al extremo derecho: Descargar CSV arriba y
+Restablecer abajo. Son iconos compactos con nombre accesible, ayuda y foco visible.
+Esta es una variante del tablero y no cambia el orden CSV izquierda / restablecer
+derecha de la plantilla general.
+
+Cuando haya dos graficos que expliquen el mismo eje tematico, se pueden parear
+en dos paneles de igual ancho y alto visual: mapa del mundo + top 10 de empresas;
+serie mensual + top 10 de productos. En pantallas de 1000 px o menos se apilan.
+Los selectores Exportaciones / Importaciones son pestanas accesibles: al cambiar,
+actualizan datos, titulo, unidad y Dato clave asociado, con 700 ms de animacion;
+la entrada inicial dura 1000 ms. Se respeta prefers-reduced-motion.
+
+REGLA COMPARTIDA: DATO CLAVE VISIBLE Y DETALLE EN CSV
+Cada panel principal de gr?fico debe mostrar un recuadro visible con clase .clave y role="status" aria-live="polite". Actual?zalo con BEC.actualizarClave cuando cambien filtros, pesta?as o elemento se?alado. Resume el hallazgo aplicable a la selecci?n; no reemplaza la descripci?n e interpretaci?n accesibles del tooltip.
+Cuando el CSV ofrece el detalle completo bajo los filtros vigentes, no agregues controles ?Ver tabla?, tablas expandibles, buscador o paginaci?n redundantes. El CSV sigue incluyendo todos los registros disponibles, no solo el top visible.
+Historial 2026-12-07: callouts visibles y detalle consultable mediante CSV.

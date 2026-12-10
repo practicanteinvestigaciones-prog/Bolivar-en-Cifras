@@ -1,0 +1,30 @@
+/* Tablas ordenables con los datos de cada gráfico. */
+const ORDEN = {};                                    // por tabla: [columna, 1 | -1]
+const fmtCelda = v => v === null || v === undefined || v === '' ? '<span class="sd">sin dato</span>'
+  : typeof v === 'number' ? (Number.isInteger(v) && Math.abs(v) >= 1000 ? miles(v) : Number.isInteger(v) ? String(v) : miles(v, Math.abs(v) >= 100 ? 1 : 2)) : esc(v);
+function pintarTablaDatos(det) {
+  const k = det.dataset.tabla, d = tablasPorGrafico[k]?.(), caja = det.querySelector('.tabla'); if (!d || !caja) return;
+  const [enc, filas0] = d, [col, dir] = ORDEN[k] || [null, 1];
+  const filas = col === null ? filas0 : filas0.slice().sort((a, b) => { const x = a[col], y = b[col];
+    if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1;
+    return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })) * dir; });
+  caja.innerHTML = '<table><caption class="nota" style="caption-side:bottom;text-align:left">' + miles(filas.length) + ' filas · «sin dato» = la fuente no trae el valor (no es cero)</caption><thead><tr>' +
+    enc.map((h, i) => '<th scope="col"' + (i === col ? ' aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-col="' + i + '">' + esc(h) + '</button></th>').join('') + '</tr></thead><tbody>' +
+    filas.map(f => '<tr>' + f.map((v, i) => i === 0 ? '<td>' + fmtCelda(v) + '</td>' : '<td class="num">' + fmtCelda(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  caja.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { const c = +b.dataset.col; ORDEN[k] = [c, ORDEN[k] && ORDEN[k][0] === c ? -ORDEN[k][1] : 1]; pintarTablaDatos(det); });
+}
+document.querySelectorAll('details[data-tabla]').forEach(det => det.addEventListener('toggle', () => { if (det.open) pintarTablaDatos(det); }));
+const refrescarTablas = () => document.querySelectorAll('details[data-tabla][open]').forEach(pintarTablaDatos);
+
+/* aviso breve y perceptible cuando un clic en un gráfico cambia el estado de toda la página */
+let tAviso;
+function avisar(msg) {
+  const c = $('corte'); if (!c) return;
+  c.insertAdjacentHTML('afterbegin', '<span class="cambio">' + esc(msg) + '</span>');
+  c.classList.add('aviso'); clearTimeout(tAviso); tAviso = setTimeout(() => c.classList.remove('aviso'), 900);
+}
+/* pie de tooltip con la fuente (no se depende solo del color ni del hover: cada gráfico tiene tabla) */
+const pieFuente = f => '<br><span style="color:' + cssv('--muted') + ';font-size:12px">Fuente: ' + f + '</span>';
+/* sin animaciones si la persona las desactivó en su sistema */
+const MOVIMIENTO = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const DUR = MOVIMIENTO ? 220 : 0;

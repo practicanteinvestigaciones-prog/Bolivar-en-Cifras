@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado laboral de Bolívar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../../../recursos/tableros/echarts-5.5.0.min.js"></script>
+<style>
+/* Concepto: mismo sistema del tablero de Comercio Exterior. Verde azulado = ocupados / selección, ámbar = desocupados,
+   gris azulado = fuera de la fuerza de trabajo. Azul marino de la marca solo para comparadores y estructura. */
+:root {
+  --bg: #F2F4FA; --surface: #FFFFFF; --ink: #151A3B; --ink2: #475079; --muted: #737BA0;
+  --line: #E1E5F2; --soft: #EBEEF8;
+  --c1: #0B8E9B; --c2: #D9730D; --c3: #B5BAD3; --brand: #2D2D83; --mj: #6F4BC4; --mjt: #FFFFFF;
+  --ramp-lo: #D5EEF0; --ramp-hi: #0A6A75;
+  --shadow: 0 1px 2px rgba(21,26,59,.05), 0 8px 24px -12px rgba(21,26,59,.12);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F2E; --surface: #151A45; --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #8890BE;
+    --line: #262C62; --soft: #1D2352; --c1: #36C5D1; --c2: #F59E3B; --c3: #4B5388; --brand: #9C9AFF; --mj: #C3A4FF; --mjt: #151A3B;
+    --ramp-lo: #1C3A63; --ramp-hi: #36C5D1; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F2E; --surface: #151A45; --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #8890BE;
+  --line: #262C62; --soft: #1D2352; --c1: #36C5D1; --c2: #F59E3B; --c3: #4B5388; --brand: #9C9AFF; --mj: #C3A4FF; --mjt: #151A3B;
+  --ramp-lo: #1C3A63; --ramp-hi: #36C5D1; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body);
+  padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { padding: 28px 0 18px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h1 { font: 700 clamp(30px, 4.4vw, 46px)/1.05 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.fuente { color: var(--muted); font-size: 13px; margin: 0; max-width: 40ch; }
+
+.filtros { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.campo { display: flex; align-items: center; gap: 8px; }
+.campo label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+select { font: 600 14px var(--f-body); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 9px 34px 9px 12px; cursor: pointer; appearance: none; max-width: 100%;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23737BA0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+select:hover { border-color: var(--brand); }
+.limpiar { font: 600 14px var(--f-body); color: var(--brand); background: none; border: 0; cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
+.limpiar[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.kpi { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+.kpi h2 { font: 600 11.5px/1.25 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.kpi .cnt { color: var(--ink2); font-size: 13px; margin-bottom: 3px; }
+.kpi .cnt b { color: var(--ink); font-weight: 700; font-size: 15px; }
+.kpi .v { font: 700 clamp(22px, 2.3vw, 30px)/1.05 var(--f-display); letter-spacing: -.02em; white-space: nowrap; }
+.kpi .v small { font-size: .5em; font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-left: 3px; }
+.kpi .d { font-size: 13px; color: var(--ink2); }
+.kpi .d b { color: var(--ink); font-weight: 600; }
+.kpi .r { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; margin-top: auto; }
+.kpi.na .v { opacity: .4; }
+.kpi .tag { font-size: 12px; font-weight: 600; color: var(--ink2); background: var(--soft); border-radius: 6px; padding: 2px 8px; align-self: flex-start; }
+
+.panel { padding: 20px 22px 18px; margin-bottom: 18px; }
+.panel h2 { font: 700 20px/1.2 var(--f-display); margin: 0 0 4px; letter-spacing: -.01em; }
+.panel .sub { color: var(--ink2); font-size: 14px; margin: 0 0 14px; max-width: 82ch; }
+.panel .cab { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: flex-start; }
+.nota { font-size: 13px; color: var(--ink2); margin: 10px 0 0; }
+.nota[hidden] { display: none; }
+.dim { opacity: .45; }
+.fila2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+.fila2 .panel { margin-bottom: 0; }
+
+.leyenda { display: flex; gap: 8px 18px; font-size: 13px; color: var(--ink2); margin: 0 0 12px; flex-wrap: wrap; }
+.leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+
+.comp { display: grid; gap: 10px; }
+.comp-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) 130px; gap: 14px; align-items: center; padding: 6px 8px; margin: 0 -8px; border-radius: 12px; cursor: pointer; border: 1px solid transparent; background: none; font: inherit; color: inherit; text-align: left; width: calc(100% + 16px); }
+.comp-row:hover { background: var(--soft); }
+.comp-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.comp-row .cl { font-weight: 600; }
+.comp-row .cr { font-size: 13px; color: var(--ink2); text-align: right; }
+.cb { display: flex; height: 38px; border-radius: 10px; overflow: hidden; gap: 2px; }
+.cb span { display: flex; align-items: center; justify-content: center; font: 600 13px var(--f-body); color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
+.cb span.g { color: var(--ink); }
+
+#tree { height: 400px; width: 100%; }
+.act { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+#disp { height: 470px; width: 100%; }
+.actl { display: grid; gap: 1px; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.act-h, .act-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 150px 92px; gap: 10px; align-items: center; }
+.act-h { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; }
+.act-h span:nth-child(n+3), .act-row > span:nth-child(n+3) { text-align: right; }
+.act-row { padding: 6px 8px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.act-row:hover { background: var(--soft); }
+.act-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.act-row .n { font-size: 13.5px; line-height: 1.3; }
+.act-row .b { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.act-row .b i { display: block; height: 9px; border-radius: 5px; background: var(--c1); min-width: 2px; }
+.act-row .b em { font-style: normal; font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+.act-row .m, .act-row .i { font-size: 13.5px; }
+.act-row .m { display: block; text-align: left; }
+.sx { display: flex; width: 100%; height: 22px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.sx i, .sx b { display: flex; align-items: center; justify-content: center; height: 100%; font: 600 12px var(--f-body); font-style: normal; white-space: nowrap; overflow: hidden; }
+.sx i { background: var(--mj); color: var(--mjt); }
+.sx b { background: var(--c3); color: var(--ink); flex: 1 1 0; min-width: 0; }
+.act-h .lgh { display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: flex-start; }
+.act-h .lgh span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.act-h .lgh .dot { width: 8px; height: 8px; }
+.ramp { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.ramp i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ramp-lo), var(--ramp-hi)); display: inline-block; }
+
+.edu { display: grid; gap: 2px; }
+.edu-h, .edu-row { display: grid; grid-template-columns: minmax(110px, 1.1fr) minmax(0, 1.6fr) 74px 104px; gap: 12px; align-items: center; }
+.edu-h { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; }
+.edu-h span:nth-child(n+3), .edu-row > span:nth-child(n+3) { text-align: right; }
+.edu-row { padding: 7px 8px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.edu-row:hover { background: var(--soft); }
+.edu-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.edu-row .n { font-size: 14px; }
+.edu-row .b { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.edu-row .b i { display: block; height: 10px; border-radius: 5px; background: var(--c1); min-width: 2px; }
+.edu-row .b em { font-style: normal; font-size: 13px; color: var(--ink2); white-space: nowrap; }
+.edu-row .t, .edu-row .i { font-size: 14px; }
+
+.tabs { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; gap: 2px; }
+.tab { font: 600 13px var(--f-body); border: 0; background: none; color: var(--ink2); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+#graf { height: 380px; width: 100%; }
+.vacio { color: var(--muted); padding: 30px 0; text-align: center; }
+
+footer { margin-top: 26px; color: var(--ink2); font-size: 13px; display: grid; gap: 6px; max-width: 110ch; }
+footer b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1100px) { .act { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fila2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .kpi { padding: 14px 14px 12px; } .kpi .v { font-size: 22px; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .campo { width: 100%; justify-content: space-between; } .campo select { flex: 1; min-width: 0; max-width: 100%; } .campo label { flex: 0 0 auto; max-width: 45%; }
+  .panel { padding: 16px 14px; } .comp-row { grid-template-columns: 1fr; gap: 6px; } .comp-row .cr { text-align: left; }
+  /* En celular la tabla de educación pasa a tarjetas de dos renglones: nombre y barra arriba, desempleo e ingreso abajo */
+  #disp { height: 400px; }
+  .act-h { display: none; }
+  .act-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 12px; padding: 9px 8px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .act-row .n { grid-column: 1 / -1; font-weight: 600; } .act-row .b { grid-column: 1 / -1; }
+  .act-row .m, .act-row .i { font-size: 13px; color: var(--ink2); } .act-row .m { text-align: left; } .act-row .i { text-align: right; }
+  .act-row .m { grid-column: 1 / -1; }
+  .act-row .i { grid-column: 1 / -1; text-align: left; }
+  .act-row .m::before { content: "Mujeres (morado) · Hombres (gris)"; display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .act-row .i::before { content: "Ingreso "; color: var(--muted); }
+  .edu-h { display: none; }
+  .edu-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .edu-row .n { grid-column: 1 / -1; font-weight: 600; }
+  .edu-row .b { grid-column: 1 / -1; }
+  .edu-row .t, .edu-row .i { font-size: 13px; color: var(--ink2); }
+  .edu-row .t { text-align: left; } .edu-row .i { text-align: right; }
+  .edu-row .t::before { content: "Desempleo "; color: var(--muted); }
+  .edu-row .i::before { content: "Ingreso "; color: var(--muted); } }
+@media (max-width: 400px) { .kpi .v { font-size: 20px; } .kpi h2 { letter-spacing: .04em; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Bolívar en Cifras · CEDEC</p>
+      <h1>Mercado laboral</h1>
+    </div>
+    <p class="fuente">Gran Encuesta Integrada de Hogares (GEIH), DANE. Cifras expandidas a toda la población, 2022 – 2025.</p>
+  </header>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="campo"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo"><label for="fDep">Departamento</label><select id="fDep"></select></div>
+    <div class="campo"><label for="fSexo">Sexo</label><select id="fSexo"><option value="">Todos</option><option value="0">Hombres</option><option value="1">Mujeres</option></select></div>
+    <div class="campo"><label for="fEdu">Nivel educativo</label><select id="fEdu"></select></div>
+    <div class="campo"><label for="fRama">Actividad económica (rama DANE)</label><select id="fRama"></select></div>
+    <button class="limpiar" id="limpiar" hidden>Quitar filtros</button>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+  <section class="card panel">
+    <h2>Qué hace la población en edad de trabajar</h2>
+    <p class="sub">Cómo se reparte quien tiene 15 años o más. Haz clic en una fila para filtrar por sexo.</p>
+    <div class="leyenda"><span><i class="dot" style="background:var(--c1)"></i>Ocupados</span><span><i class="dot" style="background:var(--c2)"></i>Desocupados</span><span><i class="dot" style="background:var(--c3)"></i>Fuera de la fuerza de trabajo</span></div>
+    <div class="comp" id="comp"></div>
+    <p class="nota" id="notaComp" hidden>No se calcula por actividad: quien no trabaja no tiene actividad. Se muestra el total.</p>
+  </section>
+
+  <div class="fila2">
+    <section class="card panel">
+      <h2>Dónde trabajan</h2>
+      <p class="sub">Cada bloque es un sector; su tamaño es el número de ocupados y su color, el ingreso promedio. Clic para filtrar. Si eliges una actividad arriba, se ve en qué sectores se reparte.</p>
+      <div id="tree" role="img" aria-label="Ocupados por sector"></div>
+      <div class="ramp"><span>Menor ingreso</span><i></i><span>Mayor ingreso</span></div>
+    </section>
+    <section class="card panel">
+      <h2>Estudios, empleo e ingreso</h2>
+      <p class="sub">Por nivel educativo: cuántos ocupados hay, qué tan difícil es conseguir empleo y cuánto se gana. Clic para filtrar.</p>
+      <div class="edu" id="edu"></div>
+      <p class="nota" id="notaEdu" hidden>El desempleo no se calcula por actividad ni por sector.</p>
+    </section>
+  </div>
+
+  <section class="card panel">
+    <h2>Actividades económicas</h2>
+    <p class="sub">Cada punto es una actividad: hacia la derecha emplea a más personas y hacia arriba paga mejor. El tamaño del punto y la barra de la lista muestran la proporción de mujeres entre los ocupados de la actividad. Clic en un punto o en una fila para filtrar.</p>
+    <div class="act">
+      <div><div id="disp" role="img" aria-label="Ingreso promedio frente a ocupados por actividad"></div>
+        <div class="ramp" style="gap:14px;flex-wrap:wrap"><span class="lg"><b class="dot" style="background:var(--c1)"></b> Actividad</span><span class="lg"><b class="dot" style="background:var(--brand)"></b> Elegida</span><span class="lg"><b class="dot" style="background:var(--mj)"></b> Mujeres</span><span class="lg"><b class="dot" style="background:var(--c3)"></b> Hombres</span><span>Tamaño del punto = % de mujeres · líneas = mediana de las actividades</span></div></div>
+      <div class="actl" id="actl"></div>
+    </div>
+    <p class="nota" id="notaAct"></p>
+  </section>
+
+  <section class="card panel">
+    <div class="cab">
+      <div><h2 id="tituloComp">Cómo se compara</h2><p class="sub" id="subComp"></p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center">
+        <div class="campo"><label for="fInd">Indicador</label><select id="fInd">
+          <option value="td">Tasa de desempleo</option><option value="to">Tasa de ocupación</option><option value="tgp">Tasa global de participación</option><option value="ing">Ingreso promedio</option></select></div>
+        <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="evo" aria-selected="true">Evolución</button><button class="tab" role="tab" data-v="rank" aria-selected="false">Departamentos</button></div>
+      </div>
+    </div>
+    <div class="leyenda" id="leyG"></div>
+    <div id="graf" role="img" aria-label="Comparación del indicador"></div>
+    <p class="nota" id="notaG" hidden></p>
+  </section>
+
+  <footer>
+    <div><b>Definiciones.</b> Tasa de desempleo = desocupados / fuerza de trabajo. Tasa de ocupación = ocupados / población en edad de trabajar. Participación = fuerza de trabajo / población en edad de trabajar.</div>
+    <div><b>Ingreso.</b> Promedio por persona que reporta ingreso (ponderado), en pesos corrientes. No se ajusta por inflación.</div>
+    <div><b>Actividad y sector.</b> Solo aplican a ocupados. Con una actividad o un sector elegidos, la tasa de ocupación pasa a ser ocupados de esa actividad / población en edad de trabajar (cuántas personas de cada 100 en edad de trabajar están ocupadas allí); la tasa de desempleo, la participación y los desocupados no cambian y se muestran atenuados. Las 14 actividades son las ramas de la CIIU Rev. 4 A.C. que publica el DANE y coinciden con su anexo departamental de la GEIH. Los 7 sectores son una agrupación propia; Transporte, Actividades profesionales y Actividades artísticas se reparten entre dos sectores.</div>
+    <div><b>Cobertura.</b> 23 departamentos. Bogotá D.C. no está porque el cubo de datos no la incluye. La región Caribe suma 7 departamentos (sin San Andrés). «Total» suma los 23.</div>
+  </footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const Y0 = D.anio0, ULT = D.anos[D.anos.length - 1], ND = D.deps.length;
+const CAR = new Set(D.deps.map((d, i) => d.car ? i : -1).filter(i => i >= 0)), ALL = new Set(D.deps.map((_, i) => i));
+const BOL = D.deps.findIndex(d => d.bol);
+const S = { y: ULT, ent: String(BOL), sx: null, e: null, t: null, r: null, ind: 'td', vista: 'evo' };
+const hayAct = () => S.t !== null || S.r !== null;   // hay filtro de sector o de actividad (solo aplica a ocupados)
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cort = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const pct = (v, d = 1) => miles(v, d) + ' %';
+const nb = s => '<span style="white-space:nowrap">' + s + '</span>';   // que una cifra no se parta en dos renglones
+const fP = v => (v >= 1e6 || Math.round(v / 1e3) >= 1000 ? miles(v / 1e6, 2) + ' M' : v >= 1e3 ? miles(Math.round(v / 1e3)) + ' mil' : miles(Math.round(v)));
+const fI = v => '$ ' + miles(Math.round(v));
+const fIM = v => '$ ' + miles(v / 1e6, 2) + ' M';
+const entSet = k => (k === 'car' ? CAR : k === 'all' ? ALL : new Set([+k]));
+const entName = k => (k === 'car' ? 'Región Caribe' : k === 'all' ? 'Total 23 departamentos' : D.deps[+k].n);
+
+/* ---------- agregación sobre los cubos ---------- */
+function sumA(set, y, sx, e) {
+  const a = D.A, r = { pet: 0, ft: 0, ocu: 0, des: 0, ffr: 0, ing: 0, ingv: 0 };
+  for (let i = 0; i < a.d.length; i++) {
+    if (a.y[i] !== y - Y0 || !set.has(a.d[i])) continue;
+    if (sx !== null && a.s[i] !== sx) continue; if (e !== null && a.e[i] !== e) continue;
+    r.pet += a.pet[i]; r.ft += a.ft[i]; r.ocu += a.ocu[i]; r.des += a.des[i]; r.ffr += a.ffr[i]; r.ing += a.ing[i]; r.ingv += a.ingv[i];
+  }
+  return r;
+}
+function agrupaB(set, y, sx, e, t, por) { // por: 'e' | 't' | null -> Map clave -> {ocu, ing, ingv}; siempre respeta la actividad elegida (S.r)
+  const b = D.B, m = new Map();
+  for (let i = 0; i < b.d.length; i++) {
+    if (b.y[i] !== y - Y0 || !set.has(b.d[i])) continue;
+    if (sx !== null && b.s[i] !== sx) continue; if (e !== null && b.e[i] !== e) continue; if (t !== null && b.t[i] !== t) continue; if (S.r !== null && b.r[i] !== S.r) continue;
+    const k = por ? b[por][i] : 0, r = m.get(k) || { ocu: 0, ing: 0, ingv: 0 };
+    r.ocu += b.ocu[i]; r.ing += b.ing[i]; r.ingv += b.ingv[i]; m.set(k, r);
+  }
+  return m;
+}
+function calc(set, y, sector = true) {
+  const a = sumA(set, y, S.sx, S.e), usaT = sector && hayAct();
+  let ocu = a.ocu, ing = a.ing, ingv = a.ingv;
+  if (usaT) { const r = agrupaB(set, y, S.sx, S.e, S.t, null).get(0) || { ocu: 0, ing: 0, ingv: 0 }; ocu = r.ocu; ing = r.ing; ingv = r.ingv; }
+  return { pet: a.pet, ft: a.ft, ocu, des: usaT ? null : a.des, td: usaT || !a.ft ? null : a.des / a.ft * 100, to: !a.pet ? null : ocu / a.pet * 100,
+    tgp: usaT || !a.pet ? null : a.ft / a.pet * 100, ing: ingv ? ing * 1000 / ingv : null };
+}
+const aplica = k => !hayAct() || k === 'ocu' || k === 'ing' || k === 'to';
+const fmtV = (k, v) => (v === null ? '—' : k === 'ocu' || k === 'des' ? fP(v) : k === 'ing' ? fI(v) : pct(v));
+
+/* ---------- filtros ---------- */
+function initFiltros() {
+  $('fAnio').innerHTML = [...D.anos].reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
+  const dep = D.deps.map((d, i) => '<option value="' + i + '">' + esc(d.n) + '</option>').join('');
+  $('fDep').innerHTML = '<optgroup label="Agregados"><option value="car">Región Caribe</option><option value="all">Total 23 departamentos</option></optgroup><optgroup label="Departamentos">' + dep + '</optgroup>';
+  $('fEdu').innerHTML = '<option value="">Todos</option>' + Object.entries(D.edu).map(([i, n]) => '<option value="' + i + '">' + esc(n) + '</option>').join('');
+  $('fRama').innerHTML = '<option value="">Todas</option>' + Object.entries(D.rama).map(([i, n]) => '<option value="' + i + '">' + esc(n) + '</option>').join('');
+  $('fAnio').onchange = e => { S.y = +e.target.value; render(); };
+  $('fDep').onchange = e => { S.ent = e.target.value; render(); };
+  $('fSexo').onchange = e => { S.sx = e.target.value === '' ? null : +e.target.value; render(); };
+  $('fEdu').onchange = e => { S.e = e.target.value === '' ? null : +e.target.value; render(); };
+  $('fRama').onchange = e => { S.r = e.target.value === '' ? null : +e.target.value; render(); };
+  $('fInd').onchange = e => { S.ind = e.target.value; renderComparar(); };
+  $('limpiar').onclick = () => { S.sx = S.e = S.t = S.r = null; render(); };
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.vista = t.dataset.v; renderComparar(); });
+}
+function syncFiltros() {
+  $('fAnio').value = S.y; $('fDep').value = S.ent; $('fSexo').value = S.sx === null ? '' : S.sx;
+  $('fEdu').value = S.e === null ? '' : S.e; $('fRama').value = S.r === null ? '' : S.r;
+  $('limpiar').hidden = S.sx === null && S.e === null && !hayAct();
+}
+const alternar = (k, v) => { S[k] = S[k] === v ? null : v; render(); };
+
+/* ---------- tarjetas ---------- */
+const KP = [
+  { k: 'to', t: 'Tasa de ocupación', n: 'ocu', nl: 'ocupados' }, { k: 'td', t: 'Tasa de desempleo', n: 'des', nl: 'desocupados' },
+  { k: 'tgp', t: 'Tasa global de participación', n: 'ft', nl: 'en la fuerza de trabajo' }, { k: 'ing', t: 'Ingreso promedio' }];
+function delta(k, c, p) {
+  if (c === null || p === null || p === undefined) return '<span class="d">Sin año anterior</span>';
+  if (k === 'td' || k === 'to' || k === 'tgp') { const d = c - p; return '<span class="d"><b>' + (d >= 0 ? '▲ ' : '▼ ') + miles(Math.abs(d), 1) + ' pp</b> vs ' + (S.y - 1) + '</span>'; }
+  const d = p ? (c / p - 1) * 100 : 0; return '<span class="d"><b>' + (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d)) + '</b> vs ' + (S.y - 1) + '</span>';
+}
+function renderKpis() {
+  const set = entSet(S.ent), hay = S.y > Y0;
+  const cur = calc(set, S.y), ref = calc(set, S.y, false), prev = hay ? calc(set, S.y - 1) : null, prevRef = hay ? calc(set, S.y - 1, false) : null;
+  const car = S.ent === 'car' ? null : calc(CAR, S.y), tot = S.ent === 'all' ? null : calc(ALL, S.y);
+  const carR = S.ent === 'car' ? null : calc(CAR, S.y, false), totR = S.ent === 'all' ? null : calc(ALL, S.y, false);
+  $('kpis').innerHTML = KP.map(({ k, t, n, nl }) => {
+    const ok = aplica(k), v = (ok ? cur : ref)[k], p = hay ? (ok ? prev : prevRef)[k] : null;
+    const a = ok ? car : carR, b = ok ? tot : totR, parts = [];
+    if (a) parts.push(nb('Caribe ' + fmtV(k, a[k]))); if (b) parts.push(nb('Total ' + fmtV(k, b[k])));
+    const cnt = n ? '<div class="cnt num"><b>' + fP((ok ? cur : ref)[n]) + '</b> ' + nl + '</div>' : '';
+    const comp = '<div class="r num">' + cnt + (parts.length ? '<div>' + parts.join(' · ') + '</div>' : '') + '</div>';
+    return '<article class="card kpi' + (ok ? '' : ' na') + '"><h2>' + t + '</h2><div class="v num">' + fmtV(k, v) + '</div>' +
+      (ok ? delta(k, v, p) : '<span class="tag">No aplica por actividad</span>') + comp + '</article>';
+  }).join('');
+}
+
+/* ---------- composición por sexo ---------- */
+function renderComp() {
+  const set = entSet(S.ent), filas = [['Todos', null], ['Hombres', 0], ['Mujeres', 1]];
+  $('comp').innerHTML = filas.map(([n, sx]) => {
+    const a = sumA(set, S.y, sx, S.e), ina = Math.max(a.pet - a.ocu - a.des, 0), tot = a.pet || 1;
+    const seg = (v, c, g) => { const w = v / tot * 100; return '<span class="' + (g ? 'g' : '') + '" style="width:' + w + '%;background:' + c + '" title="' + pct(w) + '">' + (w >= 6 ? miles(w, 0) + ' %' : '') + '</span>'; };
+    return '<button class="comp-row" data-s="' + (sx === null ? '' : sx) + '" aria-pressed="' + (S.sx === sx) + '"><span class="cl">' + n + '</span><div class="cb">' +
+      seg(a.ocu, 'var(--c1)') + seg(a.des, 'var(--c2)') + seg(ina, 'var(--c3)', true) + '</div><span class="cr num">' + fP(a.pet) + ' personas</span></button>';
+  }).join('');
+  document.querySelectorAll('.comp-row').forEach(b => b.onclick = () => { const v = b.dataset.s === '' ? null : +b.dataset.s; S.sx = v === null ? null : (S.sx === v ? null : v); render(); });
+  $('comp').classList.toggle('dim', hayAct()); $('notaComp').hidden = !hayAct();
+}
+
+/* ---------- sectores (treemap) ---------- */
+let chTree, chG;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezcla = (a, b, t) => '#' + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, '0')).join('');
+const lum = c => { const [r, g, b] = hex(c).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+function renderSectores() {
+  const m = agrupaB(entSet(S.ent), S.y, S.sx, S.e, null, 't'), items = [...m].filter(([, r]) => r.ocu > 0).map(([t, r]) => ({ t, ocu: r.ocu, ing: r.ingv ? r.ing * 1000 / r.ingv : null }));
+  const tot = items.reduce((s, x) => s + x.ocu, 0), ings = items.map(x => x.ing).filter(x => x !== null);
+  const lo = Math.min(...ings), hi = Math.max(...ings), a = hex(cssv('--ramp-lo')), b = hex(cssv('--ramp-hi'));
+  if (!chTree) { chTree = echarts.init($('tree'), null, { renderer: 'svg' }); chTree.on('click', p => alternar('t', p.data.t)); }
+  if (!items.length) { chTree.clear(); return; }
+  const data = items.sort((x, y) => y.ocu - x.ocu).map(x => {
+    const f = hi > lo && x.ing !== null ? (x.ing - lo) / (hi - lo) : .5, col = mezcla(a, b, f);
+    const sel = S.t === null || S.t === x.t;
+    return { name: D.sect[x.t], value: x.ocu, t: x.t, ing: x.ing, share: x.ocu / tot * 100,
+      itemStyle: { color: col, opacity: sel ? 1 : .35, borderColor: S.t === x.t ? cssv('--brand') : cssv('--surface'), borderWidth: S.t === x.t ? 3 : 2, gapWidth: 2, borderRadius: 8 },
+      label: { color: lum(col) > .32 ? '#151A3B' : '#FFFFFF' } };
+  });
+  chTree.setOption({
+    animationDuration: 400,
+    tooltip: { confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 },
+      formatter: p => '<b>' + esc(p.name) + '</b><br>' + fP(p.value) + ' ocupados · ' + pct(p.data.share) + '<br>Ingreso promedio: ' + (p.data.ing === null ? '—' : fI(p.data.ing)) + '<br><span style="color:' + cssv('--muted') + '">Clic para filtrar</span>' },
+    series: [{ type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false }, left: 0, right: 0, top: 0, bottom: 0, squareRatio: 1.1, data,
+      label: { show: true, position: 'insideTopLeft', padding: [8, 10], overflow: 'truncate', fontFamily: 'Figtree, sans-serif',
+        formatter: p => '{n|' + p.name + '}\n{v|' + miles(p.data.share, 0) + ' % · ' + (p.data.ing === null ? '—' : fIM(p.data.ing)) + '}',
+        rich: { n: { fontSize: 14, fontWeight: 700, lineHeight: 20 }, v: { fontSize: 12.5, lineHeight: 18 } } } }]
+  }, true);
+  chTree.resize();
+}
+
+
+/* ---------- actividades (dispersión + lista) ---------- */
+let chD;
+const RCORTO = { 1: 'Agricultura y pesca', 2: 'Minas y canteras', 3: 'Industria manufacturera', 4: 'Electricidad, agua y desechos', 5: 'Construcción', 6: 'Comercio', 7: 'Alojamiento y comidas',
+  8: 'Transporte y almacenamiento', 9: 'Información y comunicaciones', 10: 'Financieras y seguros', 11: 'Inmobiliarias', 12: 'Profesionales y administrativas',
+  13: 'Adm. pública, educación y salud', 14: 'Artes y otros servicios' };
+const POCOS = 10000;   // menos de 10 mil ocupados (expandidos): cifra poco precisa, sobre todo el ingreso
+function agrupaRama(set, y, sx, e, t) { // por actividad; ignora la actividad elegida (S.r) para mostrarlas todas
+  const b = D.B, m = new Map();
+  for (let i = 0; i < b.d.length; i++) {
+    if (b.y[i] !== y - Y0 || !set.has(b.d[i]) || b.r[i] === 0) continue;
+    if (sx !== null && b.s[i] !== sx) continue; if (e !== null && b.e[i] !== e) continue; if (t !== null && b.t[i] !== t) continue;
+    const r = m.get(b.r[i]) || { ocu: 0, ing: 0, ingv: 0 }; r.ocu += b.ocu[i]; r.ing += b.ing[i]; r.ingv += b.ingv[i]; m.set(b.r[i], r);
+  }
+  return m;
+}
+const mediana = a => { const v = a.filter(x => x !== null).sort((x, y) => x - y), n = v.length; return n ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+function renderActividades() {
+  const set = entSet(S.ent), m = agrupaRama(set, S.y, S.sx, S.e, S.t), mm = agrupaRama(set, S.y, 1, S.e, S.t), mt = agrupaRama(set, S.y, null, S.e, S.t);
+  const filas = [...m].filter(([, r]) => r.ocu > 0).map(([r, v]) => ({ r, n: RCORTO[r], ocu: v.ocu, ing: v.ingv ? v.ing * 1000 / v.ingv : null,
+    muj: S.sx === null ? (mt.get(r) && mt.get(r).ocu ? (mm.get(r) ? mm.get(r).ocu : 0) / mt.get(r).ocu * 100 : null) : (S.sx === 1 ? 100 : 0), poco: v.ocu < POCOS })).sort((a, b) => b.ocu - a.ocu);
+  const tot = filas.reduce((s, f) => s + f.ocu, 0) || 1, max = Math.max(...filas.map(f => f.ocu), 1);
+  $('actl').innerHTML = '<div class="act-h"><span>Actividad</span><span>Ocupados</span><span class="lgh"><span><b class="dot" style="background:var(--mj)"></b>Mujeres</span><span><b class="dot" style="background:var(--c3)"></b>Hombres</span></span><span>Ingreso</span></div>' + filas.map(f =>
+    '<button class="act-row" data-r="' + f.r + '" aria-pressed="' + (S.r === f.r) + '" title="' + esc(D.rama[f.r]) + '"><span class="n">' + esc(f.n) + (f.poco ? ' *' : '') + '</span><span class="b"><i style="width:' + (f.ocu / max * 62) + '%"></i><em class="num">' + fP(f.ocu) + ' · ' + miles(f.ocu / tot * 100, 0) + ' %</em></span>' +
+    '<span class="m num" title="' + (f.muj === null ? '' : 'Mujeres ' + miles(f.muj, 0) + ' % · Hombres ' + miles(100 - f.muj, 0) + ' %') + '">' + (f.muj === null ? '—' : '<span class="sx"><i style="width:' + f.muj + '%">' + (f.muj >= 14 ? miles(f.muj, 0) + ' %' : '') + '</i><b>' + (100 - f.muj >= 14 ? miles(100 - f.muj, 0) + ' %' : '') + '</b></span>') + '</span><span class="i num">' + (f.ing === null ? '—' : fI(f.ing)) + '</span></button>').join('');
+  document.querySelectorAll('.act-row').forEach(b => b.onclick = () => alternar('r', +b.dataset.r));
+  const hayPocos = filas.some(f => f.poco);
+  $('notaAct').textContent = (hayPocos ? '* Menos de 10 mil ocupados: la cifra, sobre todo el ingreso, es poco precisa. ' : '') + (S.t !== null ? 'Se muestran solo los ocupados del sector elegido. ' : '') + (S.sx !== null ? 'Con un sexo elegido, la proporción de mujeres es 0 % o 100 %.' : '');
+  $('notaAct').hidden = !$('notaAct').textContent;
+  if (!chD) { chD = echarts.init($('disp'), null, { renderer: 'svg' }); chD.on('click', p => p.data && p.data.r && alternar('r', p.data.r)); }
+  const pts = filas.filter(f => f.ing !== null);
+  if (!pts.length) { chD.clear(); return; }
+  const ink = cssv('--muted'), line = cssv('--line'), mx = mediana(pts.map(f => f.ocu)), my = mediana(pts.map(f => f.ing));
+  const tam = f => (f.muj === null ? 16 : 10 + Math.sqrt(f.muj / 100) * 22);
+  chD.setOption({
+    animationDuration: 400, grid: { left: 70, right: 28, top: 36, bottom: 48 },
+    tooltip: { confine: true, backgroundColor: cssv('--surface'), borderColor: line, textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 },
+      formatter: p => '<b>' + esc(D.rama[p.data.r]) + '</b><br>' + fP(p.data.value[0]) + ' ocupados · ' + pct(p.data.value[0] / tot * 100, 0) + '<br>Ingreso promedio: ' + fI(p.data.value[1]) + '<br>Mujeres: ' + (p.data.muj === null ? '—' : pct(p.data.muj, 0) + ' · Hombres: ' + pct(100 - p.data.muj, 0)) +
+        (p.data.poco ? '<br><span style="color:' + cssv('--c2') + '">Menos de 10 mil ocupados: cifra poco precisa</span>' : '') + '<br><span style="color:' + ink + '">Clic para filtrar</span>' },
+    xAxis: { type: 'value', name: 'Ocupados', nameLocation: 'middle', nameGap: 30, nameTextStyle: { color: ink }, min: 0, axisLabel: { color: ink, fontSize: 12, formatter: v => fP(v) }, splitLine: { lineStyle: { color: line } }, axisLine: { lineStyle: { color: line } } },
+    yAxis: { type: 'value', name: 'Ingreso promedio', nameTextStyle: { color: ink, align: 'left' }, scale: true, axisLabel: { color: ink, fontSize: 12, formatter: v => miles(v / 1e6, 1) + ' M' }, splitLine: { lineStyle: { color: line } } },
+    series: [{ type: 'scatter', data: pts.map(f => ({ value: [f.ocu, f.ing], r: f.r, muj: f.muj, poco: f.poco, name: f.n + (f.poco ? ' *' : ''), symbolSize: tam(f), label: { position: f.ocu > mx * 1.15 ? 'left' : 'right' },
+        itemStyle: { color: S.r === f.r ? cssv('--brand') : cssv('--c1'), opacity: S.r === null || S.r === f.r ? .85 : .3, borderColor: cssv('--surface'), borderWidth: 1.5 } })),
+      label: { show: true, formatter: p => p.data.name, position: 'right', color: cssv('--ink2'), fontFamily: 'Figtree, sans-serif', fontSize: 11.5 }, labelLayout: p => ({ hideOverlap: true }),
+      emphasis: { focus: 'self', label: { show: true, fontWeight: 700 } },
+      markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: ink, type: 'dashed', width: 1, opacity: .6 }, data: [{ xAxis: mx }, { yAxis: my }] } }]
+  }, true);
+  chD.resize();
+}
+
+/* ---------- educación ---------- */
+function renderEdu() {
+  const set = entSet(S.ent), filas = [];
+  const A = new Map();
+  { const a = D.A; for (let i = 0; i < a.d.length; i++) { if (a.y[i] !== S.y - Y0 || !set.has(a.d[i]) || (S.sx !== null && a.s[i] !== S.sx)) continue;
+      const r = A.get(a.e[i]) || { ft: 0, des: 0, ocu: 0, ing: 0, ingv: 0 }; r.ft += a.ft[i]; r.des += a.des[i]; r.ocu += a.ocu[i]; r.ing += a.ing[i]; r.ingv += a.ingv[i]; A.set(a.e[i], r); } }
+  const B = hayAct() ? agrupaB(set, S.y, S.sx, null, S.t, 'e') : null;
+  for (const id of Object.keys(D.edu).map(Number)) {
+    const r = (B ? B.get(id) : A.get(id)) || { ocu: 0, ing: 0, ingv: 0 }, g = A.get(id) || { ft: 0, des: 0 };
+    filas.push({ id, n: D.edu[id], ocu: r.ocu, td: B || !g.ft ? null : g.des / g.ft * 100, ing: r.ingv ? r.ing * 1000 / r.ingv : null, hay: (g.ft + g.ocu) > 0 || r.ocu > 0 });
+  }
+  const vis = filas.filter(f => f.hay), max = Math.max(...vis.map(f => f.ocu), 1), tot = vis.reduce((s, f) => s + f.ocu, 0) || 1;
+  $('edu').innerHTML = '<div class="edu-h"><span>Nivel</span><span>Ocupados</span><span>Desempleo</span><span>Ingreso</span></div>' + vis.map(f =>
+    '<button class="edu-row" data-e="' + f.id + '" aria-pressed="' + (S.e === f.id) + '"><span class="n">' + esc(f.n) + '</span><span class="b"><i style="width:' + (f.ocu / max * 78) + '%"></i><em class="num">' + fP(f.ocu) + ' · ' + miles(f.ocu / tot * 100, 0) + ' %</em></span>' +
+    '<span class="t num">' + (f.td === null ? '—' : pct(f.td)) + '</span><span class="i num">' + (f.ing === null ? '—' : fI(f.ing)) + '</span></button>').join('');
+  document.querySelectorAll('.edu-row').forEach(b => b.onclick = () => alternar('e', +b.dataset.e));
+  $('notaEdu').hidden = !hayAct();
+}
+
+/* ---------- comparar (evolución / departamentos) ---------- */
+const INDN = { td: 'Tasa de desempleo', to: 'Tasa de ocupación', tgp: 'Tasa global de participación', ing: 'Ingreso promedio' };
+function renderComparar() {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.v === S.vista));
+  $('fInd').value = S.ind;
+  const k = S.ind, esTasa = k !== 'ing', usaSector = !esTasa || k === 'to', fmt = v => (k === 'ing' ? fI(v) : pct(v)), fAx = v => (k === 'ing' ? miles(v / 1e6, 2) + ' M' : miles(v, v % 1 ? 1 : 0) + ' %');
+  const val = (set, y) => calc(set, y, usaSector)[k];
+  const ink = cssv('--muted'), line = cssv('--line');
+  const tip = { confine: true, backgroundColor: cssv('--surface'), borderColor: line, textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 } };
+  $('tituloComp').textContent = S.vista === 'evo' ? INDN[k] + ', ' + Y0 + ' – ' + ULT : INDN[k] + ' por departamento, ' + S.y;
+  $('subComp').textContent = S.vista === 'evo' ? 'El territorio elegido frente a la región Caribe y al total de los 23 departamentos.' : 'Los 23 departamentos ordenados. Clic en una barra para ver ese departamento.';
+  const nota = hayAct() ? (k === 'to' ? 'Con actividad o sector elegidos, la tasa de ocupación es ocupados de esa actividad sobre toda la población en edad de trabajar.' : esTasa ? 'Esta tasa no se calcula por actividad ni por sector: la gráfica muestra el total.' : '') : '';
+  $('notaG').textContent = nota; $('notaG').hidden = !nota;
+  if (!chG) {
+    chG = echarts.init($('graf'), null, { renderer: 'svg' });
+    chG.on('click', p => { if (S.vista === 'rank' && p.componentType === 'series') { S.ent = String(p.data.i); render(); } });
+  }
+  chG.clear();
+  if (S.vista === 'evo') {
+    const ents = [[S.ent, cssv('--c1'), 3, 'solid']]; if (S.ent !== 'car') ents.push(['car', cssv('--brand'), 2, 'solid']); if (S.ent !== 'all') ents.push(['all', ink, 2, 'dashed']);
+    $('leyG').innerHTML = ents.map(e => '<span><i class="dot" style="background:' + e[1] + '"></i>' + esc(entName(e[0])) + '</span>').join('');
+    chG.setOption({
+      animationDuration: 400, grid: { left: 64, right: 24, top: 24, bottom: 30 },
+      tooltip: { ...tip, trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + esc(p.seriesName) + ': ' + (p.value === null ? '—' : fmt(p.value))).join('') },
+      xAxis: { type: 'category', data: D.anos, boundaryGap: true, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: ink, fontSize: 13 } },
+      yAxis: { type: 'value', scale: true, axisLabel: { color: ink, fontSize: 12, formatter: fAx }, splitLine: { lineStyle: { color: line } } },
+      series: ents.map(([key, col, w, st], i) => ({ name: entName(key), type: 'line', data: D.anos.map(y => val(entSet(key), y)), symbol: 'circle', symbolSize: i === 0 ? 9 : 6, z: 5 - i,
+        lineStyle: { width: w, color: col, type: st }, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true },
+        label: i === 0 ? { show: true, position: 'top', color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 12.5, fontWeight: 600, formatter: p => fmt(p.value) } : { show: false } }))
+    }, true);
+  } else {
+    const sel = S.ent !== 'car' && S.ent !== 'all' ? +S.ent : -1;
+    const rows = D.deps.map((d, i) => ({ i, n: d.n, v: val(new Set([i]), S.y), car: d.car })).filter(r => r.v !== null && !isNaN(r.v)).sort((a, b) => b.v - a.v);
+    const tot = val(ALL, S.y);
+    $('leyG').innerHTML = '<span><i class="dot" style="background:' + cssv('--c1') + '"></i>Seleccionado</span><span><i class="dot" style="background:' + cssv('--brand') + '"></i>Región Caribe</span><span><i class="dot" style="background:' + cssv('--c3') + '"></i>Otros departamentos</span>';
+    chG.setOption({
+      animationDuration: 400, grid: { left: 64, right: 16, top: 26, bottom: 96 },
+      tooltip: { ...tip, trigger: 'item', formatter: p => '<b>' + esc(p.data.n) + '</b><br>' + fmt(p.data.value) + '<br><span style="color:' + ink + '">Clic para elegir</span>' },
+      xAxis: { type: 'category', data: rows.map(r => r.n), axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: ink, fontSize: 12, interval: 0, rotate: 40, formatter: v => cort(v, 16) } },
+      yAxis: { type: 'value', axisLabel: { color: ink, fontSize: 12, formatter: fAx }, splitLine: { lineStyle: { color: line } } },
+      series: [{ type: 'bar', barMaxWidth: 34, data: rows.map(r => ({ value: r.v, n: r.n, i: r.i, itemStyle: { borderRadius: [5, 5, 0, 0], color: r.i === sel ? cssv('--c1') : r.car ? cssv('--brand') : cssv('--c3'), opacity: sel >= 0 && r.i !== sel && !r.car ? .8 : 1 } })),
+        label: { show: true, position: 'top', color: cssv('--ink2'), fontFamily: 'Figtree, sans-serif', fontSize: 11, formatter: p => (k === 'ing' ? miles(p.value / 1e6, 2) : miles(p.value, 1)) },
+        markLine: { silent: true, symbol: 'none', lineStyle: { color: ink, type: 'dashed' }, label: { color: ink, fontSize: 12, position: 'insideEndTop', formatter: 'Total ' + fmt(tot) }, data: [{ yAxis: tot }] } }]
+    }, true);
+  }
+  chG.resize();
+}
+
+function render() { syncFiltros(); renderKpis(); renderComp(); renderSectores(); renderEdu(); renderActividades(); renderComparar(); }
+initFiltros(); render();
+addEventListener('resize', () => { chTree && chTree.resize(); chD && chD.resize(); chG && chG.resize(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+</script>
+</body>
+</html>

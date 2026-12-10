@@ -1,0 +1,50 @@
+{
+  "ajuste": "Departamento, anio y actividad en una fila; CSV y restablecer compactos juntos a la derecha",
+  "casos": [
+    {
+      "width": 1440,
+      "view": "caribe",
+      "filtros_misma_fila": [
+        "territorio",
+        "anio",
+        "actividad"
+      ],
+      "iconos_px": 32,
+      "csv_identico": true,
+      "sin_desborde": true
+    },
+    {
+      "width": 1440,
+      "view": "contexto",
+      "filtros_misma_fila": [
+        "anio"
+      ],
+      "iconos_px": 32,
+      "csv_identico": true,
+      "sin_desborde": true
+    },
+    {
+      "width": 390,
+      "view": "caribe",
+      "filtros_misma_fila": [
+        "territorio",
+        "anio",
+        "actividad"
+      ],
+      "iconos_px": 32,
+      "csv_identico": true,
+      "sin_desborde": true
+    },
+    {
+      "width": 390,
+      "view": "contexto",
+      "filtros_misma_fila": [
+        "anio"
+      ],
+      "iconos_px": 32,
+      "csv_identico": true,
+      "sin_desborde": true
+    }
+  ],
+  "errores": []
+}

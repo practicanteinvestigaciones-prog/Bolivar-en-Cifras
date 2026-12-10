@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-11-23",
+  "ipc": {
+    "meses": [
+      "ago2026",
+      "jun2026",
+      "dic2025",
+      "ago2025",
+      "dic2024"
+    ],
+    "cotejadas": 1495,
+    "iguales": 1495,
+    "distintas": 0,
+    "sin_dato_csv": 0,
+    "ejemplos": []
+  },
+  "abastecimiento": {
+    "meses": [
+      "sep2026",
+      "ago2026",
+      "jun2026"
+    ],
+    "iguales": 3,
+    "cotejadas": 3,
+    "detalle": [
+      [
+        "sep2026",
+        24867.1585,
+        24867.0,
+        true
+      ],
+      [
+        "ago2026",
+        24848.242,
+        24848.0,
+        true
+      ],
+      [
+        "jun2026",
+        24708.2845,
+        24708.0,
+        true
+      ]
+    ]
+  },
+  "precios": {
+    "mes": "ago2026",
+    "cotejados": 24,
+    "misma_direccion": 24,
+    "dif_max_pp": 3.38,
+    "dif_mediana_pp": 0.81,
+    "a_menos_de_1pp": 17
+  }
+}

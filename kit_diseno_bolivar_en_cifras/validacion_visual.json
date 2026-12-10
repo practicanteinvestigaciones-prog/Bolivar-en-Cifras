@@ -1,0 +1,41 @@
+[
+  {
+    "modo": "escritorio",
+    "errores_js": [],
+    "width": 1440,
+    "bodyWidth": 1440,
+    "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+    "fontLoaded": true,
+    "brand": "#0B3777",
+    "heroTitleAlign": "left",
+    "heroTitleTransform": "uppercase",
+    "heroWidth": 1384,
+    "panels": true
+  },
+  {
+    "modo": "movil",
+    "errores_js": [],
+    "width": 390,
+    "bodyWidth": 390,
+    "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+    "fontLoaded": true,
+    "brand": "#0B3777",
+    "heroTitleAlign": "left",
+    "heroTitleTransform": "uppercase",
+    "heroWidth": 334,
+    "panels": true
+  },
+  {
+    "modo": "movimiento_reducido",
+    "errores_js": [],
+    "width": 1440,
+    "bodyWidth": 1440,
+    "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+    "fontLoaded": true,
+    "brand": "#0B3777",
+    "heroTitleAlign": "left",
+    "heroTitleTransform": "uppercase",
+    "heroWidth": 1384,
+    "panels": true
+  }
+]

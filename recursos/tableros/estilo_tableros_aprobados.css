@@ -1,0 +1,57 @@
+main .filtros { justify-content: center; position: relative; padding-top: 46px; }
+main .filtros .limpiar { position: absolute; top: 5px; right: 16px; }
+main .filtros input { width: min(100%, 210px); min-height: 42px; }
+main .fila2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; }
+main .fila2 > .panel { display: flex; flex-direction: column; min-height: 490px; }
+main .fila2 :is(#tree, #graf, #serie) { height: 340px; min-height: 310px; flex: 1; }
+main .fila2 :is(.edu, .rank) { max-height: 340px; overflow: auto; }
+main .panel h2 { font-size: 1.25rem; }
+main .kpi h2 { font-size: .8125rem; }
+main .panel, main .kpi { min-width: 0; }
+main .resumen-filtros { overflow-wrap: anywhere; }
+main .tabla-consulta { margin-top: 12px; }
+main .tabla-consulta div { overflow-x: auto; margin-top: 6px; }
+main .tabla-consulta table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+main .tabla-consulta th, main .tabla-consulta td { padding: 6px; border-bottom: 1px solid var(--line); }
+main .tabla-consulta :is(th, td):first-child { text-align: left; }
+main .tabla-consulta td { text-align: right; font-variant-numeric: tabular-nums; }
+main .metodologia { margin: 20px 0; color: var(--secondary); }
+main .metodologia summary { margin-bottom: .55rem; }
+main .metodologia p { margin: .4rem 0; }
+main .fuentes-tablero { margin-top: 24px; color: var(--muted); font-size: .875rem; }
+main .definicion { position: relative; display: inline; }
+main .definicion button {
+  all: unset;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+main .definicion button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+main .definicion [role="tooltip"] {
+  display: block;
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  z-index: 4;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 80px));
+  padding: 8px 10px;
+  background: var(--navy);
+  color: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font: 500 .8125rem/1.4 var(--body);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+main .kpi:nth-child(even) .definicion [role="tooltip"] { inset-inline: auto 0; }
+@media (max-width: 690px) {
+  main .fila2 { grid-template-columns: minmax(0, 1fr); }
+  main .fila2 > .panel { min-height: 0; }
+  main .fila2 :is(#tree, #graf, #serie) { flex: none; }
+  main .filtros .campo { align-content: start; align-self: start; }
+  main .filtros .campo label { max-width: none; }
+  main .filtros :is(input, select) { width: 100%; }
+  main .filtros .campo:has(#fRama) { grid-column: 1 / -1; }
+  main .definicion [role="tooltip"] { max-width: min(210px, calc(100vw - 90px)); }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2c42">
+  <meta name="robots" content="noindex">
+  <title>{% block titulo %}{{ titulo }}{% endblock %}</title>
+  <link rel="icon" href="{{ raiz }}recursos/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ raiz }}recursos/estilos.css">
+</head>
+<body>
+  <a class="skip" href="#principal">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{ raiz }}index.html">
+        <img src="{{ raiz }}recursos/marca.svg" width="36" height="36" alt="">
+        Bolívar <span>en Cifras</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="{{ raiz }}index.html#indicadores">Indicadores</a>
+        <a href="{{ raiz }}index.html#evento">El encuentro</a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal" tabindex="-1">
+{% block contenido %}{% endblock %}
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Bolívar en Cifras</span>
+{% block credito %}{% endblock %}
+    </div>
+  </footer>
+</body>
+</html>

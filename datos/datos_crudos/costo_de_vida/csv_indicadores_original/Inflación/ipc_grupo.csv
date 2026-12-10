@@ -1,0 +1,275 @@
+Año;División de Gasto;Grupo de Gasto;Variación (%);Contribución (p.p)
+2019,0;Alimentos Y Bebidas No Alcohólicas;Total;5,8;0,87
+2019,0;Alimentos Y Bebidas No Alcohólicas;Alimentos;5,92;0,82
+2019,0;Alimentos Y Bebidas No Alcohólicas;Bebidas no alcohólicas;4,36;0,05
+2019,0;Bebidas Alcohólicas Y Tabaco;Total;5,48;0,09
+2019,0;Bebidas Alcohólicas Y Tabaco;Bebidas Alcohólicas;4,79;0,08
+2019,0;Bebidas Alcohólicas Y Tabaco;Tabaco;13,64;0,02
+2019,0;Prendas De Vestir Y Calzado;Total;0,69;0,03
+2019,0;Prendas De Vestir Y Calzado;Prendas de Vestir;0,75;0,02
+2019,0;Prendas De Vestir Y Calzado;Calzado;0,5;0,0
+2019,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Total;3,46;1,15
+2019,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres efectivos de alojamiento;2,67;0,28
+2019,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres imputados del alojamiento;2,68;0,39
+2019,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Conservación y reparación de la vivienda;1,74;0,0
+2019,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Suministro de agua y servicios diversos relacionados con la vivienda;6,46;0,25
+2019,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Electricidad, gas y otros combustibles;5,53;0,22
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Total;2,54;0,11
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Muebles y accesorios, alfombras y otros materiales para pisos;1,61;0,01
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Productos textiles para el hogar;1,99;0,0
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artefactos para el hogar;2,98;0,01
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artículos de vidrio y cristal, vajilla y utensilios para el hogar;2,18;0,0
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Herramientas y equipos para el hogar y el jardín;-1,01;0,0
+2019,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Bienes y servicios para conservación ordinaria del hogar;2,89;0,08
+2019,0;Salud;Total;2,82;0,05
+2019,0;Salud;Productos, artefactos y equipos médicos;3,0;0,03
+2019,0;Salud;Servicios para pacientes externos;2,8;0,01
+2019,0;Salud;Servicios de hospital;-0,13;0,0
+2019,0;Transporte;Total;3,41;0,44
+2019,0;Transporte;Adquisición de vehículos;3,49;0,1
+2019,0;Transporte;Funcionamiento de equipo de transporte personal;2,52;0,11
+2019,0;Transporte;Servicios de transporte;4,1;0,23
+2019,0;Información Y Comunicación;Total;2,73;0,12
+2019,0;Información Y Comunicación;Equipo telefónico y de facsímile;-10,6;-0,04
+2019,0;Información Y Comunicación;Servicios telefónicos y de facsímile;3,98;0,16
+2019,0;Recreación Y Cultura;Total;3,7;0,14
+2019,0;Recreación Y Cultura;Equipo audiovisual, fotográfico y de procesamiento de información;-5,02;-0,02
+2019,0;Recreación Y Cultura;Otros artículos y equipo para recreación, jardines y animales doméstic;3,34;0,02
+2019,0;Recreación Y Cultura;Servicios de recreación y culturales;4,98;0,08
+2019,0;Recreación Y Cultura;Periódicos, libros y papeles y útiles de oficina;2,07;0,01
+2019,0;Recreación Y Cultura;Paquetes turísticos;8,55;0,05
+2019,0;Educación;Total;5,75;0,25
+2019,0;Educación;Educación preescolar y básica primaria;6,16;0,09
+2019,0;Educación;Educación secundaria;6,73;0,06
+2019,0;Educación;Educación superior;5,39;0,09
+2019,0;Educación;Educación no atribuible a ningún nivel;3,0;0,01
+2019,0;Restaurantes Y Hoteles;Total;4,23;0,4
+2019,0;Restaurantes Y Hoteles;Servicios de suministro de comidas por contrato;4,23;0,39
+2019,0;Restaurantes Y Hoteles;Servicios de alojamiento;4,41;0,01
+2019,0;Bienes Y Servicios Diversos;Total;2,95;0,16
+2019,0;Bienes Y Servicios Diversos;Cuidado personal;2,78;0,12
+2019,0;Bienes Y Servicios Diversos;Efectos personales;4,72;0,01
+2019,0;Bienes Y Servicios Diversos;Protección social;5,77;0,02
+2019,0;Bienes Y Servicios Diversos;Seguro;-0,52;0,0
+2019,0;Bienes Y Servicios Diversos;Servicios financieros;3,85;0,01
+2019,0;Bienes Y Servicios Diversos;Otros servicios;2,35;0,0
+2020,0;Alimentos Y Bebidas No Alcohólicas;Total;4,8;0,74
+2020,0;Alimentos Y Bebidas No Alcohólicas;Alimentos;4,9;0,69
+2020,0;Alimentos Y Bebidas No Alcohólicas;Bebidas no alcohólicas;3,54;0,04
+2020,0;Bebidas Alcohólicas Y Tabaco;Total;2,61;0,05
+2020,0;Bebidas Alcohólicas Y Tabaco;Bebidas Alcohólicas;2,11;0,03
+2020,0;Bebidas Alcohólicas Y Tabaco;Tabaco;8,09;0,01
+2020,0;Prendas De Vestir Y Calzado;Total;-3,94;-0,15
+2020,0;Prendas De Vestir Y Calzado;Prendas de Vestir;-3,66;-0,11
+2020,0;Prendas De Vestir Y Calzado;Calzado;-4,86;-0,04
+2020,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Total;1,81;0,6
+2020,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres efectivos de alojamiento;1,26;0,13
+2020,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres imputados del alojamiento;1,37;0,2
+2020,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Conservación y reparación de la vivienda;3,73;0,0
+2020,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Suministro de agua y servicios diversos relacionados con la vivienda;3,26;0,13
+2020,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Electricidad, gas y otros combustibles;3,35;0,14
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Total;-0,96;-0,04
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Muebles y accesorios, alfombras y otros materiales para pisos;2,74;0,02
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Productos textiles para el hogar;2,48;0,0
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artefactos para el hogar;-4,18;-0,01
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artículos de vidrio y cristal, vajilla y utensilios para el hogar;4,53;0,01
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Herramientas y equipos para el hogar y el jardín;4,52;0,0
+2020,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Bienes y servicios para conservación ordinaria del hogar;-2,08;-0,06
+2020,0;Salud;Total;4,96;0,08
+2020,0;Salud;Productos, artefactos y equipos médicos;5,73;0,07
+2020,0;Salud;Servicios para pacientes externos;3,74;0,02
+2020,0;Salud;Servicios de hospital;0,17;0,0
+2020,0;Transporte;Total;1,35;0,17
+2020,0;Transporte;Adquisición de vehículos;5,04;0,15
+2020,0;Transporte;Funcionamiento de equipo de transporte personal;6,84;-0,3
+2020,0;Transporte;Servicios de transporte;5,95;0,33
+2020,0;Información Y Comunicación;Total;-0,1;0,0
+2020,0;Información Y Comunicación;Equipo telefónico y de facsímile;-9,22;-0,03
+2020,0;Información Y Comunicación;Servicios telefónicos y de facsímile;0,63;0,03
+2020,0;Recreación Y Cultura;Total;0,68;0,03
+2020,0;Recreación Y Cultura;Equipo audiovisual, fotográfico y de procesamiento de información;-6,78;-0,02
+2020,0;Recreación Y Cultura;Otros artículos y equipo para recreación, jardines y animales doméstic;4,36;0,03
+2020,0;Recreación Y Cultura;Servicios de recreación y culturales;0,77;0,01
+2020,0;Recreación Y Cultura;Periódicos, libros y papeles y útiles de oficina;2,13;0,01
+2020,0;Recreación Y Cultura;Paquetes turísticos;-0,66;0,0
+2020,0;Educación;Total;-7,02;-0,32
+2020,0;Educación;Educación preescolar y básica primaria;0,05;0,0
+2020,0;Educación;Educación secundaria;2,62;0,02
+2020,0;Educación;Educación superior;-19,34;-0,34
+2020,0;Educación;Educación no atribuible a ningún nivel;-1,3;0,0
+2020,0;Restaurantes Y Hoteles;Total;3,43;0,32
+2020,0;Restaurantes Y Hoteles;Servicios de suministro de comidas por contrato;3,75;0,35
+2020,0;Restaurantes Y Hoteles;Servicios de alojamiento;-9,33;-0,02
+2020,0;Bienes Y Servicios Diversos;Total;2,52;0,13
+2020,0;Bienes Y Servicios Diversos;Cuidado personal;1,91;0,08
+2020,0;Bienes Y Servicios Diversos;Efectos personales;10,51;0,03
+2020,0;Bienes Y Servicios Diversos;Protección social;4,01;0,02
+2020,0;Bienes Y Servicios Diversos;Seguro;0,52;0,0
+2020,0;Bienes Y Servicios Diversos;Servicios financieros;3,46;0,01
+2020,0;Bienes Y Servicios Diversos;Otros servicios;4,13;0,0
+2021,0;Alimentos Y Bebidas No Alcohólicas;Total;17,23;2,73
+2021,0;Alimentos Y Bebidas No Alcohólicas;Alimentos;17,97;2,63
+2021,0;Alimentos Y Bebidas No Alcohólicas;Bebidas no alcohólicas;8,22;0,1
+2021,0;Bebidas Alcohólicas Y Tabaco;Total;4,6;0,08
+2021,0;Bebidas Alcohólicas Y Tabaco;Bebidas Alcohólicas;4,28;0,07
+2021,0;Bebidas Alcohólicas Y Tabaco;Tabaco;7,96;0,01
+2021,0;Prendas De Vestir Y Calzado;Total;-2,6;-0,09
+2021,0;Prendas De Vestir Y Calzado;Prendas de Vestir;-4,03;0,11
+2021,0;Prendas De Vestir Y Calzado;Calzado;2,15;0,02
+2021,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Total;3,68;1,22
+2021,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres efectivos de alojamiento;1,94;0,2
+2021,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres imputados del alojamiento;2,08;0,3
+2021,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Conservación y reparación de la vivienda;14,62;0,02
+2021,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Suministro de agua y servicios diversos relacionados con la vivienda;7,59;0,31
+2021,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Electricidad, gas y otros combustibles;9,54;0,39
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Total;4,34;0,18
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Muebles y accesorios, alfombras y otros materiales para pisos;7,52;0,05
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Productos textiles para el hogar;4,95;0,01
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artefactos para el hogar;9,45;0,03
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artículos de vidrio y cristal, vajilla y utensilios para el hogar;4,62;0,01
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Herramientas y equipos para el hogar y el jardín;2,13;0,0
+2021,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Bienes y servicios para conservación ordinaria del hogar;3,0;0,08
+2021,0;Salud;Total;3,98;0,07
+2021,0;Salud;Productos, artefactos y equipos médicos;4,26;0,05
+2021,0;Salud;Servicios para pacientes externos;3,07;0,01
+2021,0;Salud;Servicios de hospital;5,8;0,0
+2021,0;Transporte;Total;5,96;0,73
+2021,0;Transporte;Adquisición de vehículos;8,1;24,0
+2021,0;Transporte;Funcionamiento de equipo de transporte personal;8,64;0,35
+2021,0;Transporte;Servicios de transporte;2,35;0,14
+2021,0;Información Y Comunicación;Total;-12,1;-0,51
+2021,0;Información Y Comunicación;Equipo telefónico y de facsímile;-13,3;-0,04
+2021,0;Información Y Comunicación;Servicios telefónicos y de facsímile;-12,01;-0,47
+2021,0;Recreación Y Cultura;Total;1,04;0,04
+2021,0;Recreación Y Cultura;Equipo audiovisual, fotográfico y de procesamiento de información;2,19;0,01
+2021,0;Recreación Y Cultura;Otros artículos y equipo para recreación, jardines y animales doméstic;2,73;0,02
+2021,0;Recreación Y Cultura;Servicios de recreación y culturales;0,91;0,01
+2021,0;Recreación Y Cultura;Periódicos, libros y papeles y útiles de oficina;3,52;0,02
+2021,0;Recreación Y Cultura;Paquetes turísticos;-3,84;-0,02
+2021,0;Educación;Total;2,76;0,11
+2021,0;Educación;Educación preescolar y básica primaria;6,22;0,09
+2021,0;Educación;Educación secundaria;5,29;0,05
+2021,0;Educación;Educación superior;-2,64;-0,04
+2021,0;Educación;Educación no atribuible a ningún nivel;2,6;0,01
+2021,0;Restaurantes Y Hoteles;Total;8,83;0,85
+2021,0;Restaurantes Y Hoteles;Servicios de suministro de comidas por contrato;8,97;0,85
+2021,0;Restaurantes Y Hoteles;Servicios de alojamiento;2,4;0,0
+2021,0;Bienes Y Servicios Diversos;Total;4,19;0,22
+2021,0;Bienes Y Servicios Diversos;Cuidado personal;4,04;0,17
+2021,0;Bienes Y Servicios Diversos;Efectos personales;3,28;0,01
+2021,0;Bienes Y Servicios Diversos;Protección social;1,98;0,01
+2021,0;Bienes Y Servicios Diversos;Seguro;11,31;0,03
+2021,0;Bienes Y Servicios Diversos;Servicios financieros;3,47;0,01
+2021,0;Bienes Y Servicios Diversos;Otros servicios;4,47;0,0
+2022,0;Alimentos Y Bebidas No Alcohólicas;Total;27,81;4,88
+2022,0;Alimentos Y Bebidas No Alcohólicas;Alimentos;27,96;4,57
+2022,0;Alimentos Y Bebidas No Alcohólicas;Bebidas no alcohólicas;25,84;0,31
+2022,0;Bebidas Alcohólicas Y Tabaco;Total;8,37;0,14
+2022,0;Bebidas Alcohólicas Y Tabaco;Bebidas Alcohólicas;8,59;0,13
+2022,0;Bebidas Alcohólicas Y Tabaco;Tabaco;6,22;0,01
+2022,0;Prendas De Vestir Y Calzado;Total;11,22;0,38
+2022,0;Prendas De Vestir Y Calzado;Prendas de Vestir;11,8;0,3
+2022,0;Prendas De Vestir Y Calzado;Calzado;9,43;0,08
+2022,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Total;6,94;2,25
+2022,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres efectivos de alojamiento;3,69;0,37
+2022,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres imputados del alojamiento;3,6;0,5
+2022,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Conservación y reparación de la vivienda;19,55;0,02
+2022,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Suministro de agua y servicios diversos relacionados con la vivienda;9,95;0,41
+2022,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Electricidad, gas y otros combustibles;22,28;0,95
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Total;18,25;0,73
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Muebles y accesorios, alfombras y otros materiales para pisos;9,8;0,06
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Productos textiles para el hogar;7,83;0,01
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artefactos para el hogar;16,87;0,06
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artículos de vidrio y cristal, vajilla y utensilios para el hogar;8,08;0,01
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Herramientas y equipos para el hogar y el jardín;9,38;0,01
+2022,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Bienes y servicios para conservación ordinaria del hogar;22,1;0,57
+2022,0;Salud;Total;9,53;0,16
+2022,0;Salud;Productos, artefactos y equipos médicos;10,88;0,13
+2022,0;Salud;Servicios para pacientes externos;5,72;0,03
+2022,0;Salud;Servicios de hospital;12,72;0,01
+2022,0;Transporte;Total;11,59;1,49
+2022,0;Transporte;Adquisición de vehículos;20,44;0,63
+2022,0;Transporte;Funcionamiento de equipo de transporte personal;9,98;0,42
+2022,0;Transporte;Servicios de transporte;7,91;0,44
+2022,0;Información Y Comunicación;Total;0,25;0,01
+2022,0;Información Y Comunicación;Equipo telefónico y de facsímile;3,77;0,01
+2022,0;Información Y Comunicación;Servicios telefónicos y de facsímile;0,0;0,0
+2022,0;Recreación Y Cultura;Total;8,36;0,3
+2022,0;Recreación Y Cultura;Equipo audiovisual, fotográfico y de procesamiento de información;4,09;0,01
+2022,0;Recreación Y Cultura;Otros artículos y equipo para recreación, jardines y animales doméstic;12,11;0,08
+2022,0;Recreación Y Cultura;Servicios de recreación y culturales;4,42;0,06
+2022,0;Recreación Y Cultura;Periódicos, libros y papeles y útiles de oficina;11,09;0,06
+2022,0;Recreación Y Cultura;Paquetes turísticos;13,94;0,07
+2022,0;Educación;Total;5,98;0,24
+2022,0;Educación;Educación preescolar y básica primaria;6,29;0,09
+2022,0;Educación;Educación secundaria;6,44;0,06
+2022,0;Educación;Educación superior;5,45;0,07
+2022,0;Educación;Educación no atribuible a ningún nivel;5,25;0,02
+2022,0;Restaurantes Y Hoteles;Total;18,54;1,84
+2022,0;Restaurantes Y Hoteles;Servicios de suministro de comidas por contrato;18,65;1,81
+2022,0;Restaurantes Y Hoteles;Servicios de alojamiento;12,97;0,03
+2022,0;Bienes Y Servicios Diversos;Total;13,09;0,69
+2022,0;Bienes Y Servicios Diversos;Cuidado personal;13,74;0,56
+2022,0;Bienes Y Servicios Diversos;Efectos personales;11,59;0,03
+2022,0;Bienes Y Servicios Diversos;Protección social;5,58;0,02
+2022,0;Bienes Y Servicios Diversos;Seguro;20,06;0,06
+2022,0;Bienes Y Servicios Diversos;Servicios financieros;4,46;0,01
+2022,0;Bienes Y Servicios Diversos;Otros servicios;15,46;0,02
+2023,0;Alimentos Y Bebidas No Alcohólicas;Total;5,0;0,99
+2023,0;Alimentos Y Bebidas No Alcohólicas;Alimentos;4,46;0,82
+2023,0;Alimentos Y Bebidas No Alcohólicas;Bebidas no alcohólicas;12,42;0,17
+2023,0;Bebidas Alcohólicas Y Tabaco;Total;11,95;0,2
+2023,0;Bebidas Alcohólicas Y Tabaco;Bebidas Alcohólicas;11,87;0,18
+2023,0;Bebidas Alcohólicas Y Tabaco;Tabaco;12,76;0,02
+2023,0;Prendas De Vestir Y Calzado;Total;5,23;0,17
+2023,0;Prendas De Vestir Y Calzado;Prendas de Vestir;5,59;0,14
+2023,0;Prendas De Vestir Y Calzado;Calzado;4,1;0,03
+2023,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Total;9,26;2,84
+2023,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres efectivos de alojamiento;7,64;0,71
+2023,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Alquileres imputados del alojamiento;7,5;0,95
+2023,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Conservación y reparación de la vivienda;10,29;0,01
+2023,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Suministro de agua y servicios diversos relacionados con la vivienda;11,06;0,44
+2023,0;Alojamiento, Agua, Electricidad, Gas Y Otros Combustibles;Electricidad, gas y otros combustibles;15,79;0,72
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Total;8,94;0,37
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Muebles y accesorios, alfombras y otros materiales para pisos;6,72;0,04
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Productos textiles para el hogar;5,61;0,01
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artefactos para el hogar;2,55;0,01
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Artículos de vidrio y cristal, vajilla y utensilios para el hogar;5,78;0,01
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Herramientas y equipos para el hogar y el jardín;1,38;0,0
+2023,0;Muebles, Artículos Para El Hogar Y Conservación Ordinaria Del Hogar;Bienes y servicios para conservación ordinaria del hogar;10,83;0,3
+2023,0;Salud;Total;9,49;0,16
+2023,0;Salud;Productos, artefactos y equipos médicos;9,15;0,11
+2023,0;Salud;Servicios para pacientes externos;10,32;0,05
+2023,0;Salud;Servicios de hospital;9,89;0,01
+2023,0;Transporte;Total;15,42;1,96
+2023,0;Transporte;Adquisición de vehículos;3,24;0,11
+2023,0;Transporte;Funcionamiento de equipo de transporte personal;31,49;1,28
+2023,0;Transporte;Servicios de transporte;10,72;0,57
+2023,0;Información Y Comunicación;Total;0,12;0,0
+2023,0;Información Y Comunicación;Equipo telefónico y de facsímile;1,1;0,0
+2023,0;Información Y Comunicación;Servicios telefónicos y de facsímile;0,05;0,0
+2023,0;Recreación Y Cultura;Total;7,1;0,24
+2023,0;Recreación Y Cultura;Equipo audiovisual, fotográfico y de procesamiento de información;-6,19;-0,02
+2023,0;Recreación Y Cultura;Otros artículos y equipo para recreación, jardines y animales doméstic;9,72;0,07
+2023,0;Recreación Y Cultura;Servicios de recreación y culturales;7,0;0,09
+2023,0;Recreación Y Cultura;Periódicos, libros y papeles y útiles de oficina;9,56;0,05
+2023,0;Recreación Y Cultura;Paquetes turísticos;8,84;0,05
+2023,0;Educación;Total;11,41;0,43
+2023,0;Educación;Educación preescolar y básica primaria;11,22;0,16
+2023,0;Educación;Educación secundaria;12,02;0,11
+2023,0;Educación;Educación superior;11,66;0,14
+2023,0;Educación;Educación no atribuible a ningún nivel;9,29;0,03
+2023,0;Restaurantes Y Hoteles;Total;13,22;1,38
+2023,0;Restaurantes Y Hoteles;Servicios de suministro de comidas por contrato;13,24;1,35
+2023,0;Restaurantes Y Hoteles;Servicios de alojamiento;12,11;0,02
+2023,0;Bienes Y Servicios Diversos;Total;10,08;0,53
+2023,0;Bienes Y Servicios Diversos;Cuidado personal;10,03;0,41
+2023,0;Bienes Y Servicios Diversos;Efectos personales;5,46;0,01
+2023,0;Bienes Y Servicios Diversos;Protección social;9,86;0,04
+2023,0;Bienes Y Servicios Diversos;Seguro;12,75;0,04
+2023,0;Bienes Y Servicios Diversos;Servicios financieros;10,43;0,01
+2023,0;Bienes Y Servicios Diversos;Otros servicios;16,44;0,02
+;;;;
+;;;;
+;;;;
+;;;;

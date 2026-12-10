@@ -1,0 +1,114 @@
+VARIANTE DEMOGRAFIA | KIT 1.8
+En los recuadros Dato clave mostrar solo la definicion formal; mantener las lecturas variables como descripciones accesibles del grafico. En la piramide poblacional, usar pasos de 1450 ms y transicion de 1150 ms, respetando movimiento reducido en el resto del tablero. La reproduccion solicitada con el boton se anima incluso con esa preferencia activa. Solo aplica a Demografia.
+
+VARIANTE DE DEMOGRAFIA | 8-DIC-2026
+Demografia omite el contenedor lateral En este tablero; la portada permanece a todo el ancho y el contenido usa el ancho disponible del marco (maximo 1440 px). Esta decision aplica solo a Demografia y no elimina la navegacion de otros tableros.
+
+PROMPT ESTANDARIZADO · KIT BOLÍVAR EN CIFRAS v1.7
+Demografía (8-dic-2026): reproducir la composición de los aprobados, con portada
+a todo el ancho antes del marco, sin territorio bajo el título; lateral de
+210 px desde 1100 px y navegación horizontal debajo de la portada en móvil.
+CSV sobre Restablecer al extremo derecho; tarjetas compactas con periodo/unidad,
+cambio y lectura completa en la ayuda; paneles sin borde y controles pill.
+Conservar las cinco tarjetas de población y las cuatro de registros vitales.
+
+Actualización 8-dic-2026, Mercado laboral: agrupa CSV y Restablecer filtros en
+.filtros-acciones-verticales al extremo derecho del contenedor de filtros,
+con CSV arriba y Restablecer abajo en escritorio y móvil. Reorganiza los campos
+a su izquierda sin desbordamiento. Conserva aria-label, ayuda y foco visible.
+Esta variante prevalece sobre el orden general de acciones de la plantilla.
+Retira el rótulo de territorio y año bajo el título de Mercado laboral; conserva
+esa identificación en los filtros y en el contenido de las secciones.
+
+
+﻿Actúa como diseñador de interfaces y desarrollador especializado en tableros estadísticos. Estandariza el tablero adjunto usando como referencia el diseño de Bolívar en Cifras, incluido en el kit.
+
+Objetivo: que todos mis tableros compartan la misma identidad gráfica, estructura, componentes y animaciones, conservando las particularidades de cada tema.
+
+Utiliza plantilla.html como referencia visual, bec.css para los estilos, bec.js para las animaciones y tokens.json para las especificaciones. Consulta GUIA_DE_USO.txt antes de implementar.
+
+Marca y cabecera compartida (regla obligatoria):
+
+- La marca Bolívar en Cifras con el icono de barras blanco, dorado y naranja aparece una sola vez, dentro de la cabecera principal, reemplazando la marca anterior. Utiliza marca_cabecera.html y marca_cabecera.css; conserva sus proporciones, tipografía, colores y animación. Sobre una cabecera blanca, conserva el fondo azul del bloque de marca para que el texto blanco y dorado sea legible.
+- No coloques ni repitas esa marca encima del título del indicador, dentro de la portada azul ni junto al título. Elimina la antigua instancia del bloque marca al trasladarla; no añadas rótulos institucionales adicionales.
+- Usa la cabecera vigente de Bolivar-en-Cifras.html.html, con Inicio, Sociales, Económicos y Comercio exterior. Conserva su estructura, enlaces, submenús, teclado y adaptación móvil; solo ajusta las rutas relativas. La marca de esa cabecera ya incorpora el diseño del kit.
+- Mantén aislados los estilos de los tableros para que no alteren la cabecera compartida. La plantilla del kit utiliza estilos_bec.css dentro de .tablero-bec y archivos cabecera.html, cabecera.css y cabecera.js para la navegación común.
+- La nueva ubicación de la marca tiene prioridad sobre cualquier referencia antigua que la muestre sobre el título del indicador. Comprueba que exista una sola marca en la cabecera y ninguna en la portada del indicador, tanto a 1440 px como a 390 px.
+
+Conserva estas características:
+
+- Tipografía: IBM Plex Sans, pesos 400, 500, 600 y 700; números tabulares.
+- Colores: azul principal #0B3777, naranja #FC8900, dorado #FFB600, fondo #F5F7FB, texto #2D2727 y texto secundario #66728A.
+- Portada: degradado azul, título blanco, territorio destacado en dorado y subrayado naranja.
+- Tarjetas: fondo blanco, esquinas de 20 px, sombras suaves y distribución de seis, tres o dos columnas según el ancho disponible.
+- Filtros: centrados, controles tipo píldora con borde naranja y etiquetas claras.
+- Secciones: paneles blancos, títulos azules, separación uniforme, recuadros de “Dato clave”, notas metodológicas y tablas consistentes.
+- Navegación: menú lateral en escritorio y navegación horizontal en pantallas pequeñas.
+- Gráficos: misma tipografía y paleta, etiquetas legibles, unidades explícitas y tratamiento uniforme de leyendas y herramientas emergentes.
+
+Reproduce las animaciones del kit:
+
+- Contadores progresivos de 900 ms.
+- Aparición de secciones de 700 ms, con desplazamiento vertical de 26 px.
+- Elevación de tarjetas al pasar el cursor de 250 ms.
+- Destello del “Dato clave” de 900 ms al actualizar su contenido.
+- Entrada de gráficos de 1000 ms, con aparición escalonada, y actualización de 700 ms.
+- Paisaje animado y parallax cuando sean pertinentes al territorio.
+- Respeto de la preferencia del sistema de movimiento reducido.
+
+Adapta títulos, filtros, unidades, indicadores, gráficos y textos al contenido del tablero. Mantén el paisaje de Cartagena cuando corresponda; para otros territorios, adapta la ilustración conservando su tratamiento gráfico.
+
+Preserva los datos, fórmulas, metodología, fuentes, filtros y funcionalidades existentes. No utilices las cifras ficticias del kit como datos del tablero. Si detectas errores estadísticos, documéntalos por separado sin modificar silenciosamente los resultados.
+
+Trabaja sobre una copia. Revisa la implementación en escritorio de 1440 px y móvil de 390 px, comprobando ausencia de desplazamiento horizontal, textos sin cortes, gráficos legibles, filtros funcionales, navegación por teclado y movimiento reducido.
+
+Entrega el tablero adaptado y funcional, los archivos necesarios para ejecutarlo y un resumen breve de los cambios y las verificaciones realizadas.
+
+
+ESTANDARIZACIÓN VIGENTE QUE TIENE PRIORIDAD SOBRE REFERENCIAS ANTERIORES
+- Toma la cabecera vigente de Bolivar-en-Cifras.html.html, con Inicio, Sociales,
+  Económicos y Comercio exterior. La marca de barras aparece una sola vez en
+  esa cabecera, usando marca_cabecera.html y marca_cabecera.css; no la repitas
+  junto al título ni dentro de la portada del indicador. Ajusta solo rutas.
+- Mantén el CSS del tablero aislado en .tablero-bec; no cambies el aspecto,
+  enlaces, teclado o responsive de la cabecera compartida.
+- Alinea a la izquierda el título en MAYÚSCULAS. En la portada conserva el
+  degradado azul, título blanco, territorio dorado y subrayado naranja. No
+  pongas fuente bajo el título; agrupa las fuentes al final del HTML.
+- Agrupa filtros en un contenedor y en una fila en escritorio cuando quepan.
+  Usa controles pill de borde naranja y etiquetas claras. Si existen, ubica el
+  icono de descarga CSV a la izquierda y el de restablecer a la derecha; ambos
+  compactos, con etiqueta accesible, ayuda y foco visible. Adapta en móvil sin
+  desbordamiento horizontal ni texto cortado.
+- Usa tooltips compactos con el mismo tratamiento de Dato clave. Incluye la
+  identificación del elemento, periodo, valor, unidad, una descripción breve
+  y una interpretación contextual a filtros vigentes. No uses el rótulo
+  "Lectura del dato". La información debe estar disponible por teclado y toque;
+  conserva las acciones actuales de selección.
+- Cuando una corrección de diseño se vuelva una regla compartida, actualiza
+  GUIA_DE_USO.txt, este prompt, tokens.json y plantilla_fuente.html; ejecuta
+  construir_kit.py para regenerar la plantilla y el CSS del kit.
+
+
+CONTRATO OBLIGATORIO DE FILTROS Y DESCARGA CSV
+Cada tablero debe ofrecer descarga CSV y restablecimiento de filtros como iconos compactos dentro del mismo contenedor: CSV a la izquierda y restablecer a la derecha. Ambos necesitan nombre accesible (aria-label), ayuda visible al pasar el cursor, foco visible y operación por teclado. Los filtros temáticos quedan agrupados entre las acciones; en escritorio se mantienen en una fila cuando quepan y en móvil se reorganizan sin desbordamiento ni cortes.
+La descarga incluye todos los registros disponibles para la vista y los filtros vigentes, con el detalle que conserva la fuente; no se limita a los elementos visibles, al top de un gráfico ni a una tabla paginada. Debe respetar el significado de cada filtro, incluido Año cuando este limita la vista. Si un gráfico conserva una serie histórica completa aunque haya un año seleccionado para otros componentes, exporta esa serie según la lógica existente y explica claramente su alcance. No inventes desagregaciones que la fuente no contiene.
+El CSV debe identificar territorio, periodo, dimensiones, indicador, valor y unidad; incluir campos de clasificación que permitan reutilizar los datos; usar encabezados claros y codificación UTF-8 compatible con hojas de cálculo. Mantén intactos datos, fórmulas, metodología y fuentes. Proporciona en la ayuda del icono el alcance de la descarga cuando no sea obvio.
+Historial: 2026-12-07 · descarga CSV completa bajo filtros vigentes y acciones de filtros con iconos accesibles en todos los tableros.
+
+
+VARIANTES DE COMPOSICI?N INCORPORADAS EN KIT 1.4
+- En Comercio Exterior, coloca Descargar CSV encima de Restablecer como iconos
+  compactos apilados en el extremo derecho del mismo contenedor de filtros.
+  Mant?n el orden general (CSV a la izquierda y restablecer a la derecha) en los
+  dem?s tableros, salvo que la densidad de filtros justifique la variante apilada.
+- Para comparar flujos relacionados, permite pestanas Exportaciones e
+  Importaciones en el mismo panel. Actualiza grafico, titulo, unidad, tabla y
+  descripciones; anima cambios en 700 ms y aplica movimiento reducido.
+- En Comercio Exterior, alinea mapa con top 10 de empresas y serie mensual con
+  top 10 de productos en pares de igual tamano; apila los paneles a 1000 px.
+
+REGLA COMPARTIDA: DATO CLAVE VISIBLE Y DETALLE EN CSV
+Cada panel principal de gr?fico debe mostrar un recuadro visible con clase .clave y role="status" aria-live="polite". Actual?zalo con BEC.actualizarClave cuando cambien filtros, pesta?as o elemento se?alado. Resume el hallazgo aplicable a la selecci?n; no reemplaza la descripci?n e interpretaci?n accesibles del tooltip.
+Cuando el CSV ofrece el detalle completo bajo los filtros vigentes, no agregues controles ?Ver tabla?, tablas expandibles, buscador o paginaci?n redundantes. El CSV sigue incluyendo todos los registros disponibles, no solo el top visible.
+Historial 2026-12-07: callouts visibles y detalle consultable mediante CSV.

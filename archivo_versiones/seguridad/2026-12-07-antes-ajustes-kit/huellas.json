@@ -1,0 +1,6 @@
+{
+  "tableros/para_revision/seguridad_kit/seguridad.html": "7a8cbe35a32b5b64f31a720ed0ef23a3467ebb747c87970ead6d405e68a0126e",
+  "plantillas/seguridad/kit/plantilla_seguridad.html": "8774d9b1ae5b53154dd0c4f73f433cffccac9ef0d0562b048691fbf35ac2ca62",
+  "codigo/seguridad/kit/build_seguridad_kit.py": "d172b70e4aa7c15a9e1ef8307ebad82981d2d6d8ddfa5e77bcbf88235a44a97b",
+  "pruebas/tableros/seguridad/verificar_kit.py": "39b9b37a8ca1ccba6fa0e7d3223bf1b204ad8ebdcbe1724900013433bc31536e"
+}

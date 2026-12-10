@@ -1,0 +1,476 @@
+{
+  "data": {
+    "geo": "dict",
+    "centros": "dict",
+    "smmlv": "dict",
+    "version": "str",
+    "dptos": {
+      "length": 23,
+      "sample": [
+        "05",
+        "Antioquia"
+      ]
+    },
+    "anios": {
+      "length": 4,
+      "sample": 2022
+    },
+    "indicadores": {
+      "length": 2760,
+      "sample": {
+        "d": "05",
+        "a": 2022,
+        "s": "hombre",
+        "i": "DES",
+        "est": 159202.1936,
+        "li": 146715.6191,
+        "ls": 171688.7681,
+        "cv": 4,
+        "calidad": "excelente",
+        "cambio": null,
+        "sig": null
+      }
+    },
+    "sankey": {
+      "length": 1656,
+      "sample": {
+        "d": "05",
+        "a": 2022,
+        "s": "hombre",
+        "o": "Población en edad de trabajar",
+        "t": "Fuerza de trabajo",
+        "v": 77.12,
+        "p": 2010279,
+        "calidad": "excelente"
+      }
+    },
+    "retrato": {
+      "length": 2099,
+      "sample": {
+        "d": "05",
+        "a": 2022,
+        "c": "total",
+        "g": "Total",
+        "v": 49.7,
+        "li": 48.71,
+        "ls": 50.7,
+        "cal": "excelente",
+        "part": 100
+      }
+    },
+    "retrato_anios": {
+      "length": 4,
+      "sample": 2022
+    },
+    "ramas": {
+      "length": 1472,
+      "sample": {
+        "d": "05",
+        "a": 2022,
+        "r": "Actividades artísticas, entretenimiento, recreación y otras actividades de servicios",
+        "pct": 8.73,
+        "ocu": 270839,
+        "cv": 2.934,
+        "cal": "excelente"
+      }
+    },
+    "ramas_corto": "dict",
+    "turismo_grupos": {
+      "length": 460,
+      "sample": {
+        "d": "05",
+        "a": 2022,
+        "g": "Transporte de pasajeros",
+        "pct": 29.97,
+        "cal": "excelente"
+      }
+    },
+    "ingreso": {
+      "length": 828,
+      "sample": {
+        "d": "05",
+        "a": 2022,
+        "c": "formalidad",
+        "g": "Formal",
+        "v": 1617449,
+        "cv": 1.09,
+        "n": 13241,
+        "cal": "excelente"
+      }
+    },
+    "calc": {
+      "length": 1468,
+      "sample": {
+        "d": "05",
+        "s": "hombre",
+        "e": "15-28",
+        "u": "Hasta primaria",
+        "f": "Formal",
+        "v": 1410663,
+        "li": 1355367,
+        "ls": 1474099,
+        "n": 76,
+        "ok": true
+      }
+    },
+    "calc_edu": {
+      "length": 4,
+      "sample": "Hasta primaria"
+    }
+  },
+  "charts": [
+    "g-mapa",
+    "g-rank",
+    "g-sankey",
+    "g-evol",
+    "rt-sexo",
+    "rt-dominio",
+    "rt-edad",
+    "rt-educacion",
+    "rt-posicion",
+    "g-ramas",
+    "g-tur",
+    "g-ingreso"
+  ],
+  "selects": [
+    {
+      "id": "f-dpto",
+      "options": [
+        "05",
+        "08",
+        "13",
+        "15",
+        "17",
+        "18",
+        "19",
+        "20",
+        "27",
+        "25",
+        "23",
+        "41",
+        "44",
+        "47",
+        "50",
+        "52",
+        "54",
+        "63",
+        "66",
+        "68",
+        "70",
+        "73",
+        "76"
+      ]
+    },
+    {
+      "id": "f-anio",
+      "options": [
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    },
+    {
+      "id": "f-sexo",
+      "options": [
+        "total",
+        "mujer",
+        "hombre"
+      ]
+    },
+    {
+      "id": "c-sexo",
+      "options": [
+        "mujer",
+        "hombre"
+      ]
+    },
+    {
+      "id": "c-edad",
+      "options": [
+        "15-28",
+        "29-45",
+        "46-64",
+        "65 y más"
+      ]
+    },
+    {
+      "id": "c-edu",
+      "options": [
+        "Hasta primaria",
+        "Secundaria y media",
+        "Técnica o tecnológica",
+        "Universitaria o posgrado"
+      ]
+    },
+    {
+      "id": "c-form",
+      "options": [
+        "Formal",
+        "Informal"
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "id": "",
+      "k": "sankey",
+      "text": "Flujo (Sankey)"
+    },
+    {
+      "id": "",
+      "k": "barras",
+      "text": "Comparar con 2022"
+    },
+    {
+      "id": "",
+      "k": "waffle",
+      "text": "100 personas"
+    },
+    {
+      "id": "",
+      "k": "TD",
+      "text": "Desocupación (%)"
+    },
+    {
+      "id": "",
+      "k": "TGP",
+      "text": "Participación (%)"
+    },
+    {
+      "id": "",
+      "k": "TO",
+      "text": "Ocupación (%)"
+    },
+    {
+      "id": "",
+      "k": "Informalidad",
+      "text": "Informalidad (%)"
+    },
+    {
+      "id": "",
+      "k": "Mediana_ingreso_real",
+      "text": "Ingreso mediano (pesos de 2025)"
+    },
+    {
+      "id": "b-zoom",
+      "k": null,
+      "text": "Acercar a Bolívar"
+    },
+    {
+      "id": "",
+      "k": "formalidad",
+      "text": "Formalidad"
+    },
+    {
+      "id": "",
+      "k": "sexo",
+      "text": "Sexo"
+    },
+    {
+      "id": "",
+      "k": "educacion",
+      "text": "Educación"
+    },
+    {
+      "id": "b-csv-dpto",
+      "k": null,
+      "text": "Descargar datos del departamento elegido (CSV)"
+    },
+    {
+      "id": "b-csv-todo",
+      "k": null,
+      "text": "Descargar datos de los 23 departamentos (CSV)"
+    }
+  ],
+  "errors": [],
+  "integridad_datos": {
+    "indicadores": 2760,
+    "combinaciones": 2760,
+    "hallazgos": []
+  },
+  "barrido": {
+    "states": 276,
+    "views": 1012,
+    "calcTests": 1472,
+    "calcSinDato": 441,
+    "issues": []
+  },
+  "csv": [
+    {
+      "archivo": "mercado_laboral_bolivar_2022-2025.csv",
+      "filas": 120,
+      "esperadas": 120,
+      "diferencias": 0
+    },
+    {
+      "archivo": "mercado_laboral_23_departamentos_2022-2025.csv",
+      "filas": 2760,
+      "esperadas": 2760,
+      "diferencias": 0
+    }
+  ],
+  "pantallas": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "charts": [
+        {
+          "id": "g-mapa",
+          "width": 358,
+          "height": 500,
+          "series": 2
+        },
+        {
+          "id": "g-rank",
+          "width": 376,
+          "height": 500,
+          "series": 2
+        },
+        {
+          "id": "g-sankey",
+          "width": 1142,
+          "height": 460,
+          "series": 5
+        },
+        {
+          "id": "g-evol",
+          "width": 376,
+          "height": 500,
+          "series": 3
+        },
+        {
+          "id": "rt-sexo",
+          "width": 544,
+          "height": 148,
+          "series": 2
+        },
+        {
+          "id": "rt-dominio",
+          "width": 544,
+          "height": 148,
+          "series": 2
+        },
+        {
+          "id": "rt-edad",
+          "width": 350,
+          "height": 284,
+          "series": 2
+        },
+        {
+          "id": "rt-educacion",
+          "width": 350,
+          "height": 284,
+          "series": 2
+        },
+        {
+          "id": "rt-posicion",
+          "width": 350,
+          "height": 284,
+          "series": 2
+        },
+        {
+          "id": "g-ramas",
+          "width": 601,
+          "height": 460,
+          "series": 1
+        },
+        {
+          "id": "g-tur",
+          "width": 495,
+          "height": 220,
+          "series": 1
+        },
+        {
+          "id": "g-ingreso",
+          "width": 601,
+          "height": 320,
+          "series": 1
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 594,
+      "charts": [
+        {
+          "id": "g-mapa",
+          "width": 376,
+          "height": 440,
+          "series": 2
+        },
+        {
+          "id": "g-rank",
+          "width": 376,
+          "height": 440,
+          "series": 2
+        },
+        {
+          "id": "g-sankey",
+          "width": 322,
+          "height": 520,
+          "series": 5
+        },
+        {
+          "id": "g-evol",
+          "width": 376,
+          "height": 440,
+          "series": 3
+        },
+        {
+          "id": "rt-sexo",
+          "width": 544,
+          "height": 114,
+          "series": 2
+        },
+        {
+          "id": "rt-dominio",
+          "width": 544,
+          "height": 148,
+          "series": 2
+        },
+        {
+          "id": "rt-edad",
+          "width": 544,
+          "height": 182,
+          "series": 2
+        },
+        {
+          "id": "rt-educacion",
+          "width": 544,
+          "height": 216,
+          "series": 2
+        },
+        {
+          "id": "rt-posicion",
+          "width": 544,
+          "height": 284,
+          "series": 2
+        },
+        {
+          "id": "g-ramas",
+          "width": 523,
+          "height": 520,
+          "series": 1
+        },
+        {
+          "id": "g-tur",
+          "width": 495,
+          "height": 220,
+          "series": 1
+        },
+        {
+          "id": "g-ingreso",
+          "width": 322,
+          "height": 320,
+          "series": 1
+        }
+      ]
+    }
+  ],
+  "movil_carga_directa": {
+    "width": 390,
+    "scrollWidth": 390,
+    "desbordamientos": []
+  }
+}

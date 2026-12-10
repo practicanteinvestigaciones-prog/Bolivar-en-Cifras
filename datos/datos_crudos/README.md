@@ -1,0 +1,15 @@
+# Datos crudos
+
+Fuentes originales descargadas de Drive, sin transformaciones locales. Se organizan por tema; las copias del espejo `CSV_Indicadores_ORIGINAL` viven en `csv_indicadores_original/` dentro de cada tema. Seguridad y mercado laboral conservan además las fuentes históricas y crudas bajo `fuentes_drive/`. El inventario y las excepciones de formato están en [`../../docs/datos/indice_drive.md`](../../docs/datos/indice_drive.md). Los HTML aprobados no dependen de estos libros en tiempo de ejecución.
+
+| Carpeta local | Origen en Drive | Cobertura copiada |
+| --- | --- | --- |
+| `demografia/` | [Data_original](https://drive.google.com/drive/folders/1BOXvwnALSi2bD5ABOzr-iAWNZpkFsG1C) y [_descargas_crudas](https://drive.google.com/drive/folders/1sPM1TM3NiJ2y0Xqvron7Z-1dDppg0uE2) | Proyecciones DANE 2018?2042 (131,6 MB) y libros de poblaci?n/EEVV disponibles. |
+| `finanzas_publicas/` | [Finanzas Públicas](https://drive.google.com/drive/folders/1sB2aD7SxFcN-lxDRL8B966viJsc99ZOr) y [_descargas_crudas](https://drive.google.com/drive/folders/1sPM1TM3NiJ2y0Xqvron7Z-1dDppg0uE2) | CHIP/CUIPO 2021–2022 y tablas de ingresos/gastos. |
+| `seguridad/` | [Data_original: seguridad](https://drive.google.com/drive/folders/1dx_TwGJv8eyiteb827PqiZ2Bb7XF2uMR) y [series de trabajo](https://drive.google.com/drive/folders/1cPJxqF3oNca6cxxU2SBN6dhjS9kOwM0R) | Libros y CSV de trabajo 2014–2026 en `fuentes_drive/`; los CSV usados por el tablero están también en `datos_procesados/seguridad/`. |
+| `comercio_exterior/` | [Data_original: Comercio Exterior](https://drive.google.com/drive/folders/1D59LQNGUAwtypIApruWB-Q7ocZXqY1eO) y [descargas DIAN](https://drive.google.com/drive/folders/1HOlnUSjrLrXaPVcVydIpdFbUG3093g0M) | Correlativas, arancel, descargas recientes y series completas 2018?2026/cortes 2018?2025 de exportaciones e importaciones. |
+| `costo_de_vida/` | [Descargas manuales: Inflación](https://drive.google.com/drive/folders/1mazlMJVXrkgSILerkHzM-UXdrxi6sVxv) | Libros de IPC y precios SIPSA/Bazurto disponibles. `Data_original/Inflación` estaba vacío. |
+| `educacion/` | [Educación](https://drive.google.com/drive/folders/1hR0ApXCqSFABEaANg9dZhEM1jflNxgBf) y [descargas MEN](https://drive.google.com/drive/folders/1mcQDbk5-cNAcAL6kzIJbVcIupcd_eQw2) | Libro base y CSV agregados de matrícula/sedes. |
+| `pobreza/` | [Data_original](https://drive.google.com/drive/folders/1BOXvwnALSi2bD5ABOzr-iAWNZpkFsG1C) y [_descargas_crudas](https://drive.google.com/drive/folders/1sPM1TM3NiJ2y0Xqvron7Z-1dDppg0uE2) | Matriz de pobreza, ECV 2024/2025 y anexo de pobreza multidimensional. |
+| `pib/` | [_descargas_crudas](https://drive.google.com/drive/folders/1sPM1TM3NiJ2y0Xqvron7Z-1dDppg0uE2) | Anexos departamentales DANE 2025 disponibles; los datos municipales elaborados para el tablero están en `../datos_procesados/pib/`. |
+| `mercado_laboral/` | [cubos GEIH](https://drive.google.com/drive/folders/11wQGWYSFDtbi3YahEqAn73Xz64mtZt-F) y [descargas manuales](https://drive.google.com/drive/folders/1TrpxWoZw7kl1h_ULv_JO8nmQfGnxRQTE) | Libros de consulta y microdatos ZIP de GEIH descargados en `fuentes_drive/`. |

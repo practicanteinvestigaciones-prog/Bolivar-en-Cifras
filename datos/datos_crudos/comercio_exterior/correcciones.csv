@@ -1,0 +1,3 @@
+﻿tipo,mes,nit,subpartida,valor_en_dta,valor_corregido,motivo
+exp,202605,901706511,2616901000,48430762,15000,"J&G Corporation S.A.S. (Perú, Aduanas de Barranquilla): el .dta trae US$48,4 M; la DIAN en su web publica US$15 mil (dato corregido por la DIAN)"
+exp,202605,901706511,2616901000,1154198,8000,"J&G Corporation S.A.S. (Perú, Aduanas de Barranquilla): el .dta trae US$1,15 M; la DIAN en su web publica US$8 mil (dato corregido por la DIAN)"

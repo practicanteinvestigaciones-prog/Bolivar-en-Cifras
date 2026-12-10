@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+/*__CSS__*/
+/* ---- Educación ---- */
+optgroup { font-style: normal; font-weight: 700; }
+.kpis.k5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.fila3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.fila3 .panel { margin-bottom: 0; }
+.ch { width: 100%; height: 330px; }
+.ch.alto { height: 400px; }
+#cMapa { height: 560px; }
+.aviso { background: var(--soft); border-radius: 12px; padding: 14px 16px; color: var(--ink2); font-size: 14px; }
+.aviso button { font: 600 14px var(--f-body); color: var(--brand); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0 0 0 4px; }
+.mapa-g { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.rk { max-height: 560px; overflow: auto; display: grid; gap: 1px; padding-right: 4px; }
+.rk-h, .rk-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1.2fr) 78px; gap: 10px; align-items: center; }
+.rk-h { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; }
+.rk-h span:last-child, .rk-row > span:last-child { text-align: right; }
+.rk-row { padding: 5px 8px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.rk-row:hover { background: var(--soft); }
+.rk-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.rk-row .o { font-size: 12px; color: var(--muted); }
+.rk-row .n { font-size: 13.5px; }
+.rk-row .b i { display: block; height: 9px; border-radius: 5px; background: var(--c1); min-width: 2px; }
+.rk-row .v { font-size: 13.5px; font-weight: 600; }
+.rk-row.sd .n, .rk-row.sd .v { color: var(--muted); font-weight: 400; }
+.ref { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink2); margin: 0 0 10px; }
+.ref b { color: var(--ink); }
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; border-bottom: 1px solid var(--line); }
+.nav button { font: 600 15px var(--f-body); color: var(--ink2); background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 16px 11px; cursor: pointer; margin-bottom: -1px; border-radius: 10px 10px 0 0; }
+.nav button:hover { background: var(--soft); color: var(--ink); }
+.nav button[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.pane[hidden] { display: none; }
+.an { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.an h3 { font: 700 20px/1.2 var(--f-display); margin: 0; letter-spacing: -.01em; }
+.an .tag2 { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); background: var(--soft); border-radius: 6px; padding: 3px 9px; }
+.fila2 .ch { height: 340px; }
+.lectura { background: var(--soft); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: var(--ink2); margin: 10px 0 0; }
+.lectura b { color: var(--ink); }
+.lectura[hidden] { display: none; }
+
+.kpi { position: relative; }
+.kpi h2 .tp { cursor: help; border-bottom: 1px dotted var(--muted); }
+.kpi h2 .i { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--muted); font: 700 10px/1 var(--f-body); letter-spacing: 0; text-transform: none; vertical-align: 1px; }
+.kpi .tip { position: absolute; z-index: 30; left: 12px; right: 12px; top: 40px; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--bg, #fff); font: 400 13px/1.45 var(--f-body); letter-spacing: 0; text-transform: none; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-3px); transition: opacity .15s, transform .15s, visibility .15s; pointer-events: none; }
+.kpi .tip b { font-weight: 700; }
+.kpi:has(.tp:hover) .tip, .kpi:has(.tp:focus) .tip, .kpi.abierto .tip { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 1100px) { .kpis.k5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fila3 { grid-template-columns: minmax(0, 1fr); } .mapa-g { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .nav button { padding: 10px 11px 9px; font-size: 14px; } .tabs { flex-wrap: wrap; max-width: 100%; } .tab { padding: 7px 10px; } .kpis.k5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } #cMapa { height: 420px; } .rk-row { grid-template-columns: 24px minmax(0, 1fr) 70px; } .rk-row .b, .rk-h .b { display: none; } .rk-h { grid-template-columns: 24px minmax(0, 1fr) 70px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Bolívar en Cifras · CEDEC</p>
+      <h1>Educación</h1>
+    </div>
+    <p class="fuente">Ministerio de Educación Nacional: SINEB (cobertura, trayectoria, matrícula y sedes), SIMAT (matrícula por grado) e ICFES (Saber 11). Cifras oficiales vigentes, 2015 – 2025. Departamentos y 46 municipios de Bolívar.</p>
+  </header>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="campo"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo"><label for="fEnt">Territorio</label><select id="fEnt"></select></div>
+    <div class="campo"><label for="fSec">Sector</label><select id="fSec">
+      <option value="Total">Todos los sectores</option><option value="Oficial">Oficial</option><option value="No oficial">No oficial (privado)</option></select></div>
+  </div>
+
+  <section class="kpis k5" id="kpis" aria-label="Indicadores principales"></section>
+
+  <nav class="nav" id="nav" role="tablist" aria-label="Secciones">
+    <button role="tab" data-p="acceso" aria-selected="true">Acceso y cobertura</button>
+    <button role="tab" data-p="matricula" aria-selected="false">Matrícula y sedes</button>
+    <button role="tab" data-p="trayectoria" aria-selected="false">Trayectoria</button>
+    <button role="tab" data-p="calidad" aria-selected="false">Calidad</button>
+    <button role="tab" data-p="municipios" aria-selected="false">Municipios</button>
+  </nav>
+
+  <div class="pane" id="p-acceso">
+  <div class="sec"><h2>Acceso y cobertura</h2><span class="chip" id="chipA"></span></div>
+  <p class="sec-sub">Cobertura neta: niños en la edad correcta matriculados en cada nivel, sobre la población de esa edad. Cobertura bruta: toda la matrícula del nivel, sin importar la edad, sobre la misma población; puede pasar de 100 %.</p>
+  <div class="fila3">
+    <section class="card panel"><h2>Cobertura por nivel</h2><p class="sub" id="sNivel"></p><div class="leyenda" id="lNivel"></div><div id="cNivel" class="ch" role="img" aria-label="Cobertura neta y bruta por nivel"></div></section>
+    <section class="card panel"><h2>Cómo ha cambiado</h2><p class="sub">Cobertura total. La línea gris es Colombia (cobertura neta).</p><div class="leyenda" id="lEvo"></div><div id="cEvo" class="ch" role="img" aria-label="Evolución de la cobertura"></div></section>
+    <section class="card panel"><h2>Niños y jóvenes en el sistema</h2><p class="sub">De cada 100 personas de cada edad, cuántas están matriculadas. Clic en una barra para ver el detalle.</p><div id="cEdad" class="ch" role="img" aria-label="Matriculación por edad"></div><p class="nota" id="nEdad"></p></section>
+  </div>
+
+
+  <div class="an"><span class="tag2">Análisis</span><h3>Más allá de la tendencia</h3></div>
+  <div class="fila2">
+    <section class="card panel"><h2>Distancia frente a Colombia</h2><p class="sub">Puntos porcentuales de diferencia con el total nacional, nivel por nivel, en el año elegido. A la derecha, el territorio está por encima de Colombia.</p><div class="leyenda" id="lDif"></div><div id="cDif" class="ch" role="img" aria-label="Diferencia de cobertura frente a Colombia"></div><p class="lectura" id="lecDif" hidden></p></section>
+    <section class="card panel"><h2>Matrícula fuera de la edad típica</h2><p class="sub">Cobertura bruta menos neta: cuánta matrícula del nivel (como parte de la población de esa edad) corresponde a estudiantes mayores o menores que la edad esperada. Más alto, más atraso o adelanto.</p><div class="leyenda" id="lBrecha"></div><div id="cBrecha" class="ch" role="img" aria-label="Brecha entre cobertura bruta y neta por nivel"></div><p class="lectura" id="lecBrecha" hidden></p></section>
+  </div>
+  </div>
+
+  <div class="pane" id="p-matricula" hidden>
+  <div class="sec"><h2>Matrícula y sedes</h2><span class="chip" id="chipM"></span></div>
+  <p class="sec-sub">Estudiantes matriculados y sedes educativas. La serie por año incluye todos los grados y cursos (ciclos de adultos, aceleración, normalista); el detalle por grado cubre de prejardín a once.</p>
+  <div class="fila3">
+    <section class="card panel"><h2>Matrícula por sector</h2><p class="sub">Todos los grados y cursos. Clic en una barra para cambiar de año.</p><div class="leyenda" id="lMat"></div><div id="cMat" class="ch" role="img" aria-label="Matrícula por sector"></div></section>
+    <section class="card panel"><h2 id="tGrado">Matrícula por grado</h2><p class="sub">Prejardín a once, por sector.</p><div class="leyenda" id="lGrado"></div><div id="cGrado" class="ch" role="img" aria-label="Matrícula por grado"></div><p class="nota" id="nGrado"></p></section>
+    <section class="card panel"><h2>Sedes educativas</h2><p class="sub">Por sector y zona.</p><div class="leyenda" id="lSed"></div><div id="cSed" class="ch" role="img" aria-label="Sedes por sector y zona"></div><p class="nota" id="nSed"></p></section>
+  </div>
+
+
+  <div class="an"><span class="tag2">Análisis</span><h3>Más allá de la tendencia</h3></div>
+  <div class="fila3">
+    <section class="card panel"><h2>Crecimiento desde 2015</h2><p class="sub">Matrícula de cada sector con 2015 = 100. Muestra quién ha crecido y quién ha perdido estudiantes, sin importar el tamaño de cada sector.</p><div class="leyenda" id="lIdx"></div><div id="cIdx" class="ch" role="img" aria-label="Índice de matrícula base 2015"></div><p class="lectura" id="lecIdx" hidden></p></section>
+    <section class="card panel"><h2>¿Dónde se pierden estudiantes?</h2><p class="sub">Matrícula de cada grado frente a la del grado anterior un año antes (100 % = el mismo número de estudiantes). Es una aproximación: incluye repitencia y migración.</p><div id="cProm" class="ch" role="img" aria-label="Paso de un grado al siguiente"></div><p class="lectura" id="lecProm" hidden></p></section>
+    <section class="card panel"><h2>Estudiantes por sede</h2><p class="sub">Matrícula dividida entre el número de sedes de cada sector. Sedes más pequeñas cuestan más por estudiante.</p><div class="leyenda" id="lEps"></div><div id="cEps" class="ch" role="img" aria-label="Estudiantes por sede"></div><p class="lectura" id="lecEps" hidden></p></section>
+  </div>
+  </div>
+
+  <div class="pane" id="p-trayectoria" hidden>
+  <div class="sec"><h2>Trayectoria escolar</h2><span class="chip" id="chipT"></span></div>
+  <p class="sec-sub">Qué pasa con los estudiantes dentro del sistema: quiénes aprueban, repiten o abandonan. Se calcula para el sector elegido arriba.</p>
+  <section class="card panel">
+    <div class="cab">
+      <div><h2 id="tTray">Aprobación por nivel</h2><p class="sub" id="sTray"></p></div>
+      <div class="tabs" role="tablist"><button class="tab tt" role="tab" data-i="aprobacion" aria-selected="true">Aprobación</button><button class="tab tt" role="tab" data-i="reprobacion" aria-selected="false">Reprobación</button><button class="tab tt" role="tab" data-i="desercion" aria-selected="false">Deserción</button><button class="tab tt" role="tab" data-i="repitencia" aria-selected="false">Repitencia</button></div>
+    </div>
+    <div class="leyenda" id="lTray"></div>
+    <div id="cTray" class="ch alto" role="img" aria-label="Indicador de trayectoria por nivel"></div>
+    <p class="nota" id="nTray"></p>
+  </section>
+  <div class="fila3">
+    <section class="card panel"><h2>Extraedad por grado</h2><p class="sub">Estudiantes con dos o más años de atraso para su grado. Oficial y no oficial.</p><div class="leyenda" id="lExt"></div><div id="cExt" class="ch" role="img" aria-label="Extraedad por grado"></div></section>
+    <section class="card panel"><h2>Tránsito entre niveles</h2><p class="sub">Estudiantes que pasan al nivel siguiente, como parte de los que terminaron el anterior. Primaria → secundaria; secundaria → media; media → educación superior.</p><div class="leyenda" id="lTra"></div><div id="cTra" class="ch" role="img" aria-label="Tránsito entre niveles"></div><p class="nota" id="nTra"></p></section>
+    <section class="card panel"><h2>Bachilleres</h2><p class="sub">Graduados de grado 11 y de ciclo 6 (adultos). Sector elegido arriba.</p><div class="leyenda" id="lBac"></div><div id="cBac" class="ch" role="img" aria-label="Bachilleres graduados"></div></section>
+  </div>
+
+
+  <div class="an"><span class="tag2">Análisis</span><h3>Más allá de la tendencia</h3></div>
+  <div class="fila2">
+    <section class="card panel"><h2>Qué pasa con cada 100 estudiantes</h2><p class="sub">Al cierre del año escolar: cuántos aprueban, cuántos reprueban y cuántos dejan el sistema. Suman 100.</p><div class="leyenda" id="lCien"></div><div id="cCien" class="ch" role="img" aria-label="Aprobación, reprobación y deserción por nivel"></div><p class="lectura" id="lecCien" hidden></p></section>
+    <section class="card panel"><h2>Oficial frente a no oficial</h2><p class="sub">Los indicadores de pérdida en cada sector, en el año elegido (la aprobación es lo que queda al restar reprobación y deserción). La barra une los dos valores: mientras más larga, mayor la brecha.</p><div class="leyenda" id="lSec"></div><div id="cSec" class="ch" role="img" aria-label="Brecha entre sector oficial y no oficial"></div><p class="lectura" id="lecSec" hidden></p></section>
+  </div>
+  </div>
+
+  <div class="pane" id="p-calidad" hidden>
+  <div class="sec"><h2>Calidad: pruebas Saber 11</h2><span class="chip" id="chipQ"></span></div>
+  <p class="sec-sub">Resultados de la prueba de Estado al terminar la media. Solo se publican por departamento.</p>
+  <div id="avisoQ" class="aviso" hidden></div>
+  <div id="bloqueQ">
+    <div class="cab" style="margin-bottom:12px"><div class="tabs" role="tablist" aria-label="Semestre"><button class="tab ts" role="tab" data-s="2" aria-selected="true">Semestre 2</button><button class="tab ts" role="tab" data-s="1" aria-selected="false">Semestre 1</button></div>
+      <p class="nota" style="margin:0;max-width:70ch">Los dos semestres corresponden a calendarios escolares distintos y sus puntajes no son comparables entre sí. En Bolívar, el semestre 1 solo trae resultados del sector no oficial.</p></div>
+    <div class="fila3">
+      <section class="card panel"><h2>Puntaje global</h2><p class="sub">Escala de 0 a 500. La línea gris es Colombia.</p><div class="leyenda" id="lSbE"></div><div id="cSbE" class="ch" role="img" aria-label="Puntaje global Saber 11"></div></section>
+      <section class="card panel"><h2>Puntaje por prueba</h2><p class="sub" id="sSbP"></p><div class="leyenda" id="lSbP"></div><div id="cSbP" class="ch" role="img" aria-label="Puntaje por prueba"></div></section>
+      <section class="card panel"><h2>Planteles por categoría</h2><p class="sub">De cada 100 planteles, cuántos están en cada categoría de desempeño (A+ es la mejor; SC, sin clasificar).</p><div class="leyenda" id="lPl"></div><div id="cPl" class="ch" role="img" aria-label="Planteles por categoría"></div></section>
+    </div>
+
+    <div class="an"><span class="tag2">Análisis</span><h3>Más allá de la tendencia</h3></div>
+    <div class="fila3">
+      <section class="card panel"><h2>Frente a Colombia, prueba por prueba</h2><p class="sub" id="sSbD"></p><div id="cSbD" class="ch" role="img" aria-label="Diferencia con Colombia por prueba"></div><p class="lectura" id="lecSbD" hidden></p></section>
+      <section class="card panel"><h2>Oficial frente a no oficial</h2><p class="sub">Puntaje global de cada sector en el semestre elegido. La diferencia entre las dos líneas es la brecha de resultados entre sectores.</p><div class="leyenda" id="lSbS"></div><div id="cSbS" class="ch" role="img" aria-label="Puntaje global por sector"></div><p class="lectura" id="lecSbS" hidden></p></section>
+      <section class="card panel"><h2>Cobertura y puntaje</h2><p class="sub">Cada punto es un departamento: cobertura neta (horizontal) y puntaje global de Saber 11 (vertical), en el año elegido. Clic en un punto para elegirlo.</p><div id="cSbX" class="ch" role="img" aria-label="Relación entre cobertura y puntaje"></div><p class="lectura" id="lecSbX" hidden></p></section>
+    </div>
+  </div>
+  </div>
+
+  <div class="pane" id="p-municipios" hidden>
+  <div class="sec"><h2>Municipios de Bolívar</h2><span class="chip" id="chipMu"></span></div>
+  <p class="sec-sub">Cada municipio frente a los demás en el año elegido. Clic en un municipio del mapa o de la lista para ver toda la página con sus cifras.</p>
+  <section class="card panel">
+    <div class="cab">
+      <div class="campo"><label for="fMapa">Indicador</label><select id="fMapa"></select></div>
+      <div class="ref" id="refMapa"></div>
+    </div>
+    <div class="mapa-g">
+      <div><div id="cMapa" role="img" aria-label="Mapa de municipios de Bolívar"></div><div class="ramp"><span id="rMin">Menor</span><i></i><span id="rMax">Mayor</span></div></div>
+      <div><div class="rk-h"><span>#</span><span>Municipio</span><span class="b"></span><span>Valor</span></div><div class="rk" id="rk"></div></div>
+    </div>
+    <p class="nota" id="nMapa"></p>
+  </section>
+
+
+  <div class="an"><span class="tag2">Análisis</span><h3>Más allá de la tendencia</h3></div>
+  <div class="fila2">
+    <section class="card panel"><h2>Desigualdad entre municipios</h2><p class="sub" id="sBanda"></p><div class="leyenda" id="lBanda"></div><div id="cBanda" class="ch alto" role="img" aria-label="Dispersión entre municipios por año"></div><p class="lectura" id="lecBanda" hidden></p></section>
+    <section class="card panel">
+      <div class="cab"><div><h2>Relación entre dos indicadores</h2><p class="sub">Cada punto es un municipio; el tamaño es su matrícula. Clic en un punto para elegirlo.</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 12px"><div class="campo"><label for="fX">Horizontal</label><select id="fX"></select></div><div class="campo"><label for="fY">Vertical</label><select id="fY"></select></div></div></div>
+      <div id="cRel" class="ch alto" role="img" aria-label="Relación entre dos indicadores municipales"></div><p class="lectura" id="lecRel" hidden></p></section>
+  </div>
+  </div>
+
+  <details class="det"><summary>Ver tabla de datos del territorio elegido</summary><div id="tabT"></div></details>
+  <details class="det"><summary>Ver tabla de municipios del indicador elegido</summary><div id="tabM"></div></details>
+
+  <footer class="pie">
+    <div><b>Fuentes.</b> Ministerio de Educación Nacional: SINEB (cobertura, deserción, aprobación, reprobación, repitencia, extraedad, tránsito, bachilleres, matrícula y sedes), SIMAT (matrícula por grado y sedes por zona; datos.gov.co) e ICFES (Saber 11, por departamento).</div>
+    <div><b>Cifras oficiales vigentes.</b> La cobertura se calcula con la población proyectada con el Censo 2018; es unos 4 puntos porcentuales menor que la serie que mostraba el tablero anterior (la «no oficial» del SINEB). La deserción es la de todos los sectores; antes era solo la del sector oficial.</div>
+    <div><b>Matrícula.</b> La serie por sector incluye todos los grados y cursos (ciclos de adultos, aceleración, normalista y formación complementaria): es de 6 a 7 % mayor que la matrícula de prejardín a once. El detalle por grado (SIMAT) cubre solo prejardín a once y no tiene 2018: el Ministerio no publica ese año.</div>
+    <div><b>Departamento completo.</b> Cada departamento incluye a sus ciudades capitales y a los municipios certificados (en Bolívar, Cartagena y Magangué). Colombia es el total nacional.</div>
+    <div><b>Municipios.</b> La cobertura municipal cubre 42 de los 46 municipios (faltan Calamar, Córdoba, El Peñón y Villanueva). Los indicadores que dependen de la matrícula de un sector quedan sin dato donde ese sector no tiene estudiantes (por ejemplo, municipios sin colegios privados). Saber 11 no se publica por municipio.</div>
+    <div><b>Cobertura sobre 100 %.</b> La cobertura neta y la bruta de algunos municipios superan 100 %: el denominador es la población proyectada, que en territorios pequeños puede quedar por debajo del número real de estudiantes. Se muestran tal como las publica el Ministerio.</div>
+    <div><b>Tránsito entre niveles.</b> Algunos valores superan 100 %: el Ministerio los publica así cuando entran estudiantes de otros años, municipios o instituciones. No son un error del tablero.</div>
+    <div>Bolívar en cifras · Departamento de Investigaciones Económicas, Cámara de Comercio de Cartagena.</div>
+  </footer>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const GEO = /*__GEO__*/null;
+const E = D.ents, NE = E.length, ND = D.nd, BOL = D.bol, COL = 0, Y0 = D.y0, Y1 = D.y1;
+const S = { y: Y1, ent: BOL, sec: 'Total', ti: 'aprobacion', sem: 2, mi: 0 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const pct = (v, d = 1) => miles(v, d) + ' %';
+const nb = s => '<span style="white-space:nowrap">' + s + '</span>';
+const fl = (d, dec) => (Math.abs(d) < Math.pow(10, -dec) / 2 ? '= ' : d >= 0 ? '▲ ' : '▼ ');
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezcla = (a, b, t) => '#' + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, '0')).join('');
+const g = (key, e, y) => { const m = D.S[key]; const r = m && m[e]; const v = r ? r[y - Y0] : null; return v === undefined ? null : v; };
+const NIV = ['Transición', 'Primaria', 'Secundaria', 'Media'];
+const SOLO_TOTAL = k => /^(cobertura|matriculacion|fuera_sistema|transicion_niveles)/.test(k);
+const sk = (ind, des) => ind + '|' + (SOLO_TOTAL(ind) ? 'Total' : S.sec) + '|' + des;       // clave del sector elegido
+const eName = e => E[e].n;
+const esDep = e => E[e].t === 'd';
+const ANOS = () => { const a = []; for (let y = Y0; y <= Y1; y++) a.push(y); return a; };
+const SECN = { Total: 'todos los sectores', Oficial: 'sector oficial', 'No oficial': 'sector no oficial' };
+let CH = {};
+const tipOpt = () => ({ confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 } });
+const ejeX = (data, ink, line, rot) => ({ type: 'category', data, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: ink, fontSize: 12.5, rotate: rot || 0, interval: 0 } });
+const ejeY = (ink, line, fmt, extra) => ({ type: 'value', axisLabel: { color: ink, fontSize: 12, formatter: fmt }, splitLine: { lineStyle: { color: line } }, ...(extra || {}) });
+function ini(id, onclick) { if (CH[id]) return CH[id]; const c = echarts.init($(id), null, { renderer: 'svg' }); if (onclick) c.on('click', onclick); CH[id] = c; return c; }
+function vacio(id, msg) { if (CH[id]) { CH[id].dispose(); delete CH[id]; } $(id).innerHTML = '<div class="vacio">' + msg + '</div>'; }
+function listo(id) { if (!CH[id] && $(id).querySelector('.vacio')) $(id).innerHTML = ''; }
+const ley = (id, it) => { $(id).innerHTML = it.map(([c, n, dash]) => '<span class="lg"><b class="dot" style="background:' + c + (dash ? ';opacity:.6' : '') + '"></b>' + n + '</span>').join(''); };
+const PAL = () => [cssv('--c1'), cssv('--p1'), cssv('--brand'), cssv('--mj'), cssv('--c3')];
+const nulos = a => a.every(v => v === null);
+
+/* ---------- filtros ---------- */
+function initFiltros() {
+  $('fAnio').innerHTML = ANOS().reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
+  $('fEnt').innerHTML = '<optgroup label="Departamentos">' + E.map((d, i) => i < ND ? '<option value="' + i + '">' + esc(d.n) + '</option>' : '').join('') + '</optgroup><optgroup label="Municipios de Bolívar">' + E.map((d, i) => i >= ND ? '<option value="' + i + '">' + esc(d.n) + '</option>' : '').join('') + '</optgroup>';
+  $('fMapa').innerHTML = MI.map((m, i) => '<option value="' + i + '">' + m.t + '</option>').join('');
+  $('fAnio').onchange = e => { S.y = +e.target.value; render(); };
+  $('fEnt').onchange = e => { S.ent = +e.target.value; render(); };
+  $('fSec').onchange = e => { S.sec = e.target.value; render(); };
+  $('fMapa').onchange = e => { S.mi = +e.target.value; render(); };
+  document.querySelectorAll('.tt').forEach(t => t.onclick = () => { S.ti = t.dataset.i; renderTray(); });
+  document.querySelectorAll('.ts').forEach(t => t.onclick = () => { S.sem = +t.dataset.s; renderSaber(); });
+}
+function syncFiltros() { $('fAnio').value = S.y; $('fEnt').value = S.ent; $('fSec').value = S.sec; $('fMapa').value = S.mi; }
+
+/* ---------- tarjetas ---------- */
+const DEF = {
+  neta: '<b>Cobertura neta.</b> De cada 100 niños y jóvenes en la edad en que les corresponde estudiar un nivel (por ejemplo, 11 a 16 años en secundaria), cuántos están matriculados en ese nivel. No pasa de 100 y mide qué tanto se está atendiendo a la población en su edad.',
+  bruta: '<b>Cobertura bruta.</b> Total de estudiantes matriculados en un nivel, sin importar su edad, dividido entre la población en la edad típica de ese nivel. Puede superar 100 % porque incluye a quienes van atrasados o adelantados. Comparada con la neta, muestra el rezago por edad.',
+  mat: '<b>Matrícula.</b> Número de estudiantes inscritos en todos los grados, de transición a once, en el sector elegido (oficial o no oficial). Es un conteo de personas, no una tasa.',
+  des: '<b>Deserción.</b> Porcentaje de los estudiantes matriculados que abandonan el sistema escolar durante el año lectivo, sin haber terminado el grado. Mientras más bajo, mejor retención.',
+  sab: '<b>Saber 11, puntaje global.</b> Resultado de la prueba que el ICFES aplica a los estudiantes de grado once. El puntaje global va de 0 a 500 y resume las cinco áreas (lectura crítica, matemáticas, sociales y ciudadanas, ciencias naturales e inglés). Solo se publica por departamento.'
+};
+function tarjeta(t, v, fv, delta, cnt, comp, def) {
+  const ti = def ? '<span class="tp" tabindex="0" aria-describedby="tip-' + def + '">' + t + '<span class="i" aria-hidden="true">i</span></span>' : t;
+  return '<article class="card kpi"><h2>' + ti + '</h2>' + (def ? '<div class="tip" role="tooltip" id="tip-' + def + '">' + DEF[def] + '</div>' : '') + '<div class="v num">' + (v === null ? '—' : fv(v)) + '</div>' + delta +
+    '<div class="r num">' + (cnt ? '<div class="cnt num">' + cnt + '</div>' : '') + (comp ? '<div>' + comp + '</div>' : '') + '</div></article>';
+}
+document.addEventListener('click', ev => {
+  const k = ev.target.closest && ev.target.closest('.kpi .tp'), a = k && k.closest('.kpi');
+  document.querySelectorAll('.kpi.abierto').forEach(x => { if (x !== a) x.classList.remove('abierto'); });
+  if (a) a.classList.toggle('abierto');
+});
+function renderKpis() {
+  const e = S.ent, y = S.y, ref = e !== COL;
+  const dpp = (k, d) => { const c = g(k, e, y), p = g(k, e, y - 1); return c === null ? '<span class="d">Sin dato</span>' : p === null ? '<span class="d">Sin año anterior</span>' : '<span class="d"><b>' + fl(c - p, 1) + miles(Math.abs(c - p), d || 1) + ' pp</b> vs ' + (y - 1) + '</span>'; };
+  const dpc = k => { const c = g(k, e, y), p = g(k, e, y - 1); return c === null ? '<span class="d">Sin dato</span>' : !p ? '<span class="d">Sin año anterior</span>' : '<span class="d"><b>' + (c >= p ? '▲ ' : '▼ ') + pct(Math.abs((c / p - 1) * 100)) + '</b> vs ' + (y - 1) + '</span>'; };
+  const cmp = (k, f) => { if (!ref) return ''; const c = g(k, COL, y); return c === null ? '' : nb('Colombia ' + f(c)); };
+  const kn = 'cobertura_neta|Total|Total', kb = 'cobertura_bruta|Total|Total', km = sk('matricula_todos_los_grados', 'Total'), kd = sk('desercion', 'Total');
+  const ks = 'sb|Global|' + S.sec + '|' + S.sem;
+  const nN = g(kn, e, y) === null ? '' : null;
+  const vS = esDep(e) ? g(ks, e, y) : null;
+  const dS = !esDep(e) ? '<span class="d">No se publica por municipio</span>' : vS === null ? '<span class="d">Sin dato</span>' : g(ks, e, y - 1) === null ? '<span class="d">Sin año anterior</span>' : '<span class="d"><b>' + fl(vS - g(ks, e, y - 1), 0) + miles(Math.abs(vS - g(ks, e, y - 1))) + ' puntos</b> vs ' + (y - 1) + '</span>';
+  $('kpis').innerHTML =
+    tarjeta('Cobertura neta', g(kn, e, y), pct, dpp(kn), '', cmp(kn, pct), 'neta') +
+    tarjeta('Cobertura bruta', g(kb, e, y), pct, dpp(kb), '', cmp(kb, pct), 'bruta') +
+    tarjeta('Matrícula, ' + SECN[S.sec], g(km, e, y), v => miles(v), dpc(km), '', cmp(km, v => miles(v)), 'mat') +
+    tarjeta('Deserción, ' + SECN[S.sec], g(kd, e, y), pct, dpp(kd, 2), '', cmp(kd, pct), 'des') +
+    tarjeta('Saber 11, puntaje global', vS, v => miles(v), dS, 'Semestre ' + S.sem + ', ' + SECN[S.sec], esDep(e) && ref && g(ks, COL, y) !== null ? nb('Colombia ' + miles(g(ks, COL, y))) : '', 'sab');
+}
+
+/* ---------- acceso ---------- */
+function renderAcceso() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS().filter(a => a >= 2018);
+  $('chipA').textContent = eName(e) + ' · ' + y;
+  const nets = NIV.concat(['Total']).map(n => g('cobertura_neta|Total|' + n, e, y)), bruts = NIV.concat(['Total']).map(n => g('cobertura_bruta|Total|' + n, e, y));
+  $('sNivel').textContent = 'Neta y bruta de cada nivel en ' + y + '.';
+  ley('lNivel', [[cssv('--c1'), 'Cobertura neta'], [cssv('--p2'), 'Cobertura bruta']]);
+  if (nulos(nets) && nulos(bruts)) vacio('cNivel', y < 2018 ? 'La cobertura oficial vigente empieza en 2018. Elige 2018 o un año posterior.' : 'Sin datos de cobertura para ' + esc(eName(e)) + ' en ' + y + '.');
+  else {
+    listo('cNivel');
+    const c = ini('cNivel'), cat = NIV.concat(['Total']);
+    c.setOption({ animationDuration: 400, grid: { left: 40, right: 8, top: 26, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + cat[ps[0].dataIndex] + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+      xAxis: ejeX(['Trans.', 'Primaria', 'Secund.', 'Media', 'Total'], ink, line), yAxis: ejeY(ink, line, v => miles(v, 0) + ' %', { min: 0 }),
+      series: [{ name: 'Cobertura neta', type: 'bar', data: nets, itemStyle: { color: cssv('--c1') }, barGap: '6%', label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 11.5, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value, 0) } },
+        { name: 'Cobertura bruta', type: 'bar', data: bruts, itemStyle: { color: cssv('--p2') }, label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 11.5, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value, 0) } }] }, true);
+    c.resize();
+  }
+  // evolución
+  ley('lEvo', [[cssv('--c1'), 'Neta'], [cssv('--p1'), 'Bruta'], [cssv('--c3'), 'Colombia (neta)']]);
+  const sn = ys.map(a => g('cobertura_neta|Total|Total', e, a)), sb = ys.map(a => g('cobertura_bruta|Total|Total', e, a)), sc = ys.map(a => g('cobertura_neta|Total|Total', COL, a));
+  if (nulos(sn) && nulos(sb)) vacio('cEvo', 'Sin datos de cobertura para ' + esc(eName(e)) + '.');
+  else {
+    listo('cEvo');
+    const ser = (name, d, col, w, st, lab) => ({ name, type: 'line', data: d, symbol: 'circle', symbolSize: 7, lineStyle: { width: w, color: col, type: st }, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true },
+      label: lab ? { show: true, position: lab, color: cssv('--ink'), fontSize: 11.5, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value, 0) } : { show: false } });
+    const c = ini('cEvo', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } });
+    c.setOption({ animationDuration: 400, grid: { left: 40, right: 18, top: 26, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+      xAxis: ejeX(ys, ink, line), yAxis: ejeY(ink, line, v => miles(v, 0) + ' %', { min: v => Math.floor(Math.min(v.min, 80) / 10) * 10 }),
+      series: [ser('Neta', sn, cssv('--c1'), 3, 'solid', 'bottom'), ser('Bruta', sb, cssv('--p1'), 3, 'solid', 'top'), ...(e !== COL ? [ser('Colombia (neta)', sc, cssv('--c3'), 2, 'dashed', null)] : [])] }, true);
+    c.resize();
+  }
+  // edad
+  const eds = ['5 años', '6 a 10 años', '11 a 14 años', '15 a 16 años'], vm = eds.map(d => g('matriculacion|Total|' + d, e, y));
+  if (nulos(vm)) { vacio('cEdad', 'Sin datos por edad para ' + esc(eName(e)) + ' en ' + y + '.'); $('nEdad').textContent = ''; }
+  else {
+    listo('cEdad');
+    const c = ini('cEdad');
+    const fs = eds.map(d => g('fuera_sistema|Total|' + d, e, y));
+    c.setOption({ animationDuration: 400, grid: { left: 90, right: 46, top: 8, bottom: 8 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => { const i = ps[0].dataIndex; return '<b>' + eds[i] + '</b><br>Matriculados: ' + (vm[i] === null ? '—' : pct(vm[i])) + (fs[i] === null ? '' : '<br>Fuera del sistema: ' + miles(Math.round(fs[i])) + (fs[i] <= 100 ? ' %' : ' personas')); } },
+      xAxis: { type: 'value', min: 0, max: 100, show: false }, yAxis: { type: 'category', inverse: true, data: eds, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: cssv('--ink2'), fontSize: 13 } },
+      series: [{ type: 'bar', data: vm, barWidth: 22, itemStyle: { color: cssv('--c1'), borderRadius: 5 }, showBackground: true, backgroundStyle: { color: cssv('--soft'), borderRadius: 5 }, label: { show: true, position: 'right', color: cssv('--ink'), fontSize: 13, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value, 0) + ' %' } }] }, true);
+    c.resize();
+    const f2 = g('fuera_sistema|Total|5 a 16 años', e, y), m2 = g('matriculacion|Total|5 a 16 años', e, y);
+    $('nEdad').textContent = m2 === null ? '' : 'De 5 a 16 años: ' + pct(m2) + ' matriculados' + (f2 === null ? '.' : '; fuera del sistema: ' + (f2 <= 100 ? pct(f2) : miles(Math.round(f2)) + ' personas') + '.');
+  }
+}
+
+/* ---------- matrícula y sedes ---------- */
+function renderMatricula() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS();
+  $('chipM').textContent = eName(e) + ' · ' + y;
+  const of = ys.map(a => g('matricula_todos_los_grados|Oficial|Total', e, a)), no = ys.map(a => g('matricula_todos_los_grados|No oficial|Total', e, a));
+  ley('lMat', [[cssv('--c1'), 'Oficial'], [cssv('--p2'), 'No oficial (privado)']]);
+  if (nulos(of) && nulos(no)) vacio('cMat', 'Sin datos de matrícula para ' + esc(eName(e)) + '.');
+  else {
+    listo('cMat');
+    const c = ini('cMat', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } });
+    const mk = (name, d, col) => ({ name, type: 'bar', stack: 'm', barWidth: '62%', data: d.map((v, i) => ({ value: v, itemStyle: { color: col, opacity: ys[i] === y ? 1 : .55, borderColor: ys[i] === y ? cssv('--brand') : 'transparent', borderWidth: ys[i] === y ? 2 : 0 } })), emphasis: { disabled: true } });
+    c.setOption({ animationDuration: 400, grid: { left: 52, right: 8, top: 10, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') + (ps.length === 2 && ps[0].value !== null && ps[1].value !== null ? '<br>Total: <b>' + miles(ps[0].value + ps[1].value) + '</b>' : '') },
+      xAxis: { ...ejeX(ys.map(a => String(a).slice(2)), ink, line) }, yAxis: ejeY(ink, line, v => v >= 1e6 ? miles(v / 1e6, 1) + ' M' : miles(v / 1e3, 0) + ' mil'),
+      series: [mk('Oficial', of, cssv('--c1')), mk('No oficial (privado)', no, cssv('--p2'))] }, true);
+    c.resize();
+  }
+  // por grado
+  const G = D.G[e][y - Y0];
+  $('tGrado').textContent = 'Matrícula por grado, ' + y;
+  ley('lGrado', [[cssv('--c1'), 'Oficial'], [cssv('--brand'), 'Contratada'], [cssv('--p2'), 'Privada']]);
+  if (!G) { vacio('cGrado', y === 2018 ? 'El Ministerio no publica la matrícula por grado de 2018.' : 'Sin datos por grado para ' + esc(eName(e)) + ' en ' + y + '.'); $('nGrado').textContent = ''; }
+  else {
+    listo('cGrado');
+    const c = ini('cGrado'), cat = D.GR, cols = [cssv('--c1'), cssv('--brand'), cssv('--p2')], nm = ['Oficial', 'Contratada', 'Privada'];
+    c.setOption({ animationDuration: 400, grid: { left: 52, right: 8, top: 10, bottom: 52 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') + '<br>Total: <b>' + miles(ps.reduce((a, p) => a + (p.value || 0), 0)) + '</b>' },
+      xAxis: ejeX(cat, ink, line, 40), yAxis: ejeY(ink, line, v => v >= 1e6 ? miles(v / 1e6, 1) + ' M' : v >= 1000 ? miles(v / 1e3, 0) + ' mil' : miles(v)),
+      series: nm.map((n, k) => ({ name: n, type: 'bar', stack: 'g', barWidth: '64%', data: cat.map((_, i) => G[i * 3 + k]), itemStyle: { color: cols[k] }, emphasis: { disabled: true } })) }, true);
+    c.resize();
+    const tot = G.reduce((a, v) => a + (v || 0), 0);
+    $('nGrado').textContent = 'Prejardín a once: ' + miles(tot) + ' estudiantes.';
+  }
+  // sedes
+  const Z = D.Z[e][y - Y0], zs = ys.map(a => D.Z[e][a - Y0]);
+  const zn = [['Oficial urbana', cssv('--c1')], ['Oficial rural', cssv('--brand')], ['No oficial urbana', cssv('--p2')], ['No oficial rural', cssv('--p1')]];
+  ley('lSed', zn.map(([n, c]) => [c, n]));
+  if (zs.every(z => !z)) { vacio('cSed', 'Sin datos de sedes para ' + esc(eName(e)) + '.'); $('nSed').textContent = ''; }
+  else {
+    listo('cSed');
+    const c = ini('cSed', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } });
+    c.setOption({ animationDuration: 400, grid: { left: 46, right: 8, top: 10, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') + '<br>Total: <b>' + miles(ps.reduce((a, p) => a + (p.value || 0), 0)) + '</b>' },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => miles(v)),
+      series: zn.map(([n, col], k) => ({ name: n, type: 'bar', stack: 's', barWidth: '62%', data: zs.map((z, i) => z ? { value: z[k], itemStyle: { color: col, opacity: ys[i] === y ? 1 : .6 } } : null), emphasis: { disabled: true } })) }, true);
+    c.resize();
+    const tot = Z ? Z.reduce((a, v) => a + v, 0) : null;
+    $('nSed').textContent = !Z ? (y === 2018 ? 'Sin dato de zona en 2018: el Ministerio no publica ese año.' : '') : miles(tot) + ' sedes en ' + y + '; ' + pct((Z[1] + Z[3]) / tot * 100, 0) + ' en zona rural. 2018 no tiene dato por zona.';
+  }
+}
+
+/* ---------- trayectoria ---------- */
+const TI = { aprobacion: ['Aprobación por nivel', 'Estudiantes que aprueban el año, sobre el total de matriculados al final.'], reprobacion: ['Reprobación por nivel', 'Estudiantes que pierden el año.'], desercion: ['Deserción por nivel', 'Estudiantes que dejan el sistema durante el año.'], repitencia: ['Repitencia por nivel', 'Estudiantes que repiten el mismo grado.'] };
+function renderTray() {
+  document.querySelectorAll('.tt').forEach(t => t.setAttribute('aria-selected', t.dataset.i === S.ti));
+  const e = S.ent, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS(), cat = NIV.concat(['Total']), pal = PAL().slice(0, 4).concat([cssv('--hom')]);
+  $('chipT').textContent = eName(e) + ' · ' + SECN[S.sec];
+  $('tTray').textContent = TI[S.ti][0] + ' · ' + eName(e);
+  $('sTray').textContent = TI[S.ti][1] + ' Línea gris punteada: total de Colombia, mismo sector.';
+    const todo = cat.map((n, k) => ys.map(a => g(sk(S.ti, n), e, a)));
+  ley('lTray', cat.map((n, k) => [pal[k], n]).concat(e !== COL ? [[cssv('--muted'), 'Colombia, total', true]] : []));
+  if (todo.every(nulos)) { vacio('cTray', 'Sin datos de ' + S.ti + ' para ' + esc(eName(e)) + ' en ' + SECN[S.sec] + '.'); $('nTray').textContent = ''; return; }
+  listo('cTray');
+  const c = ini('cTray');
+  const ln = (n, d, col, w, st) => ({ name: n, type: 'line', data: d, symbol: 'circle', symbolSize: 6, connectNulls: false, lineStyle: { width: w, color: col, type: st }, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { focus: 'series' } });
+  const col = ys.map(a => g(sk(S.ti, 'Total'), COL, a));
+  c.setOption({ animationDuration: 400, grid: { left: 46, right: 18, top: 14, bottom: 30 },
+    tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null || p.value === undefined ? '—' : pct(p.value, 2))).join('') },
+    xAxis: ejeX(ys, ink, line), yAxis: ejeY(ink, line, v => miles(v, S.ti === 'aprobacion' ? 0 : 1) + ' %', S.ti === 'aprobacion' ? { min: v => Math.floor(Math.min(v.min, 90) / 5) * 5, max: 100, interval: 5 } : { min: 0 }),
+    series: cat.map((n, k) => ln(n, todo[k], pal[k], n === 'Total' ? 4 : 2.5, 'solid')).concat(e !== COL ? [ln('Colombia, total', col, cssv('--muted'), 2, 'dashed')] : []) }, true);
+  c.resize();
+  $('nTray').textContent = esDep(e) ? '' : 'En municipios pequeños, un nivel con pocos estudiantes puede mostrar saltos grandes de un año a otro.';
+}
+function renderTrayOtros() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS();
+  // extraedad
+  const GE = ['Transición', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Once'], ab = ['Trans.', '1.º', '2.º', '3.º', '4.º', '5.º', '6.º', '7.º', '8.º', '9.º', '10.º', '11.º'];
+  const eo = GE.map(n => g('extraedad|Oficial|' + n, e, y)), en = GE.map(n => g('extraedad|No oficial|' + n, e, y));
+  ley('lExt', [[cssv('--c1'), 'Oficial'], [cssv('--p2'), 'No oficial']]);
+  if (nulos(eo) && nulos(en)) vacio('cExt', 'Sin datos de extraedad para ' + esc(eName(e)) + ' en ' + y + '.');
+  else {
+    listo('cExt');
+    const c = ini('cExt');
+    c.setOption({ animationDuration: 400, grid: { left: 40, right: 8, top: 10, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + GE[ps[0].dataIndex] + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+      xAxis: ejeX(ab, ink, line), yAxis: ejeY(ink, line, v => miles(v, 0) + ' %', { min: 0 }),
+      series: [{ name: 'Oficial', type: 'bar', data: eo, itemStyle: { color: cssv('--c1') } }, { name: 'No oficial', type: 'bar', data: en, itemStyle: { color: cssv('--p2') } }] }, true);
+    c.resize();
+  }
+  // tránsito
+  const tn = ['Primaria', 'Secundaria', 'Media'], pal = [cssv('--c1'), cssv('--p1'), cssv('--brand')];
+  const td = tn.map(n => ys.map(a => g('transicion_niveles|Total|' + n, e, a)));
+  ley('lTra', [[pal[0], 'Primaria → secundaria'], [pal[1], 'Secundaria → media'], [pal[2], 'Media → superior']]);
+  if (td.every(nulos)) { vacio('cTra', 'Sin datos de tránsito para ' + esc(eName(e)) + '.'); $('nTra').textContent = ''; }
+  else {
+    listo('cTra');
+    const c = ini('cTra');
+    c.setOption({ animationDuration: 400, grid: { left: 46, right: 18, top: 14, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => miles(v, 0) + ' %', { min: v => Math.floor(Math.min(v.min, 80) / 10) * 10 }),
+      series: tn.map((n, k) => ({ name: ['Primaria → secundaria', 'Secundaria → media', 'Media → superior'][k], type: 'line', data: td[k], symbol: 'circle', symbolSize: 6, lineStyle: { width: 2.5, color: pal[k] }, itemStyle: { color: pal[k], borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true },
+        markLine: k === 0 ? { silent: true, symbol: 'none', lineStyle: { color: cssv('--muted'), type: 'dashed' }, label: { show: false }, data: [{ yAxis: 100 }] } : undefined })) }, true);
+    c.resize();
+    $('nTra').textContent = td.some(a => a.some(v => v !== null && v > 100)) ? 'Hay valores sobre 100 %: ver la nota al final de la página.' : '';
+  }
+  // bachilleres
+  const ya = ys.filter(a => a >= 2019), b11 = ya.map(a => g(sk('bachilleres', 'Grado 11'), e, a)), bc6 = ya.map(a => g(sk('bachilleres', 'Ciclo 6 (adultos)'), e, a));
+  ley('lBac', [[cssv('--c1'), 'Grado 11'], [cssv('--p2'), 'Ciclo 6 (adultos)']]);
+  if (nulos(b11) && nulos(bc6)) vacio('cBac', 'Sin datos de bachilleres para ' + esc(eName(e)) + ' en ' + SECN[S.sec] + '.');
+  else {
+    listo('cBac');
+    const c = ini('cBac');
+    const mk = (name, d, col) => ({ name, type: 'bar', stack: 'b', barWidth: '60%', data: d.map((v, i) => ({ value: v, itemStyle: { color: col, opacity: ya[i] === y ? 1 : .6 } })), emphasis: { disabled: true } });
+    c.setOption({ animationDuration: 400, grid: { left: 46, right: 8, top: 10, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') },
+      xAxis: ejeX(ya, ink, line), yAxis: ejeY(ink, line, v => miles(v)),
+      series: [mk('Grado 11', b11, cssv('--c1')), mk('Ciclo 6 (adultos)', bc6, cssv('--p2'))] }, true);
+    c.resize();
+  }
+}
+
+/* ---------- Saber 11 ---------- */
+const PRU = ['Lectura crítica', 'Matemáticas', 'Sociales y ciudadanas', 'Ciencias Naturales', 'Inglés'], PRUc = ['Lectura', 'Mate.', 'Sociales', 'Ciencias', 'Inglés'];
+const CAT = ['A+', 'A', 'B', 'C', 'D', 'SC'];
+function renderSaber() {
+  document.querySelectorAll('.ts').forEach(t => t.setAttribute('aria-selected', +t.dataset.s === S.sem));
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS().filter(a => a >= 2016);
+  $('chipQ').textContent = eName(e) + ' · ' + SECN[S.sec];
+  if (!esDep(e)) {
+    $('avisoQ').hidden = false; $('bloqueQ').hidden = true;
+    $('avisoQ').innerHTML = 'Saber 11 no se publica por municipio. Elige un departamento para ver sus resultados. <button id="irBol">Ver Bolívar</button>';
+    $('irBol').onclick = () => { S.ent = BOL; render(); };
+    ['cSbE', 'cSbP', 'cPl'].forEach(i => { if (CH[i]) { CH[i].dispose(); delete CH[i]; } });
+    return;
+  }
+  $('avisoQ').hidden = true; $('bloqueQ').hidden = false;
+  const kg = s => 'sb|Global|' + S.sec + '|' + s;
+  ley('lSbE', [[cssv('--c1'), eName(e)], [cssv('--c3'), 'Colombia', true]]);
+  const d1 = ys.map(a => g(kg(S.sem), e, a)), dc = ys.map(a => g(kg(S.sem), COL, a));
+  if (nulos(d1)) vacio('cSbE', 'Sin resultados para ' + esc(eName(e)) + ' en ese semestre y sector.');
+  else {
+    listo('cSbE');
+    const c = ini('cSbE', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } });
+    const mn = Math.min(...d1.concat(dc).filter(v => v !== null)), mx = Math.max(...d1.concat(dc).filter(v => v !== null));
+    c.setOption({ animationDuration: 400, grid: { left: 46, right: 18, top: 26, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => miles(v), { min: Math.floor((mn - 15) / 10) * 10, max: Math.ceil((mx + 10) / 10) * 10 }),
+      series: [{ name: eName(e), type: 'line', data: d1, symbol: 'circle', symbolSize: 8, lineStyle: { width: 3, color: cssv('--c1') }, itemStyle: { color: cssv('--c1'), borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true }, label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 12, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value) } },
+        ...(e !== COL ? [{ name: 'Colombia', type: 'line', data: dc, symbol: 'circle', symbolSize: 6, lineStyle: { width: 2, color: cssv('--c3'), type: 'dashed' }, itemStyle: { color: cssv('--c3') }, emphasis: { disabled: true } }] : [])] }, true);
+    c.resize();
+  }
+  // por prueba
+  $('sSbP').textContent = 'Cada prueba va de 0 a 100. Semestre ' + S.sem + ' de ' + y + ', ' + SECN[S.sec] + '.';
+  ley('lSbP', [[cssv('--c1'), eName(e)], [cssv('--c3'), 'Colombia']]);
+  const pv = PRU.map(p => g('sb|' + p + '|' + S.sec + '|' + S.sem, e, y)), pc = PRU.map(p => g('sb|' + p + '|' + S.sec + '|' + S.sem, COL, y));
+  if (nulos(pv)) vacio('cSbP', 'Sin resultados por prueba para ' + esc(eName(e)) + ' en ' + y + ', semestre ' + S.sem + '.');
+  else {
+    listo('cSbP');
+    const c = ini('cSbP');
+    c.setOption({ animationDuration: 400, grid: { left: 36, right: 8, top: 24, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + PRU[ps[0].dataIndex] + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') },
+      xAxis: ejeX(PRUc, ink, line), yAxis: ejeY(ink, line, v => miles(v), { min: 0, max: 100 }),
+      series: [{ name: eName(e), type: 'bar', data: pv, itemStyle: { color: cssv('--c1') }, label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 11.5, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value) } },
+        ...(e !== COL ? [{ name: 'Colombia', type: 'bar', data: pc, itemStyle: { color: cssv('--c3') } }] : [])] }, true);
+    c.resize();
+  }
+  // planteles
+  const cc = [cssv('--ramp-hi'), cssv('--c1'), '#7CC8CF', cssv('--p2'), cssv('--p1'), cssv('--c3')];
+  ley('lPl', CAT.map((n, k) => [cc[k], n]));
+  const pl = CAT.map(n => ys.map(a => g('pl|' + n + '|' + S.sec, e, a)));
+  if (pl.every(nulos)) vacio('cPl', 'Sin datos de planteles para ' + esc(eName(e)) + '.');
+  else {
+    listo('cPl');
+    const c = ini('cPl');
+    c.setOption({ animationDuration: 400, grid: { left: 8, right: 8, top: 10, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: { type: 'value', max: 100, show: false },
+      series: CAT.map((n, k) => ({ name: n, type: 'bar', stack: 'p', barWidth: '62%', data: pl[k], itemStyle: { color: cc[k] }, emphasis: { disabled: true },
+        label: { show: true, color: k === 0 || k === 1 ? '#fff' : '#151A3B', fontSize: 11, fontWeight: 600, formatter: p => p.value === null || p.value < 8 ? '' : miles(p.value, 0) } })) }, true);
+    c.resize();
+  }
+}
+
+/* ---------- municipios ---------- */
+const MI = [
+  { t: 'Cobertura neta', k: () => 'cobertura_neta|Total|Total', f: v => pct(v), p: true },
+  { t: 'Cobertura bruta', k: () => 'cobertura_bruta|Total|Total', f: v => pct(v), p: true },
+  { t: 'Matriculación de 5 a 16 años', k: () => 'matriculacion|Total|5 a 16 años', f: v => pct(v), p: true },
+  { t: 'Deserción', k: () => sk('desercion', 'Total'), f: v => pct(v, 2), p: true, inv: true },
+  { t: 'Aprobación', k: () => sk('aprobacion', 'Total'), f: v => pct(v), p: true },
+  { t: 'Reprobación', k: () => sk('reprobacion', 'Total'), f: v => pct(v), p: true, inv: true },
+  { t: 'Repitencia', k: () => sk('repitencia', 'Total'), f: v => pct(v), p: true, inv: true },
+  { t: 'Extraedad', k: () => sk('extraedad', 'Todos'), f: v => pct(v), p: true, inv: true },
+  { t: 'Matrícula (todos los grados)', k: () => sk('matricula_todos_los_grados', 'Total'), f: v => miles(v), p: false },
+  { t: 'Sedes educativas', k: () => sk('sedes', 'Total'), f: v => miles(v), p: false }];
+let mapaListo = false;
+function renderMapa() {
+  const m = MI[S.mi], key = m.k(), y = S.y, ink = cssv('--muted');
+  $('chipMu').textContent = m.t + ' · ' + y + (m.p ? '' : ' · conteo');
+  const mun = [...Array(NE - ND).keys()].map(i => i + ND), val = e => g(key, e, y);
+  const con = mun.filter(e => val(e) !== null), sin = mun.filter(e => val(e) === null);
+  const mn = Math.min(...con.map(val)), mx = Math.max(...con.map(val));
+  $('rMin').textContent = con.length ? 'Menor (' + m.f(mn) + ')' : 'Menor'; $('rMax').textContent = con.length ? 'Mayor (' + m.f(mx) + ')' : 'Mayor';
+  $('refMapa').innerHTML = '<span>Bolívar: <b class="num">' + (val(BOL) === null ? '—' : m.f(val(BOL))) + '</b></span><span>Colombia: <b class="num">' + (val(COL) === null ? '—' : m.f(val(COL))) + '</b></span><span>Con dato: <b>' + con.length + ' de 46</b></span>';
+  if (!mapaListo) { echarts.registerMap('bolivar', GEO, {}); mapaListo = true; }
+  if (!CH.cMapa) {
+    CH.cMapa = echarts.init($('cMapa'), null, { renderer: 'svg' });
+    CH.cMapa.on('click', p => { if (p.componentType === 'series' && p.data && p.data.e !== undefined) { S.ent = p.data.e; render(); } });
+  }
+  const c = CH.cMapa, byCod = {}; E.forEach((d, i) => { if (i >= ND) byCod[d.c] = i; });
+  const data = GEO.features.map(f => { const e = byCod[+f.properties.cod_divipola], v = e === undefined ? null : val(e); return { name: f.properties.cod_divipola, e, value: v === null ? undefined : v, itemStyle: v === null ? { areaColor: cssv('--soft') } : undefined }; });
+  c.setOption({ animationDuration: 300,
+    tooltip: { ...tipOpt(), trigger: 'item', formatter: p => { const e = p.data.e; return '<b>' + esc(E[e].n) + '</b><br>' + m.t + ' · ' + y + ': ' + (p.data.value === undefined ? 'sin dato' : m.f(p.data.value)); } },
+    visualMap: { show: false, min: con.length ? mn : 0, max: con.length ? (mx === mn ? mn + 1 : mx) : 1, inRange: { color: [cssv('--ramp-lo'), cssv('--ramp-hi')] } },
+    series: [{ type: 'map', map: 'bolivar', nameProperty: 'cod_divipola', roam: false, data, selectedMode: false, itemStyle: { borderColor: cssv('--surface'), borderWidth: .8, areaColor: cssv('--soft') },
+      emphasis: { itemStyle: { borderColor: cssv('--brand'), borderWidth: 2 }, label: { show: false } },
+      regions: S.ent >= ND ? [{ name: String(E[S.ent].c), itemStyle: { borderColor: cssv('--brand'), borderWidth: 3 } }] : [] }] }, true);
+  c.resize();
+  // lista
+  const ord = con.sort((a, b) => (m.inv ? val(a) - val(b) : val(b) - val(a))).concat(sin.sort((a, b) => E[a].n.localeCompare(E[b].n)));
+  const top = con.length ? Math.max(Math.abs(mx), 1e-9) : 1;
+  $('rk').innerHTML = ord.map((e, i) => { const v = val(e), s = v === null; return '<button class="rk-row' + (s ? ' sd' : '') + '" data-e="' + e + '" aria-pressed="' + (e === S.ent) + '"><span class="o num">' + (s ? '' : i + 1) + '</span><span class="n">' + esc(E[e].n) + '</span><span class="b">' + (s ? '' : '<i style="width:' + Math.max(1.5, v / top * 100) + '%"></i>') + '</span><span class="v num">' + (s ? 'sin dato' : m.f(v)) + '</span></button>'; }).join('');
+  $('rk').querySelectorAll('.rk-row').forEach(b => b.onclick = () => { S.ent = +b.dataset.e; render(); });
+  $('nMapa').textContent = (m.inv ? 'Orden: de menor a mayor, porque un valor más bajo es mejor. ' : 'Orden: de mayor a menor. ') + (sin.length ? sin.length + ' municipios sin dato en ' + y + ': ' + sin.map(e => E[e].n).join(', ') + '.' : '');
+  if (S.ent >= ND) { const sel = $('rk').querySelector('[aria-pressed="true"]'); if (sel) sel.scrollIntoView({ block: 'nearest' }); }
+}
+
+/* ---------- tablas de respaldo y CSV ---------- */
+function tabla(id, nombreCsv, cols, filas) {
+  const celda = (v, f) => (v === null ? 'sin dato' : f(v));
+  $(id).innerHTML = '<div style="margin-top:8px"><button class="btncsv" id="b_' + id + '" style="margin-left:0">Descargar CSV</button></div><div class="tblw"><table class="t"><thead><tr>' + cols.map(c => '<th>' + esc(c.t) + '</th>').join('') + '</tr></thead><tbody>' +
+    filas.map(f => '<tr>' + cols.map((c, j) => '<td class="num">' + (j === 0 ? esc(f[0]) : celda(f[j], c.f)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  $('b_' + id).onclick = () => {
+    const csv = '﻿' + [cols.map(c => c.t).join(';')].concat(filas.map(f => f.map((v, j) => j === 0 || v === null ? (v === null ? '' : v) : String(v).replace('.', ',')).join(';'))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = nombreCsv + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+}
+function renderTablas() {
+  const e = S.ent, nm = eName(e).replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '_'), r1 = v => miles(v, 1), r2 = v => miles(v, 2), n0 = v => miles(v);
+  const cols = [{ t: 'Año' }, { t: 'Cobertura neta (%)', f: r1 }, { t: 'Cobertura bruta (%)', f: r1 }, { t: 'Matrícula, todos los grados (' + SECN[S.sec] + ')', f: n0 }, { t: 'Sedes (' + SECN[S.sec] + ')', f: n0 },
+    { t: 'Deserción (%)', f: r2 }, { t: 'Aprobación (%)', f: r1 }, { t: 'Reprobación (%)', f: r1 }, { t: 'Repitencia (%)', f: r1 }, { t: 'Extraedad (%)', f: r1 }, { t: 'Saber 11 global, sem. 1', f: n0 }, { t: 'Saber 11 global, sem. 2', f: n0 }];
+  const ks = ['cobertura_neta|Total|Total', 'cobertura_bruta|Total|Total', sk('matricula_todos_los_grados', 'Total'), sk('sedes', 'Total'), sk('desercion', 'Total'), sk('aprobacion', 'Total'), sk('reprobacion', 'Total'), sk('repitencia', 'Total'), sk('extraedad', 'Todos'), 'sb|Global|' + S.sec + '|1', 'sb|Global|' + S.sec + '|2'];
+  tabla('tabT', 'educacion_' + nm, cols, ANOS().map(y => [y, ...ks.map(k => g(k, e, y))]));
+  const m = MI[S.mi], key = m.k(), mun = [...Array(NE - ND).keys()].map(i => i + ND);
+  tabla('tabM', 'educacion_municipios_' + m.t.replace(/[^\wáéíóúñ]+/g, '_'), [{ t: 'Municipio' }, ...ANOS().map(y => ({ t: m.t + ' ' + y + (m.p ? ' (%)' : ''), f: m.p ? r1 : n0 }))], mun.map(e2 => [E[e2].n, ...ANOS().map(y => g(key, e2, y))]));
+}
+
+/* ================= PESTAÑAS ================= */
+const PANES = ['acceso', 'matricula', 'trayectoria', 'calidad', 'municipios'];
+S.tab = PANES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'acceso';
+S.fx = 0; S.fy = 3;
+function setTab(t) {
+  S.tab = t;
+  PANES.forEach(p => { $('p-' + p).hidden = p !== t; });
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === t));
+  try { history.replaceState(null, '', '#' + t); } catch (err) { /* sin historial */ }
+  render();
+}
+
+/* ================= AUXILIARES DE ANÁLISIS ================= */
+const sg = (v, d = 1) => (v > 0.0001 ? '+' : v < -0.0001 ? '−' : '') + miles(Math.abs(v), d);
+function lectura(id, html) { const el = $(id); el.hidden = !html; el.innerHTML = html || ''; }
+const quant = (a, p) => { const s = [...a].sort((x, y) => x - y), i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); };
+function pearson(pts) {
+  const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+  let sxy = 0, sxx = 0, syy = 0; pts.forEach(p => { sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) ** 2; syy += (p[1] - my) ** 2; });
+  return sxx === 0 || syy === 0 ? null : { r: sxy / Math.sqrt(sxx * syy), b: sxy / sxx, a: my - sxy / sxx * mx };
+}
+const fuerza = r => { const a = Math.abs(r); return a >= .7 ? 'fuerte' : a >= .4 ? 'moderada' : a >= .2 ? 'débil' : 'muy débil o nula'; };
+const LV = NIV.concat(['Total']), LVc = ['Trans.', 'Primaria', 'Secund.', 'Media', 'Total'];
+const ejeH = (ink, line, fmt) => ({ type: 'value', axisLabel: { color: ink, fontSize: 12, formatter: fmt }, splitLine: { lineStyle: { color: line } } });
+const ejeDiv = (ink, line, fmt) => ({ ...ejeH(ink, line, fmt), min: v => v.min < 0 ? v.min - (Math.max(v.max, 0) - v.min) * .2 : 0, max: v => v.max > 0 ? v.max + (v.max - Math.min(v.min, 0)) * .2 : 0 });
+const ejeC = (data, c) => ({ type: 'category', inverse: true, data, axisLine: { lineStyle: { color: cssv('--line') } }, axisTick: { show: false }, axisLabel: { color: c || cssv('--ink2'), fontSize: 13 } });
+const signado = (arr, pos) => arr.map(v => ({ value: v, label: { position: v !== null && v < 0 ? 'left' : 'right' } }));
+
+/* ================= ACCESO: análisis ================= */
+function renderAccesoAn() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line');
+  ley('lDif', [[cssv('--c1'), 'Cobertura neta'], [cssv('--p2'), 'Cobertura bruta']]);
+  if (e === COL) { vacio('cDif', 'Elige un territorio distinto de Colombia para compararlo con el total nacional.'); lectura('lecDif', ''); }
+  else {
+    const dif = t => LV.map(n => { const a = g('cobertura_' + t + '|Total|' + n, e, y), b = g('cobertura_' + t + '|Total|' + n, COL, y); return a === null || b === null ? null : a - b; });
+    const dn = dif('neta'), db = dif('bruta');
+    if (nulos(dn) && nulos(db)) { vacio('cDif', y < 2018 ? 'La cobertura oficial vigente empieza en 2018. Elige 2018 o un año posterior.' : 'Sin datos de cobertura para ' + esc(eName(e)) + ' en ' + y + '.'); lectura('lecDif', ''); }
+    else {
+      listo('cDif');
+      const c = ini('cDif'), lab = { show: true, color: cssv('--ink'), fontSize: 12, fontWeight: 600, formatter: p => p.value === null ? '' : sg(p.value, 1) };
+      c.setOption({ animationDuration: 400, grid: { left: 70, right: 40, top: 10, bottom: 24 },
+        tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + LV[ps[0].dataIndex] + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : sg(p.value) + ' pp')).join('') },
+        xAxis: ejeDiv(ink, line, v => sg(v, 0)), yAxis: ejeC(LVc),
+        series: [{ name: 'Cobertura neta', type: 'bar', barGap: '8%', data: signado(dn), itemStyle: { color: cssv('--c1') }, label: lab }, { name: 'Cobertura bruta', type: 'bar', data: signado(db), itemStyle: { color: cssv('--p2') }, label: lab }] }, true);
+      c.resize();
+      const it = NIV.map((n, i) => [n, dn[i]]).filter(x => x[1] !== null).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      const sobre = it.filter(x => x[1] > 0).map(x => x[0].toLowerCase()), bajo = it.filter(x => x[1] < 0).map(x => x[0].toLowerCase());
+      lectura('lecDif', it.length ? '<b>Lectura:</b> la mayor distancia en cobertura neta está en <b>' + it[0][0].toLowerCase() + '</b> (' + sg(it[0][1]) + ' pp). ' + (bajo.length ? 'Por debajo de Colombia: ' + bajo.join(', ') + '. ' : 'No hay niveles por debajo de Colombia. ') + (sobre.length ? 'Por encima: ' + sobre.join(', ') + '.' : '') : '');
+    }
+  }
+  // matrícula fuera de la edad típica = bruta - neta
+  const br = (en) => LV.map(n => { const a = g('cobertura_bruta|Total|' + n, en, y), b = g('cobertura_neta|Total|' + n, en, y); return a === null || b === null ? null : a - b; });
+  const bt = br(e), bc = br(COL);
+  ley('lBrecha', [[cssv('--p1'), eName(e)]].concat(e !== COL ? [[cssv('--c3'), 'Colombia']] : []));
+  if (nulos(bt)) { vacio('cBrecha', y < 2018 ? 'La cobertura oficial vigente empieza en 2018. Elige 2018 o un año posterior.' : 'Sin datos para ' + esc(eName(e)) + ' en ' + y + '.'); lectura('lecBrecha', ''); }
+  else {
+    listo('cBrecha');
+    const c = ini('cBrecha');
+    c.setOption({ animationDuration: 400, grid: { left: 40, right: 8, top: 24, bottom: 30 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + LV[ps[0].dataIndex] + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value, 1) + ' pp')).join('') },
+      xAxis: ejeX(LVc, ink, line), yAxis: ejeY(ink, line, v => miles(v, 0), { min: 0 }),
+      series: [{ name: eName(e), type: 'bar', data: bt, itemStyle: { color: cssv('--p1') }, label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 12, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value, 0) } }].concat(e !== COL ? [{ name: 'Colombia', type: 'bar', data: bc, itemStyle: { color: cssv('--c3') } }] : []) }, true);
+    c.resize();
+    const it = NIV.map((n, i) => [n, bt[i], bc[i]]).filter(x => x[1] !== null).sort((a, b) => b[1] - a[1]);
+    lectura('lecBrecha', it.length ? '<b>Lectura:</b> el nivel con más matrícula fuera de la edad típica es <b>' + it[0][0].toLowerCase() + '</b>: ' + miles(it[0][1], 0) + ' puntos' + (it[0][2] !== null && e !== COL ? ' (Colombia, ' + miles(it[0][2], 0) + ')' : '') + '. Cada punto equivale a 1 estudiante fuera de edad por cada 100 personas en la edad del nivel.' : '');
+  }
+}
+
+/* ================= MATRÍCULA: análisis ================= */
+const tot3 = (G, i) => { const t = [G[i * 3], G[i * 3 + 1], G[i * 3 + 2]]; return t.every(v => v === null) ? null : t.reduce((a, v) => a + (v || 0), 0); };
+function renderMatriculaAn() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS();
+  // índice base 100
+  const SEC = [['Oficial', cssv('--c1'), 'Oficial'], ['No oficial', cssv('--p1'), 'No oficial (privado)'], ['Total', cssv('--brand'), 'Total']];
+  const ser = SEC.map(([k]) => ys.map(a => g('matricula_todos_los_grados|' + k + '|Total', e, a)));
+  const base = ser.map(s => { const i = s.findIndex(v => v !== null && v > 0); return i < 0 ? null : { i, v: s[i] }; });
+  ley('lIdx', SEC.map(([k, c, n]) => [c, n]));
+  if (base.every(b => b === null)) { vacio('cIdx', 'Sin datos de matrícula para ' + esc(eName(e)) + '.'); lectura('lecIdx', ''); }
+  else {
+    listo('cIdx');
+    const c = ini('cIdx', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } });
+    c.setOption({ animationDuration: 400, grid: { left: 44, right: 14, top: 16, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value, 1))).join('') },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => miles(v, 0), { scale: true }),
+      series: SEC.map(([k, col, n], j) => ({ name: n, type: 'line', data: base[j] ? ser[j].map(v => v === null ? null : v / base[j].v * 100) : [], symbol: 'circle', symbolSize: 6, lineStyle: { width: k === 'Total' ? 3.5 : 2.5, color: col }, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true },
+        markLine: j === 0 ? { silent: true, symbol: 'none', lineStyle: { color: cssv('--muted'), type: 'dashed' }, label: { show: false }, data: [{ yAxis: 100 }] } : undefined })) }, true);
+    c.resize();
+    const ch = SEC.map(([k, c2, n], j) => { const v = ser[j][y - Y0]; return base[j] && v !== null ? [n, (v / base[j].v - 1) * 100, ys[base[j].i]] : null; }).filter(Boolean);
+    lectura('lecIdx', ch.length ? '<b>Lectura</b> (' + y + ' frente a ' + ch[0][2] + '): ' + ch.map(x => x[0].replace(' (privado)', '').toLowerCase() + ' <b>' + sg(x[1]) + ' %</b>').join(' · ') + '.' : '');
+  }
+  // dónde se pierden estudiantes
+  const G1 = D.G[e][y - Y0], G0 = y - 1 >= Y0 ? D.G[e][y - 1 - Y0] : null;
+  if (!G1 || !G0) { vacio('cProm', !G1 ? (y === 2018 ? 'El Ministerio no publica la matrícula por grado de 2018.' : 'Sin datos por grado para ' + esc(eName(e)) + ' en ' + y + '.') : 'Falta la matrícula por grado de ' + (y - 1) + ' para comparar' + (y - 1 === 2018 ? ' (el Ministerio no publica 2018)' : '') + '.'); lectura('lecProm', ''); }
+  else {
+    const gi = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], etq = gi.map(i => i === 3 ? 'T→1' : (i - 3) + '→' + (i - 2));
+    const rt = gi.map(i => { const a = tot3(G1, i), b = tot3(G0, i - 1); return a === null || !b ? null : a / b * 100; });
+    if (nulos(rt)) { vacio('cProm', 'Sin datos suficientes para ' + esc(eName(e)) + ' en ' + y + '.'); lectura('lecProm', ''); }
+    else {
+      listo('cProm');
+      const c = ini('cProm');
+      c.setOption({ animationDuration: 400, grid: { left: 44, right: 8, top: 24, bottom: 40 },
+        tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => { const i = ps[0].dataIndex, k = gi[i]; return '<b>Grado ' + D.GR[k - 1] + ' (' + (y - 1) + ') → ' + D.GR[k] + ' (' + y + ')</b><br>' + miles(tot3(G0, k - 1)) + ' → ' + miles(tot3(G1, k)) + ' estudiantes<br>Razón: <b>' + (rt[i] === null ? '—' : pct(rt[i])) + '</b>'; } },
+        xAxis: ejeX(etq, ink, line, 35), yAxis: ejeY(ink, line, v => miles(v, 0) + ' %', { min: v => Math.max(0, Math.floor(Math.min(v.min, 90) / 10) * 10) }),
+        series: [{ type: 'bar', data: rt.map(v => ({ value: v, itemStyle: { color: v !== null && v < 95 ? cssv('--p1') : cssv('--c1') } })), barWidth: '62%', label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 11.5, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value, 0) },
+          markLine: { silent: true, symbol: 'none', lineStyle: { color: cssv('--muted'), type: 'dashed' }, label: { show: false }, data: [{ yAxis: 100 }] } }] }, true);
+      c.resize();
+      const ok = rt.map((v, i) => [i, v]).filter(x => x[1] !== null).sort((a, b) => a[1] - b[1]);
+      const k = gi[ok[0][0]];
+      lectura('lecProm', '<b>Lectura</b> (' + y + ' frente a ' + (y - 1) + '): el descenso más fuerte es de <b>' + D.GR[k - 1] + ' a ' + D.GR[k] + '</b> (' + miles(ok[0][1], 0) + ' %). En ámbar, los pasos por debajo de 95 %. Un valor sobre 100 % puede deberse a repitencia o a estudiantes que llegan de otros lugares.');
+    }
+  }
+  // estudiantes por sede
+  const eps = ['Oficial', 'No oficial', 'Total'].map(k => ys.map(a => { const m = g('matricula_todos_los_grados|' + k + '|Total', e, a), s2 = g('sedes|' + k + '|Total', e, a); return m === null || !s2 ? null : m / s2; }));
+  const ec = [cssv('--c1'), cssv('--p1'), cssv('--brand')], en = ['Oficial', 'No oficial (privado)', 'Total'];
+  ley('lEps', en.map((n, k) => [ec[k], n]));
+  if (eps.every(nulos)) { vacio('cEps', 'Sin datos de sedes para ' + esc(eName(e)) + '.'); lectura('lecEps', ''); }
+  else {
+    listo('cEps');
+    const c = ini('cEps');
+    c.setOption({ animationDuration: 400, grid: { left: 44, right: 14, top: 16, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value, 0) + ' por sede')).join('') },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => miles(v, 0), { min: 0 }),
+      series: en.map((n, k) => ({ name: n, type: 'line', data: eps[k], symbol: 'circle', symbolSize: 6, lineStyle: { width: k === 2 ? 3.5 : 2.5, color: ec[k] }, itemStyle: { color: ec[k], borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true } })) }, true);
+    c.resize();
+    const a = eps[0][y - Y0], b = eps[1][y - Y0];
+    lectura('lecEps', a === null && b === null ? '' : '<b>Lectura</b> (' + y + '): ' + (a !== null ? 'cada sede oficial atiende en promedio <b>' + miles(a, 0) + '</b> estudiantes' : '') + (a !== null && b !== null ? ' y ' : '') + (b !== null ? 'cada sede no oficial, <b>' + miles(b, 0) + '</b>' : '') + '. Una sede puede ofrecer varios niveles.');
+  }
+}
+
+/* ================= TRAYECTORIA: análisis ================= */
+function renderTrayAn() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line');
+  // cada 100 estudiantes
+  const ap = LV.map(n => g(sk('aprobacion', n), e, y)), re = LV.map(n => g(sk('reprobacion', n), e, y)), de = LV.map(n => g(sk('desercion', n), e, y));
+  const cl = [cssv('--c1'), cssv('--p1'), cssv('--hom')];
+  ley('lCien', [[cl[0], 'Aprueban'], [cl[1], 'Reprueban'], [cl[2], 'Dejan el sistema (deserción)']]);
+  if (nulos(ap)) { vacio('cCien', 'Sin datos para ' + esc(eName(e)) + ' en ' + y + ' (' + SECN[S.sec] + ').'); lectura('lecCien', ''); }
+  else {
+    listo('cCien');
+    const c = ini('cCien');
+    const mk = (n, d, col, tc) => ({ name: n, type: 'bar', stack: 'c', barWidth: 30, data: d, itemStyle: { color: col }, emphasis: { disabled: true }, label: { show: true, color: tc, fontSize: 12, fontWeight: 600, formatter: p => p.value === null || p.value < 3 ? '' : miles(p.value, p.value < 10 ? 1 : 0) } });
+    c.setOption({ animationDuration: 400, grid: { left: 70, right: 10, top: 6, bottom: 6 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + LV[ps[0].dataIndex] + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : pct(p.value, 2))).join('') },
+      xAxis: { type: 'value', max: 100, show: false }, yAxis: ejeC(LVc),
+      series: [mk('Aprueban', ap, cl[0], '#fff'), mk('Reprueban', re, cl[1], '#151A3B'), mk('Dejan el sistema', de, cl[2], '#fff')] }, true);
+    c.resize();
+    const it = NIV.map((n, i) => [n, (re[i] || 0) + (de[i] || 0), re[i], de[i], ap[i]]).filter((x, i) => ap[i] !== null).sort((a, b) => b[1] - a[1]);
+    lectura('lecCien', it.length ? '<b>Lectura</b> (' + y + ', ' + SECN[S.sec] + '): en <b>' + it[0][0].toLowerCase() + '</b> no continúan bien <b>' + miles(it[0][1], 1) + '</b> de cada 100 estudiantes (' + miles(it[0][2], 1) + ' reprueban y ' + miles(it[0][3], 1) + ' abandonan). El nivel con menos pérdida es ' + it[it.length - 1][0].toLowerCase() + ' (' + miles(it[it.length - 1][1], 1) + ').' : '');
+  }
+  // oficial vs no oficial
+  const IT = [['Reprobación', 'reprobacion|%s|Total'], ['Deserción', 'desercion|%s|Total'], ['Repitencia', 'repitencia|%s|Total'], ['Extraedad', 'extraedad|%s|Todos']];
+  const ov = IT.map(([n, k]) => g(k.replace('%s', 'Oficial'), e, y)), nv = IT.map(([n, k]) => g(k.replace('%s', 'No oficial'), e, y));
+  ley('lSec', [[cssv('--c1'), 'Oficial'], [cssv('--p1'), 'No oficial (privado)']]);
+  if (nulos(ov) || nulos(nv)) { vacio('cSec', 'Sin datos de los dos sectores para ' + esc(eName(e)) + ' en ' + y + '.'); lectura('lecSec', ''); }
+  else {
+    listo('cSec');
+    const c = ini('cSec'), mn = ov.map((v, i) => v === null || nv[i] === null ? null : Math.min(v, nv[i])), df = ov.map((v, i) => v === null || nv[i] === null ? null : Math.abs(v - nv[i]));
+    c.setOption({ animationDuration: 400, grid: { left: 86, right: 24, top: 8, bottom: 24 },
+      tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => { const i = ps[0].dataIndex; return '<b>' + IT[i][0] + '</b><br><i class="dot" style="background:' + cssv('--c1') + '"></i> Oficial: ' + (ov[i] === null ? '—' : pct(ov[i], 2)) + '<br><i class="dot" style="background:' + cssv('--p1') + '"></i> No oficial: ' + (nv[i] === null ? '—' : pct(nv[i], 2)) + (df[i] === null ? '' : '<br>Diferencia: ' + miles(df[i], 2) + ' pp'); } },
+      xAxis: { ...ejeH(ink, line, v => miles(v, 0) + ' %'), min: 0 }, yAxis: ejeC(IT.map(x => x[0])),
+      series: [{ type: 'bar', stack: 'd', silent: true, barWidth: 6, data: mn, itemStyle: { color: 'transparent' }, tooltip: { show: false } },
+        { type: 'bar', stack: 'd', silent: true, barWidth: 6, data: df, itemStyle: { color: cssv('--c3'), borderRadius: 3 } },
+        { name: 'Oficial', type: 'scatter', symbolSize: 15, data: ov.map((v, i) => [v, i]), itemStyle: { color: cssv('--c1'), borderColor: cssv('--surface'), borderWidth: 2 } },
+        { name: 'No oficial', type: 'scatter', symbolSize: 15, data: nv.map((v, i) => [v, i]), itemStyle: { color: cssv('--p1'), borderColor: cssv('--surface'), borderWidth: 2 } }] }, true);
+    c.resize();
+    const rel = IT.map(([n], i) => [n, ov[i], nv[i]]).filter(x => x[1] !== null && x[2] !== null && x[2] > 0).map(x => [x[0], x[1] / x[2], x[1], x[2]]).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1])));
+    lectura('lecSec', rel.length ? '<b>Lectura</b> (' + y + '): la mayor diferencia relativa está en <b>' + rel[0][0].toLowerCase() + '</b>: ' + miles(rel[0][2], 1) + ' % en el sector oficial frente a ' + miles(rel[0][3], 1) + ' % en el no oficial (' + miles(rel[0][1], 1) + ' veces). Los sectores atienden poblaciones distintas, así que la brecha no mide por sí sola la calidad de cada uno.' : '');
+  }
+}
+
+/* ================= CALIDAD: análisis ================= */
+function renderSaberAn() {
+  const e = S.ent, y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS().filter(a => a >= 2016);
+  if (!esDep(e)) { ['cSbD', 'cSbS', 'cSbX'].forEach(i => { if (CH[i]) { CH[i].dispose(); delete CH[i]; } }); return; }
+  // frente a Colombia
+  $('sSbD').textContent = 'Puntos de diferencia con Colombia en cada prueba (escala 0 a 100). Semestre ' + S.sem + ' de ' + y + ', ' + SECN[S.sec] + '.';
+  if (e === COL) { vacio('cSbD', 'Elige un departamento distinto de Colombia para compararlo con el total nacional.'); lectura('lecSbD', ''); }
+  else {
+    const dd = PRU.map(p => { const a = g('sb|' + p + '|' + S.sec + '|' + S.sem, e, y), b = g('sb|' + p + '|' + S.sec + '|' + S.sem, COL, y); return a === null || b === null ? null : a - b; });
+    if (nulos(dd)) { vacio('cSbD', 'Sin resultados por prueba para ' + esc(eName(e)) + ' en ' + y + ', semestre ' + S.sem + '.'); lectura('lecSbD', ''); }
+    else {
+      listo('cSbD');
+      const c = ini('cSbD');
+      c.setOption({ animationDuration: 400, grid: { left: 80, right: 36, top: 8, bottom: 24 },
+        tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + PRU[ps[0].dataIndex] + '</b><br>' + eName(e) + ' frente a Colombia: ' + (ps[0].value === null ? '—' : sg(ps[0].value) + ' puntos') },
+        xAxis: ejeDiv(ink, line, v => sg(v, 0)), yAxis: ejeC(PRUc),
+        series: [{ type: 'bar', barWidth: 22, data: dd.map(v => ({ value: v, itemStyle: { color: v !== null && v < 0 ? cssv('--p1') : cssv('--c1') }, label: { position: v !== null && v < 0 ? 'left' : 'right' } })), label: { show: true, color: cssv('--ink'), fontSize: 12.5, fontWeight: 600, formatter: p => p.value === null ? '' : sg(p.value, 1) } }] }, true);
+      c.resize();
+      const it = PRU.map((p, i) => [p, dd[i]]).filter(x => x[1] !== null).sort((a, b) => a[1] - b[1]);
+      lectura('lecSbD', '<b>Lectura:</b> la prueba con mayor rezago frente a Colombia es <b>' + it[0][0].toLowerCase() + '</b> (' + sg(it[0][1]) + ' puntos)' + (it[it.length - 1][1] > 0 ? '; la mejor posicionada, ' + it[it.length - 1][0].toLowerCase() + ' (' + sg(it[it.length - 1][1]) + ').' : '; ninguna prueba supera a Colombia.'));
+    }
+  }
+  // oficial vs no oficial
+  ley('lSbS', [[cssv('--c1'), 'Oficial'], [cssv('--p1'), 'No oficial (privado)']]);
+  const so = ys.map(a => g('sb|Global|Oficial|' + S.sem, e, a)), sn = ys.map(a => g('sb|Global|No oficial|' + S.sem, e, a));
+  if (nulos(so) && nulos(sn)) { vacio('cSbS', 'Sin resultados por sector para ' + esc(eName(e)) + ' en el semestre ' + S.sem + '.'); lectura('lecSbS', ''); }
+  else {
+    listo('cSbS');
+    const c = ini('cSbS', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } }), all = so.concat(sn).filter(v => v !== null);
+    const ln = (n, d, col) => ({ name: n, type: 'line', data: d, symbol: 'circle', symbolSize: 7, lineStyle: { width: 3, color: col }, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true }, label: { show: true, position: 'top', color: cssv('--ink'), fontSize: 11, fontWeight: 600, formatter: p => p.value === null ? '' : miles(p.value) } });
+    c.setOption({ animationDuration: 400, grid: { left: 44, right: 14, top: 26, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + p.seriesName + ': ' + (p.value === null ? '—' : miles(p.value))).join('') + (ps.length === 2 && ps[0].value !== null && ps[1].value !== null ? '<br>Brecha: <b>' + sg(ps[1].value - ps[0].value, 0) + '</b>' : '') },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => miles(v), { min: Math.floor((Math.min(...all) - 15) / 10) * 10, max: Math.ceil((Math.max(...all) + 15) / 10) * 10 }),
+      series: [ln('Oficial', so, cssv('--c1')), ln('No oficial (privado)', sn, cssv('--p1'))] }, true);
+    c.resize();
+    const a = so[y - 2016], b = sn[y - 2016];
+    lectura('lecSbS', a !== null && b !== null ? '<b>Lectura</b> (' + y + ', semestre ' + S.sem + '): el puntaje no oficial supera al oficial por <b>' + miles(b - a, 0) + '</b> puntos. La brecha refleja también el contexto socioeconómico de cada población.' : '<b>Lectura:</b> en este semestre no hay resultados de uno de los sectores para ' + y + '.');
+  }
+  // cobertura vs puntaje (departamentos)
+  const pts = []; for (let i = 0; i < ND; i++) { const x = g('cobertura_neta|Total|Total', i, y), v = g('sb|Global|' + S.sec + '|' + S.sem, i, y); if (x !== null && v !== null) pts.push({ value: [x, v], e: i, name: E[i].n }); }
+  if (pts.length < 3) { vacio('cSbX', y < 2018 ? 'La cobertura oficial vigente empieza en 2018. Elige 2018 o un año posterior.' : 'Sin datos suficientes en ' + y + '.'); lectura('lecSbX', ''); }
+  else {
+    listo('cSbX');
+    const c = ini('cSbX', p => { if (p.componentType === 'series' && p.data) { S.ent = p.data.e; render(); } });
+    const xs = pts.map(p => p.value[0]), vs = pts.map(p => p.value[1]);
+    c.setOption({ animationDuration: 400, grid: { left: 46, right: 20, top: 16, bottom: 36 },
+      tooltip: { ...tipOpt(), trigger: 'item', formatter: p => '<b>' + esc(p.data.name) + '</b><br>Cobertura neta: ' + pct(p.data.value[0]) + '<br>Saber 11 global: ' + miles(p.data.value[1]) },
+      xAxis: { type: 'value', name: 'Cobertura neta (%)', nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: ink, fontSize: 12 }, min: Math.floor(Math.min(...xs) - 2), max: Math.ceil(Math.max(...xs) + 2), axisLabel: { color: ink, fontSize: 12 }, splitLine: { lineStyle: { color: line } } },
+      yAxis: { type: 'value', min: Math.floor((Math.min(...vs) - 10) / 10) * 10, max: Math.ceil((Math.max(...vs) + 10) / 10) * 10, axisLabel: { color: ink, fontSize: 12 }, splitLine: { lineStyle: { color: line } } },
+      series: [{ type: 'scatter', labelLayout: { hideOverlap: true }, data: pts.slice().sort((a, b) => (b.e === e) - (a.e === e) || (b.e === COL) - (a.e === COL)).map(p => ({ ...p, symbolSize: p.e === e ? 20 : 13, itemStyle: { color: p.e === COL ? cssv('--c3') : cssv('--c1'), borderColor: p.e === e ? cssv('--brand') : cssv('--surface'), borderWidth: p.e === e ? 3 : 1.5 } })), label: { show: true, position: 'top', color: cssv('--ink2'), fontSize: 11, formatter: p => p.data.name.replace('La Guajira', 'Guajira') } }] }, true);
+    c.resize();
+    const pr = pearson(pts.map(p => p.value));
+    lectura('lecSbX', pr ? '<b>Lectura</b> (' + y + ', semestre ' + S.sem + '): relación <b>' + fuerza(pr.r) + (Math.abs(pr.r) >= .2 ? (pr.r > 0 ? ' positiva' : ' negativa') : '') + '</b> entre cobertura neta y puntaje (r = ' + miles(pr.r, 2) + ', ' + pts.length + ' departamentos). Con tan pocos puntos es solo una pista, y no prueba que una cosa cause la otra.' : '');
+  }
+}
+
+/* ================= MUNICIPIOS: análisis ================= */
+function renderMunAn() {
+  const m = MI[S.mi], key = m.k(), y = S.y, ink = cssv('--muted'), line = cssv('--line'), ys = ANOS(), mun = [...Array(NE - ND).keys()].map(i => i + ND);
+  $('sBanda').textContent = m.t + ': el 80 % central de los municipios (entre el 10 % más bajo y el 10 % más alto), la mediana y Bolívar, año por año. Una franja que se angosta indica que los municipios se parecen más entre sí.';
+  ley('lBanda', [[cssv('--c1'), 'Bolívar'], [cssv('--brand'), 'Mediana de municipios'], ['rgba(11,142,155,.3)', 'Del 10 % más bajo al 10 % más alto']]);
+  const st = ys.map(a => { const v = mun.map(e2 => g(key, e2, a)).filter(x => x !== null); return v.length >= 8 ? { p10: quant(v, .1), p50: quant(v, .5), p90: quant(v, .9), n: v.length } : null; });
+  if (st.every(s => s === null)) { vacio('cBanda', 'Sin datos municipales suficientes para este indicador.'); lectura('lecBanda', ''); }
+  else {
+    listo('cBanda');
+    const c = ini('cBanda', p => { if (p.componentType === 'series') { S.y = ys[p.dataIndex]; render(); } });
+    const f = v => m.p ? pct(v, 1) : miles(v, 0);
+    c.setOption({ animationDuration: 400, grid: { left: 52, right: 14, top: 16, bottom: 28 },
+      tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => { const i = ps[0].dataIndex, s = st[i]; return '<b>' + ys[i] + '</b>' + (s ? '<br>10 % más bajo: ' + f(s.p10) + '<br>Mediana: ' + f(s.p50) + '<br>10 % más alto: ' + f(s.p90) + '<br><span style="color:' + ink + '">' + s.n + ' municipios con dato</span>' : '') + (g(key, BOL, ys[i]) === null ? '' : '<br>Bolívar: <b>' + f(g(key, BOL, ys[i])) + '</b>'); } },
+      xAxis: ejeX(ys.map(a => String(a).slice(2)), ink, line), yAxis: ejeY(ink, line, v => m.p ? miles(v, 0) + ' %' : miles(v), { scale: true }),
+      series: [{ name: 'base', type: 'line', stack: 'b', data: st.map(s => s ? s.p10 : null), lineStyle: { opacity: 0 }, symbol: 'none', silent: true },
+        { name: 'rango', type: 'line', stack: 'b', data: st.map(s => s ? s.p90 - s.p10 : null), lineStyle: { opacity: 0 }, symbol: 'none', areaStyle: { color: cssv('--c1'), opacity: .2 }, silent: true },
+        { name: 'Mediana', type: 'line', data: st.map(s => s ? s.p50 : null), symbol: 'none', lineStyle: { width: 2, color: cssv('--brand'), type: 'dashed' } },
+        { name: 'Bolívar', type: 'line', data: ys.map(a => g(key, BOL, a)), symbol: 'circle', symbolSize: 7, lineStyle: { width: 3, color: cssv('--c1') }, itemStyle: { color: cssv('--c1'), borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true } }] }, true);
+    c.resize();
+    const ok = st.map((s, i) => [i, s]).filter(x => x[1]); const a0 = ok[0], a1 = st[y - Y0] ? [y - Y0, st[y - Y0]] : ok[ok.length - 1];
+    lectura('lecBanda', m.p && a0 && a1 && a0[0] !== a1[0] ? '<b>Lectura:</b> la distancia entre el 10 % más alto y el 10 % más bajo pasó de <b>' + miles(a0[1].p90 - a0[1].p10, 1) + ' pp</b> en ' + ys[a0[0]] + ' a <b>' + miles(a1[1].p90 - a1[1].p10, 1) + ' pp</b> en ' + ys[a1[0]] + ' (' + (Math.abs((a1[1].p90 - a1[1].p10) - (a0[1].p90 - a0[1].p10)) < 1 ? 'prácticamente igual: la desigualdad entre municipios no ha cambiado' : (a1[1].p90 - a1[1].p10 < a0[1].p90 - a0[1].p10 ? 'los municipios se parecen más' : 'los municipios se separan más')) + ').' : '');
+  }
+  // relación entre dos indicadores
+  const X = MI[S.fx], Y = MI[S.fy], kx = X.k(), ky = Y.k(), km = sk('matricula_todos_los_grados', 'Total');
+  const pts = []; mun.forEach(e2 => { const a = g(kx, e2, y), b = g(ky, e2, y); if (a !== null && b !== null) pts.push({ value: [a, b], e: e2, name: E[e2].n, mat: g('matricula_todos_los_grados|Total|Total', e2, y) || 0 }); });
+  if (pts.length < 8) { vacio('cRel', 'Sin municipios suficientes con los dos indicadores en ' + y + '.'); lectura('lecRel', ''); }
+  else {
+    listo('cRel');
+    const c = ini('cRel', p => { if (p.componentType === 'series' && p.data && p.data.e !== undefined) { S.ent = p.data.e; render(); } });
+    const xs = pts.map(p => p.value[0]), vs = pts.map(p => p.value[1]), pr = pearson(pts.map(p => p.value)), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    c.setOption({ animationDuration: 400, grid: { left: 52, right: 20, top: 16, bottom: 40 },
+      tooltip: { ...tipOpt(), trigger: 'item', formatter: p => p.seriesType === 'line' ? '' : '<b>' + esc(p.data.name) + '</b><br>' + X.t + ': ' + X.f(p.data.value[0]) + '<br>' + Y.t + ': ' + Y.f(p.data.value[1]) + '<br>Matrícula: ' + miles(p.data.mat) },
+      xAxis: { type: 'value', name: X.t + ' (horizontal) · ' + Y.t + ' (vertical), en %', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: ink, fontSize: 12 }, scale: true, axisLabel: { color: ink, fontSize: 12 }, splitLine: { lineStyle: { color: line } } },
+      yAxis: { type: 'value', scale: true, axisLabel: { color: ink, fontSize: 12 }, splitLine: { lineStyle: { color: line } } },
+      series: [{ type: 'scatter', data: pts.map(p => ({ ...p, symbolSize: 8 + Math.sqrt(p.mat) / 14, itemStyle: { color: cssv('--c1'), opacity: p.e === S.ent ? 1 : .65, borderColor: p.e === S.ent ? cssv('--brand') : cssv('--surface'), borderWidth: p.e === S.ent ? 3 : 1 } })) },
+        ...(pr ? [{ type: 'line', data: [[x0, pr.a + pr.b * x0], [x1, pr.a + pr.b * x1]], symbol: 'none', lineStyle: { color: cssv('--p1'), width: 2, type: 'dashed' }, silent: true, z: 1 }] : [])] }, true);
+    c.resize();
+    lectura('lecRel', pr ? '<b>Lectura</b> (' + y + ', ' + pts.length + ' municipios): relación <b>' + fuerza(pr.r) + (Math.abs(pr.r) >= .2 ? (pr.r > 0 ? ' positiva' : ' negativa') : '') + '</b> (r = ' + miles(pr.r, 2) + '). ' + (Math.abs(pr.r) >= .2 ? 'Los municipios con más ' + X.t.toLowerCase() + ' tienden a tener ' + (pr.r > 0 ? 'más ' : 'menos ') + Y.t.toLowerCase() + '. ' : '') + 'Es una relación entre indicadores: no prueba que uno cause el otro.' : '');
+  }
+}
+
+/* ================= RENDER ================= */
+function render() {
+  syncFiltros(); renderKpis();
+  const t = S.tab;
+  if (t === 'acceso') { renderAcceso(); renderAccesoAn(); }
+  else if (t === 'matricula') { renderMatricula(); renderMatriculaAn(); }
+  else if (t === 'trayectoria') { renderTray(); renderTrayOtros(); renderTrayAn(); }
+  else if (t === 'calidad') { renderSaber(); renderSaberAn(); }
+  else { renderMapa(); renderMunAn(); }
+  renderTablas();
+}
+const PCT_MI = MI.map((m, i) => [m, i]).filter(x => x[0].p);
+$('fX').innerHTML = $('fY').innerHTML = PCT_MI.map(([m, i]) => '<option value="' + i + '">' + m.t + '</option>').join('');
+$('fX').onchange = ev => { S.fx = +ev.target.value; renderMunAn(); };
+$('fY').onchange = ev => { S.fy = +ev.target.value; renderMunAn(); };
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => setTab(b.dataset.p));
+const syncFiltros0 = syncFiltros;
+syncFiltros = function () { syncFiltros0(); $('fX').value = S.fx; $('fY').value = S.fy; };
+PANES.forEach(p => { $('p-' + p).hidden = p !== S.tab; });
+document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === S.tab));
+initFiltros(); render();
+addEventListener('resize', () => Object.values(CH).forEach(c => c && c.resize()));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+</script>
+</body>
+</html>

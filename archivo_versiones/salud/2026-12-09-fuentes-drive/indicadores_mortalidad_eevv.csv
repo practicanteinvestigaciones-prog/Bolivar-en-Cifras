@@ -1,0 +1,8 @@
+id_indicador;indicador;unidad;definicion;fuente
+6260;Tasa de mortalidad infantil (menores de 1 año);por 1.000 nacidos vivos;Defunciones de menores de 1 año ÷ nacidos vivos, por residencia;DANE, Estadísticas Vitales (microdatos)
+6261;Tasa de mortalidad en la niñez (menores de 5 años);por 1.000 nacidos vivos;Defunciones de menores de 5 años ÷ nacidos vivos, por residencia;DANE, Estadísticas Vitales (microdatos)
+6249;Razón de mortalidad materna a 42 días;por 100.000 nacidos vivos;Muertes con causa básica O00-O95 y O98-O99 (sin tardías O96-O97) ÷ nacidos vivos;DANE, Estadísticas Vitales (microdatos)
+6265;Tasa de mortalidad por IRA en menores de 5 años;por 100.000 menores de 5 años;Defunciones por infecciones respiratorias agudas (grupo 108) ÷ población <5 años;DANE, Estadísticas Vitales (microdatos)
+6264;Tasa de mortalidad por EDA en menores de 5 años;por 100.000 menores de 5 años;Defunciones por enfermedades infecciosas intestinales (grupo 101) ÷ población <5 años;DANE, Estadísticas Vitales (microdatos)
+6611;Tasa de mortalidad por desnutrición en menores de 5 años;por 100.000 menores de 5 años;Defunciones por deficiencias y anemias nutricionales (grupo 602) ÷ población <5 años;DANE, Estadísticas Vitales (microdatos)
+9263;Tasa de mortalidad por suicidio;por 100.000 habitantes;Defunciones por lesiones autoinfligidas (grupo 511) ÷ población total;DANE, Estadísticas Vitales (microdatos)

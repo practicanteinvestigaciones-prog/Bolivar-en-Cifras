@@ -1,0 +1,28 @@
+{
+  "entrada_al_ser_visible": true,
+  "fotogramas_distintos": 3,
+  "entrada_ms": 1800,
+  "contador_ms": 1600,
+  "actualizacion_ms": 1100,
+  "flotantes": [
+    {
+      "ancho": 1440,
+      "text": "Bolívar · 2020 · PIB a precios corrientes: 34.625,95 miles de millones de pesos corrientes\n\nSerie del PIB medido a los precios de cada año.\n\nBajó 9,56 % frente a 2019. Los cambios a precios corrientes combinan cantidades y precios; no miden crecimiento real.",
+      "width": 260,
+      "height": 172.28125,
+      "font": "11.5px",
+      "background": "rgb(255, 244, 230)",
+      "badge": "\"Dato clave\""
+    },
+    {
+      "ancho": 390,
+      "text": "Bolívar · 2020 · PIB a precios corrientes: 34.625,95 miles de millones de pesos corrientes\n\nSerie del PIB medido a los precios de cada año.\n\nBajó 9,56 % frente a 2019. Los cambios a precios corrientes combinan cantidades y precios; no miden crecimiento real.",
+      "width": 260,
+      "height": 172.28125,
+      "font": "11.5px",
+      "background": "rgb(255, 244, 230)",
+      "badge": "\"Dato clave\""
+    }
+  ],
+  "errores": []
+}

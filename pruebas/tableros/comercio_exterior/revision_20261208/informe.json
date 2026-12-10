@@ -1,0 +1,361 @@
+{
+  "fecha": "2026-12-08",
+  "fuentes": {
+    "exp": {
+      "filas_fuente": 104383,
+      "filas_detalle": 104383,
+      "conciliacion_completa": true,
+      "total_usd": 30491498925.41,
+      "diferencias_agregado_base_usd": {
+        "2018": -2.89,
+        "2019": 1.89,
+        "2020": -42.11,
+        "2021": -10.41,
+        "2022": -18.17,
+        "2023": 11.56,
+        "2024": -13.56,
+        "2025": -6.7,
+        "2026": -7.2
+      },
+      "nombres_empresa_distintos_de_dimension": [],
+      "meses_cubiertos": {
+        "2018": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2019": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2020": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2021": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2022": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2023": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2024": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2025": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2026": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "imp": {
+      "filas_fuente": 305307,
+      "filas_detalle": 305307,
+      "conciliacion_completa": true,
+      "total_usd": 31038853792.26,
+      "diferencias_agregado_base_usd": {
+        "2018": 7.5,
+        "2019": 5.29,
+        "2020": -7.82,
+        "2021": 26.85,
+        "2022": -0.31,
+        "2023": -19.71,
+        "2024": -36.23,
+        "2025": -20.16,
+        "2026": -8.15
+      },
+      "nombres_empresa_distintos_de_dimension": [],
+      "meses_cubiertos": {
+        "2018": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2019": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2020": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2021": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2022": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2023": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2024": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2025": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "2026": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "vistas": [
+    {
+      "ancho": 1440,
+      "sin_desbordamiento": true,
+      "graficos_redimensionados": true
+    },
+    {
+      "ancho": 1024,
+      "sin_desbordamiento": true,
+      "graficos_redimensionados": true
+    },
+    {
+      "ancho": 768,
+      "sin_desbordamiento": true,
+      "graficos_redimensionados": true
+    },
+    {
+      "ancho": 390,
+      "sin_desbordamiento": true,
+      "graficos_redimensionados": true
+    },
+    {
+      "ancho": 320,
+      "sin_desbordamiento": true,
+      "graficos_redimensionados": true
+    },
+    {
+      "ancho": 1440,
+      "sin_desbordamiento": true,
+      "graficos_redimensionados": true
+    }
+  ],
+  "csv": [
+    {
+      "filtros": {
+        "y": 2025,
+        "m": null,
+        "p": null,
+        "c": null,
+        "d": null
+      },
+      "registros": 57459,
+      "detalle_y_serie_conciliados": true
+    },
+    {
+      "filtros": {
+        "y": 2026,
+        "m": 2,
+        "p": null,
+        "c": null,
+        "d": null
+      },
+      "registros": 4394,
+      "detalle_y_serie_conciliados": true
+    },
+    {
+      "filtros": {
+        "y": 2025,
+        "m": 2,
+        "p": 64,
+        "c": 126,
+        "d": 1
+      },
+      "registros": 18,
+      "detalle_y_serie_conciliados": true
+    }
+  ],
+  "combinaciones_renderizadas": 51,
+  "serie_teclado": true,
+  "movimiento_dinamico": true,
+  "errores_navegador": [],
+  "datos_originales_y_aprobado_intactos": true,
+  "resultado": "correcto"
+}

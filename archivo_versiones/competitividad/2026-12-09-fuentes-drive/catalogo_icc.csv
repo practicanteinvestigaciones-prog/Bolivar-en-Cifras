@@ -1,0 +1,114 @@
+codigo;nivel;nombre;cod_pilar;cod_subpilar;factor;inversa;periodo;orden;definicion
+GENERAL;General;Puntaje general;;;;;;0;
+F1;Factor;Condiciones habilitantes;;;Condiciones habilitantes;;;1;
+INS;Pilar;Instituciones;INS;;Condiciones habilitantes;;;2;
+INS-1;Subpilar;Desempeño administrativo;INS;INS-1;Condiciones habilitantes;;;3;
+INS-1-1;Indicador;Gestión de recursos;INS;INS-1;Condiciones habilitantes;No;2019-2024;4;Suma de los componentes de movilización de recursos, ejecución de recursos y recaudo a través de instrumentos de ordenamiento territorial de la medición de desempeño municipal.
+INS-1-2;Indicador;Índice de Gobierno Digital;INS;INS-1;Condiciones habilitantes;No;2022-2025;5;Puntaje de la alcaldía de la ciudad en el Índice de Gobierno Digital elaborado por MinTIC (valor entre 0 y 100, donde 100 representa un mejor desempeño)
+INS-1-3;Indicador;Procesos de contratación en SECOP II;INS;INS-1;Condiciones habilitantes;No;2020-2025;6;Porcentaje de procesos de contratación de la ciudad que se adelantan a través de la plataforma SECOP II, respecto al total inscritos en SECOP I y SECOP II
+INS-2;Subpilar;Gestión fiscal;INS;INS-2;Condiciones habilitantes;;;7;
+INS-2-1;Indicador;Autonomía fiscal;INS;INS-2;Condiciones habilitantes;No;2018-2025;8;Participación de los ingresos tributarios y no tributarios (menos las transferencias) de las alcaldías en los recursos totales de la ciudad (porcentaje).
+INS-2-2;Indicador;Capacidad local de recaudo;INS;INS-2;Condiciones habilitantes;No;2017-2024;9;Participación de los ingresos tributarios de alcaldías en el valor agregado municipal (porcentaje)
+INS-2-3;Indicador;Capacidad de ahorro;INS;INS-2;Condiciones habilitantes;No;2017-2024;10;Valor del indicador de capacidad de ahorro del índice de desempeño fiscal.
+INS-3;Subpilar;Seguridad y justicia;INS;INS-3;Condiciones habilitantes;;;11;
+INS-3-1;Indicador;Tasa de homicidios;INS;INS-3;Condiciones habilitantes;Sí;2018-2025;12;Número de homicidios en la ciudad por cada 100.000 habitantes
+INS-3-2;Indicador;Tasa de hurtos;INS;INS-3;Condiciones habilitantes;Sí;2018-2025;13;Número de hurtos en la ciudad por cada 100.000 habitantes
+INS-3-3;Indicador;Tasa de extorsión;INS;INS-3;Condiciones habilitantes;Sí;2018-2025;14;Número de casos de extorsión en la ciudad por cada 100.000 habitantes
+INS-3-4;Indicador;Eficiencia de la justicia;INS;INS-3;Condiciones habilitantes;No;2018-2025;15;Número de casos resueltos para la jurisdicción ordinaria y administrativa en cada ciudad (egresos efectivos), como porcentaje del total de casos que ingresan (ingresos efectivos) y los que están sin resolver (inventario inicial)
+INS-3-5;Indicador;Productividad de los juzgados;INS;INS-3;Condiciones habilitantes;No;2020-2025;16;Total de casos resueltos sobre el número de juzgados en la jurisdicción ordinaria y administrativa de cada ciudad
+INS-3-6;Indicador;Eficiencia de los métodos de resolución de conflictos;INS;INS-3;Condiciones habilitantes;No;2018-2025;17;Suma de conciliaciones resueltas (total o parcialmente) y de laudos arbitrales, como porcentaje del total de solicitudes de conciliaciones y de arbitrajes por ciudad (porcentaje)
+INF;Pilar;Infraestructura;INF;;Condiciones habilitantes;;;18;
+INF-1;Subpilar;Infraestructura de servicios;INF;INF-1;Condiciones habilitantes;;;19;
+INF-1-1;Indicador;Cobertura de acueducto;INF;INF-1;Condiciones habilitantes;No;2022-2025;20;Porcentaje de hogares con suscripción de servicio de acueducto en la ciudad
+INF-1-2;Indicador;Cobertura efectiva de gas natural;INF;INF-1;Condiciones habilitantes;No;2019-2025;21;Porcentaje de usuarios residenciales con conexión de gas natural respecto al catastro poblacional de la ciudad
+INF-1-3;Indicador;Cobertura de la energía eléctrica;INF;INF-1;Condiciones habilitantes;No;2022-2025;22;Porcentaje de hogares que cuentan con el servicio de energía eléctrica.
+INF-1-4;Indicador;Costo de la energía eléctrica;INF;INF-1;Condiciones habilitantes;Sí;2018-2025;23;Promedio de la tarifa por unidad de consumo ponderado por el consumo residencial y no residencial
+INF-1-5;Indicador;Cobertura de alcantarillado;INF;INF-1;Condiciones habilitantes;No;2022-2025;24;Porcentaje de hogares con suscripción de servicio de alcantarillado en la ciudad
+INF-2;Subpilar;Conectividad;INF;INF-2;Condiciones habilitantes;;;25;
+INF-2-1;Indicador;Costo de transporte terrestre a mercado interno;INF;INF-2;Condiciones habilitantes;Sí;2018-2025;26;Aproxima el costo logístico terrestre que enfrenta cada ciudad para movilizar mercancías. Para hacerlo comparable entre territorios, el cálculo considera el valor pagado por el transporte, la carga movilizada y la distancia recorrida. El resultado se expresa como costo por tonelada-kilómetro.
+INF-2-2;Indicador;Costo de transporte terrestre a aduanas;INF;INF-2;Condiciones habilitantes;Sí;2018-2025;27;Aproxima el costo logístico terrestre que enfrenta cada ciudad para movilizar mercancías hacia cada aduana del país. Para hacerlo comparable entre territorios, el cálculo considera el valor pagado por el transporte, la carga movilizada y la distancia recorrida. El resultado se expresa como costo por tonelada-kilómetro.
+INF-2-3;Indicador;Pasajeros movilizados por transporte público;INF;INF-2;Condiciones habilitantes;No;2019-2026;28;Número promedio de pasajeros transportados trimestralmente por la flota de transporte público.​
+TIC;Pilar;Adopción tic;TIC;;Condiciones habilitantes;;;29;
+TIC-1;Subpilar;Infraestructura TIC;TIC;TIC-1;Condiciones habilitantes;;;30;
+TIC-1-1;Indicador;Penetración de internet banda ancha fijo;TIC;TIC-1;Condiciones habilitantes;No;2018-2025;31;Porcentaje de la población con suscripción a internet fijo banda ancha
+TIC-1-2;Indicador;Ancho de banda de internet;TIC;TIC-1;Condiciones habilitantes;No;2019-2025;32;Promedio ponderado de la cantidad de información o de datos que se puede descargar a través de una conexión de red por unidad de tiempo (Mbps)
+TIC-1-3;Indicador;Hogares con computador;TIC;TIC-1;Condiciones habilitantes;No;2020-2025;33;Porcentaje de hogares que cuentan con computador para uso doméstico
+TIC-1-4;Indicador;Uso de Internet;TIC;TIC-1;Condiciones habilitantes;No;2020-2025;34;Porcentaje de la población mayor de 5 años que manifiesta usar Internet de manera frecuente
+TIC-2;Subpilar;Capacidades TIC;TIC;TIC-2;Condiciones habilitantes;;;35;
+TIC-2-1;Indicador;Matriculados en programas TIC;TIC;TIC-2;Condiciones habilitantes;No;2018-2025;36;Matriculados en programas de pregrado TIC en la ciudad por cada cien mil habitantes entre 17 y 21 años
+TIC-2-2;Indicador;Graduados en programas TIC;TIC;TIC-2;Condiciones habilitantes;No;2018-2025;37;Graduados en programas de pregrado TIC por cada cien mil habitantes
+TIC-2-3;Indicador;Programas TIC;TIC;TIC-2;Condiciones habilitantes;No;2018-2025;38;Número de programas TIC por cada institución de educación superior en la ciudad
+AMB;Pilar;Sostenibilidad ambiental;AMB;;Condiciones habilitantes;;;39;
+AMB-1-1;Indicador;Intensidad eléctrica del VAM;AMB;;Condiciones habilitantes;Sí;2018-2024;40;Cantidad de energía eléctrica consumida durante el año en relación con la producción de COP 1.000 millones del valor agregado municipal.
+AMB-1-2;Indicador;Eficiencia en el uso del agua;AMB;;Condiciones habilitantes;Sí;2018-2025;41;Cantidad de agua consumida durante el año por habitante
+AMB-1-3;Indicador;Negocios verdes;AMB;;Condiciones habilitantes;No;2018-2025;42;Proporción de empresas con acreditación de negocios verdes sobre el total nacional.
+F2;Factor;Capital humano;;;Capital humano;;;43;
+SAL;Pilar;Salud;SAL;;Capital humano;;;44;
+SAL-1;Subpilar;Acceso a salud;SAL;SAL-1;Capital humano;;;45;
+SAL-1-1;Indicador;Cobertura de vacunación triple viral;SAL;SAL-1;Capital humano;No;2020-2024;46;Total de vacunas de triple viral suministradas en relación con la población objetivo (hasta 1 año) (porcentaje)
+SAL-1-2;Indicador;Cobertura de vacunación pentavalente (DTP);SAL;SAL-1;Capital humano;No;2020-2024;47;Total de vacunas DTP suministradas en relación con la población objetivo (hasta 1 año) (porcentaje)
+SAL-1-3;Indicador;Controles prenatales;SAL;SAL-1;Capital humano;No;2018-2024;48;Porcentaje de nacidos vivos con al menos tres controles prenatales durante su etapa de gestación
+SAL-2;Subpilar;Capacidad y resultados en salud;SAL;SAL-2;Capital humano;;;49;
+SAL-2-1;Indicador;Mortalidad infantil;SAL;SAL-2;Capital humano;Sí;2018-2024;50;Número de defunciones durante el primer año de vida por cada 1.000 nacimientos vivos registrados
+SAL-2-2;Indicador;Mortalidad materna;SAL;SAL-2;Capital humano;Sí;2018-2025;51;Defunciones maternas según municipio de residencia y grupos de causas de defunción por cada 10.000 nacimientos
+SAL-2-3;Indicador;Camas generales y especializadas;SAL;SAL-2;Capital humano;No;2018-2025;52;Número de camas disponibles por cada 100.000 habitantes
+EDU;Pilar;Educación básica y media;EDU;;Capital humano;;;53;
+EDU-1;Subpilar;Cobertura en educación;EDU;EDU-1;Capital humano;;;54;
+EDU-1-1;Indicador;Cobertura neta en preescolar;EDU;EDU-1;Capital humano;No;2018-2024;55;Cociente entre el número de matriculados en transición y la población de 5 años (porcentaje)
+EDU-1-2;Indicador;Cobertura neta en educación primaria;EDU;EDU-1;Capital humano;No;2018-2024;56;Cociente entre el número de matriculados en primaria sobre la población entre 6 y 10 años (porcentaje)
+EDU-1-3;Indicador;Cobertura neta en educación secundaria;EDU;EDU-1;Capital humano;No;2018-2024;57;Cociente entre el número de matriculados en secundaria y la población entre 11 y 14 años (porcentaje)
+EDU-1-4;Indicador;Cobertura neta en educación media;EDU;EDU-1;Capital humano;No;2018-2024;58;Cociente entre el número de matriculados en educación media y la población entre 15 y 16 años (porcentaje)
+EDU-1-5;Indicador;Deserción escolar en educación básica y media;EDU;EDU-1;Capital humano;Sí;2018-2024;59;Estudiantes que abandonan el sistema escolar antes de que finalice el año lectivo, como porcentaje de los alumnos matriculados
+EDU-2;Subpilar;Calidad en educación;EDU;EDU-2;Capital humano;;;60;
+EDU-2-1;Indicador;Puntaje pruebas Saber 11;EDU;EDU-2;Capital humano;No;2019-2025;61;Puntajes promedio de la prueba Saber 11 de los estudiantes evaluados en la ciudad durante el año
+EDU-2-2;Indicador;Puntaje pruebas Saber 11 en colegios oficiales;EDU;EDU-2;Capital humano;No;2019-2025;62;Puntajes promedio de la prueba Saber 11 de los estudiantes de colegios oficiales evaluados en la ciudad durante el año
+EDU-2-3;Indicador;Docentes de colegios oficiales con posgrado;EDU;EDU-2;Capital humano;No;2015-2022;63;Relación entre los docentes con posgrado y el total de docentes de colegios públicos que se encuentran en la ciudad
+EDS;Pilar;Educación superior;EDS;;Capital humano;;;64;
+EDS-1;Subpilar;Cobertura en educación superior;EDS;EDS-1;Capital humano;;;65;
+EDS-1-1;Indicador;Cobertura bruta en formación universitaria;EDS;EDS-1;Capital humano;No;2018-2025;66;Matriculados en programas de formación universitaria en la ciudad como porcentaje de la población entre 17 y 21 años (porcentaje)
+EDS-1-2;Indicador;Graduados en posgrado;EDS;EDS-1;Capital humano;No;2018-2025;67;Número total de graduados en posgrado por cada 100.000 habitantes
+EDS-1-3;Indicador;Cobertura bruta en formación técnica y tecnológica;EDS;EDS-1;Capital humano;No;2018-2025;68;Matriculados en programas de formación técnica y tecnológica en la ciudad como porcentaje de la población entre 17 y 21 años
+EDS-2;Subpilar;Calidad en educación superior;EDS;EDS-2;Capital humano;;;69;
+EDS-2-1;Indicador;Puntaje pruebas Saber Pro;EDS;EDS-2;Capital humano;No;2018-2025;70;Puntaje promedio de la ciudad en el módulo de competencias genéricas (escritura, lectura crítica y razonamiento cuantitativo) de las pruebas Saber Pro
+EDS-2-2;Indicador;Calidad de docentes de educación superior;EDS;EDS-2;Capital humano;No;2018-2025;71;Proporción de docentes con doctorado o postdoctorado en Instituciones de Educación Superior sobre el total de docentes universitarios en la ciudad (Porcentaje).
+EDS-2-3;Indicador;Cobertura instituciones de educación superior con acreditación de alta calidad;EDS;EDS-2;Capital humano;No;2018-2025;72;Porcentaje de estudiantes matriculados en instituciones de educación superior (IES) acreditadas de alta calidad sobre el total de matriculados de educación superior del territorio
+EDS-2-4;Indicador;Dominio de inglés;EDS;EDS-2;Capital humano;No;2018-2025;73;Estudiantes que obtienen nivel B1 o B+ en la prueba de inglés del Saber Pro como porcentaje del total de estudiantes que presentaron la prueba
+F3;Factor;Eficiencia de los mercados;;;Eficiencia de los mercados;;;74;
+NEG;Pilar;Entorno para los negocios;NEG;;Eficiencia de los mercados;;;75;
+NEG-1;Subpilar;Trámites y especialización empresarial;NEG;NEG-1;Eficiencia de los mercados;;;76;
+NEG-1-1;Indicador;Facilitación de trámites;NEG;NEG-1;Eficiencia de los mercados;No;2019-2025;77;Proporción del número de trámites racionalizados o puestos en línea en la ciudad sobre el total de trámites durante el año
+NEG-1-2;Indicador;Concentración en el sector secundario;NEG;NEG-1;Eficiencia de los mercados;Sí;2020-2025;78;Índice IHH de los ingresos operacionales de las empresas que hacen parte de los sectores de industria manufacturera y construcción.
+NEG-1-3;Indicador;Concentración en el sector terciario;NEG;NEG-1;Eficiencia de los mercados;Sí;2020-2025;79;Índice IHH de los ingresos operacionales de las empresas que hacen parte del sector servicios (excepto servicios públicos, comunales y de administración pública)
+NEG-2;Subpilar;Dinámica empresarial;NEG;NEG-2;Eficiencia de los mercados;;;80;
+NEG-2-1;Indicador;Tasa de registro empresarial;NEG;NEG-2;Eficiencia de los mercados;No;2018-2025;81;Diferencia entre el número de sociedades nacientes y canceladas por cada 10.000 habitantes
+NEG-2-2;Indicador;Densidad empresarial;NEG;NEG-2;Eficiencia de los mercados;No;2018-2025;82;Sociedades empresariales en la ciudad por cada 1.000 habitantes
+NEG-2-3;Indicador;Participación de medianas y grandes empresas;NEG;NEG-2;Eficiencia de los mercados;No;2018-2025;83;Sociedades empresariales medianas y grandes como porcentaje del total de sociedades empresariales en el territorio.
+LAB;Pilar;Mercado laboral;LAB;;Eficiencia de los mercados;;;84;
+LAB-1-1;Indicador;Tasa global de participación;LAB;;Eficiencia de los mercados;No;2021-2025;85;Población económicamente activa sobre la población en edad de trabajar
+LAB-1-2;Indicador;Tasa de desempleo;LAB;;Eficiencia de los mercados;Sí;2021-2025;86;Porcentaje de desocupación entre la población económicamente activa
+LAB-1-3;Indicador;Formalidad laboral;LAB;;Eficiencia de los mercados;No;2022-2025;87;Porcentaje de ocupados que contribuyen a salud y pensión
+LAB-1-4;Indicador;Subocupación;LAB;;Eficiencia de los mercados;Sí;2021-2025;88;Porcentaje de la PEA que se consideran subempleados en términos de ingresos, horas, y competencias y que han hecho una gestión para cambiar esta situación.
+FIN;Pilar;Sistema financiero;FIN;;Eficiencia de los mercados;;;89;
+FIN-1-1;Indicador;Cuentas de ahorro;FIN;;Eficiencia de los mercados;No;2019-2025;90;Cuentas de ahorro activas en la ciudad por cada 100 habitantes mayores de 18 años en la ciudad.
+FIN-1-2;Indicador;Cobertura de seguros;FIN;;Eficiencia de los mercados;No;2018-2024;91;Cociente entre el monto total de primas emitidas en la ciudad sobre el valor agregado municipal
+FIN-1-3;Indicador;Índice de profundización crediticia;FIN;;Eficiencia de los mercados;No;2019-2024;92;Porcentaje de cartera total de la ciudad con respecto al valor agregado municipal
+TAM;Pilar;Tamaño del mercado;TAM;;Eficiencia de los mercados;;;93;
+TAM-1;Subpilar;Mercado Interno;TAM;TAM-1;Eficiencia de los mercados;;;94;
+TAM-1-1;Indicador;Tamaño del mercado interno;TAM;TAM-1;Eficiencia de los mercados;No;2018-2024;95;Logaritmo natural de la suma del valor agregado municipal y las importaciones menos las exportaciones
+TAM-2;Subpilar;Mercado externo;TAM;TAM-2;Eficiencia de los mercados;;;96;
+TAM-2-1;Indicador;Tamaño del mercado externo;TAM;TAM-2;Eficiencia de los mercados;No;2018-2025;97;Logaritmo natural de las exportaciones de la ciudad.
+TAM-2-2;Indicador;Grado de apertura comercial;TAM;TAM-2;Eficiencia de los mercados;No;2018-2024;98;Participación del comercio exterior (exportaciones más importaciones) sobre el valor agregado municipal
+F4;Factor;Ecosistema innovador;;;Ecosistema innovador;;;99;
+SOF;Pilar;Sofisticación y diversificación;SOF;;Ecosistema innovador;;;100;
+SOF-1-1;Indicador;Diversificación de mercados de destino de las exportaciones;SOF;;Ecosistema innovador;Sí;2018-2025;101;Índice Herfindahl-Hirschman de mercado. Nivel de concentración de los mercados a los que exporta cada ciudad (donde un menor valor significa una mayor diversificación de los mercados de destino)
+SOF-1-2;Indicador;Diversificación de la canasta exportadora;SOF;;Ecosistema innovador;Sí;2018-2025;102;Índice Herfindahl-Hirschman de productos. Mide la diversificación de productos que exporta cada ciudad (donde un menor valor significa una mayor diversificación de la canasta exportadora)
+INN;Pilar;Innovación;INN;;Ecosistema innovador;;;103;
+INN-1;Subpilar;Investigación;INN;INN-1;Ecosistema innovador;;;104;
+INN-1-1;Indicador;Investigadores activos;INN;INN-1;Ecosistema innovador;No;2018-2024;105;Investigadores activos institucionalmente vinculados en la ciudad, relativizados por la población y expresados por cada 100.000 habitantes.
+INN-1-2;Indicador;Producción bibliográfica por investigador activo;INN;INN-1;Ecosistema innovador;No;2018-2024;106;Producción científica de nuevo conocimiento a nivel de ciudad. Se operacionaliza como el indicador normalizado MBA-ISP-02 o, en una versión básica, como la suma de artículos científicos, libros académicos y capítulos de libro, evitando doble conteo de componentes bibliográficos.
+INN-1-3;Indicador;Colaboración institucional;INN;INN-1;Ecosistema innovador;No;2018-2024;107;Conteo de instituciones o entidades distintas observables en el ecosistema de CTI de la ciudad.
+INN-2;Subpilar;Registros de propiedad industrial;INN;INN-2;Ecosistema innovador;;;108;
+INN-2-1;Indicador;Patentes;INN;INN-2;Ecosistema innovador;No;2018-2025;109;Suma móvil de los últimos tres años de patentes concedidos en la ciudad por cada millón de habitantes
+INN-2-2;Indicador;Modelos de utilidad;INN;INN-2;Ecosistema innovador;No;2018-2025;110;Suma móvil de los últimos tres años de los modelos de utilidad concedidos en la ciudad por cada millón de habitantes
+INN-2-3;Indicador;Diseños industriales;INN;INN-2;Ecosistema innovador;No;2018-2025;111;Suma móvil de los últimos tres años de los diseños industriales concedidos en la ciudad por cada millón de habitantes
+INN-2-4;Indicador;Marcas;INN;INN-2;Ecosistema innovador;No;2018-2025;112;Suma móvil de los últimos tres años de los registros de marcas concedidos en la ciudad por cada millón de habitantes.

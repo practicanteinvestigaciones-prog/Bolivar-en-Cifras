@@ -1,0 +1,13 @@
+/* Marca única del kit, dentro de la cabecera común. */
+#cabecera-sitio .brand.marca-cabecera {gap:8px;padding:6px 10px 6px 6px;border-radius:12px;background:#0B3777;color:#fff;font:400 18px/1 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:-.01em;}
+#cabecera-sitio .bec-marca-icono {width:36px;height:36px;flex:none;}
+#cabecera-sitio .bec-marca-texto {display:inline-block;white-space:nowrap;}
+#cabecera-sitio .bec-marca-texto b {font-weight:700;color:#fff;}
+#cabecera-sitio .bec-marca-texto span {font-weight:500;color:#FFB600;}
+#cabecera-sitio .bec-marca-icono .mb {transform-origin:bottom;transform-box:fill-box;animation:bec-marca-entrada 1.2s cubic-bezier(.2,.8,.2,1) both;}
+#cabecera-sitio .bec-marca-icono .mb:nth-of-type(2) {animation-delay:80ms;}
+#cabecera-sitio .bec-marca-icono .mb:nth-of-type(3) {animation-delay:160ms;}
+#cabecera-sitio .bec-marca-icono .mb:nth-of-type(4) {animation-delay:240ms;}
+@keyframes bec-marca-entrada {from {transform:scaleY(0);}to {transform:scaleY(1);}}
+@media(max-width:760px) {#cabecera-sitio .brand.marca-cabecera {font-size:17px;}#cabecera-sitio .bec-marca-icono {width:32px;height:32px;}}
+@media(prefers-reduced-motion:reduce) {#cabecera-sitio .bec-marca-icono .mb {animation:none;}}

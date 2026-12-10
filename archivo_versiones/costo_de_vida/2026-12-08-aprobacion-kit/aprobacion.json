@@ -1,0 +1,21 @@
+{
+  "indicador": "Costo de vida",
+  "aprobado_por": "usuario",
+  "fecha": "2026-12-08",
+  "ruta_vigente": "tableros/aprobados/economicos/costo_de_vida/costo_de_vida.html",
+  "sha256_html_aprobado": "0f452e3e7ea8e2e13500996c75810038a46cf3a48fc2bfc174d2288db09c7973",
+  "version_anterior_aprobada": null,
+  "revision_aprobada_archivada": "archivo_versiones/costo_de_vida/2026-12-08-aprobacion-kit/revision_aprobada/costo_de_vida.html",
+  "sha256_revision_archivada": "47df9edc123abdf676a52533aeef1c4cdb8b0d1737421ce21c01190a47b1a8f6",
+  "fuente_original": "archivo_versiones/costo_de_vida/2026-12-08-aprobacion-kit/fuentes_originales/v7_original/precios_7.html",
+  "sha256_fuente_original": "61992e8baf8d2dfed44d4a19f5449b58d45fe34939f6b12614c49bdb5306c514",
+  "sha256_json_embebido": "3a53bbc169850e7f6e858d2284ccbe9a2405988021be0c8e9e80bc36f48e813f",
+  "verificacion": {
+    "selecciones_renderizadas": 234,
+    "csv_completos_cotejados": 3,
+    "vistas_y_anchos_sin_desbordamiento": 15,
+    "errores_navegador": 0,
+    "original_preservado": true
+  },
+  "cotejo_externo_dane_upra_ica": false
+}

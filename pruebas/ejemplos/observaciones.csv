@@ -1,0 +1,6 @@
+indicador,territorio,periodo,valor,estado,fuente
+serie-demostracion,bolivar,2020,12.4,disponible,ejemplo-interno
+serie-demostracion,bolivar,2021,10.8,disponible,ejemplo-interno
+serie-demostracion,bolivar,2022,,faltante,ejemplo-interno
+serie-demostracion,bolivar,2023,9.6,disponible,ejemplo-interno
+serie-demostracion,bolivar,2024,9.1,disponible,ejemplo-interno

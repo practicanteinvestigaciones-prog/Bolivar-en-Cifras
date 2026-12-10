@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comercio exterior de Bolívar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../../../recursos/tableros/echarts-5.5.0.min.js"></script>
+<style>
+/* Concepto: panel claro tipo "tablero de puerto". Dos flujos con color propio (exportaciones = verde azulado,
+   importaciones = ámbar) que se mantienen en todos los visuales; azul marino de la marca solo para estructura. */
+:root {
+  --bg: #F2F4FA; --surface: #FFFFFF; --ink: #151A3B; --ink2: #475079; --muted: #737BA0;
+  --line: #E1E5F2; --soft: #EBEEF8;
+  --exp: #0B8E9B; --imp: #D9730D; --brand: #2D2D83; --otros: #A9AECB;
+  --chip-bg: #2D2D83; --chip-fg: #FFFFFF; --shadow: 0 1px 2px rgba(21,26,59,.05), 0 8px 24px -12px rgba(21,26,59,.12);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F2E; --surface: #151A45; --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #8890BE;
+    --line: #262C62; --soft: #1D2352; --exp: #36C5D1; --imp: #F59E3B; --brand: #9C9AFF; --otros: #5D6496;
+    --chip-bg: #EEF0FF; --chip-fg: #0C0F2E; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F2E; --surface: #151A45; --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #8890BE;
+  --line: #262C62; --soft: #1D2352; --exp: #36C5D1; --imp: #F59E3B; --brand: #9C9AFF; --otros: #5D6496;
+  --chip-bg: #EEF0FF; --chip-fg: #0C0F2E; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body);
+  padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { padding: 28px 0 18px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h1 { font: 700 clamp(30px, 4.4vw, 46px)/1.05 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.fuente { color: var(--muted); font-size: 13px; margin: 0; max-width: 34ch; }
+
+.filtros { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 600 14px/1 var(--f-body); padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink2); cursor: pointer; }
+.chip:hover { border-color: var(--brand); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--chip-bg); color: var(--chip-fg); border-color: var(--chip-bg); }
+.campo { display: flex; align-items: center; gap: 8px; }
+.campo label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.campo select, .campo input { font: 500 14px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; width: 210px; max-width: 100%; }
+.campo select { width: 160px; cursor: pointer; appearance: none; padding-right: 34px; font-weight: 600;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23737BA0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.campo input::placeholder { color: var(--muted); }
+.limpiar { font: 600 14px var(--f-body); color: var(--brand); background: none; border: 0; cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
+.limpiar[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.lead { font: 500 clamp(18px, 2.2vw, 22px)/1.4 var(--f-display); margin: 0 0 18px; max-width: 70ch; text-wrap: pretty; }
+.lead b { font-weight: 700; white-space: nowrap; }
+.lead .e { color: var(--exp); } .lead .i { color: var(--imp); }
+.corte { display: inline-block; font-size: 13px; color: var(--ink2); background: var(--soft); border-radius: 8px; padding: 4px 10px; margin: 0 0 16px; }
+.corte[hidden] { display: none; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
+.kpi { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 6px; }
+.kpi h2 { font: 600 12px/1.2 var(--f-body); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.kpi .v { font: 700 clamp(28px, 3vw, 36px)/1.05 var(--f-display); letter-spacing: -.02em; }
+.kpi .v small { font-size: .5em; font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-left: 4px; }
+.kpi .d { font-size: 13px; color: var(--ink2); }
+.kpi .d b { color: var(--ink); font-weight: 600; }
+
+.panel { padding: 20px 22px 18px; margin-bottom: 18px; }
+.panel h2 { font: 700 20px/1.2 var(--f-display); margin: 0 0 4px; letter-spacing: -.01em; }
+.panel .sub { color: var(--ink2); font-size: 14px; margin: 0 0 14px; max-width: 80ch; }
+.scroll { overflow-x: auto; }
+.sankey-box { position: relative; min-width: 980px; }
+.cols { position: relative; height: 44px; }
+.cols div { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+.cols div span { display: block; font: 700 15px var(--f-display); letter-spacing: 0; text-transform: none; }
+#sankey { height: 560px; width: 100%; }
+details { margin-top: 12px; }
+summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
+.tabla { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.fila2 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; }
+.fila2 .panel { margin-bottom: 0; }
+.leyenda { display: flex; gap: 18px; font-size: 13px; color: var(--ink2); margin-bottom: 4px; flex-wrap: wrap; }
+.leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+#serie { height: 410px; width: 100%; }
+
+.tabs { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 12px; }
+.tab { font: 600 13px var(--f-body); border: 0; background: none; color: var(--ink2); padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.rank { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+.rank li { display: grid; gap: 4px; }
+.rank .t { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.rank .t span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank .t span:last-child { color: var(--ink2); flex: none; }
+.rank .b { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+.rank .b i { display: block; height: 100%; border-radius: 4px; }
+.nota-rank { font-size: 13px; color: var(--ink2); margin: 14px 0 0; }
+.vacio { color: var(--muted); padding: 40px 0; text-align: center; }
+
+footer { margin-top: 26px; color: var(--ink2); font-size: 13px; display: grid; gap: 6px; max-width: 110ch; }
+footer b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fila2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .kpis { grid-template-columns: minmax(0, 1fr); } .campo { width: 100%; } .campo input { flex: 1; width: auto; } .panel { padding: 16px 14px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Bolívar en Cifras · CEDEC</p>
+      <h1>Comercio exterior</h1>
+    </div>
+    <p class="fuente">Exportaciones e importaciones del departamento de Bolívar. Fuente: DIAN, valores en dólares (US$).</p>
+  </header>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="campo"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo"><label for="fProd">Producto</label><input id="fProd" list="lProd" placeholder="Todos los productos" autocomplete="off"><datalist id="lProd"></datalist></div>
+    <div class="campo"><label for="fPais">País</label><input id="fPais" list="lPais" placeholder="Todos los países" autocomplete="off"><datalist id="lPais"></datalist></div>
+    <button class="limpiar" id="limpiar" hidden>Quitar filtros</button>
+  </div>
+
+  <p class="corte" id="corte" hidden></p>
+
+  <section class="kpis" aria-label="Totales" id="kpis"></section>
+
+  <section class="card panel">
+    <h2>La ruta de los productos</h2>
+    <p class="sub">De izquierda a derecha: el país de origen de lo que Bolívar importa, los productos que llegan, los que salen y el país de destino. El grosor de cada franja es su valor en dólares. Haz clic en un país o un producto para filtrar todo el tablero.</p>
+    <div class="scroll"><div class="sankey-box"><div class="cols" id="cols"></div><div id="sankey" role="img" aria-label="Diagrama de flujo de importaciones y exportaciones"></div></div></div>
+    <details><summary>Ver las cifras en tabla</summary><div class="tabla" id="tabla"></div></details>
+  </section>
+
+  <div class="fila2">
+    <section class="card panel">
+      <h2>Mes a mes</h2>
+      <p class="sub">Serie mensual 2018 – hoy. Haz clic sobre un mes para cambiar de año.</p>
+      <div class="leyenda"><span><i class="dot" style="background:var(--exp)"></i>Exportaciones</span><span><i class="dot" style="background:var(--imp)"></i>Importaciones</span></div>
+      <div id="serie" role="img" aria-label="Serie mensual de exportaciones e importaciones"></div>
+    </section>
+    <section class="card panel">
+      <h2>Quién mueve el comercio</h2>
+      <p class="sub">Empresas con mayor valor en el año seleccionado.</p>
+      <div class="tabs" role="tablist"><button class="tab" role="tab" data-f="exp" aria-selected="true">Exportan</button><button class="tab" role="tab" data-f="imp" aria-selected="false">Importan</button></div>
+      <ul class="rank" id="rank"></ul>
+      <p class="nota-rank" id="notaRank"></p>
+    </section>
+  </div>
+
+  <footer>
+    <div><b>Cómo leer las cifras.</b> Exportaciones: producidas en Bolívar. Importaciones: con destino a Bolívar. La refinería de Cartagena (Reficar) se cuenta siempre como Bolívar, aunque la DIAN la registre en «departamentos varios».</div>
+    <div><b>Año en curso.</b> Se compara solo hasta el último mes con datos de exportaciones e importaciones, y contra los mismos meses del año anterior.</div>
+    <div><b>Correcciones.</b> 2021 estaba cargado dos veces en el tablero anterior y aquí aparece una sola vez. Las zonas francas aparecen como destino u origen cuando la DIAN las registra como país.</div>
+    <div><b>Departamento.</b> Los datos corresponden solo a Bolívar, por eso no hay selector de departamento. Las empresas no se filtran por mes.</div>
+  </footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const Y0 = D.anio0, ULT = D.ultimo, NP = D.productos.length;
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const FL = { exp: 'Exportaciones', imp: 'Importaciones' };
+const corteDe = y => (y === ULT ? D.corte : 12);
+const anioIni = (D.corte < 12) ? ULT - 1 : ULT;
+const S = { y: anioIni, p: null, c: null, tab: 'exp' };
+
+/* ---------- utilidades ---------- */
+const miles = (n, dec = 0) => {
+  const [e, d] = Math.abs(n).toFixed(dec).split('.');
+  return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : '');
+};
+const fM = v => { const m = v / 1e6, a = Math.abs(m); return miles(m, a >= 10 ? 0 : a >= 1 ? 1 : 2); };
+const usd = v => 'US$ ' + fM(v) + ' M';
+const pct = (v, d = 1) => miles(v, d) + ' %';
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cort = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+const $ = id => document.getElementById(id);
+
+/* ---------- índices por año ---------- */
+const filasAnio = {};
+for (const f of ['exp', 'imp']) {
+  const a = D[f].a, idx = [];
+  for (let i = 0; i < a.y.length; i++) (idx[a.y[i]] ||= []).push(i);
+  filasAnio[f] = idx;
+}
+function filas(f, y, mmax = corteDe(y)) {
+  const a = D[f].a, ix = filasAnio[f][y - Y0] || [], out = [];
+  for (const i of ix) {
+    if (a.m[i] > mmax) continue;
+    if (S.p !== null && a.p[i] !== S.p) continue;
+    if (S.c !== null && a.c[i] !== S.c) continue;
+    out.push(i);
+  }
+  return out;
+}
+const total = (f, y, mmax) => { const a = D[f].a; let t = 0; for (const i of filas(f, y, mmax)) t += a.v[i]; return t; };
+
+/* ---------- filtros ---------- */
+const nomP = i => D.productos[i][0], nomC = i => D.paises[i];
+function initFiltros() {
+  const sel = $('fAnio');
+  for (let y = ULT; y >= Y0; y--) sel.insertAdjacentHTML('beforeend', '<option value="' + y + '">' + (y === ULT && D.corte < 12 ? y + ' (ene–' + MES[D.corte - 1] + ')' : y) + '</option>');
+  sel.onchange = () => { S.y = +sel.value; render(); };
+  const usados = { p: new Set(), c: new Set() };
+  for (const f of ['exp', 'imp']) { D[f].a.p.forEach(x => usados.p.add(x)); D[f].a.c.forEach(x => usados.c.add(x)); }
+  window.mapP = new Map(); window.mapC = new Map();
+  [...usados.p].sort((a, b) => nomP(a).localeCompare(nomP(b), 'es')).forEach(i => {
+    let n = nomP(i); if (mapP.has(n)) n += ' (' + i + ')'; mapP.set(n, i);
+    $('lProd').insertAdjacentHTML('beforeend', '<option value="' + esc(n) + '">');
+  });
+  [...usados.c].sort((a, b) => nomC(a).localeCompare(nomC(b), 'es')).forEach(i => {
+    mapC.set(nomC(i), i); $('lPais').insertAdjacentHTML('beforeend', '<option value="' + esc(nomC(i)) + '">');
+  });
+  $('fProd').onchange = e => { S.p = mapP.has(e.target.value) ? mapP.get(e.target.value) : null; render(); };
+  $('fPais').onchange = e => { S.c = mapC.has(e.target.value) ? mapC.get(e.target.value) : null; render(); };
+  $('limpiar').onclick = () => { S.p = S.c = null; render(); };
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.tab = t.dataset.f; renderRank(); });
+}
+function syncFiltros() {
+  $('fAnio').value = S.y;
+  $('fProd').value = S.p === null ? '' : [...mapP].find(([, v]) => v === S.p)[0];
+  $('fPais').value = S.c === null ? '' : nomC(S.c);
+  $('limpiar').hidden = S.p === null && S.c === null;
+}
+
+/* ---------- resumen y tarjetas ---------- */
+const etiquetaPeriodo = y => (y === ULT && D.corte < 12 ? (D.corte === 1 ? 'enero' : 'ene–' + MES[D.corte - 1]) + ' ' + y : String(y));
+function delta(v, p, base) {
+  if (!p) return '<span class="d">Sin dato del año anterior</span>';
+  const c = (v / p - 1) * 100, s = c >= 0 ? '▲' : '▼';
+  return '<span class="d"><b>' + s + ' ' + pct(Math.abs(c)) + '</b> vs ' + base + '</span>';
+}
+function renderKpis() {
+  const y = S.y, ex = total('exp', y), im = total('imp', y), bal = ex - im;
+  const hay = y > Y0, exP = hay ? total('exp', y - 1, corteDe(y)) : 0, imP = hay ? total('imp', y - 1, corteDe(y)) : 0;
+  const base = etiquetaPeriodo(y - 1).replace(/ \d{4}$/, '') + (y === ULT && D.corte < 12 ? ' ' : '') ;
+  const baseTxt = (y === ULT && D.corte < 12) ? String(y - 1) + ' (' + 'mismos meses' + ')' : String(y - 1);
+  const cob = im ? ex / im * 100 : 0, cobP = imP ? exP / imP * 100 : 0;
+  const k = (t, color, v, d) => '<article class="card kpi"><h2>' + (color ? '<i class="dot" style="background:' + color + '"></i>' : '') + t + '</h2><div class="v num">' + v + '</div>' + d + '</article>';
+  $('kpis').innerHTML =
+    k('Exportaciones', 'var(--exp)', 'US$ ' + fM(ex) + '<small>M</small>', delta(ex, exP, baseTxt)) +
+    k('Importaciones', 'var(--imp)', 'US$ ' + fM(im) + '<small>M</small>', delta(im, imP, baseTxt)) +
+    k('Balanza comercial', '', (bal < 0 ? '−' : '+') + 'US$ ' + fM(Math.abs(bal)) + '<small>M</small>',
+      '<span class="d"><b>' + (bal < 0 ? 'Déficit' : 'Superávit') + '</b>' + (hay ? ' · ' + baseTxt + ': ' + (exP - imP < 0 ? '−' : '+') + 'US$ ' + fM(Math.abs(exP - imP)) + ' M' : '') + '</span>') +
+    k('Cobertura', '', pct(cob, 0), '<span class="d">Las exportaciones cubren ese porcentaje de lo que se importa' + (hay && imP ? ' · <b>' + (cob - cobP >= 0 ? '▲ ' : '▼ ') + miles(Math.abs(cob - cobP), 1) + ' pp</b>' : '') + '</span>');
+  const c = $('corte');
+  c.hidden = !(y === ULT && D.corte < 12);
+  c.textContent = 'Año en curso: cifras de enero a ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][D.corte - 1] + ' (último mes con exportaciones e importaciones).';
+}
+
+/* ---------- Sankey ---------- */
+let chS, chT;
+const TOP_C = 7, TOP_P = 7;
+function lado(f) {
+  const a = D[f].a, tc = new Map(), tp = new Map(), cr = new Map();
+  let tot = 0;
+  for (const i of filas(f, S.y)) {
+    const v = a.v[i], c = a.c[i], p = a.p[i];
+    tc.set(c, (tc.get(c) || 0) + v); tp.set(p, (tp.get(p) || 0) + v);
+    const k = c * NP + p; cr.set(k, (cr.get(k) || 0) + v); tot += v;
+  }
+  const top = (m, n) => new Set([...m].sort((x, y) => y[1] - x[1]).slice(0, n).map(x => x[0]));
+  return { tc, tp, cr, tot, topC: top(tc, TOP_C), topP: top(tp, TOP_P) };
+}
+function datosSankey() {
+  const col = { exp: cssv('--exp'), imp: cssv('--imp'), otros: cssv('--otros'), brand: cssv('--brand') };
+  const nodes = [], links = [], lab = {}, info = {};
+  const addNode = (id, label, depth, color, pos, extra = {}) => {
+    if (lab[id]) return; lab[id] = label;
+    nodes.push({ name: id, depth, itemStyle: { color }, label: { position: pos, ...extra } });
+  };
+  const bgLabel = { backgroundColor: cssv('--surface'), padding: [2, 5], borderRadius: 4 };
+  const lados = { imp: lado('imp'), exp: lado('exp') };
+  const cfg = { imp: { dC: 0, dP: 1, pre: 'i', pC: 'left' }, exp: { dC: 4, dP: 3, pre: 'e', pC: 'right' } };
+  addNode('hub', 'Bolívar', 2, col.brand, 'right', { show: false });
+  for (const f of ['imp', 'exp']) {
+    const L = lados[f], g = cfg[f], c = col[f];
+    if (!L.tot) continue;
+    const cid = k => (L.topC.has(k) ? g.pre + 'c:' + k : g.pre + 'c:o'), pid = k => (L.topP.has(k) ? g.pre + 'p:' + k : g.pre + 'p:o');
+    for (const k of L.topC) { addNode(g.pre + 'c:' + k, nomC(k), g.dC, c, g.pC); info[g.pre + 'c:' + k] = [nomC(k), L.tc.get(k), L.tot]; }
+    for (const k of L.topP) { addNode(g.pre + 'p:' + k, cort(nomP(k).split(',')[0], 30), g.dP, c, 'right', bgLabel); info[g.pre + 'p:' + k] = [D.productos[k][1], L.tp.get(k), L.tot]; }
+    if (L.tc.size > L.topC.size) { let o = 0; L.tc.forEach((v, k) => { if (!L.topC.has(k)) o += v; }); addNode(g.pre + 'c:o', 'Otros países', g.dC, col.otros, g.pC); info[g.pre + 'c:o'] = ['Otros países', o, L.tot]; }
+    if (L.tp.size > L.topP.size) { let o = 0; L.tp.forEach((v, k) => { if (!L.topP.has(k)) o += v; }); addNode(g.pre + 'p:o', 'Otros productos', g.dP, col.otros, 'right', bgLabel); info[g.pre + 'p:o'] = ['Otros productos', o, L.tot]; }
+    const lc = new Map(), pm = new Map();
+    L.cr.forEach((v, k) => { const c0 = Math.floor(k / NP), p0 = k % NP, a = cid(c0), b = pid(p0), kk = a + '|' + b; lc.set(kk, (lc.get(kk) || 0) + v); });
+    lc.forEach((v, kk) => { const [a, b] = kk.split('|'); links.push({ source: f === 'imp' ? a : b, target: f === 'imp' ? b : a, value: v, lineStyle: { color: c, opacity: .24 } }); });
+    L.tp.forEach((v, k) => { const b = pid(k); pm.set(b, (pm.get(b) || 0) + v); });
+    pm.forEach((v, b) => links.push(f === 'imp' ? { source: b, target: 'hub', value: v, lineStyle: { color: c, opacity: .24 } } : { source: 'hub', target: b, value: v, lineStyle: { color: c, opacity: .24 } }));
+  }
+  return { nodes, links, lab, info, lados };
+}
+function renderSankey() {
+  const { nodes, links, lab, info, lados } = datosSankey();
+  const L = 130, R = 150, NW = 14;
+  const W = $('sankey').clientWidth;
+  const cols = [['De dónde llega', lados.imp.tot], ['Qué se importa', lados.imp.tot], ['Bolívar', null], ['Qué se exporta', lados.exp.tot], ['A dónde va', lados.exp.tot]];
+  $('cols').innerHTML = cols.map((c, i) => '<div style="left:' + (L + i * (W - L - R - NW) / 4 + NW / 2) + 'px">' + c[0] + '<span class="num" style="color:' +
+    (i < 2 ? 'var(--imp)' : i > 2 ? 'var(--exp)' : 'var(--ink)') + '">' + (c[1] === null ? 'balanza ' + (lados.exp.tot - lados.imp.tot < 0 ? '−' : '+') + fM(Math.abs(lados.exp.tot - lados.imp.tot)) + ' M' : (c[1] ? fM(c[1]) + ' M' : '—')) + '</span></div>').join('');
+  if (!chS) {
+    chS = echarts.init($('sankey'), null, { renderer: 'svg' });
+    chS.on('click', p => {
+      if (p.dataType !== 'node') return;
+      const [t, id] = p.name.split(':'); if (id === 'o' || t === 'hub') return;
+      if (t[1] === 'c') S.c = S.c === +id ? null : +id; else S.p = S.p === +id ? null : +id;
+      render();
+    });
+  }
+  if (!links.length) {
+    chS.clear(); chS.setOption({ graphic: { type: 'text', left: 'center', top: 'middle', style: { text: 'Sin movimiento con estos filtros', fill: cssv('--muted'), font: '15px Figtree, sans-serif' } } }, true); return;
+  }
+  chS.setOption({
+    graphic: [], animationDuration: 500,
+    tooltip: {
+      trigger: 'item', confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 },
+      formatter: p => {
+        if (p.dataType === 'edge') return esc(lab[p.data.source] + ' → ' + lab[p.data.target]) + '<br><b>' + usd(p.data.value) + '</b>';
+        if (p.name === 'hub') return '<b>Bolívar</b><br>Importa ' + usd(lados.imp.tot) + '<br>Exporta ' + usd(lados.exp.tot);
+        const [n, v, t] = info[p.name]; const clic = p.name.endsWith(':o') ? '' : '<br><span style="color:' + cssv('--muted') + '">Clic para filtrar</span>';
+        return '<b>' + esc(n) + '</b><br>' + usd(v) + ' · ' + pct(v / t * 100) + ' del total' + clic;
+      }
+    },
+    series: [{
+      type: 'sankey', left: L, right: R, top: 6, bottom: 6, nodeWidth: NW, nodeGap: 9, draggable: false, nodeAlign: 'justify', layoutIterations: 24,
+      data: nodes, links, emphasis: { focus: 'adjacency', lineStyle: { opacity: .55 } }, blur: { itemStyle: { opacity: .35 }, lineStyle: { opacity: .08 } },
+      lineStyle: { curveness: .5 }, itemStyle: { borderWidth: 0 },
+      label: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 12.5, formatter: p => lab[p.name] }
+    }]
+  }, true);
+  chS.resize();
+}
+
+/* ---------- tabla accesible ---------- */
+function renderTabla() {
+  const m = new Map();
+  for (const f of ['exp', 'imp']) { const a = D[f].a; for (const i of filas(f, S.y)) { const r = m.get(a.p[i]) || { exp: 0, imp: 0 }; r[f] += a.v[i]; m.set(a.p[i], r); } }
+  const r = [...m].sort((x, y) => (y[1].exp + y[1].imp) - (x[1].exp + x[1].imp)).slice(0, 12);
+  $('tabla').innerHTML = r.length ? '<table><thead><tr><th>Producto</th><th>Exportaciones</th><th>Importaciones</th><th>Balanza</th></tr></thead><tbody>' +
+    r.map(([p, v]) => '<tr><td>' + esc(D.productos[p][1].split(';')[0]) + '</td><td class="num">' + fM(v.exp) + '</td><td class="num">' + fM(v.imp) + '</td><td class="num">' + (v.exp - v.imp < 0 ? '−' : '+') + fM(Math.abs(v.exp - v.imp)) + '</td></tr>').join('') +
+    '</tbody></table><p class="nota-rank">Millones de US$. Los 12 productos de mayor valor combinado.</p>' : '<p class="vacio">Sin datos</p>';
+}
+
+/* ---------- serie mensual ---------- */
+function renderSerie() {
+  const n = (ULT - Y0 + 1) * 12, ser = {};
+  for (const f of ['exp', 'imp']) {
+    const a = D[f].a, arr = new Array(n).fill(null); let last = -1;
+    for (let i = 0; i < a.y.length; i++) last = Math.max(last, a.y[i] * 12 + a.m[i] - 1);
+    for (let i = 0; i <= last; i++) arr[i] = 0;
+    for (let i = 0; i < a.y.length; i++) {
+      if (S.p !== null && a.p[i] !== S.p) continue; if (S.c !== null && a.c[i] !== S.c) continue;
+      arr[a.y[i] * 12 + a.m[i] - 1] += a.v[i];
+    }
+    ser[f] = arr;
+  }
+  const cats = Array.from({ length: n }, (_, i) => (Y0 + Math.floor(i / 12)) + '-' + String(i % 12 + 1).padStart(2, '0'));
+  const ini = (S.y - Y0) * 12, fin = ini + corteDe(S.y) - 1;
+  const mk = (f, c) => ({
+    name: FL[f], type: 'line', data: ser[f].map(v => (v === null ? null : v)), showSymbol: false, symbol: 'circle', symbolSize: 7, lineStyle: { width: 2, color: c }, itemStyle: { color: c },
+    areaStyle: { color: c, opacity: .08 }, emphasis: { disabled: true }, z: 3,
+    markArea: f === 'exp' ? { silent: true, itemStyle: { color: cssv('--brand'), opacity: .09 }, data: [[{ xAxis: cats[ini] }, { xAxis: cats[Math.min(fin, n - 1)] }]] } : undefined
+  });
+  if (!chT) {
+    chT = echarts.init($('serie'), null, { renderer: 'svg' });
+    chT.getZr().on('click', e => {
+      const pt = [e.offsetX, e.offsetY]; if (!chT.containPixel('grid', pt)) return;
+      const i = Math.round(chT.convertFromPixel({ seriesIndex: 0 }, pt)[0]); const y = Y0 + Math.floor(i / 12);
+      if (y >= Y0 && y <= ULT) { S.y = y; render(); }
+    });
+  }
+  const ink = cssv('--muted'), line = cssv('--line');
+  chT.setOption({
+    animationDuration: 400, grid: { left: 52, right: 14, top: 14, bottom: 26 },
+    tooltip: {
+      trigger: 'axis', confine: true, backgroundColor: cssv('--surface'), borderColor: line, textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 },
+      axisPointer: { type: 'line', lineStyle: { color: ink } },
+      formatter: ps => {
+        const [y, m] = ps[0].axisValue.split('-'); const g = f => (ps.find(p => p.seriesName === FL[f]) || {}).value;
+        const ex = g('exp'), im = g('imp'); let h = '<b>' + MES[+m - 1] + ' ' + y + '</b>';
+        h += '<br><i class="dot" style="background:' + cssv('--exp') + '"></i> Exportaciones ' + (ex == null ? '—' : usd(ex));
+        h += '<br><i class="dot" style="background:' + cssv('--imp') + '"></i> Importaciones ' + (im == null ? '—' : usd(im));
+        return h;
+      }
+    },
+    xAxis: { type: 'category', data: cats, boundaryGap: false, axisLine: { lineStyle: { color: line } }, axisTick: { show: false },
+      axisLabel: { interval: 0, color: ink, fontSize: 12, formatter: v => (v.endsWith('-01') ? v.slice(0, 4) : '') } },
+    yAxis: { type: 'value', axisLabel: { color: ink, fontSize: 12, formatter: v => miles(v / 1e6) }, splitLine: { lineStyle: { color: line } }, name: 'US$ M', nameTextStyle: { color: ink, align: 'left', padding: [0, 0, 0, -40] } },
+    series: [mk('exp', cssv('--exp')), mk('imp', cssv('--imp'))]
+  }, true);
+}
+
+/* ---------- ranking de empresas ---------- */
+function renderRank() {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.f === S.tab));
+  const f = S.tab, b = D[f].b, m = new Map(); let tot = 0;
+  for (let i = 0; i < b.y.length; i++) {
+    if (b.y[i] !== S.y - Y0) continue; if (S.p !== null && b.p[i] !== S.p) continue; if (S.c !== null && b.c[i] !== S.c) continue;
+    m.set(b.e[i], (m.get(b.e[i]) || 0) + b.v[i]); tot += b.v[i];
+  }
+  const top = [...m].sort((x, y) => y[1] - x[1]).slice(0, 8), col = f === 'exp' ? 'var(--exp)' : 'var(--imp)';
+  $('rank').innerHTML = top.length ? top.map(([e, v]) => '<li><div class="t"><span title="' + esc(D[f].empresas[e]) + '">' + esc(D[f].empresas[e]) + '</span><span class="num">' + fM(v) + ' M</span></div><div class="b"><i style="width:' + (v / top[0][1] * 100) + '%;background:' + col + '"></i></div></li>').join('') : '<li class="vacio">Sin datos</li>';
+  const c5 = top.slice(0, 5).reduce((s, x) => s + x[1], 0);
+  $('notaRank').textContent = top.length ? 'Las 5 mayores concentran ' + pct(c5 / tot * 100, 0) + ' de ' + (f === 'exp' ? 'las exportaciones' : 'las importaciones') + ' (' + miles(m.size) + ' empresas en total).' : '';
+}
+
+function render() { syncFiltros(); renderKpis(); renderSankey(); renderTabla(); renderSerie(); renderRank(); }
+initFiltros(); render();
+addEventListener('resize', () => { chS && chS.resize(); chT && chT.resize(); renderSankey(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+</script>
+</body>
+</html>

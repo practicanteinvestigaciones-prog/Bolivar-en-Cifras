@@ -1,0 +1,769 @@
+cod_divipola;id_año;cobertura;biológico;cod_biologico;corte;fuente;nota_fuente
+08;2018;0,987101;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;0,961447;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;0,957681;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;1,017212;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;0,992053;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;0,99493;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;0,955306;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2018;0,982338;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2018;0,795133;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+08;2018;1,012181;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,731096;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,855414;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,763508;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,977958;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,932676;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,892365;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,802221;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2018;0,86572;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2018;0,769174;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+13;2018;0,94534;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;0,95783;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;0,893236;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;0,910571;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;1,042738;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;1,02406;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;0,97331;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;0,863122;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2018;0,903156;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2018;0,900267;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+20;2018;1,027594;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,838449;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,86677;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,840137;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,90364;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,874183;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,870209;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,841008;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2018;0,85788;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2018;0,765105;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+23;2018;0,902894;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;1,013474;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,782318;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,651849;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,975804;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,939226;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,905968;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,657134;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2018;0,838694;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2018;0,690151;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+44;2018;0,972513;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,834433;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,847838;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,8363;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,94856;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,920571;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,914125;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,839956;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2018;0,889923;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2018;0,751121;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+47;2018;0,94003;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;0,997233;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;0,875007;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;0,919109;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;1,010711;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;1,025714;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;1,020584;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;0,913721;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2018;0,975771;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2018;0,91395;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+70;2018;1,005914;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,830168;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,894168;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,820961;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,896288;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,889385;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,92067;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,847162;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2018;0,870391;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2018;0,768715;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+88;2018;0,895197;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;1,037856;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;0,935443;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;0,974922;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;0,986597;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;1,007984;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;0,98448;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;0,991842;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2019;0,988041;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,717042;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,817827;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,840464;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,906593;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,910402;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,873018;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,878611;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2019;0,9015;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;0,954847;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;0,873212;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;0,93121;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;0,988833;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;1,057225;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;1,01434;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;1,022463;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2019;0,987961;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,796534;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,852867;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,873323;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,884227;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,857478;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,870353;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,840541;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2019;0,885892;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;1,10514;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;0,821894;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;0,721855;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;0,993158;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;1,030568;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;0,957295;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;0,938814;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2019;0,990375;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,860294;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,847292;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,91617;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,95024;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,986954;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,947818;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,949004;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2019;0,938589;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;1,001283;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;0,8863;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;1,003642;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;1,001146;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;1,036784;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;1,021315;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;1,016253;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2019;0,99973;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,85932;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,85141;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,80023;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,904707;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,901524;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,893318;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,889801;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2019;0,904707;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2020;0,972824;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,925595;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,847352;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,919568;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,895077;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,898972;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,890645;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2020;0,918665;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,727868;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,830562;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,742037;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,867435;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,847529;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,797882;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,811951;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+13;2020;0,867235;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,828879;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,80265;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,815551;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,888983;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,866139;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,837931;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,83083;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+20;2020;0,889716;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,734526;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,780218;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,745811;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,771916;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,75087;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,753055;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,73037;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+23;2020;0,772493;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,938841;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,755643;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,665267;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,964882;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,874521;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,898647;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,787902;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+44;2020;0,945715;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,864994;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,85307;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,95546;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,936967;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,91124;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,881551;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,881475;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+47;2020;0,939899;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,822579;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,853862;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,854591;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,874467;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,843944;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,827719;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,813475;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+70;2020;0,874345;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,739896;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,748713;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,6417;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,762146;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,737824;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,710881;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,723316;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+88;2020;0,756073;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);"Cifra de SISPRO; el repositorio del Ministerio usa una meta menor y da otra cobertura."
+08;2021;0,994856;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,91565;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,957472;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,95378;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,962274;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,984373;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,905239;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2021;0,956937;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,694329;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+08;2021;0,957472;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2021;0,829249;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2021;0,756601;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,795074;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,863645;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,86061;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,962893;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,90118;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,741911;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2021;0,923118;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,780871;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+13;2021;0,863671;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2021;0,785959;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2021;0,987664;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,78314;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,921436;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,916367;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,974058;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,930924;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,775121;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2021;0,947636;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,756551;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+20;2021;0,921436;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2021;0,783305;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2021;0,874875;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,858091;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,864108;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,856157;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,907247;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,883674;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,814129;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2021;0,888754;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,790456;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+23;2021;0,864458;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2021;0,851522;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2021;1,134228;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,705755;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,947321;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,915244;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,993599;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,904035;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,607301;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2021;0,905884;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,650135;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+44;2021;0,947321;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2021;0,41693;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2021;0,924554;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,842289;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,935967;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,938763;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,982315;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,940233;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,811641;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2021;0,96066;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,727157;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+47;2021;0,935967;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2021;0,83047;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2021;0,998715;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,897304;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,898956;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,901432;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;1,000286;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,96902;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,824411;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2021;0,975016;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,853166;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+70;2021;0,898889;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2021;0,878211;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2021;0,795306;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,743972;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,827192;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,834816;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,821382;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,80704;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,717916;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2021;0,800522;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,649283;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+88;2021;0,827192;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2021;0,89667;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2022;1,01561;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,915447;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,880959;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,961404;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,971658;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,999683;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,906446;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2022;0,966024;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,691773;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+08;2022;0,946834;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2022;0,924486;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2022;0,882908;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,79555;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,690485;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,916162;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,971687;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,943547;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,746851;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2022;0,942248;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,784894;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+13;2022;0,912704;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2022;0,77322;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2022;0,967652;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,794067;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,785411;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,967561;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,937908;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,915843;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,791547;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2022;0,910459;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,722948;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+20;2022;0,967389;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2022;0,754115;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2022;0,857734;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,895787;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,827203;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,946512;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,921591;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,929716;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,890167;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2022;0,904417;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,790663;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+23;2022;0,949043;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2022;0,855174;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2022;1,081758;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;0,732212;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;0,670385;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;1,005555;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;1,035763;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;0,968121;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;0,607433;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2022;0,858368;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;0,623893;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+44;2022;1,00849;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2022;0,474093;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2022;0,893568;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,829936;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,896935;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,976049;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,96238;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,926326;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,808754;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2022;0,925749;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,695373;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+47;2022;0,974926;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2022;0,808053;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2022;0,943843;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,865264;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,72086;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,917531;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,928351;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,861866;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,79686;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2022;0,901026;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,805924;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+70;2022;0,916251;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2022;0,829334;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2022;0,866575;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,759909;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,553665;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,866492;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,911967;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,894085;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,689791;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2022;0,88033;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,737276;Tdap gestantes;TdaP_Gest;anual;Repositorio de coberturas del Ministerio de Salud;"SISPRO trae 0 para esta vacuna en este año; la cifra es del repositorio del Ministerio."
+88;2022;0,863874;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2022;0,741789;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2023;1,003996;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,976537;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,943599;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,980205;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,960604;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,96423;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,946416;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2023;0,941091;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,662235;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,99562;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,950063;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+08;2023;0,950741;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2023;0,832195;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,856033;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,83932;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,927995;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,936999;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,898387;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,844363;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2023;0,883956;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,72775;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,920795;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,82094;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+13;2023;0,833167;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2023;0,853331;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,872316;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,930371;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,9805;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,930448;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,909816;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,885585;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2023;0,86626;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,699418;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,960734;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,764135;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+20;2023;0,828953;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2023;0,88878;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,957511;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,956122;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,952768;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,951118;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,940643;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,945982;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2023;0,917615;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,824441;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,95212;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,944991;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+23;2023;0,901333;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2023;1,008094;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,829638;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,752307;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;1,002972;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,927297;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,958726;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,70134;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2023;0,804279;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,671037;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,99827;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,759537;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+44;2023;0,762128;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2023;0,784694;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,813019;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,955094;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,944105;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,924324;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,899598;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,829299;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2023;0,873118;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,684078;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,927208;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,771214;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+47;2023;0,846008;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2023;0,865238;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;1,00631;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,961021;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,956394;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,958182;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;1,004581;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,908581;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2023;0,915848;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,762689;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,955903;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,94111;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+70;2023;0,979608;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2023;0,840176;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,891503;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,744928;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,944928;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,929619;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,903226;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,772464;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2023;0,914956;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;1,456012;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,937681;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,73913;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+88;2023;0,895425;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2024;0,981524;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,904544;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,932696;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,958055;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,938557;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,94644;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,932317;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2024;0,934953;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,63077;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,959774;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,928145;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+08;2024;0,889561;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2024;0,715954;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,857682;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,860543;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,919344;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,854084;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,836599;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,860975;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2024;0,829968;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,70962;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,918665;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,867457;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+13;2024;0,855402;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2024;0,774992;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,87355;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;1,033893;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,892511;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,847162;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,846218;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,887902;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2024;0,806147;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,699517;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,915122;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,872684;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+20;2024;0,854401;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2024;0,769713;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,919829;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,892717;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,894338;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,85728;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,876666;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,916062;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2024;0,839331;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,71151;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,899931;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,909537;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+23;2024;0,901848;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2024;0,878825;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,912583;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;1,00148;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;1,029125;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,960714;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,95025;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,860296;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2024;0,874714;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,616621;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;1,019199;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,873574;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+44;2024;0,878247;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2024;0,629525;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,881308;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,937371;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,931019;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,843159;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,864034;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,834124;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2024;0,835402;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,680207;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,943992;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,823611;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+47;2024;0,840151;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2024;0,764306;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,923654;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,942584;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,901196;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,850348;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,869095;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,959967;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2024;0,829472;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,710684;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,910001;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,944541;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+70;2024;0,908452;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2024;0,885533;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,834951;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,733538;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,914242;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,934817;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,898251;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,753446;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2024;0,915739;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,833068;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,914242;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,738132;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+88;2024;0,834951;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2025;0,997946;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+08;2025;0,945609;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,956377;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+08;2025;0,954574;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,951613;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,965108;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,960153;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2025;0,949217;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,713614;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+08;2025;0,960071;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,950526;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+08;2025;0,937435;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2025;0,961851;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+13;2025;0,867424;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;1,004549;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+13;2025;0,856495;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;0,903918;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;0,868447;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;0,825164;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+13;2025;0,886355;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;0,953953;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+13;2025;0,860925;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;0,827503;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+13;2025;0,848132;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2025;0,934416;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+20;2025;0,890055;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;1,019904;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+20;2025;0,859921;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;0,907021;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;0,879649;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;0,855468;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+20;2025;0,88014;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;0,915779;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+20;2025;0,860485;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;0,860203;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+20;2025;0,898004;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2025;0,924251;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+23;2025;0,928393;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,736596;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+23;2025;0,870668;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,896942;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,901857;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,899911;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+23;2025;0,88195;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,87761;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+23;2025;0,880416;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,897393;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+23;2025;0,912308;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2025;0,91828;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+44;2025;0,933177;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,886493;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+44;2025;0,909939;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,975357;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,919584;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,809798;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+44;2025;0,895444;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,704226;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+44;2025;0,930474;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,849461;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+44;2025;0,759932;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2025;0,868364;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+47;2025;0,865603;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,851905;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+47;2025;0,837304;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,87717;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,857807;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,8098;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+47;2025;0,857699;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,976499;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+47;2025;0,864653;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,809593;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+47;2025;0,798382;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2025;0,944444;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+70;2025;0,932699;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,982149;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+70;2025;0,777149;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,867825;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,868305;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,921854;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+70;2025;0,85861;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,925636;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+70;2025;0,850624;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,91368;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+70;2025;0,833369;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2025;0,924028;BCG - Antituberculosa recien nacido;BCG;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+88;2025;0,712871;DPT 2do refuerzo 5 años;DPT.2R;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,882883;FA - Fiebre amarilla 1 año unica dosis;FA;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+88;2025;0,918269;Hepatitis A 1 año dosis unica;HA.UD;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,865041;Neumococo menor a 1 año 2da dosis;N2Dm;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,933333;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,721154;Pentavalente 1er refuerzo (18 meses);DPT.1R;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+88;2025;0,863415;Rotavirus menor a 1 año 2da dosis;R2D;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,939929;Tdap gestantes;TdaP_Gest;anual;SISPRO-PAI (Ministerio de Salud);"No comparable con años anteriores: cambió la población meta (BCG y Tdap: recién nacidos; fiebre amarilla: susceptibles de 9 a 23 meses)."
+88;2025;0,927885;Triple viral (SRP) 1 año 1ra dosis;TV;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,669872;Triple viral refuerzo 18 meses;TVR18M;anual;SISPRO-PAI (Ministerio de Salud);
+88;2025;0,782178;Varicela refuerzo 5 años;VAR2REF5A;anual;Repositorio de coberturas del Ministerio de Salud;"Del repositorio del Ministerio (dosis ÷ meta, suma de municipios): no hay descarga del reporte histórico de SISPRO para esta vacuna; en este año el repositorio reproduce a SISPRO en las vacunas que sí tienen las dos fuentes."
+08;2026;0,630388;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,631498;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,604034;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,625282;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,64638;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,66135;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,620623;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,641708;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,573053;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,625139;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,618193;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+08;2026;0,631398;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,642782;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,603034;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,616167;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,593876;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,672707;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,671149;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,568829;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,663978;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,746557;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,598831;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,564378;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+13;2026;0,603253;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,605088;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,599891;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,593282;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,59984;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,682261;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,682936;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,576598;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,663192;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,699864;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,602737;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,580359;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+20;2026;0,592739;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,660311;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,644602;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,666801;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,575623;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,641449;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,64326;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,606245;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,630332;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,702291;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,589099;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,600312;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+23;2026;0,625988;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,569202;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,540101;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,48147;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,567077;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,659077;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,615452;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,478512;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,590975;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,541426;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,582602;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,483391;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+44;2026;0,53387;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,666763;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,591528;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,565085;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,577892;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,64926;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,642416;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,543752;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,63361;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,77712;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,584411;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,548061;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+47;2026;0,580421;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,66043;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,635427;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,641868;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,582315;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,63726;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,654631;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,609819;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,626915;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,695773;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,582019;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,604397;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+70;2026;0,638057;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,61807;BCG - Antituberculosa recien nacido;BCG;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,406832;DPT 2do refuerzo 5 años;DPT.2R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,671788;FA - Fiebre amarilla 1 año unica dosis;FA;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,545151;Hepatitis A 1 año dosis unica;HA.UD;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,615385;Neumococo menor a 1 año 2da dosis;N2Dm;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,643642;PENTA3 - Pentavalente menor a 1 año 3ra dosis;PENTA3;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,5301;Pentavalente 1er refuerzo (18 meses);DPT.1R;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,610675;Rotavirus menor a 1 año 2da dosis;R2D;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,737166;Tdap gestantes;TdaP_Gest;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,591973;Triple viral (SRP) 1 año 1ra dosis;TV;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,483278;Triple viral refuerzo 18 meses;TVR18M;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."
+88;2026;0,39441;Varicela refuerzo 5 años;VAR2REF5A;2026-08;SISPRO-PAI (Ministerio de Salud) · reporte mensual;"Avance enero-agosto frente a la meta anual; no comparable con años completos."

@@ -1,0 +1,53 @@
+{
+  "casos": [
+    {
+      "pagina": "principal",
+      "ancho": 1440,
+      "marca_unica": true,
+      "cabecera_alto": 76,
+      "sin_desborde": true,
+      "menu_teclado": "OK"
+    },
+    {
+      "pagina": "pib",
+      "ancho": 1440,
+      "marca_unica": true,
+      "cabecera_alto": 76,
+      "sin_desborde": true,
+      "menu_teclado": "OK"
+    },
+    {
+      "pagina": "kit",
+      "ancho": 1440,
+      "marca_unica": true,
+      "cabecera_alto": 76,
+      "sin_desborde": true,
+      "menu_teclado": "OK"
+    },
+    {
+      "pagina": "principal",
+      "ancho": 390,
+      "marca_unica": true,
+      "cabecera_alto": 149.59375,
+      "sin_desborde": true,
+      "menu_teclado": "OK"
+    },
+    {
+      "pagina": "pib",
+      "ancho": 390,
+      "marca_unica": true,
+      "cabecera_alto": 149.59375,
+      "sin_desborde": true,
+      "menu_teclado": "OK"
+    },
+    {
+      "pagina": "kit",
+      "ancho": 390,
+      "marca_unica": true,
+      "cabecera_alto": 149.59375,
+      "sin_desborde": true,
+      "menu_teclado": "OK"
+    }
+  ],
+  "errores": []
+}

@@ -1,0 +1,180 @@
+{
+  "fecha": "2026-12-07",
+  "chromium": "159.0.8154.6",
+  "seleccion_raton_teclado_tacto": "OK",
+  "comparaciones_con_aprobado": 62,
+  "datos_identicos": true,
+  "csv_identico": true,
+  "csv_sha256": "9ab6648bb12fa03acd14f37a083ff573505d600b382ab87aa2901ab3d34b2b31",
+  "version_anterior_archivada": true,
+  "recursos_pib_coinciden_con_kit": true,
+  "casos": [
+    {
+      "ancho": 1440,
+      "vista": "caribe",
+      "sin_desborde": true,
+      "graficos": 8,
+      "tooltips": [
+        {
+          "tipo": "line",
+          "elementos": 21,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2005 · PIB a precios corrientes: 11.169,05 miles de millones de pesos corrientes</strong><p>Serie del PIB medido a los precios de cada año.</p><p>No hay un dato previo comparable para calcular el cambio nominal. Los cambios a precios corrientes combinan cantidades y precios; no miden crecimiento real.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 8,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Magdalena · 2025 preliminar · ¿Quién creció más en el Caribe?: 2,63 %</strong><p>Compara la variación anual del PIB en volumen de los ocho departamentos del Caribe.</p><p>La producción real aumentó 2,63 % frente al año anterior. Ocupa la posición 1 de 8 valores mostrados (de mayor a menor). Se sitúa 0,34 puntos porcentuales por encima de la mediana del Caribe.</p></div>"
+        },
+        {
+          "tipo": "treemap",
+          "elementos": 12,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Agricultura, ganadería, caza, silvicultura y pesca · Valor agregado: 4.383,80 miles de millones de pesos corrientes</strong><p>Cada bloque es una actividad: su tamaño es el valor agregado a precios corrientes y su color indica si creció (azul) o cayó (naranja) en volumen frente al año anterior.</p><p>Genera el 7,41 % del valor agregado de Bolívar. Su producción real creció 5,45 % frente al año anterior. El tamaño representa pesos corrientes; el color representa crecimiento real.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 12,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Construcción: 2,02 veces el peso nacional</strong><p>Compara el peso de cada actividad en el departamento con su peso en el país.</p><p>Esta actividad pesa 2,02 veces lo que pesa en Colombia: 9,41 % del valor agregado en Bolívar y 4,66 % en el país. Ocupa la posición 1 de 12 valores mostrados (de mayor a menor).</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 13,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Administración pública y defensa; planes de seguridad social de afiliación obligatoria; Educación; Actividades de atención de la salud humana y de servicios sociales: 0,74 puntos porcentuales</strong><p>Cuántos puntos del crecimiento real del PIB aportó cada actividad; las barras a la izquierda restaron.</p><p>Esta actividad aportó 0,74 puntos porcentuales al crecimiento real total. Es un aporte, no su tasa de crecimiento. Ocupa la posición 1 de 13 valores mostrados (de mayor a menor).</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 12,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Actividades artísticas, de entretenimiento y recreación y otras actividades de servicios; Actividades de los hogares individuales en calidad de empleadores; actividades no diferenciadas de los hogares individuales como productores de bienes y servicios para uso propio: 11,59 %</strong><p>Cuánto creció o cayó la producción de cada actividad en el año elegido frente al año anterior, sin contar el efecto de los precios.</p><p>La producción real aumentó 11,59 % frente al año anterior. Ocupa la posición 1 de 12 valores mostrados (de mayor a menor).</p></div>"
+        },
+        {
+          "tipo": "line",
+          "elementos": 28,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2023-I · Crecimiento real de la economía: 1,85 %</strong><p>Indicador Trimestral de Actividad Económica Departamental (ITAED) del DANE.</p><p>La producción real aumentó 1,85 % frente al mismo trimestre del año anterior. No hay un dato previo comparable; no se infiere un cambio.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 5,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Cesar · 2026-II · ¿Cómo les fue en el último trimestre?: 6,85 %</strong><p>Último trimestre publicado por el DANE para los departamentos del Caribe que tienen dato trimestral propio (Atlántico, Bolívar, Cesar y La Guajira) y para Colombia.</p><p>La producción real aumentó 6,85 % frente al mismo trimestre del año anterior. Ocupa la posición 1 de 5 valores mostrados (de mayor a menor).</p></div>"
+        }
+      ]
+    },
+    {
+      "ancho": 1440,
+      "vista": "contexto",
+      "sin_desborde": true,
+      "graficos": 5,
+      "tooltips": [
+        {
+          "tipo": "line",
+          "elementos": 21,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2005 · Participación en el PIB corriente de Colombia: 3,30 %</strong><p>Porcentaje del PIB de Colombia que se produce en Bolívar.</p><p>De cada $ 100 del PIB corriente nacional, Bolívar generó $ 3,30. No hay un dato previo comparable; no se infiere un cambio.</p></div>"
+        },
+        {
+          "tipo": "scatter",
+          "elementos": 9,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Colombia · 2025 preliminar · PIB por habitante y pobreza multidimensional: 34,92 millones de pesos corrientes por habitante; 9,90 % de personas en pobreza</strong><p>Cada punto representa un territorio.</p><p>El PIB por habitante representa producción promedio, no ingreso personal. La pobreza mide carencias de los hogares; la posición conjunta de los dos indicadores no prueba una relación causal.</p></div>"
+        },
+        {
+          "tipo": "map",
+          "elementos": 46,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\">\n        <h3>Achí · 2024 provisional</h3><strong>421,84</strong><p>Miles de millones de pesos corrientes. El municipio generó el 0,77 % del valor agregado de Bolívar. Puesto 14 de 46.</p><p class=\"comparacion-mapa-pib\">Su participación bajó 0,22 puntos porcentuales frente a 2023.</p><p class=\"descripcion-mapa-pib\">Valor agregado: producción menos consumo intermedio. Los montos están a precios corrientes; su variación no mide crecimiento real.</p>\n      </div>"
+        },
+        {
+          "tipo": "line",
+          "elementos": 42,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2005 · Índice de producción real: 59,17 índice (2019 = 100)</strong><p>Compara el nivel de actividad de cada año con el de 2019.</p><p>La producción real está 40,83 % por debajo de 2019.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 9,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>San Andrés · 2023–2025 · ¿Qué tan estable es el crecimiento?: 2,87 puntos porcentuales</strong><p>Se calcula la desviación estándar muestral de tres tasas anuales consecutivas del PIB en volumen.</p><p>La dispersión de sus tasas reales fue de 2,87 puntos porcentuales en esta ventana; una cifra menor significa tasas más cercanas entre sí. Ocupa la posición 1 de 9 valores mostrados (de mayor a menor). Se sitúa 1,74 puntos porcentuales por encima de la mediana del Caribe.</p></div>"
+        }
+      ]
+    },
+    {
+      "ancho": 390,
+      "vista": "caribe",
+      "sin_desborde": true,
+      "graficos": 8,
+      "tooltips": [
+        {
+          "tipo": "line",
+          "elementos": 21,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2005 · PIB a precios corrientes: 11.169,05 miles de millones de pesos corrientes</strong><p>Serie del PIB medido a los precios de cada año.</p><p>No hay un dato previo comparable para calcular el cambio nominal. Los cambios a precios corrientes combinan cantidades y precios; no miden crecimiento real.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 8,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Magdalena · 2025 preliminar · ¿Quién creció más en el Caribe?: 2,63 %</strong><p>Compara la variación anual del PIB en volumen de los ocho departamentos del Caribe.</p><p>La producción real aumentó 2,63 % frente al año anterior. Ocupa la posición 1 de 8 valores mostrados (de mayor a menor). Se sitúa 0,34 puntos porcentuales por encima de la mediana del Caribe.</p></div>"
+        },
+        {
+          "tipo": "treemap",
+          "elementos": 12,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Agricultura, ganadería, caza, silvicultura y pesca · Valor agregado: 4.383,80 miles de millones de pesos corrientes</strong><p>Cada bloque es una actividad: su tamaño es el valor agregado a precios corrientes y su color indica si creció (azul) o cayó (naranja) en volumen frente al año anterior.</p><p>Genera el 7,41 % del valor agregado de Bolívar. Su producción real creció 5,45 % frente al año anterior. El tamaño representa pesos corrientes; el color representa crecimiento real.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 12,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Construcción: 2,02 veces el peso nacional</strong><p>Compara el peso de cada actividad en el departamento con su peso en el país.</p><p>Esta actividad pesa 2,02 veces lo que pesa en Colombia: 9,41 % del valor agregado en Bolívar y 4,66 % en el país. Ocupa la posición 1 de 12 valores mostrados (de mayor a menor).</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 13,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Administración pública y defensa; planes de seguridad social de afiliación obligatoria; Educación; Actividades de atención de la salud humana y de servicios sociales: 0,74 puntos porcentuales</strong><p>Cuántos puntos del crecimiento real del PIB aportó cada actividad; las barras a la izquierda restaron.</p><p>Esta actividad aportó 0,74 puntos porcentuales al crecimiento real total. Es un aporte, no su tasa de crecimiento. Ocupa la posición 1 de 13 valores mostrados (de mayor a menor).</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 12,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2025 preliminar · Actividades artísticas, de entretenimiento y recreación y otras actividades de servicios; Actividades de los hogares individuales en calidad de empleadores; actividades no diferenciadas de los hogares individuales como productores de bienes y servicios para uso propio: 11,59 %</strong><p>Cuánto creció o cayó la producción de cada actividad en el año elegido frente al año anterior, sin contar el efecto de los precios.</p><p>La producción real aumentó 11,59 % frente al año anterior. Ocupa la posición 1 de 12 valores mostrados (de mayor a menor).</p></div>"
+        },
+        {
+          "tipo": "line",
+          "elementos": 28,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2023-I · Crecimiento real de la economía: 1,85 %</strong><p>Indicador Trimestral de Actividad Económica Departamental (ITAED) del DANE.</p><p>La producción real aumentó 1,85 % frente al mismo trimestre del año anterior. No hay un dato previo comparable; no se infiere un cambio.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 5,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Cesar · 2026-II · ¿Cómo les fue en el último trimestre?: 6,85 %</strong><p>Último trimestre publicado por el DANE para los departamentos del Caribe que tienen dato trimestral propio (Atlántico, Bolívar, Cesar y La Guajira) y para Colombia.</p><p>La producción real aumentó 6,85 % frente al mismo trimestre del año anterior. Ocupa la posición 1 de 5 valores mostrados (de mayor a menor).</p></div>"
+        }
+      ]
+    },
+    {
+      "ancho": 390,
+      "vista": "contexto",
+      "sin_desborde": true,
+      "graficos": 5,
+      "tooltips": [
+        {
+          "tipo": "line",
+          "elementos": 21,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2005 · Participación en el PIB corriente de Colombia: 3,30 %</strong><p>Porcentaje del PIB de Colombia que se produce en Bolívar.</p><p>De cada $ 100 del PIB corriente nacional, Bolívar generó $ 3,30. No hay un dato previo comparable; no se infiere un cambio.</p></div>"
+        },
+        {
+          "tipo": "scatter",
+          "elementos": 9,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Colombia · 2025 preliminar · PIB por habitante y pobreza multidimensional: 34,92 millones de pesos corrientes por habitante; 9,90 % de personas en pobreza</strong><p>Cada punto representa un territorio.</p><p>El PIB por habitante representa producción promedio, no ingreso personal. La pobreza mide carencias de los hogares; la posición conjunta de los dos indicadores no prueba una relación causal.</p></div>"
+        },
+        {
+          "tipo": "map",
+          "elementos": 46,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\">\n        <h3>Achí · 2024 provisional</h3><strong>421,84</strong><p>Miles de millones de pesos corrientes. El municipio generó el 0,77 % del valor agregado de Bolívar. Puesto 14 de 46.</p><p class=\"comparacion-mapa-pib\">Su participación bajó 0,22 puntos porcentuales frente a 2023.</p><p class=\"descripcion-mapa-pib\">Valor agregado: producción menos consumo intermedio. Los montos están a precios corrientes; su variación no mide crecimiento real.</p>\n      </div>"
+        },
+        {
+          "tipo": "line",
+          "elementos": 42,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>Bolívar · 2005 · Índice de producción real: 59,17 índice (2019 = 100)</strong><p>Compara el nivel de actividad de cada año con el de 2019.</p><p>La producción real está 40,83 % por debajo de 2019.</p></div>"
+        },
+        {
+          "tipo": "bar",
+          "elementos": 9,
+          "ejemplo": "<div class=\"tooltip-bec clave flotante-clave\"><strong>San Andrés · 2023–2025 · ¿Qué tan estable es el crecimiento?: 2,87 puntos porcentuales</strong><p>Se calcula la desviación estándar muestral de tres tasas anuales consecutivas del PIB en volumen.</p><p>La dispersión de sus tasas reales fue de 2,87 puntos porcentuales en esta ventana; una cifra menor significa tasas más cercanas entre sí. Ocupa la posición 1 de 9 valores mostrados (de mayor a menor). Se sitúa 1,74 puntos porcentuales por encima de la mediana del Caribe.</p></div>"
+        }
+      ]
+    }
+  ],
+  "filtros_municipio_teclado_tooltips_descarga": "OK",
+  "cabecera_aislada": "OK",
+  "tabla_retirada": true,
+  "movimiento_reducido_y_cambio_dinamico": "OK",
+  "errores": []
+}

@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-12-08",
+  "estado": "aprobado por el usuario",
+  "ruta": "tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html",
+  "sha256_aprobado": "7fba4f07c80fee665e956043e030e0949bc8696fec6117c2a3239bd67f88a94a",
+  "datos_identicos": true,
+  "errores": [],
+  "pantallas": [
+    {
+      "ancho": 1440,
+      "pagina": 1440,
+      "csv": 403,
+      "reset": 449
+    },
+    {
+      "ancho": 390,
+      "pagina": 390,
+      "csv": 523.59375,
+      "reset": 569.59375
+    },
+    {
+      "ancho": 320,
+      "pagina": 320,
+      "csv": 560.59375,
+      "reset": 606.59375
+    }
+  ]
+}

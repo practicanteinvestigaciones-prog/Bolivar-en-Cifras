@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "views": {
+    "1440": {
+      "no_horizontal_overflow": true,
+      "top20": 20,
+      "top10": 10,
+      "maps_initialized": true,
+      "series_initialized": true,
+      "sankey_initialized": true,
+      "reduced_motion": true,
+      "visible_load_error": 0
+    },
+    "390": {
+      "no_horizontal_overflow": true,
+      "top20": 20,
+      "top10": 10,
+      "maps_initialized": true,
+      "series_initialized": true,
+      "sankey_initialized": true,
+      "reduced_motion": true,
+      "visible_load_error": 0
+    }
+  },
+  "page_errors": [],
+  "map_table_keyboard_filter": true,
+  "map_table_touch_filter": true,
+  "source_cube_reconciliation": {
+    "year": 2025,
+    "month": 2,
+    "product_code": "3903900000",
+    "country": "Argentina",
+    "exit_customs": "Aduanas de Cartagena",
+    "Fact_exp": {
+      "rows": 10,
+      "usd": 611295.14
+    },
+    "Fact_imp": {
+      "rows": 4,
+      "usd": 43613.52
+    },
+    "CSV": {
+      "rows": 14,
+      "exp_usd": 611295.14,
+      "imp_usd": 43613.52
+    },
+    "match": true
+  },
+  "map_coverage_2025_percent": {
+    "imports": 81.15,
+    "exports": 94.52
+  },
+  "approved_html_sha256": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+  "final_ui_recheck": {
+    "views": {
+      "1440": {
+        "no_horizontal_overflow": true,
+        "top20": 20,
+        "top10": 10,
+        "all_charts_initialized": true,
+        "reduced_motion": true,
+        "formal_definition_keyboard": true,
+        "formal_definition_hover_display": "block",
+        "unicode_codepoints": [
+          83,
+          97,
+          108,
+          105,
+          100,
+          97,
+          32,
+          100,
+          101,
+          32,
+          109,
+          101,
+          114,
+          99,
+          97,
+          110,
+          99,
+          237,
+          97,
+          115,
+          32,
+          100,
+          101,
+          108,
+          32
+        ],
+        "map_table_keyboard_filter": true
+      },
+      "390": {
+        "no_horizontal_overflow": true,
+        "top20": 20,
+        "top10": 10,
+        "all_charts_initialized": true,
+        "reduced_motion": true,
+        "formal_definition_keyboard": true,
+        "formal_definition_hover_display": "block",
+        "unicode_codepoints": [
+          83,
+          97,
+          108,
+          105,
+          100,
+          97,
+          32,
+          100,
+          101,
+          32,
+          109,
+          101,
+          114,
+          99,
+          97,
+          110,
+          99,
+          237,
+          97,
+          115,
+          32,
+          100,
+          101,
+          108,
+          32
+        ],
+        "map_table_keyboard_filter": true
+      }
+    },
+    "errors": []
+  },
+  "formal_kpi_definitions": {
+    "exportation": "Salida de mercancías del territorio aduanero nacional con destino a otro país; incluye zona franca o depósito franco en términos de la norma.",
+    "importation": "Introducción de mercancías de procedencia extranjera al territorio aduanero nacional; incluye ingresos desde zona franca previstos por la norma.",
+    "source": [
+      "DANE https://conceptos.dane.gov.co/conceptos/conceptos/4278/ficha/",
+      "DANE https://conceptos.dane.gov.co/conceptos/economica"
+    ],
+    "keyboard": true,
+    "hover": true,
+    "touch_via_details": true
+  },
+  "source_json_text_limitation": "Se preservan literalmente signos de interrogación que ya están dentro de strings del datos.json base (p. ej. nombres de empresas); no son textos de interfaz.",
+  "final_errors": [],
+  "ultima_revision_ui": {
+    "status": "passed",
+    "fecha": "2026-12-07",
+    "viewports": [
+      1440,
+      390
+    ],
+    "paneles_iguales": [
+      "mapa + top 10 empresas",
+      "mes a mes + top 10 productos"
+    ],
+    "mapa_flujos": [
+      "exportaciones por pais de destino",
+      "importaciones por pais de origen"
+    ],
+    "productos_top10_flujos": [
+      "exportaciones",
+      "importaciones"
+    ],
+    "empresas_top10": true,
+    "acciones_filtro": [
+      "CSV arriba a la derecha",
+      "restablecer debajo"
+    ],
+    "filtros_funcionales": true,
+    "teclado_pestanas": true,
+    "movimiento_reducido": true,
+    "sin_desbordamiento_horizontal": true,
+    "errores_navegador": 0,
+    "datos_base_sha256": "24976d362188d18d60241cad47cb957622962a7ff87f6f97941c4eca078b4f96",
+    "html_aprobado_sha256": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+    "animaciones_sin_reduced_motion": {
+      "entrada_ms": 1000,
+      "actualizacion_ms": 700,
+      "comprobado": true
+    },
+    "csv_completo_descargable": true,
+    "eje_top_productos": "US$ millones; etiquetas en escala de millones",
+    "dato_clave_visible": true,
+    "callouts_dato_clave": [
+      "flujo",
+      "mapa",
+      "empresas",
+      "mes a mes",
+      "productos"
+    ],
+    "tablas_visibles": false,
+    "csv_sustituye_detalle_tabular": true,
+    "verificacion_e2e": "verificacion.json"
+  }
+}

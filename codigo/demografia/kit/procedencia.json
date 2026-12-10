@@ -1,0 +1,9 @@
+{
+  "html_origen": "archivo_versiones\\demografia\\2026-12-08-aprobacion-kit\\fuentes_originales\\poblacion_aprobada_antes_kit.html",
+  "sha256_html_origen": "0d82aecdd60174cdb3377a8a842841c0866d64dfd7e2bd93c1a1a4de5b12474e",
+  "sha256_datos": "2de98ad3a5998f918e1b781d12654f18ea0ba6d9fa3e6215fbadfd8424582db7",
+  "estado": "tablero aprobado; fuente original conservada en archivo_versiones",
+  "kit": "sitio/kit_diseno_bolivar_en_cifras",
+  "version_kit": "1.8",
+  "sha256_html_generado": "303a89ffada90a34eec25c80c872c00aff22f26606fdfb834f0e67d44f517a5b"
+}

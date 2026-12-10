@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-09",
+  "estado": "aprobado por el usuario",
+  "ruta": "tableros/aprobados/sociales/seguridad/seguridad.html",
+  "sha256_aprobado": "2271881931ee5971e84a1f7af67eff9b6b7689efaf3f81b39dd8332ec6d1bfee",
+  "sha256_revision_aprobada": "d1ef4c6c73858ecc388b6b9096c54571e7b6f88238a372d70281edc285a83a18",
+  "sha256_aprobado_anterior": "fa4e507cdc5748099ea42b223cb2c0b9d60f94868c6c5c28ef999b87ce3e709b",
+  "sha256_datos": "8efe46282f5b894f7afc3a64d487750355121aabe6a3a8dbb80e1d21c5706deb",
+  "datos_identicos": true,
+  "errores": [],
+  "registro": "La salida se genero en la ruta aprobada para resolver sus recursos relativos; mapa con acercamiento automatico al seleccionar municipio, segundo clic para volver a la vista completa y transicion de 1800 ms cubicInOut. Recorrido revisado previamente en escritorio y movil.",
+  "sha256_tokens_kit": "c60d1aa09e00afe588c69afe8ed28243d1445ee67033ff2abb6db31ba7bb5e52",
+  "version_kit_diseno": "1.9"
+}

@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pobreza y condiciones de vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+/* Concepto: mismo sistema del tablero de Comercio Exterior. Verde azulado = ocupados / selección, ámbar = desocupados,
+   gris azulado = fuera de la fuerza de trabajo. Azul marino de la marca solo para comparadores y estructura. */
+:root {
+  --bg: #F2F4FA; --surface: #FFFFFF; --ink: #151A3B; --ink2: #475079; --muted: #737BA0;
+  --line: #E1E5F2; --soft: #EBEEF8;
+  --c1: #0B8E9B; --c2: #D9730D; --c3: #B5BAD3; --brand: #2D2D83; --mj: #6F4BC4; --mjt: #FFFFFF; --p1: #D9730D; --p2: #F2BE8A; --hom: #2F3560; --hp-lo: #FBEBDB; --hp-hi: #C25A05;
+  --ramp-lo: #D5EEF0; --ramp-hi: #0A6A75;
+  --shadow: 0 1px 2px rgba(21,26,59,.05), 0 8px 24px -12px rgba(21,26,59,.12);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F2E; --surface: #151A45; --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #8890BE;
+    --line: #262C62; --soft: #1D2352; --c1: #36C5D1; --c2: #F59E3B; --c3: #4B5388; --brand: #9C9AFF; --mj: #C3A4FF; --mjt: #151A3B; --p1: #F59E3B; --p2: #9A6A2C; --hom: #D3D8F5; --hp-lo: #3A2A17; --hp-hi: #F59E3B;
+    --ramp-lo: #1C3A63; --ramp-hi: #36C5D1; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F2E; --surface: #151A45; --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #8890BE;
+  --line: #262C62; --soft: #1D2352; --c1: #36C5D1; --c2: #F59E3B; --c3: #4B5388; --brand: #9C9AFF; --mj: #C3A4FF; --mjt: #151A3B; --p1: #F59E3B; --p2: #9A6A2C; --hom: #D3D8F5; --hp-lo: #3A2A17; --hp-hi: #F59E3B;
+  --ramp-lo: #1C3A63; --ramp-hi: #36C5D1; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body);
+  padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { padding: 28px 0 18px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h1 { font: 700 clamp(30px, 4.4vw, 46px)/1.05 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.fuente { color: var(--muted); font-size: 13px; margin: 0; max-width: 40ch; }
+
+.filtros { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.campo { display: flex; align-items: center; gap: 8px; }
+.campo label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+select { font: 600 14px var(--f-body); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 9px 34px 9px 12px; cursor: pointer; appearance: none; max-width: 100%;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23737BA0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+select:hover { border-color: var(--brand); }
+.limpiar { font: 600 14px var(--f-body); color: var(--brand); background: none; border: 0; cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
+.limpiar[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.kpi { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+.kpi h2 { font: 600 11.5px/1.25 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.kpi .cnt { color: var(--ink2); font-size: 13px; margin-bottom: 3px; }
+.kpi .cnt b { color: var(--ink); font-weight: 700; font-size: 15px; }
+.kpi .v { font: 700 clamp(22px, 2.3vw, 30px)/1.05 var(--f-display); letter-spacing: -.02em; white-space: nowrap; }
+.kpi .v small { font-size: .5em; font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-left: 3px; }
+.kpi .d { font-size: 13px; color: var(--ink2); }
+.kpi .d b { color: var(--ink); font-weight: 600; }
+.kpi .r { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; margin-top: auto; }
+.kpi.na .v { opacity: .4; }
+.kpi .tag { font-size: 12px; font-weight: 600; color: var(--ink2); background: var(--soft); border-radius: 6px; padding: 2px 8px; align-self: flex-start; }
+
+.panel { padding: 20px 22px 18px; margin-bottom: 18px; }
+.panel h2 { font: 700 20px/1.2 var(--f-display); margin: 0 0 4px; letter-spacing: -.01em; }
+.panel .sub { color: var(--ink2); font-size: 14px; margin: 0 0 14px; max-width: 82ch; }
+.panel .cab { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: flex-start; }
+.nota { font-size: 13px; color: var(--ink2); margin: 10px 0 0; }
+.nota[hidden] { display: none; }
+.dim { opacity: .45; }
+.fila2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+.fila2 .panel { margin-bottom: 0; }
+
+.leyenda { display: flex; gap: 8px 18px; font-size: 13px; color: var(--ink2); margin: 0 0 12px; flex-wrap: wrap; }
+.leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+
+.comp { display: grid; gap: 10px; }
+.comp-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) 130px; gap: 14px; align-items: center; padding: 6px 8px; margin: 0 -8px; border-radius: 12px; cursor: pointer; border: 1px solid transparent; background: none; font: inherit; color: inherit; text-align: left; width: calc(100% + 16px); }
+.comp-row:hover { background: var(--soft); }
+.comp-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.comp-row .cl { font-weight: 600; }
+.comp-row .cr { font-size: 13px; color: var(--ink2); text-align: right; }
+.cb { display: flex; height: 38px; border-radius: 10px; overflow: hidden; gap: 2px; }
+.cb span { display: flex; align-items: center; justify-content: center; font: 600 13px var(--f-body); color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
+.cb span.g { color: var(--ink); }
+
+#tree { height: 400px; width: 100%; }
+.act { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+#disp { height: 470px; width: 100%; }
+.actl { display: grid; gap: 1px; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.act-h, .act-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 150px 92px; gap: 10px; align-items: center; }
+.act-h { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; }
+.act-h span:nth-child(n+3), .act-row > span:nth-child(n+3) { text-align: right; }
+.act-row { padding: 6px 8px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.act-row:hover { background: var(--soft); }
+.act-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.act-row .n { font-size: 13.5px; line-height: 1.3; }
+.act-row .b { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.act-row .b i { display: block; height: 9px; border-radius: 5px; background: var(--c1); min-width: 2px; }
+.act-row .b em { font-style: normal; font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+.act-row .m, .act-row .i { font-size: 13.5px; }
+.act-row .m { display: block; text-align: left; }
+.sx { display: flex; width: 100%; height: 22px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.sx i, .sx b { display: flex; align-items: center; justify-content: center; height: 100%; font: 600 12px var(--f-body); font-style: normal; white-space: nowrap; overflow: hidden; }
+.sx i { background: var(--mj); color: var(--mjt); }
+.sx b { background: var(--c3); color: var(--ink); flex: 1 1 0; min-width: 0; }
+.act-h .lgh { display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: flex-start; }
+.act-h .lgh span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.act-h .lgh .dot { width: 8px; height: 8px; }
+.ramp { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.ramp i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ramp-lo), var(--ramp-hi)); display: inline-block; }
+
+.edu { display: grid; gap: 2px; }
+.edu-h, .edu-row { display: grid; grid-template-columns: minmax(110px, 1.1fr) minmax(0, 1.6fr) 74px 104px; gap: 12px; align-items: center; }
+.edu-h { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; }
+.edu-h span:nth-child(n+3), .edu-row > span:nth-child(n+3) { text-align: right; }
+.edu-row { padding: 7px 8px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.edu-row:hover { background: var(--soft); }
+.edu-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.edu-row .n { font-size: 14px; }
+.edu-row .b { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.edu-row .b i { display: block; height: 10px; border-radius: 5px; background: var(--c1); min-width: 2px; }
+.edu-row .b em { font-style: normal; font-size: 13px; color: var(--ink2); white-space: nowrap; }
+.edu-row .t, .edu-row .i { font-size: 14px; }
+
+.tabs { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; gap: 2px; }
+.tab { font: 600 13px var(--f-body); border: 0; background: none; color: var(--ink2); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+#graf { height: 380px; width: 100%; }
+.vacio { color: var(--muted); padding: 30px 0; text-align: center; }
+
+footer { margin-top: 26px; color: var(--ink2); font-size: 13px; display: grid; gap: 6px; max-width: 110ch; }
+footer b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1100px) { .act { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fila2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .kpi { padding: 14px 14px 12px; } .kpi .v { font-size: 22px; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .campo { width: 100%; justify-content: space-between; } .campo select { flex: 1; min-width: 0; max-width: 100%; } .campo label { flex: 0 0 auto; max-width: 45%; }
+  .panel { padding: 16px 14px; } .comp-row { grid-template-columns: 1fr; gap: 6px; } .comp-row .cr { text-align: left; }
+  /* En celular la tabla de educación pasa a tarjetas de dos renglones: nombre y barra arriba, desempleo e ingreso abajo */
+  #disp { height: 400px; }
+  .act-h { display: none; }
+  .act-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 12px; padding: 9px 8px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .act-row .n { grid-column: 1 / -1; font-weight: 600; } .act-row .b { grid-column: 1 / -1; }
+  .act-row .m, .act-row .i { font-size: 13px; color: var(--ink2); } .act-row .m { text-align: left; } .act-row .i { text-align: right; }
+  .act-row .m { grid-column: 1 / -1; }
+  .act-row .i { grid-column: 1 / -1; text-align: left; }
+  .act-row .m::before { content: "Mujeres (morado) · Hombres (gris)"; display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .act-row .i::before { content: "Ingreso "; color: var(--muted); }
+  .edu-h { display: none; }
+  .edu-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .edu-row .n { grid-column: 1 / -1; font-weight: 600; }
+  .edu-row .b { grid-column: 1 / -1; }
+  .edu-row .t, .edu-row .i { font-size: 13px; color: var(--ink2); }
+  .edu-row .t { text-align: left; } .edu-row .i { text-align: right; }
+  .edu-row .t::before { content: "Desempleo "; color: var(--muted); }
+  .edu-row .i::before { content: "Ingreso "; color: var(--muted); } }
+@media (max-width: 400px) { .kpi .v { font-size: 20px; } .kpi h2 { letter-spacing: .04em; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---- Pobreza y condiciones de vida ---- */
+.sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 34px 0 4px; }
+.sec h2 { font: 700 clamp(24px, 3vw, 30px)/1.1 var(--f-display); letter-spacing: -.015em; margin: 0; }
+.sec .chip { font-size: 12.5px; font-weight: 600; color: var(--ink2); background: var(--soft); border-radius: 999px; padding: 3px 11px; }
+.sec-sub { color: var(--ink2); font-size: 14px; margin: 0 0 16px; max-width: 90ch; }
+.kpis.k5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#cComp, #cIngL { height: 330px; width: 100%; }
+#cCmp { height: 390px; width: 100%; }
+#cGen { height: 390px; width: 100%; }
+#cSevo { height: 340px; width: 100%; }
+#cSheat { height: 380px; width: 100%; }
+.srv-h, .srv-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) 84px 84px; gap: 12px; align-items: center; }
+.srv-h { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; }
+.srv-h span:nth-child(n+3), .srv-row > span:nth-child(n+3) { text-align: right; }
+.srv-row { padding: 8px 8px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.srv-row:hover { background: var(--soft); }
+.srv-row[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); }
+.srv-row .n { font-size: 14px; }
+.srv-row .b { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.srv-row .b i { display: block; height: 10px; border-radius: 5px; background: var(--c1); min-width: 2px; }
+.srv-row .b em { font-style: normal; font-size: 13px; color: var(--ink2); white-space: nowrap; }
+.srv-row.aparte .n { color: var(--ink2); }
+.srv-row.aparte .b i { background: var(--c3); }
+.det { margin-top: 14px; }
+.det summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); display: inline-block; padding: 4px 0; }
+.tblw { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 560px; }
+table.t th, table.t td { padding: 7px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+table.t th:first-child, table.t td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+table.t th { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--soft); }
+table.t tr:last-child td { border-bottom: 0; }
+.btncsv { font: 600 13px var(--f-body); color: var(--brand); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; margin-left: 12px; }
+.btncsv:hover { border-color: var(--brand); }
+.pie { margin-top: 30px; }
+@media (max-width: 1100px) { .kpis.k5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .kpis.k5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cGen { height: 420px; } #cSheat { height: 400px; }
+  .srv-h { display: none; }
+  .srv-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .srv-row .n { grid-column: 1 / -1; font-weight: 600; } .srv-row .b { grid-column: 1 / -1; }
+  .srv-row .s, .srv-row .c { font-size: 13px; color: var(--ink2); } .srv-row .s { text-align: left; } .srv-row .c { text-align: right; }
+  .srv-row .s::before { content: "Sin acceso "; color: var(--muted); } .srv-row .c::before { content: "Colombia "; color: var(--muted); }
+}
+.pest { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; border-bottom: 1px solid var(--line); }
+.pest button { font: 600 15px var(--f-body); color: var(--ink2); background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 16px 11px; cursor: pointer; margin-bottom: -1px; border-radius: 10px 10px 0 0; }
+.pest button:hover { background: var(--soft); color: var(--ink); }
+.pest button[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.ayuda { position: relative; }
+.ayuda .tp { cursor: help; border-bottom: 1px dotted var(--muted); }
+.ayuda .i { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-left: 7px; border-radius: 50%; border: 1px solid var(--muted); font: 700 10px/1 var(--f-body); vertical-align: 2px; }
+.ayuda .tip { position: absolute; z-index: 30; left: 0; width: min(440px, 100%); top: 100%; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--bg, #fff); font: 400 13px/1.45 var(--f-body); box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transition: opacity .15s; }
+.ayuda:has(.tp:hover) .tip, .ayuda:has(.tp:focus) .tip { opacity: 1; visibility: visible; }
+.inf-tit { display: flex; align-items: center; gap: 18px; margin: 18px 0 20px; }
+.inf-num { font: 700 84px/.9 'Bricolage Grotesque', var(--f-body); letter-spacing: -.03em; color: var(--p1); font-variant-numeric: tabular-nums; }
+.inf-tit p { margin: 0; font: 400 17px/1.45 var(--f-body); color: var(--ink2); }
+.inf-tit strong { display: block; font: 700 22px/1.25 'Bricolage Grotesque', var(--f-body); color: var(--ink); }
+.inf-sub { display: inline-block; margin-top: 8px; padding: 3px 11px; border-radius: 99px; background: var(--soft); font-size: 14px; font-weight: 600; color: var(--ink); }
+.inf-gente { display: block; width: 100%; max-width: 580px; margin: 0 auto; }
+.inf-ley { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.inf-ley div { border-top: 4px solid; padding-top: 7px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.inf-ley b { display: block; font: 700 26px/1.15 'Bricolage Grotesque', var(--f-body); color: var(--ink); }
+.inf-lect { margin: 12px 0 0; padding: 11px 14px; border-radius: 10px; background: var(--soft); font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.inf-lect:empty { display: none; }
+.inf-sexo { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 5vw, 64px); margin: 12px 0 20px; }
+.inf-sexo figure { margin: 0; width: min(200px, 34%); text-align: center; }
+.inf-sexo svg { display: block; width: 100%; }
+.inf-sexo figcaption { margin-top: 6px; font: 700 16px var(--f-display); color: var(--ink); }
+.an-n { font: 700 44px var(--f-display); fill: var(--ink); }
+.an-t { font: 500 13px var(--f-body); fill: var(--muted); }
+.an-dif { max-width: 130px; text-align: center; font-size: 14px; line-height: 1.35; color: var(--ink2); }
+.an-dif b { display: block; font: 700 38px/1.1 var(--f-display); color: var(--mj); }
+.inf-casas { display: grid; gap: 4px; margin-top: 14px; }
+.inf-fila { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: center; padding: 7px 8px; border: 0; border-radius: 10px; background: none; text-align: left; font: 500 14px var(--f-body); color: var(--ink); cursor: pointer; }
+.inf-fila:hover, .inf-fila[aria-pressed="true"] { background: var(--soft); }
+.inf-fila svg { width: 100%; max-width: 330px; }
+.inf-fila .v { font-size: 12.5px; color: var(--muted); } .inf-fila .v b { display: block; font-size: 21px; color: var(--ink); }
+@media (max-width: 640px) { .inf-fila { grid-template-columns: minmax(0, 1fr) auto; } .inf-fila svg { grid-column: 1 / -1; grid-row: 2; } }
+.br { margin-top: 10px; }
+.br-h, .br-f { display: grid; grid-template-columns: 160px minmax(0, 1fr) 170px; gap: 14px; align-items: center; }
+.br-h { font-size: 12px; color: var(--muted); } .br-h .ej { display: flex; justify-content: space-between; } .br-h i { font-style: normal; }
+.br-f { min-height: 48px; border-top: 1px solid var(--line); font-size: 14px; }
+.br-g { position: relative; height: 40px; }
+.br-g u { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--muted); }
+.br-g s { position: absolute; top: 19px; height: 3px; background: var(--c3); }
+.br-g b { position: absolute; top: 13px; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; }
+.br-g b.v0, .br-l b.v0 { background: var(--surface); border: 2px solid var(--muted); box-sizing: border-box; }
+.br-g em { position: absolute; top: -1px; transform: translateX(-50%); font: 700 12px var(--f-body); white-space: nowrap; }
+.br-n { font-size: 13px; color: var(--muted); } .br-n b { font: 700 20px var(--f-display); color: var(--ink); }
+.br-l { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.br-l b { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: var(--ink2); }
+.cc { margin-top: 12px; }
+.cc-f { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 9px; }
+.cc-h { font: 700 17px var(--f-display); } .cc-h .cu { text-align: right; color: var(--brand); } .cc-h .cr { color: var(--p1); }
+.cc-n { text-align: center; font-size: 13.5px; color: var(--ink2); }
+.cc-b { display: flex; align-items: center; gap: 8px; } .cc-b.u { flex-direction: row-reverse; }
+.cc-b i { height: 24px; min-width: 2px; border-radius: 6px; background: var(--brand); } .cc-b.r i { background: var(--p1); }
+.cc-b em { font: 700 16px var(--f-display); }
+@media (max-width: 640px) { .br-h { display: none; } .br-f { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 0; } .br-g { grid-column: 1 / -1; grid-row: 2; margin: 0 14px; }
+  .cc-f { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cc-n { grid-column: 1 / -1; grid-row: 1; } .cc-h span:nth-child(2) { display: none; } }
+.zs-ley { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0 4px; font-size: 13px; color: var(--ink2); }
+.zs-ley i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; }
+.zs-ley i.u, .zs-b i.u { background: var(--brand); } .zs-ley i.r, .zs-b i.r { background: var(--p1); } .zs-ley i.t, .zs-b i.t { background: var(--c1); }
+.zs-f { display: grid; width: 100%; gap: 12px; align-items: center; padding: 9px 8px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font: 500 14px var(--f-body); color: var(--ink); cursor: pointer; }
+.zs-f.sin { grid-template-columns: 160px minmax(0, 1fr) 76px 76px; }
+.zs-f.cob { grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr); }
+.zs-f:hover, .zs-f[aria-pressed="true"] { background: var(--soft); }
+.zs-h, .zs-h:hover { background: none; border-top: 0; cursor: default; font-size: 12.5px; color: var(--muted); padding-bottom: 4px; }
+.zs-h .cu, .zs-h .cr { font: 700 16px var(--f-display); } .zs-h .cu { color: var(--brand); } .zs-h .cr { color: var(--p1); }
+.zs-b { display: flex; align-items: center; min-width: 0; }
+.zs-b i { height: 30px; min-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px var(--f-body); color: #fff; white-space: nowrap; overflow: hidden; }
+.zs-b i:first-child { border-radius: 6px 0 0 6px; } .zs-b i:last-of-type { border-radius: 0 6px 6px 0; } .zs-b i:only-of-type { border-radius: 6px; }
+.zs-b b { margin-left: 10px; font: 700 17px var(--f-display); white-space: nowrap; }
+.zs-n { text-align: right; font-weight: 600; } .zs-n.g { color: var(--muted); font-weight: 500; }
+.zs-f .cc-b.u { flex-direction: row; }
+@media (max-width: 640px) { .zs-f.sin { grid-template-columns: minmax(0, 1fr) 54px 54px; } .zs-f.sin > span:first-child { grid-column: 1; grid-row: 1; } .zs-f.sin .zs-b, .zs-f.sin.zs-h > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } .zs-f.sin .zs-n { grid-row: 1; } .zs-b i { font-size: 0; } .zs-f.cob { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zs-f.cob > span:first-child { grid-column: 1 / -1; } .zs-f.cob.zs-h > span:first-child { display: none; } }
+.zs-ley i.dq, .zs-b i.dq { background: var(--p1); } .zs-ley i.dl, .zs-b i.dl { background: var(--p2); } .zs-b i.dl { color: var(--ink); }
+.dc-f { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; align-items: center; padding: 4px 0; font-size: 13.5px; }
+.dc-f .zs-b i { height: 22px; }
+.dr-f { display: grid; width: 100%; grid-template-columns: 130px minmax(0, 1fr) 150px; gap: 12px; align-items: center; padding: 7px 8px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font: 500 14px var(--f-body); color: var(--ink); cursor: pointer; }
+.dr-f:hover, .dr-f[aria-pressed="true"] { background: var(--soft); }
+.dr-h, .dr-h:hover { border-top: 0; background: none; cursor: default; font-size: 12.5px; color: var(--muted); }
+.dr-e, .dr-h span:last-child { text-align: right; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .dc-f { grid-template-columns: 120px minmax(0, 1fr); } .dr-f { grid-template-columns: minmax(0, 1fr) auto; } .dr-f .zs-b { grid-column: 1 / -1; grid-row: 2; } .dr-e { grid-row: 1; grid-column: 2; } }
+.dr-f { grid-template-columns: 130px minmax(0, 1fr) 170px; }
+.dr-e svg { display: block; width: 170px; margin-left: auto; overflow: visible; }
+.dr-e polyline { fill: none; stroke: var(--brand); stroke-width: 2; }
+.dr-e circle { fill: var(--brand); }
+.dr-e text { text-anchor: middle; font-family: var(--f-body); }
+.dr-e .sv { font-size: 11px; font-weight: 700; fill: var(--ink); }
+.dr-e .sa { font-size: 11.5px; font-weight: 600; fill: var(--muted); }
+@media (max-width: 640px) { .dr-f { grid-template-columns: minmax(0, 1fr) 150px; } .dr-e svg { width: 150px; } .dr-f > span:first-child { grid-row: 1; } .dr-h > span:nth-child(2) { display: none; } .dr-f .zs-b { grid-row: 2; } }
+.lt { margin: 12px 0 18px; padding: 16px 20px; border-left: 5px solid var(--p1); border-radius: 12px; background: var(--surface); box-shadow: 0 6px 20px rgba(21,26,59,.07); }
+.lt h3 { margin: 0 0 6px; font: 700 17px var(--f-display); color: var(--ink); }
+.lt p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink2); }
+.lt b { color: var(--ink); }
+.lt[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Bolívar en Cifras · CEDEC</p>
+      <h1>Pobreza y condiciones de vida</h1>
+    </div>
+  </header>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="campo"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo"><label for="fDep">Territorio</label><select id="fDep"></select></div>
+  </div>
+
+  <!-- ============ 1. POBREZA ============ -->
+  <nav class="pest" id="pest" role="tablist" aria-label="Secciones"><button role="tab" data-p="pobreza">Pobreza</button><button role="tab" data-p="servicios">Servicios públicos</button><button role="tab" data-p="deficit">Déficit habitacional</button></nav>
+  <div id="p-pobreza" role="tabpanel">
+  <div class="sec"><h2>Pobreza monetaria y desigualdad</h2><span class="chip" id="chipP"></span></div>
+  <p class="sec-sub">Personas cuyo ingreso por persona del hogar no alcanza para comprar una canasta básica de alimentos y otros bienes y servicios (pobreza) o solo de alimentos (pobreza extrema).</p>
+  <section class="kpis" id="kpisP" aria-label="Indicadores de pobreza"></section>
+
+  <div class="fila2">
+    <section class="card panel">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span>De cada 100 personas</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="ay21391">Cada figura es 1 de cada 100 personas del territorio en el año elegido. La pobreza extrema hace parte de la pobreza monetaria.</div></div>
+      <div id="infGente"></div>
+    </section>
+    <section class="card panel">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span>Cómo ha cambiado</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="ay21659">De cada 100 personas del territorio elegido, cuántas están en pobreza extrema, en pobreza y fuera de pobreza. Clic en una columna para cambiar de año.</div></div>
+      <div class="leyenda" id="leyComp"></div>
+      <div id="cComp" role="img" aria-label="Composición de la población por condición de pobreza"></div>
+      <p class="inf-lect" id="lecComp"></p>
+    </section>
+  </div>
+  <section class="card panel">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span>¿Cuánto alcanza el ingreso?</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="ay22119">Ingreso promedio por persona frente a las líneas de pobreza. El promedio no dice cuántas personas quedan por debajo de la línea.</div></div>
+      <div class="leyenda" id="leyIngL"></div>
+      <div id="cIngL" role="img" aria-label="Ingreso per cápita y líneas de pobreza"></div>
+      <p class="inf-lect" id="lecIng"></p>
+  </section>
+
+  <section class="card panel">
+    <div class="cab">
+      <div><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tCmp">Cómo se compara</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sCmp"></div></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center">
+        <div class="campo"><label for="fInd">Indicador</label><select id="fInd">
+          <option value="inc">Pobreza monetaria</option><option value="ext">Pobreza monetaria extrema</option><option value="gini">Coeficiente de Gini</option><option value="ing">Ingreso per cápita</option></select></div>
+        <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="evo" aria-selected="true">Evolución</button><button class="tab" role="tab" data-v="rank" aria-selected="false">Territorios</button><button class="tab" role="tab" data-v="heat" aria-selected="false">Mapa de calor</button></div>
+      </div>
+    </div>
+    <div class="leyenda" id="leyCmp"></div>
+    <div id="cCmp" role="img" aria-label="Comparación del indicador"></div>
+    <p class="nota" id="nCmp"></p>
+    <p class="inf-lect" id="lecCmp"></p>
+  </section>
+
+  <section class="card panel">
+    <div class="cab">
+      <div><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tGen">Brecha entre hombres y mujeres</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sGen"></div></div></div>
+      <div class="tabs" role="tablist"><button class="tab tg" role="tab" data-g="p" aria-selected="true">Pobreza</button><button class="tab tg" role="tab" data-g="e" aria-selected="false">Pobreza extrema</button></div>
+    </div>
+    <div class="leyenda"><span class="lg"><b class="dot" style="background:var(--mj)"></b> Mujeres</span><span class="lg"><b class="dot" style="background:var(--hom)"></b> Hombres</span></div>
+    <div class="inf-sexo" id="infSexo"></div>
+    <div id="cGen" role="img" aria-label="Pobreza de hombres y mujeres por territorio"></div>
+    <p class="nota" id="nGen"></p>
+  </section>
+
+
+  <!-- ============ 2. SERVICIOS PÚBLICOS ============ -->
+  </div>
+  <div id="p-servicios" role="tabpanel" hidden>
+  <div class="sec"><h2>Servicios públicos en los hogares</h2><span class="chip" id="chipS"></span></div>
+  <p class="sec-sub">Hogares que cuentan con cada servicio, como parte del total de hogares del territorio. Cifras de la Encuesta Nacional de Calidad de Vida, en miles de hogares.</p>
+  <section class="kpis k5" id="kpisS" aria-label="Cobertura de servicios públicos"></section>
+
+  <section class="card panel">
+    <div class="cab">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tSin">Hogares sin servicio</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="aySin"></div></div>
+      <div class="tabs" role="tablist"><button class="tab tz" role="tab" data-z="sin" aria-selected="true">Hogares sin servicio</button><button class="tab tz" role="tab" data-z="cob" aria-selected="false">Cobertura ciudad y campo</button></div>
+    </div>
+    <div id="listS"></div>
+    <p class="inf-lect" id="lecCC"></p>
+    <p class="nota" id="nListS"></p>
+  </section>
+
+  <section class="card panel" id="panBrecha">
+    <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tBre">Brecha frente a Colombia</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Diferencia en puntos entre la cobertura del territorio y la de Colombia. A la izquierda de la línea, por debajo del país. El círculo vacío es el primer año y el lleno, el año elegido. Los hogares que faltan son los que se necesitarían para igualar el porcentaje de Colombia.</div></div>
+    <div class="br" id="brecha"></div>
+    <p class="inf-lect" id="lecBre"></p>
+  </section>
+
+  <section class="card panel">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span>Cómo ha cambiado la cobertura</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="ay25190">Porcentaje de hogares con cada servicio en el territorio elegido.</div></div>
+      <div class="leyenda" id="leyS"></div>
+      <div id="cSevo" role="img" aria-label="Evolución de la cobertura de servicios públicos"></div>
+      <p class="inf-lect" id="lecSevo"></p>
+    </section>
+
+
+  </div>
+
+  <div id="p-deficit" role="tabpanel" hidden>
+  <div class="sec"><h2>Déficit habitacional</h2><span class="chip" id="chipD"></span></div>
+  <div class="lt" id="lectDef"></div>
+  <div class="inf-lect" id="avisoD" hidden></div>
+  <div id="bloqueD">
+  <div class="fila2">
+    <section class="card panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tD1">De cada 100 hogares</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Cada casa es 1 de cada 100 hogares del territorio en el año elegido.</div></div><div id="infDef"></div></section>
+    <section class="card panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tD2">¿Qué le falta a la vivienda?</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Hogares con cada carencia. Un hogar puede tener varias, así que las barras no se suman. El asterisco marca cifras aproximadas, basadas en pocos casos de la encuesta (coeficiente de variación mayor de 15 %). Se omiten las carencias con menos de mil hogares.</div></div><div id="compD"></div></section>
+  </div>
+  <section class="card panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tD3">Cabecera y zona rural</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Porcentaje de hogares de cada zona con déficit. Cabecera = cabecera municipal; rural = centros poblados y rural disperso. El DANE aplica criterios de cálculo distintos según la zona.</div></div><div class="cc" id="zonaD"></div></section>
+  <section class="card panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tD4">Frente a Colombia y el Caribe</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Porcentaje de hogares con déficit, dividido en cuantitativo y cualitativo, de mayor a menor. A la derecha, la evolución del déficit total desde 2023. Clic en un territorio para elegirlo.</div></div><div class="zs-ley"><span><i class="dq"></i>Cuantitativo</span><span><i class="dl"></i>Cualitativo</span></div><div id="rankD"></div></section>
+  </div>
+  </div>
+
+  <footer class="pie">
+    <div><b>Fuente.</b> DANE: pobreza monetaria y desigualdad (2021 – 2025) y Encuesta Nacional de Calidad de Vida, servicios públicos (__SY0__ – __SY1__) y déficit habitacional (2023 – 2025). Nivel departamental.</div>
+    <div><b>Déficit habitacional.</b> DANE, Encuesta Nacional de Calidad de Vida, 2023 – 2025. Hogares en viviendas distintas de las tradicionales indígenas. El déficit total es la suma del cuantitativo y el cualitativo.</div>
+    <div><b>Pobreza monetaria.</b> Incidencia = porcentaje de personas con ingreso por debajo de la línea de pobreza (o de la línea de pobreza extrema). Coeficiente de Gini: de 0 (todos ganan lo mismo) a 1 (una persona concentra todo el ingreso). Ingreso per cápita de la unidad de gasto, en pesos corrientes: no está ajustado por inflación, así que no se comparan años en términos reales. Fuente: DANE, Pobreza monetaria y desigualdad, por departamento. Disponible 2021 – 2025; por sexo, 2023 – 2025.</div>
+    <div><b>Ciudad y campo.</b> Cabecera frente a centros poblados y rural disperso, mismo anexo de la ECV, 2023 en adelante.</div>
+    <div><b>Servicios públicos.</b> Cobertura = hogares con el servicio / total de hogares (cálculo del proyecto sobre las cifras en miles del DANE). Fuente: DANE, Encuesta Nacional de Calidad de Vida. Disponible __SY0__ – __SY1__.__NOTA_PERIODOS__ __NOTA_TEL__ Desde la ECV 2025 el DANE titula el cuadro «Hogares según acceso a servicios públicos, privados y comunales»; las cifras nacionales de 2025 siguen la serie anterior, pero conviene confirmar con el DANE que la comparación con años previos es válida.</div>
+    <div><b>Territorios.</b> Pobreza: los 7 departamentos de la región Caribe continental (Atlántico, Bolívar, Cesar, Córdoba, La Guajira, Magdalena y Sucre) y Colombia. Servicios públicos: esos 7, San Andrés y Colombia. San Andrés no tiene datos de pobreza en la base. La base no incluye municipios ni población, por eso no se calcula un total regional del Caribe.</div>
+    <div><b>Periodos.</b> Pobreza monetaria: 2021 – 2025 (por sexo, 2023 – 2025). Servicios públicos: __SY0__ – __SY1__. Cada sección rotula el periodo que muestra.</div>
+    <div>Bolívar en cifras · Departamento de Investigaciones Económicas, Cámara de Comercio de Cartagena.</div>
+  </footer>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const E = D.ents, NE = E.length, COL = D.col, BOL = D.bol, A0 = D.anos[0];
+const PY0 = D.anosP[0], PY1 = D.anosP[1], SY0 = D.anosS[0], SY1 = D.anosS[1];
+const S = { y: PY1, ent: BOL, ind: 'inc', vista: 'evo', g: 'p', srv: null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const pct = (v, d = 1) => miles(v, d) + ' %';
+const nb = s => '<span style="white-space:nowrap">' + s + '</span>';
+const fI = v => '$ ' + miles(Math.round(v));
+const fIM = v => (v >= 1e6 ? '$ ' + miles(v / 1e6, 2) + ' M' : fI(v));
+const fG = v => miles(v, 3);
+const fMil = v => (v >= 1000 ? miles(v / 1000, 2) + ' M' : miles(Math.round(v)) + ' mil');   // v en miles
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezcla = (a, b, t) => '#' + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, '0')).join('');
+const lum = c => { const [r, g, b] = hex(c).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const g = (vid, e, y) => { const a = D.P[vid][e]; const x = a ? a[y - A0] : null; return x === undefined ? null : x; };
+const cov = (vid, e, y) => { const n = g(vid, e, y), t = g(13, e, y); return n === null || !t ? null : n / t * 100; };
+const SY = () => Math.min(S.y, SY1);
+const eName = e => E[e].n;
+const fl = (d, dec) => (Math.abs(d) < Math.pow(10, -dec) / 2 ? '= ' : d >= 0 ? '▲ ' : '▼ ');
+
+/* ---------- filtros ---------- */
+function initFiltros() {
+  $('fAnio').innerHTML = [...Array(PY1 - PY0 + 1).keys()].map(i => PY1 - i).map(y => '<option value="' + y + '">' + y + '</option>').join('');
+  $('fDep').innerHTML = E.map((d, i) => '<option value="' + i + '">' + esc(d.n) + '</option>').join('');
+  $('fAnio').onchange = e => { S.y = +e.target.value; render(); };
+  $('fDep').onchange = e => { S.ent = +e.target.value; render(); };
+  $('fInd').onchange = e => { S.ind = e.target.value; renderCmp(); };
+  document.querySelectorAll('.tab:not(.tg)').forEach(t => t.onclick = () => { S.vista = t.dataset.v; renderCmp(); });
+  document.querySelectorAll('.tg').forEach(t => t.onclick = () => { S.g = t.dataset.g; renderGen(); renderInfP(); });
+}
+function syncFiltros() { $('fAnio').value = S.y; $('fDep').value = S.ent; }
+
+/* ---------- tarjetas ---------- */
+function deltaP(k, c, p) {
+  if (c === null || p === null || p === undefined) return '<span class="d">Sin año anterior</span>';
+  const yp = k.y - 1;
+  if (k.t === 'pp') { const d = c - p; return '<span class="d"><b>' + fl(d, 1) + miles(Math.abs(d), 1) + ' pp</b> vs ' + yp + '</span>'; }
+  if (k.t === 'gini') { const d = c - p; return '<span class="d"><b>' + fl(d, 3) + miles(Math.abs(d), 3) + '</b> vs ' + yp + '</span>'; }
+  const d = p ? (c / p - 1) * 100 : 0; return '<span class="d"><b>' + (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d)) + '</b> vs ' + yp + '</span>';
+}
+function tarjeta(t, v, fv, delta, cnt, comp) {
+  return '<article class="card kpi"><h2>' + t + '</h2><div class="v num">' + (v === null ? '—' : fv(v)) + '</div>' + delta +
+    '<div class="r num">' + (cnt ? '<div class="cnt num">' + cnt + '</div>' : '') + (comp ? '<div>' + comp + '</div>' : '') + '</div></article>';
+}
+function renderKpisP() {
+  const y = S.y, e = S.ent, p = y - 1, ref = e !== COL;
+  const def = [
+    { t: 'Pobreza monetaria', vid: 1, f: v => pct(v), tipo: 'pp', cnt: g(3, e, y) === null ? '' : '<b>' + fMil(g(3, e, y)) + '</b> personas' },
+    { t: 'Pobreza monetaria extrema', vid: 2, f: v => pct(v), tipo: 'pp', cnt: g(4, e, y) === null ? '' : '<b>' + fMil(g(4, e, y)) + '</b> personas' },
+    { t: 'Coeficiente de Gini', vid: 5, f: fG, tipo: 'gini', cnt: '' },
+    { t: 'Ingreso per cápita', vid: 6, f: fI, tipo: 'pct', cnt: g(7, e, y) === null ? '' : 'Línea de pobreza ' + nb('<b>' + fI(g(7, e, y)) + '</b>') }];
+  $('kpisP').innerHTML = def.map(k => {
+    const v = g(k.vid, e, y), pv = g(k.vid, e, p), c = ref ? g(k.vid, COL, y) : null;
+    return tarjeta(k.t, v, k.f, v === null ? '<span class="d">Sin dato</span>' : deltaP({ t: k.tipo, y }, v, pv), k.cnt, c === null ? '' : nb('Colombia ' + k.f(c)));
+  }).join('');
+  $('chipP').textContent = eName(e) + ' · ' + y + (ANOSP().every(yy => g(1, e, yy) === null) ? ' · sin datos de pobreza en la base' : '');
+}
+
+/* ---------- composición y líneas ---------- */
+let chComp, chIngL, chCmp, chGen, chSevo, chSheat;
+const tipOpt = () => ({ confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 13 } });
+const ejeX = (data, ink, line) => ({ type: 'category', data, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: ink, fontSize: 13 } });
+function ini(id, ch, onclick) { if (ch) return ch; const c = echarts.init($(id), null, { renderer: 'svg' }); if (onclick) c.on('click', onclick); return c; }
+const ANOSP = () => { const a = []; for (let y = PY0; y <= PY1; y++) a.push(y); return a; };
+
+function renderComp() {
+  const e = S.ent, ink = cssv('--muted'), line = cssv('--line'), ys = ANOSP();
+  const ext = ys.map(y => g(2, e, y)), inc = ys.map(y => g(1, e, y)), pob = ys.map((y, i) => inc[i] === null || ext[i] === null ? null : inc[i] - ext[i]), no = ys.map((y, i) => inc[i] === null ? null : 100 - inc[i]);
+  $('leyComp').innerHTML = [['--p1', 'Pobreza extrema'], ['--p2', 'Pobreza no extrema'], ['--c3', 'Fuera de pobreza']].map(([c, n]) => '<span class="lg"><b class="dot" style="background:var(' + c + ')"></b>' + n + '</span>').join('');
+  chComp = ini('cComp', chComp, p => { if (p.componentType === 'series') { S.y = +ys[p.dataIndex]; render(); } });
+  const serie = (name, data, col, tcol, tsel) => ({ name, type: 'bar', stack: 'a', barWidth: '58%', data: data.map((v, i) => ({ value: v, label: { color: ys[i] === S.y && tsel ? tsel : tcol }, itemStyle: { color: col, opacity: ys[i] === S.y ? 1 : .55, borderColor: ys[i] === S.y ? cssv('--brand') : 'transparent', borderWidth: ys[i] === S.y ? 2 : 0 } })),
+    label: { show: true, formatter: p => (p.value === null ? '' : p.value < 4 ? '' : miles(p.value, 1) + ' %'), color: tcol, fontFamily: 'Figtree, sans-serif', fontSize: 12.5, fontWeight: 600 }, emphasis: { disabled: true } });
+  chComp.setOption({ animationDuration: 400, grid: { left: 8, right: 8, top: 8, bottom: 28 },
+    tooltip: { ...tipOpt(), trigger: 'axis', axisPointer: { type: 'none' }, formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + esc(p.seriesName) + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+    xAxis: ejeX(ys, ink, line), yAxis: { type: 'value', max: 100, show: false },
+    series: [serie('Pobreza extrema', ext, cssv('--p1'), '#151A3B', '#FFFFFF'), serie('Pobreza no extrema', pob, cssv('--p2'), '#151A3B'), serie('Fuera de pobreza', no, cssv('--c3'), '#151A3B')] }, true);
+  chComp.resize();
+}
+function renderIngL() {
+  const e = S.ent, ink = cssv('--muted'), line = cssv('--line'), ys = ANOSP();
+  const ser = (name, vid, col, w, st, lab) => ({ name, type: 'line', data: ys.map(y => g(vid, e, y)), symbol: 'circle', symbolSize: 7, lineStyle: { width: w, color: col, type: st }, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 }, emphasis: { disabled: true },
+    label: lab ? { show: true, position: lab, color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: $('cIngL').clientWidth < 520 ? 9.5 : 12, fontWeight: 600, formatter: p => (p.value === null ? '' : fIM(p.value)) } : { show: false } });
+  $('leyIngL').innerHTML = [['--c1', 'Ingreso per cápita'], ['--p1', 'Línea de pobreza'], ['--p2', 'Línea de pobreza extrema']].map(([c, n]) => '<span class="lg"><b class="dot" style="background:var(' + c + ')"></b>' + n + '</span>').join('');
+  chIngL = ini('cIngL', chIngL);
+  chIngL.setOption({ animationDuration: 400, grid: { left: 78, right: 38, top: 26, bottom: 30 },
+    tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + ps.map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + esc(p.seriesName) + ': ' + (p.value === null ? '—' : fI(p.value))).join('') +
+      (ps.length >= 2 && ps[0].value !== null && ps[1].value !== null ? '<br><span style="color:' + ink + '">Ingreso ÷ línea de pobreza: ' + miles(ps[0].value / ps[1].value, 2) + ' veces</span>' : '') },
+    xAxis: ejeX(ys, ink, line), yAxis: { type: 'value', min: 0, axisLabel: { color: ink, fontSize: 12, formatter: v => (v >= 1e6 ? '$ ' + miles(v / 1e6, 1) + ' M' : v ? fI(v) : '0') }, splitLine: { lineStyle: { color: line } } },
+    series: [ser('Ingreso per cápita', 6, cssv('--c1'), 3, 'solid', 'top'), ser('Línea de pobreza', 7, cssv('--p1'), 2, 'solid', 'bottom'), ser('Línea de pobreza extrema', 8, cssv('--p2'), 2, 'dashed', null)] }, true);
+  chIngL.resize();
+}
+
+/* ---------- comparar: evolución, territorios, mapa de calor ---------- */
+const IND = {
+  inc: { t: 'Pobreza monetaria', vid: 1, f: v => pct(v), ax: v => miles(v, 0) + ' %' },
+  ext: { t: 'Pobreza monetaria extrema', vid: 2, f: v => pct(v), ax: v => miles(v, 0) + ' %' },
+  gini: { t: 'Coeficiente de Gini', vid: 5, f: fG, ax: v => miles(v, 2) },
+  ing: { t: 'Ingreso per cápita', vid: 6, f: fI, ax: v => (v ? fIM(v) : '0') } };
+function renderCmp() {
+  document.querySelectorAll('.tab:not(.tg)').forEach(t => t.setAttribute('aria-selected', t.dataset.v === S.vista));
+  $('fInd').value = S.ind;
+  const I = IND[S.ind], ink = cssv('--muted'), line = cssv('--line'), ys = ANOSP(), e = S.ent;
+  $('tCmp').textContent = S.vista === 'evo' ? I.t + ', ' + PY0 + ' – ' + PY1 : S.vista === 'rank' ? I.t + ' por territorio, ' + S.y : I.t + ' por territorio y año';
+  $('sCmp').textContent = S.vista === 'evo' ? 'El territorio elegido frente a Colombia y a los demás departamentos (líneas grises).' : S.vista === 'rank' ? 'Los departamentos con dato y Colombia, ordenados. Clic en una barra para ver ese territorio.' : 'Cada fila es un territorio y cada columna un año; más oscuro, valor más alto. Clic en una celda para elegir territorio y año.';
+  $('nCmp').textContent = S.ind === 'ing' ? 'Pesos corrientes de cada año: no están ajustados por inflación.' : ''; $('nCmp').hidden = !$('nCmp').textContent;
+  chCmp = ini('cCmp', chCmp, p => {
+    if (S.vista === 'rank' && p.componentType === 'series') { S.ent = p.data.i; render(); }
+    if (S.vista === 'heat' && p.componentType === 'series') { S.ent = p.data.ent; S.y = ys[p.data.value[0]]; render(); }
+  });
+  chCmp.clear();
+  const tip = tipOpt();
+  if (S.vista === 'evo') {
+    const orden = [...E.keys()].filter(i => i !== e && i !== COL);
+    const ser = (i, col, w, st, z, lab) => ({ name: eName(i), type: 'line', data: ys.map(y => g(I.vid, i, y)), symbol: 'circle', symbolSize: lab ? 9 : 5, z, lineStyle: { width: w, color: col, type: st, opacity: lab || i === COL ? 1 : .8 },
+      itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: lab ? 2 : 0 }, emphasis: { disabled: true },
+      label: lab ? { show: true, position: 'top', color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 12.5, fontWeight: 600, formatter: p => (p.value === null ? '' : I.f(p.value)) } : { show: false } });
+    const series = orden.map(i => ser(i, cssv('--c3'), 1.5, 'solid', 1, false));
+    if (e !== COL) series.push(ser(COL, cssv('--brand'), 2, 'dashed', 4, false)); series.push(ser(e, cssv('--c1'), 3, 'solid', 5, true));
+    $('leyCmp').innerHTML = '<span class="lg"><b class="dot" style="background:var(--c1)"></b>' + esc(eName(e)) + '</span>' + (e !== COL ? '<span class="lg"><b class="dot" style="background:var(--brand)"></b>Colombia</span>' : '') + '<span class="lg"><b class="dot" style="background:var(--c3)"></b>Otros departamentos</span>';
+    chCmp.setOption({ animationDuration: 400, grid: { left: 64, right: 24, top: 24, bottom: 30 },
+      tooltip: { ...tip, trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + [...ps].sort((a, b) => (b.value ?? -1) - (a.value ?? -1)).map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + esc(p.seriesName) + ': ' + (p.value === null ? '—' : I.f(p.value))).join('') },
+      xAxis: ejeX(ys, ink, line), yAxis: { type: 'value', scale: true, axisLabel: { color: ink, fontSize: 12, formatter: I.ax }, splitLine: { lineStyle: { color: line } } }, series }, true);
+  } else if (S.vista === 'rank') {
+    $('leyCmp').innerHTML = '<span class="lg"><b class="dot" style="background:var(--c1)"></b>Territorio elegido</span><span class="lg"><b class="dot" style="background:var(--brand)"></b>Colombia</span><span class="lg"><b class="dot" style="background:var(--c3)"></b>Otros departamentos</span>';
+    const rows = [...E.keys()].map(i => ({ i, n: eName(i), v: g(I.vid, i, S.y) })).filter(r => r.v !== null).sort((a, b) => b.v - a.v);
+    chCmp.setOption({ animationDuration: 400, grid: { left: 64, right: 16, top: 26, bottom: 40 },
+      tooltip: { ...tip, trigger: 'item', formatter: p => '<b>' + esc(p.data.n) + '</b><br>' + I.t + ': ' + I.f(p.data.value) + '<br><span style="color:' + ink + '">Clic para elegir</span>' },
+      xAxis: { ...ejeX(rows.map(r => r.n), ink, line), axisLabel: { color: ink, fontSize: 12.5, interval: 0, width: 80, overflow: 'break' } }, yAxis: { type: 'value', axisLabel: { color: ink, fontSize: 12, formatter: I.ax }, splitLine: { lineStyle: { color: line } } },
+      series: [{ type: 'bar', barMaxWidth: 46, data: rows.map(r => ({ value: r.v, n: r.n, i: r.i, itemStyle: { borderRadius: [5, 5, 0, 0], color: r.i === e ? cssv('--c1') : r.i === COL ? cssv('--brand') : cssv('--c3') } })),
+        label: { show: true, position: 'top', color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 12.5, fontWeight: 600, formatter: p => I.f(p.value) } }] }, true);
+  } else {
+    $('leyCmp').innerHTML = '';
+    const rows = [...E.keys()].filter(i => ys.some(y => g(I.vid, i, y) !== null)).map(i => ({ i, v: g(I.vid, i, S.y) })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1)).map(r => r.i);
+    const vals = []; rows.forEach(i => ys.forEach(y => { const v = g(I.vid, i, y); if (v !== null) vals.push(v); }));
+    const lo = Math.min(...vals), hi = Math.max(...vals), pov = S.ind === 'inc' || S.ind === 'ext';
+    const a = hex(cssv(pov ? '--hp-lo' : '--ramp-lo')), b = hex(cssv(pov ? '--hp-hi' : '--ramp-hi'));
+    const data = []; rows.forEach((i, r) => ys.forEach((y, c) => { const v = g(I.vid, i, y); if (v === null) return;
+      const col = mezcla(a, b, hi > lo ? (v - lo) / (hi - lo) : .5);
+      data.push({ value: [c, r, v], ent: i, itemStyle: { color: col, borderColor: i === e && y === S.y ? cssv('--brand') : cssv('--surface'), borderWidth: i === e && y === S.y ? 3 : 2, borderRadius: 4 }, label: { color: lum(col) > .32 ? '#151A3B' : '#FFFFFF' } }); }));
+    chCmp.setOption({ animationDuration: 300, grid: { left: 96, right: 16, top: 8, bottom: 30 },
+      tooltip: { ...tip, trigger: 'item', formatter: p => '<b>' + esc(eName(p.data.ent)) + ' · ' + ys[p.data.value[0]] + '</b><br>' + I.t + ': ' + I.f(p.data.value[2]) },
+      xAxis: { ...ejeX(ys, ink, line), splitArea: { show: false } }, yAxis: { type: 'category', data: rows.map(i => eName(i)), inverse: true, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: ink, fontSize: 12.5 } },
+      series: [{ type: 'heatmap', data, label: { show: true, fontFamily: 'Figtree, sans-serif', fontSize: 12.5, fontWeight: 600, formatter: p => I.f(p.data.value[2]) }, emphasis: { itemStyle: { borderColor: cssv('--brand'), borderWidth: 2 } } }] }, true);
+  }
+  chCmp.resize();
+}
+
+/* ---------- brecha por sexo (mancuernas) ---------- */
+function renderGen() {
+  document.querySelectorAll('.tg').forEach(t => t.setAttribute('aria-selected', t.dataset.g === S.g));
+  const vh = S.g === 'p' ? 9 : 11, vm = S.g === 'p' ? 10 : 12, nombre = S.g === 'p' ? 'Pobreza monetaria' : 'Pobreza monetaria extrema', ink = cssv('--muted'), line = cssv('--line');
+  $('tGen').textContent = nombre + ' por género, ' + S.y;
+  $('sGen').textContent = 'Porcentaje de hombres y de mujeres en pobreza en cada territorio; la línea une los dos puntos. Ordenado de mayor a menor pobreza de las mujeres. Clic en un territorio para elegirlo.';
+  const rows = [...E.keys()].map(i => ({ i, h: g(vh, i, S.y), m: g(vm, i, S.y) })).filter(r => r.h !== null && r.m !== null).sort((a, b) => b.m - a.m);
+  chGen = ini('cGen', chGen, p => { if (p.componentType === 'series' && p.data && p.data.i !== undefined) { S.ent = p.data.i; render(); } });
+  if (!rows.length) { chGen.clear(); $('nGen').textContent = 'El tablero tiene pobreza por sexo desde 2023. Elige 2023, 2024 o 2025.'; $('nGen').hidden = false; return; }
+  $('nGen').hidden = true;
+  const cats = rows.map(r => r.i);
+  const pt = (nombreS, k, col) => ({ name: nombreS, type: 'scatter', symbolSize: 13, z: 5, itemStyle: { color: col, borderColor: cssv('--surface'), borderWidth: 2 },
+    data: rows.map((r, j) => ({ value: [r[k], j], i: r.i, h: r.h, m: r.m })), emphasis: { disabled: true },
+    label: { show: true, position: k === 'm' ? (rows[0].m >= rows[0].h ? 'right' : 'left') : 'left', formatter: p => miles(p.value[0], 1), color: cssv('--ink2'), fontFamily: 'Figtree, sans-serif', fontSize: 12 } });
+  chGen.setOption({ animationDuration: 400, grid: { left: 96, right: 40, top: 8, bottom: 34 },
+    tooltip: { ...tipOpt(), trigger: 'item', formatter: p => p.data && p.data.i !== undefined ? '<b>' + esc(eName(p.data.i)) + '</b><br><i class="dot" style="background:' + cssv('--mj') + '"></i> Mujeres: ' + pct(p.data.m) + '<br><i class="dot" style="background:' + cssv('--hom') + '"></i> Hombres: ' + pct(p.data.h) + '<br>Diferencia: ' + miles(Math.abs(p.data.m - p.data.h), 1) + ' pp ' + (p.data.m >= p.data.h ? 'más en mujeres' : 'más en hombres') : '' },
+    xAxis: { type: 'value', scale: true, axisLabel: { color: ink, fontSize: 12, formatter: v => miles(v, 0) + ' %' }, splitLine: { lineStyle: { color: line } } },
+    yAxis: { type: 'category', data: cats.map(i => eName(i)), inverse: true, axisTick: { show: false }, axisLine: { show: false },
+      axisLabel: { color: ink, fontSize: 12.5, formatter: v => v === eName(S.ent) ? '{s|' + v + '}' : v, rich: { s: { color: cssv('--c1'), fontWeight: 700, fontSize: 13 } } } },
+    series: [{ type: 'custom', silent: true, z: 1, data: rows.map((r, j) => [j, r.h, r.m]),
+      renderItem: (params, api) => { const p1 = api.coord([api.value(1), api.value(0)]), p2 = api.coord([api.value(2), api.value(0)]); return { type: 'line', shape: { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, style: { stroke: cssv('--c3'), lineWidth: 4, lineCap: 'round' } }; } },
+      pt('Hombres', 'h', cssv('--hom')), pt('Mujeres', 'm', cssv('--mj'))] }, true);
+  chGen.resize();
+}
+
+/* ---------- infografías y lecturas ---------- */
+const PERSONA = '<circle cx="8" cy="5.2" r="4.7"/><path d="M8 11.4c-4.1 0-6.6 2.5-6.6 6.2v5.2a1.6 1.6 0 0 0 3.2 0v-4.3h.5v10.7a1.9 1.9 0 0 0 2.6 1.7V23h.6v7.9a1.9 1.9 0 0 0 2.6-1.7V18.5h.5v4.3a1.6 1.6 0 0 0 3.2 0v-5.2c0-3.7-2.5-6.2-6.6-6.2z"/>';
+function gente(grupos, label) {   // 100 figuras, 20 por fila
+  let i = 0, h = '<svg class="inf-gente" viewBox="0 0 440 202" role="img" aria-label="' + esc(label) + '">';
+  grupos.forEach(([n, col]) => { for (let k = 0; k < n && i < 100; k++, i++) h += '<g transform="translate(' + ((i % 20) * 22 + 3) + ',' + (Math.floor(i / 20) * 40 + 4) + ')" style="fill:var(' + col + ')">' + PERSONA + '</g>'; });
+  return h + '</svg>';
+}
+const signo = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + miles(Math.abs(v), d);
+function renderInfP() {
+  const e = S.ent, y = S.y, inc = g(1, e, y), ext = g(2, e, y);
+  if (inc === null || ext === null) { $('infGente').innerHTML = '<p class="inf-lect">Sin dato para ' + y + '.</p>'; }
+  else {
+    const a = Math.round(inc), b = Math.round(ext);
+    $('infGente').innerHTML = '<div class="inf-tit"><span class="inf-num">' + a + '</span><p><strong>de cada 100 personas</strong> en ' + esc(eName(e)) + ' viven en pobreza monetaria<br><span class="inf-sub">' + b + ' de ellas en pobreza extrema</span></p></div>' +
+      gente([[b, '--p1'], [a - b, '--p2'], [100 - a, '--c3']], a + ' de cada 100 personas en pobreza') +
+      '<div class="inf-ley">' + [[b, '--p1', 'Pobreza extrema'], [a - b, '--p2', 'Pobreza no extrema'], [100 - a, '--c3', 'Fuera de pobreza']].map(x => '<div style="border-color:var(' + x[1] + ')"><b>' + x[0] + '</b>' + x[2] + '</div>').join('') + '</div>';
+  }
+  const i0 = g(1, e, PY0);
+  $('lecComp').innerHTML = inc === null || i0 === null || y === PY0 ? '' : 'Entre ' + PY0 + ' y ' + y + ', la pobreza monetaria pasó de <b>' + pct(i0) + '</b> a <b>' + pct(inc) + '</b> (' + signo(inc - i0) + ' puntos).';
+  const ing = g(6, e, y), lin = g(7, e, y), ing0 = g(6, e, PY0), lin0 = g(7, e, PY0);
+  $('lecIng').innerHTML = [ing, lin, ing0, lin0].includes(null) || y === PY0 ? '' : 'Entre ' + PY0 + ' y ' + y + ', el ingreso promedio por persona creció <b>' + pct((ing / ing0 - 1) * 100) + '</b> y la línea de pobreza <b>' + pct((lin / lin0 - 1) * 100) + '</b> (pesos corrientes).';
+  const col = g(1, COL, y);
+  $('lecCmp').innerHTML = e === COL || inc === null || col === null ? '' : 'En ' + y + ', la pobreza monetaria de ' + esc(eName(e)) + ' está <b>' + miles(Math.abs(inc - col), 1) + ' puntos ' + (inc >= col ? 'por encima' : 'por debajo') + '</b> de la de Colombia: ' + Math.round(inc) + ' frente a ' + Math.round(col) + ' de cada 100 personas.';
+  const vh = S.g === 'p' ? 9 : 11, vm = vh + 1, h = g(vh, e, y), m = g(vm, e, y);
+  // dos anillos con silueta y, en medio, la diferencia exacta
+  const MUJER = '<circle cx="12" cy="4" r="3.6"/><path d="M12 8.600c-2.800 0-4 1.700-4.600 4L5.800 18.400c-.500 1.700 1.600 2.300 2.100.700l1.500-5h.4L7 23h2.900v7.200c0 1.800 2.200 1.800 2.200 0V23h-.2.200v7.2c0 1.800 2.200 1.800 2.200 0V23H17l-2.800-8.900h.4l1.500 5c.5 1.6 2.600 1 2.1-.7l-1.6-5.8c-.6-2.300-1.8-4-4.6-4z"/>';
+  const HOMBRE = '<circle cx="12" cy="4" r="3.6"/><path d="M12 8.600c-3.600 0-5.600 2-5.600 5v5.700c0 1.600 2.300 1.600 2.300 0v-4.600h.5v15.200c0 2 2.500 2 2.500 0V21h.6v8.900c0 2 2.500 2 2.500 0V14.700h.5v4.600c0 1.600 2.300 1.600 2.300 0v-5.7c0-3-2-5-5.600-5z"/>';
+  const anillo = (v, c, fig, n) => { const R = 78, L = 2 * Math.PI * R, k = Math.round(v);
+    return '<figure><svg viewBox="0 0 180 180" role="img" aria-label="' + k + ' de cada 100 ' + n + '"><circle cx="90" cy="90" r="' + R + '" fill="none" stroke-width="16" style="stroke:var(--soft)"/>' +
+      '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke-width="16" stroke-linecap="round" transform="rotate(-90 90 90)" stroke-dasharray="' + L * v / 100 + ' ' + L + '" style="stroke:var(' + c + ')"/>' +
+      '<g transform="translate(75.6,30) scale(1.2)" style="fill:var(' + c + ')">' + fig + '</g><text x="90" y="116" text-anchor="middle" class="an-n">' + k + '</text><text x="90" y="136" text-anchor="middle" class="an-t">de cada 100</text></svg><figcaption>' + n[0].toUpperCase() + n.slice(1) + '</figcaption></figure>'; };
+  let medio = '';
+  if (h !== null && m !== null) { const d = Math.abs(m - h);
+    medio = '<div class="an-dif">' + (d < .05 ? '<b>=</b>sin diferencia' : '<b>+' + miles(d, 1) + '</b>puntos más en ' + (m > h ? 'mujeres' : 'hombres')) + '</div>'; }
+  $('infSexo').innerHTML = h === null || m === null ? '' : anillo(m, '--mj', MUJER, 'mujeres') + medio + anillo(h, '--hom', HOMBRE, 'hombres');
+}
+const CASA = 'M1 11L12 2l11 9h-3v11H4V11z';
+function renderInfS() {
+  const y = SY(), e = S.ent;
+  renderZonas();
+  const tel = g(19, e, y), nin = g(20, e, y), t13 = g(13, e, y);
+  $('nListS').textContent = tel === null || nin === null ? 'El DANE no publicó teléfono fijo ni «ningún servicio» en ' + y + '.' : 'Además, en ' + y + ' tienen teléfono fijo ' + pct(tel / t13 * 100) + ' de los hogares y no tienen ningún servicio ' + pct(nin / t13 * 100) + '.';
+  const camb = SRV.map(s => ({ n: s.n, d: cov(s.vid, e, y) - cov(s.vid, e, SY0), ok: cov(s.vid, e, y) !== null && cov(s.vid, e, SY0) !== null })).filter(x => x.ok).sort((a, b) => b.d - a.d);
+  $('lecSevo').innerHTML = y === SY0 || !camb.length ? '' : 'Entre ' + SY0 + ' y ' + y + ', el cambio más favorable fue en <b>' + camb[0].n.toLowerCase() + '</b> (' + signo(camb[0].d) + ' puntos) y el menos favorable en <b>' + camb[camb.length - 1].n.toLowerCase() + '</b> (' + signo(camb[camb.length - 1].d) + ').';
+}
+
+/* ---------- servicios públicos ---------- */
+const SRV = [{ vid: 16, n: 'Acueducto', corto: 'Acued.', c: '--c1' }, { vid: 17, n: 'Alcantarillado', corto: 'Alcant.', c: '--brand' }, { vid: 14, n: 'Energía eléctrica', corto: 'Energía', c: '--p1' }, { vid: 15, n: 'Gas natural', corto: 'Gas', c: '--mj' }, { vid: 18, n: 'Recolección de basura', corto: 'Basura', c: '--hom' }];
+const SRV2 = [{ vid: 19, n: 'Teléfono fijo' }, { vid: 20, n: 'Ningún servicio' }];
+function renderKpisS() {
+  const y = SY(), e = S.ent, ref = e !== COL;
+  $('chipS').textContent = eName(e) + ' · ' + y + (S.y > SY1 ? ' (último dato disponible)' : '');
+  $('kpisS').innerHTML = SRV.map(s => {
+    const v = cov(s.vid, e, y), p = cov(s.vid, e, y - 1), n = g(s.vid, e, y), c = ref ? cov(s.vid, COL, y) : null;
+    const d = v === null ? '<span class="d">Sin dato</span>' : p === null ? '<span class="d">Sin año anterior</span>' : '<span class="d"><b>' + fl(v - p, 1) + miles(Math.abs(v - p), 1) + ' pp</b> vs ' + (y - 1) + '</span>';
+    return tarjeta(s.n, v, x => pct(x), d, n === null ? '' : '<b>' + fMil(n) + '</b> hogares', c === null ? '' : nb('Colombia ' + pct(c)));
+  }).join('');
+}
+function renderListS() {
+  const y = SY(), e = S.ent, filas = [];
+  const fila = (s, aparte) => {
+    const v = cov(s.vid, e, y), n = g(s.vid, e, y), t = g(13, e, y), c = e === COL ? null : cov(s.vid, COL, y), sin = aparte || n === null || t === null ? null : t - n;
+    const sel = S.srv === s.vid;
+    return '<button class="srv-row' + (aparte ? ' aparte' : '') + '" data-v="' + s.vid + '" aria-pressed="' + sel + '"><span class="n">' + esc(s.n) + '</span><span class="b">' +
+      (v === null ? '<em class="num">Sin dato ' + y + '</em>' : '<i style="width:' + Math.max(v, 0) * .62 + '%"></i><em class="num">' + pct(v) + ' · ' + fMil(n) + '</em>') + '</span>' +
+      '<span class="s num">' + (sin === null ? '—' : fMil(Math.max(sin, 0))) + '</span><span class="c num">' + (c === null ? '—' : pct(c)) + '</span></button>';
+  };
+  $('listS').innerHTML = '<div class="srv-h"><span>Servicio</span><span>Hogares con servicio</span><span>Sin acceso</span><span>Colombia</span></div>' + SRV.map(s => fila(s, false)).join('') + SRV2.map(s => fila(s, true)).join('');
+  document.querySelectorAll('.srv-row').forEach(b => b.onclick = () => { S.srv = S.srv === +b.dataset.v ? null : +b.dataset.v; renderListS(); renderSevo(); renderBrecha(); });
+  const falta = SRV2.some(s => g(s.vid, e, y) === null);
+  $('nListS').textContent = (falta ? 'El DANE no publicó teléfono fijo ni «ningún servicio» en ' + y + ': se muestran como «sin dato», no como cero. ' : '') + 'Cobertura = hogares con el servicio / total de hogares (' + fMil(g(13, e, y)) + ' hogares en ' + y + '). Teléfono fijo y «ningún servicio» se miden como parte del total de hogares.';
+}
+function renderSevo() {
+  const e = S.ent, ink = cssv('--muted'), line = cssv('--line'), ys = []; for (let y = SY0; y <= SY1; y++) ys.push(y);
+  $('leyS').innerHTML = SRV.map(s => '<span class="lg" style="' + (S.srv && S.srv !== s.vid ? 'opacity:.45' : '') + '"><b class="dot" style="background:var(' + s.c + ')"></b>' + esc(s.n) + '</span>').join('');
+  chSevo = ini('cSevo', chSevo);
+  chSevo.setOption({ animationDuration: 400, grid: { left: 52, right: 28, top: 22, bottom: 30 },
+    tooltip: { ...tipOpt(), trigger: 'axis', formatter: ps => '<b>' + ps[0].axisValue + '</b>' + [...ps].sort((a, b) => (b.value ?? -1) - (a.value ?? -1)).map(p => '<br><i class="dot" style="background:' + p.color + '"></i> ' + esc(p.seriesName) + ': ' + (p.value === null ? '—' : pct(p.value))).join('') },
+    xAxis: ejeX(ys, ink, line), yAxis: { type: 'value', scale: true, max: 100, axisLabel: { color: ink, fontSize: 12, formatter: v => v + ' %' }, splitLine: { lineStyle: { color: line } } },
+    series: SRV.map(s => { const on = !S.srv || S.srv === s.vid, col = cssv(s.c); return { name: s.n, type: 'line', data: ys.map(y => { const v = cov(s.vid, e, y); return v === null ? null : Math.round(v * 10) / 10; }), symbol: 'circle', symbolSize: on ? 7 : 4, z: on ? 4 : 1,
+      lineStyle: { width: S.srv === s.vid ? 4 : 2.5, color: col, opacity: on ? 1 : .3 }, itemStyle: { color: col, opacity: on ? 1 : .3, borderColor: cssv('--surface'), borderWidth: 1.5 }, emphasis: { disabled: true },
+      label: { show: on && (S.srv === s.vid || !S.srv), position: 'top', color: cssv('--ink'), fontFamily: 'Figtree, sans-serif', fontSize: 11.5, fontWeight: 600, formatter: p => (p.dataIndex === ys.length - 1 || S.srv === s.vid ? miles(p.value, 0) + ' %' : '') } }; }) }, true);
+  chSevo.resize();
+}
+function renderBrecha() {
+  const y = SY(), e = S.ent;
+  $('panBrecha').hidden = e === COL;
+  if (e === COL) return;
+  $('tBre').textContent = 'Brecha de ' + eName(e) + ' frente a Colombia';
+  const rows = SRV.map(s => { const v = cov(s.vid, e, y), c = cov(s.vid, COL, y), v0 = cov(s.vid, e, SY0), c0 = cov(s.vid, COL, SY0);
+    return v === null || c === null ? null : { s, d: v - c, d0: v0 === null || c0 === null || y === SY0 ? null : v0 - c0, falta: (c - v) / 100 * g(13, e, y) }; }).filter(Boolean).sort((a, b) => a.d - b.d);
+  const M = Math.max(5, Math.ceil(Math.max(...rows.flatMap(r => [Math.abs(r.d), Math.abs(r.d0 || 0)])) / 5) * 5), X = v => 50 + v / M * 46;
+  $('brecha').innerHTML = '<div class="br-h"><span></span><span class="ej"><i>← por debajo</i><i>por encima →</i></span><span>Para igualar a Colombia</span></div>' + rows.map(r => {
+    const col = r.d < 0 ? '--p1' : '--c1';
+    return '<div class="br-f"><span>' + esc(r.s.n) + '</span><div class="br-g"><u></u>' +
+      (r.d0 === null ? '' : '<s style="left:' + Math.min(X(r.d0), X(r.d)) + '%;width:' + Math.abs(X(r.d) - X(r.d0)) + '%"></s><b class="v0" style="left:' + X(r.d0) + '%" title="' + SY0 + ': ' + signo(r.d0) + '"></b>') +
+      '<b style="left:' + X(r.d) + '%;background:var(' + col + ')"></b><em style="left:' + X(r.d) + '%">' + signo(r.d) + '</em></div>' +
+      '<span class="br-n">' + (r.falta >= .5 ? '<b>' + fMil(r.falta) + '</b> hogares' : 'Ya está por encima') + '</span></div>';
+  }).join('') + (y === SY0 ? '' : '<div class="br-l"><span><b class="v0"></b>' + SY0 + '</span><span><b></b>' + y + '</span><span>Cifras en puntos porcentuales</span></div>');
+  const con = rows.filter(r => r.d0 !== null && r.d < 0), cerca = con.filter(r => r.d > r.d0).map(r => r.s.n.toLowerCase()), lejos = con.filter(r => r.d < r.d0).map(r => r.s.n.toLowerCase());
+  const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0];
+  $('lecBre').innerHTML = con.length ? 'Entre los servicios por debajo del país, desde ' + SY0 + ' ' + (cerca.length ? 'la brecha se redujo en <b>' + lista(cerca) + '</b>' : '') + (cerca.length && lejos.length ? ' y ' : '') + (lejos.length ? 'creció en <b>' + lista(lejos) + '</b>' : '') + '.' : '';
+}
+function renderZonas() {
+  const y = SY(), e = S.ent, vista = S.z || 'sin';
+  document.querySelectorAll('.tz').forEach(b => { b.setAttribute('aria-selected', b.dataset.z === vista); b.onclick = () => { S.z = b.dataset.z; renderZonas(); }; });
+  const rows = SRV.map(s => {
+    const n = g(s.vid, e, y), tot = g(13, e, y), u = D.A[e + '|' + y + '|Urbano|' + s.vid], r = D.A[e + '|' + y + '|Rural|' + s.vid];
+    const zona = u && r && u[0] !== null && r[0] !== null;
+    return n === null || !tot ? null : { s, sin: Math.max(tot - n, 0), cob: n / tot * 100, col: cov(s.vid, COL, y), zona,
+      su: zona ? Math.max(u[1] - u[0], 0) : 0, sr: zona ? Math.max(r[1] - r[0], 0) : 0, pu: zona ? u[0] / u[1] * 100 : 0, pr: zona ? r[0] / r[1] * 100 : 0, cu: zona && u[2] > 15, cr: zona && r[2] > 15,
+      nu: zona && u[1] > u[0] && u[2] * u[0] / (u[1] - u[0]) > 15, nr: zona && r[1] > r[0] && r[2] * r[0] / (r[1] - r[0]) > 15 };
+  }).filter(Boolean);
+  const hay = rows.some(x => x.zona), ast = c => (c ? '*' : '');
+  $('tSin').textContent = (vista === 'sin' ? 'Hogares sin servicio: cuántos son y dónde están' : 'Cobertura en la ciudad y en el campo') + ', ' + y;
+  $('aySin').textContent = (vista === 'sin' ? 'Cada barra mide hogares que no tienen el servicio, repartidos entre ciudad (cabecera municipal) y campo (centros poblados y rural disperso). Ordenado de más a menos hogares.' : 'De cada 100 hogares de cada zona, cuántos tienen el servicio. Ordenado por la distancia entre ciudad y campo.') + ' El desglose por zona existe desde 2023. El asterisco marca cifras aproximadas, basadas en pocos casos de la encuesta (coeficiente de variación mayor de 15 %). Clic en un servicio para resaltarlo en la evolución.';
+  rows.sort(vista === 'sin' ? (a, b) => b.sin - a.sin : (a, b) => (b.pu - b.pr) - (a.pu - a.pr));
+  const max = Math.max(...rows.map(x => x.sin), 1);
+  const fila = (x, centro, extra) => '<button class="zs-f ' + vista + '" data-v="' + x.s.vid + '" aria-pressed="' + (S.srv === x.s.vid) + '"><span>' + esc(x.s.n) + '</span>' + centro + extra + '</button>';
+  let h;
+  if (vista === 'sin') {
+    const seg = (v, cls, mal) => v <= 0 ? '' : '<i class="' + cls + '" style="width:' + v / max * 82 + '%">' + (v / max > .09 ? fMil(v) + ast(mal) : '') + '</i>';
+    h = '<div class="zs-ley">' + (hay ? '<span><i class="u"></i>Ciudad</span><span><i class="r"></i>Campo</span>' : '<span><i class="t"></i>Total (sin desglose por zona para este año o territorio)</span>') + '</div>' +
+      '<div class="zs-f sin zs-h"><span></span><span>Miles de hogares sin el servicio</span><span>Cobertura</span><span>' + (e === COL ? '' : 'Colombia') + '</span></div>' +
+      rows.map(x => fila(x, '<span class="zs-b" title="' + (x.zona ? 'Ciudad: ' + fMil(x.su) + ast(x.nu) + ' · Campo: ' + fMil(x.sr) + ast(x.nr) : fMil(x.sin)) + '">' + (x.zona ? seg(x.su, 'u', x.nu) + seg(x.sr, 'r', x.nr) : seg(x.sin, 't')) + '<b>' + fMil(x.sin) + '</b></span>',
+        '<span class="zs-n">' + miles(x.cob, 0) + ' %</span><span class="zs-n g">' + (e === COL || x.col === null ? '' : miles(x.col, 0) + ' %') + '</span>')).join('');
+  } else if (!hay) h = '<p class="inf-lect">El desglose por ciudad y campo no está disponible para ' + esc(eName(e)) + ' en ' + y + '. Existe desde 2023.</p>';
+  else {
+    const barra = (v, mal, cls) => '<span class="cc-b ' + cls + '"><i style="width:' + v * .8 + '%"></i><em>' + miles(v, 0) + ' %' + ast(mal) + '</em></span>';
+    h = '<div class="zs-f cob zs-h"><span></span><span class="cu">Ciudad</span><span class="cr">Campo</span></div>' + rows.filter(x => x.zona).map(x => fila(x, barra(x.pu, x.cu, 'u'), barra(x.pr, x.cr, 'r'))).join('');
+  }
+  $('listS').innerHTML = h + (rows.some(x => (vista === 'sin' ? x.nu || x.nr : x.cu || x.cr)) ? '<p class="nota">* Cifra aproximada: dato basado en pocos casos de la encuesta.</p>' : '');
+  document.querySelectorAll('.zs-f[data-v]').forEach(b => b.onclick = () => { S.srv = S.srv === +b.dataset.v ? null : +b.dataset.v; renderZonas(); renderSevo(); });
+  let l = '';
+  if (hay && vista === 'sin') {
+    const x = rows[0], parejo = o => Math.abs(o.su - o.sr) < .1 * (o.su + o.sr);
+    const lista = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]);
+    const de = z => rows.slice(1).filter(o => o.zona && o.sin >= 10 && !parejo(o) && (z === 'r' ? o.sr > o.su : o.su > o.sr)).map(o => o.s.n.toLowerCase());
+    l = 'El mayor número de hogares sin servicio está en <b>' + x.s.n.toLowerCase() + '</b> (' + fMil(x.sin) + ')' +
+      (!x.zona ? '.' : parejo(x) ? ', repartidos de forma <b>pareja</b> entre la ciudad (' + fMil(x.su) + ') y el campo (' + fMil(x.sr) + ').' : ', y la mayoría está en <b>' + (x.su > x.sr ? 'la ciudad' : 'el campo') + '</b>.') +
+      (de('r').length ? ' En ' + lista(de('r')) + ', la mayoría está en <b>el campo</b>.' : '') + (de('u').length ? ' En ' + lista(de('u')) + ', en <b>la ciudad</b>.' : '');
+  } else if (hay) {
+    const x = rows[0];
+    l = 'La mayor distancia está en <b>' + x.s.n.toLowerCase() + '</b>: ' + miles(x.pu, 0) + ' % en la ciudad frente a ' + miles(x.pr, 0) + ' %' + ast(x.cr) + ' en el campo.';
+  }
+  $('lecCC').innerHTML = l;
+}
+
+/* ---------- déficit habitacional ---------- */
+const CASA2 = 'M1 11L12 2l11 9h-3v11H4V11z';
+const dh = (e, y, z, tipo, comp) => D.H[e + '|' + y + '|' + z + '|' + tipo + '|' + (comp || '')] || null;
+const NOMC = { 'Recolección de basuras': 'Recolección de basura', 'Material de paredes': 'Paredes inadecuadas', 'Material de pisos': 'Pisos inadecuados', 'Cocina': 'Cocina', 'Cohabitación': 'Varios hogares en una vivienda', 'Tipo de vivienda': 'Tipo de vivienda' };
+const ast15 = x => (x[2] > 15 ? '*' : '');
+// lectura por territorio: frases armadas con las mismas cifras de la pestaña
+const CARENCIA = { 'Alcantarillado': 'alcantarillado', 'Recolección de basuras': 'recolección de basura', 'Hacinamiento mitigable': 'hacinamiento mitigable', 'Hacinamiento no mitigable': 'hacinamiento no mitigable', 'Agua para cocinar': 'agua para cocinar', 'Material de pisos': 'pisos', 'Material de paredes': 'paredes', 'Cocina': 'cocina', 'Energía': 'energía', 'Cohabitación': 'cohabitación', 'Tipo de vivienda': 'tipo de vivienda' };
+function lecturaDeficit(e, y) {
+  const v = (i, a, z, t) => { const x = dh(i, a, z || 'Total', t || 'Total'); return x && x[1] !== null ? Math.round(x[1]) : null; };
+  const a = v(e, y), q = v(e, y, 'Total', 'Cuantitativo'), l = v(e, y, 'Total', 'Cualitativo'), c = v(COL, y), cq = v(COL, y, 'Total', 'Cuantitativo');
+  if (a === null) return;
+  const f = [];
+  let s = '<b>' + a + ' de cada 100 hogares</b> tienen déficit habitacional';
+  if (e !== COL) {
+    s += a >= 2 * c ? ', más del doble que en Colombia (' + c + ')' : Math.abs(a - c) <= 1 ? ', similar al nivel nacional (' + c + ')' : a > c ? ', por encima del país (' + c + ')' : ', por debajo del país (' + c + ')';
+    const caribe = [...E.keys()].filter(i => i !== COL && E[i].n !== 'San Andrés').map(i => v(i, y));
+    if (E[e].n !== 'San Andrés' && a === Math.min(...caribe)) s += ' y el más bajo del Caribe continental';
+  } else s += ': ' + q + ' en déficit cuantitativo y ' + l + ' en cualitativo';
+  f.push(s + '.');
+  if (e !== COL) {
+    if (q >= 15 && q >= 2 * cq) f.push('Se distingue por su <b>déficit cuantitativo (' + q + '), ' + (q >= 3 * cq ? 'más del triple' : 'más del doble') + ' del nacional (' + cq + ')</b>: allí pesa la necesidad de vivienda nueva.');
+    else f.push('La mayor parte es <b>' + (l >= q ? 'cualitativa (' + l + ')</b>, así que el principal reto es mejorar las viviendas existentes.' : 'cuantitativa (' + q + ')</b>, así que el principal reto es la vivienda nueva.'));
+  }
+  const comps = Object.keys(D.H).filter(k => k.startsWith(e + '|' + y + '|Total|') && !k.endsWith('|')).map(k => ({ n: k.split('|')[4], v: D.H[k] })).filter(x => x.v[1] >= 1 && x.v[2] <= 15).sort((m, n) => n.v[1] - m.v[1]).slice(0, 2);
+  if (comps.length === 2) f.push('Las carencias más frecuentes son <b>' + CARENCIA[comps[0].n] + '</b> (' + Math.round(comps[0].v[1]) + ' de cada 100) y <b>' + CARENCIA[comps[1].n] + '</b> (' + Math.round(comps[1].v[1]) + ').');
+  else if (comps.length === 1) f.push('La carencia más frecuente es <b>' + CARENCIA[comps[0].n] + '</b> (' + Math.round(comps[0].v[1]) + ' de cada 100).');
+  const ru = v(e, y, 'Rural'), ur = v(e, y, 'Urbano');
+  if (ru !== null) f.push('En la zona rural el déficit llega a <b>' + ru + '</b> de cada 100, frente a ' + ur + ' en la cabecera.');
+  else if (ur !== null) f.push('Solo hay información de la cabecera municipal.');
+  const prev = v(e, y - 1), ini = v(e, 2023);
+  if (prev !== null) {
+    const mov = (x, ref) => (x < ref ? 'bajó' : 'subió');
+    if (y - 1 > 2023 && Math.abs(a - ini) >= 3) f.push('Frente a 2023 (' + ini + ') ' + mov(a, ini) + (Math.abs(a - prev) <= 1 ? ', aunque casi no cambió respecto a ' + (y - 1) : '') + '.');
+    else f.push(Math.abs(a - prev) <= 1 ? 'Se mantiene casi igual que en ' + (y - 1) + ' (' + prev + ').' : (a < prev ? 'Bajó' : 'Subió') + ' frente a ' + (y - 1) + ' (' + prev + ').');
+  }
+  $('lectDef').innerHTML = '<p>' + f.join(' ') + '</p>';
+}
+function renderDeficit() {
+  const e = S.ent, y = S.y, tot = dh(e, y, 'Total', 'Total'), q = dh(e, y, 'Total', 'Cuantitativo'), l = dh(e, y, 'Total', 'Cualitativo');
+  $('chipD').textContent = eName(e) + ' · ' + y;
+  $('bloqueD').hidden = !tot; $('avisoD').hidden = !!tot;
+  $('lectDef').hidden = !tot;
+  if (!tot) { $('avisoD').textContent = 'El déficit habitacional está disponible desde 2023: elige ese año o uno posterior.'; return; }
+  lecturaDeficit(e, y);
+  // 100 casas
+  const a = Math.round(tot[1]), b = Math.round(q[1]);
+  let casas = '<svg class="inf-gente" viewBox="0 0 560 150" role="img" aria-label="' + a + ' de cada 100 hogares con déficit">';
+  for (let i = 0; i < 100; i++) casas += '<path d="' + CASA2 + '" transform="translate(' + ((i % 20) * 28 + 2) + ',' + (Math.floor(i / 20) * 30 + 2) + ')" style="fill:var(' + (i < b ? '--p1' : i < a ? '--p2' : '--c3') + ')"/>';
+  const col = e === COL ? null : dh(COL, y, 'Total', 'Total');
+  $('infDef').innerHTML = '<div class="inf-tit"><span class="inf-num">' + a + '</span><p><strong>de cada 100 hogares</strong> en ' + esc(eName(e)) + ' tienen déficit habitacional<br><span class="inf-sub">' + fMil(tot[0]) + ' hogares' + (col ? ' · Colombia: ' + Math.round(col[1]) + ' de cada 100' : '') + '</span></p></div>' + casas + '</svg>' +
+    '<div class="inf-ley">' + [[b, '--p1', 'Cuantitativo: construir o reemplazar', q], [a - b, '--p2', 'Cualitativo: mejorar', l], [100 - a, '--c3', 'Sin déficit', null]].map(x => '<div style="border-color:var(' + x[1] + ')"><b>' + x[0] + '</b>' + x[2] + (x[3] ? '<br>' + fMil(x[3][0]) + ' hogares' + ast15(x[3]) : '') + '</div>').join('') + '</div>';
+  // carencias
+  const comps = Object.keys(D.H).filter(k => k.startsWith(e + '|' + y + '|Total|') && !k.endsWith('|')).map(k => { const p = k.split('|'); return { tipo: p[3], n: p[4], v: D.H[k] }; }).filter(c => c.v[0] >= 1).sort((a, b) => b.v[0] - a.v[0]);
+  const max = Math.max(...comps.map(c => c.v[0]), 1);
+  $('compD').innerHTML = '<div class="zs-ley"><span><i class="dq"></i>Cuantitativo</span><span><i class="dl"></i>Cualitativo</span></div>' + comps.map(c => '<div class="dc-f"><span>' + esc(NOMC[c.n] || c.n) + '</span><span class="zs-b"><i class="' + (c.tipo === 'Cuantitativo' ? 'dq' : 'dl') + '" style="width:' + c.v[0] / max * 68 + '%"></i><b>' + fMil(c.v[0]) + ast15(c.v) + '</b></span></div>').join('') + (comps.some(c => c.v[2] > 15) ? '<p class="nota">* Cifra aproximada: dato basado en pocos casos de la encuesta.</p>' : '');
+  // cabecera y rural
+  const zonas = [['Total', 'Déficit total'], ['Cuantitativo', 'Cuantitativo'], ['Cualitativo', 'Cualitativo']].map(([t, n]) => ({ n, u: dh(e, y, 'Urbano', t), r: dh(e, y, 'Rural', t) })).filter(z => z.u && z.r && z.u[1] !== null && z.r[1] !== null);
+  const barra = (x, cls) => '<div class="cc-b ' + cls + '"><i style="width:' + x[1] * .8 + '%"></i><em>' + miles(x[1], 0) + ' %' + ast15(x) + '</em></div>';
+  $('zonaD').innerHTML = zonas.length ? '<div class="cc-f cc-h"><span class="cu">Cabecera</span><span></span><span class="cr">Rural</span></div>' + zonas.map(z => '<div class="cc-f">' + barra(z.u, 'u') + '<span class="cc-n">' + z.n + '</span>' + barra(z.r, 'r') + '</div>').join('') + (zonas.some(z => z.u[2] > 15 || z.r[2] > 15) ? '<p class="nota">* Cifra aproximada: dato basado en pocos casos de la encuesta.</p>' : '') : '<p class="inf-lect">Sin desglose por zona para ' + esc(eName(e)) + '.</p>';
+  // ranking
+  const filas = [...E.keys()].map(i => ({ i, t: dh(i, y, 'Total', 'Total'), q: dh(i, y, 'Total', 'Cuantitativo'), l: dh(i, y, 'Total', 'Cualitativo') })).filter(x => x.t).sort((a, b) => b.t[1] - a.t[1]);
+  const anios = [2023, 2024, 2025].filter(a => a <= y);
+  // minigráfico: todas las filas usan la misma amplitud vertical (en puntos), centrada en sus datos
+  const serie = i => anios.map(a => dh(i, a, 'Total', 'Total')[1]);
+  const amplitud = Math.max(10, ...filas.map(x => Math.max(...serie(x.i)) - Math.min(...serie(x.i))));
+  const mini = i => { const v = serie(i), c = (Math.max(...v) + Math.min(...v)) / 2, X = k => anios.length > 1 ? 18 + k * 124 / (anios.length - 1) : 80, Y = z => 27 - (z - c) / amplitud * 16;
+    return '<svg viewBox="0 0 160 42" role="img" aria-label="' + anios.map((a, k) => a + ': ' + miles(v[k], 0) + ' %').join(', ') + '">' +
+      (v.length > 1 ? '<polyline points="' + v.map((z, k) => X(k) + ',' + Y(z)).join(' ') + '"/>' : '') +
+      v.map((z, k) => '<circle cx="' + X(k) + '" cy="' + Y(z) + '" r="' + (k === v.length - 1 ? 3.6 : 2.6) + '"/><text x="' + X(k) + '" y="' + (Y(z) - 7) + '" class="sv">' + miles(z, 0) + '</text>').join('') + '</svg>'; };
+  const ejeA = '<svg viewBox="0 0 160 14" aria-hidden="true">' + anios.map((a, k) => '<text x="' + (anios.length > 1 ? 18 + k * 124 / (anios.length - 1) : 80) + '" y="11" class="sa">' + a + '</text>').join('') + '</svg>';
+  $('rankD').innerHTML = '<div class="dr-f dr-h"><span></span><span></span><span class="dr-e">' + ejeA + '</span></div>' + filas.map(x => '<button class="dr-f" data-i="' + x.i + '" aria-pressed="' + (x.i === e) + '"><span>' + esc(eName(x.i)) + '</span><span class="zs-b"><i class="dq" style="width:' + x.q[1] * .9 + '%">' + (x.q[1] >= 7 ? miles(x.q[1], 0) : '') + '</i><i class="dl" style="width:' + x.l[1] * .9 + '%">' + miles(x.l[1], 0) + '</i><b>' + miles(x.t[1], 0) + ' %</b></span><span class="dr-e">' + mini(x.i) + '</span></button>').join('');
+  document.querySelectorAll('.dr-f[data-i]').forEach(el => el.onclick = () => { S.ent = +el.dataset.i; render(); });
+}
+
+let pestana = ['#servicios', '#deficit'].includes(location.hash) ? location.hash.slice(1) : 'pobreza';
+function render() {
+  ['pobreza', 'servicios', 'deficit'].forEach(n => { $('p-' + n).hidden = n !== pestana; });
+  document.querySelectorAll('#pest button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === pestana));
+  // San Andrés no tiene datos de pobreza: solo se ofrece en Servicios públicos
+  const sinPobreza = i => pestana === 'pobreza' && E[i].n === 'San Andrés';
+  if (sinPobreza(S.ent)) S.ent = BOL;
+  $('fDep').innerHTML = E.map((d, i) => sinPobreza(i) ? '' : '<option value="' + i + '">' + esc(d.n) + '</option>').join('');
+  syncFiltros();
+  if (pestana === 'pobreza') { renderKpisP(); renderComp(); renderIngL(); renderCmp(); renderGen(); renderInfP(); }
+  else if (pestana === 'deficit') renderDeficit();
+  else { renderKpisS(); renderInfS(); renderSevo(); renderBrecha(); }
+}
+document.querySelectorAll('#pest button').forEach(b => b.onclick = () => { pestana = b.dataset.p; history.replaceState(null, '', '#' + pestana); render(); });
+initFiltros(); render();
+addEventListener('resize', () => [chComp, chIngL, chCmp, chGen, chSevo, chSheat].forEach(c => c && c.resize()));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+</script>
+</body>
+</html>

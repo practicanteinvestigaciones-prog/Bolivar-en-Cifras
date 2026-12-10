@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-12-07",
+  "metodo": "Extraccion inversa de los HTML aprobados. Cada plantilla con los bloques originales reinsertados reproduce el texto integro del HTML fuente. Los HTML aprobados no se modifican.",
+  "tableros": [
+    {
+      "plantilla": "plantillas/comercio_exterior/plantilla_comercio_exterior.html",
+      "origen": "tableros/aprobados/comercio_exterior/comercio_exterior/comercio_exterior.html",
+      "sha256_origen": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+      "sha256_plantilla": "2fcc672b6bcd65e5bb0f887d53066cc78eb68056c8cf491aa3ea29c35b3b8d60",
+      "reconstruccion_textual_exacta": true,
+      "cabecera_actual_difiere_del_html": true
+    },
+    {
+      "plantilla": "plantillas/pib/plantilla_pib.html",
+      "origen": "tableros/aprobados/economicos/pib/pib.html",
+      "sha256_origen": "dd0de7825ff7a0774654c591154d3342bb4f71492f761b21e6b7aeddc7f960ab",
+      "sha256_plantilla": "0f0e0d51bc45cef10896e2c4ac8145b253eeea8187ecbae2df7e17af3d8d228b",
+      "reconstruccion_textual_exacta": true,
+      "cabecera_actual_difiere_del_html": true
+    },
+    {
+      "plantilla": "plantillas/demografia/plantilla_poblacion.html",
+      "origen": "tableros/aprobados/sociales/demografia/poblacion.html",
+      "sha256_origen": "0d82aecdd60174cdb3377a8a842841c0866d64dfd7e2bd93c1a1a4de5b12474e",
+      "sha256_plantilla": "b1e903c2c4d9848564b40954418534f4d390cd607b9a8c06099be3df6e9fdc24",
+      "reconstruccion_textual_exacta": true,
+      "cabecera_actual_difiere_del_html": true
+    },
+    {
+      "plantilla": "plantillas/mercado_laboral/plantilla_mercado_laboral_v3.html",
+      "origen": "tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html",
+      "sha256_origen": "dd7ca0889097231a7ecdb8e9219b7f8538893df07648eb2b4863b36449cfb523",
+      "sha256_plantilla": "557fc011369a4264aad0758fd15bcd428a53a34690deed05c48c759b60c6b128",
+      "reconstruccion_textual_exacta": true,
+      "cabecera_actual_difiere_del_html": true
+    },
+    {
+      "plantilla": "plantillas/seguridad/plantilla_seguridad.html",
+      "origen": "tableros/aprobados/sociales/seguridad/seguridad.html",
+      "sha256_origen": "fa4e507cdc5748099ea42b223cb2c0b9d60f94868c6c5c28ef999b87ce3e709b",
+      "sha256_plantilla": "1b2d6004be3def88bd5506f1f88abd199063a9da69343c3146bd0bb3a27b3d0d",
+      "reconstruccion_textual_exacta": true,
+      "cabecera_actual_difiere_del_html": true
+    }
+  ],
+  "demo": {
+    "metodo": "Reconstruccion Jinja2 desde los HTML de dist y el contrato del compilador.",
+    "archivos": [
+      "base.html",
+      "inicio.html",
+      "ficha.html"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "resultado": "correcto",
+  "ancho": 390,
+  "pestanas_tactiles": true,
+  "ayudas_tactiles_y_escape": true,
+  "mapa_por_teclado": true,
+  "filtros_sin_observaciones": {
+    "p": 0,
+    "c": 0
+  },
+  "cobertura_sin_denominador": true,
+  "restablecer_conserva_anio": true,
+  "errores": []
+}

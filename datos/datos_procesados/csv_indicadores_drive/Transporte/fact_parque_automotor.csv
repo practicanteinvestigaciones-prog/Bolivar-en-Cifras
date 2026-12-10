@@ -1,0 +1,361 @@
+cod_divipola;id_año;id_mes;clase;servicio;cantidad
+13001;2026;10;Aplanadora;No registra;1
+13001;2026;10;Automovil;Oficial;104
+13001;2026;10;Automovil;Particular;29975
+13001;2026;10;Automovil;Público;6130
+13001;2026;10;Bus;Oficial;9
+13001;2026;10;Bus;Particular;4
+13001;2026;10;Bus;Público;1123
+13001;2026;10;Buseta;Particular;7
+13001;2026;10;Buseta;Público;506
+13001;2026;10;Camion;Oficial;43
+13001;2026;10;Camion;Particular;1261
+13001;2026;10;Camion;Público;309
+13001;2026;10;Camioneta;Oficial;227
+13001;2026;10;Camioneta;Particular;12632
+13001;2026;10;Camioneta;Público;689
+13001;2026;10;Campero;Oficial;64
+13001;2026;10;Campero;Particular;2600
+13001;2026;10;Campero;Público;158
+13001;2026;10;Cargador;No registra;1
+13001;2026;10;Ciclomotor;Particular;914
+13001;2026;10;Cosechadora;No registra;1
+13001;2026;10;Cuadriciclo;Oficial;3
+13001;2026;10;Cuatrimoto;Oficial;2
+13001;2026;10;Cuatrimoto;Particular;108
+13001;2026;10;Manipulador telescopico;No registra;1
+13001;2026;10;Maq. agricola;Oficial;3
+13001;2026;10;Maq. agricola;Particular;3
+13001;2026;10;Maq. industrial;Oficial;3
+13001;2026;10;Maq. industrial;Particular;10
+13001;2026;10;Microbus;Oficial;13
+13001;2026;10;Microbus;Particular;200
+13001;2026;10;Microbus;Público;292
+13001;2026;10;Minicargador;No registra;5
+13001;2026;10;Montacargas;No registra;6
+13001;2026;10;Motocarro;Oficial;15
+13001;2026;10;Motocarro;Particular;366
+13001;2026;10;Motocicleta;Oficial;2967
+13001;2026;10;Motocicleta;Otros;1
+13001;2026;10;Motocicleta;Particular;67980
+13001;2026;10;Mototriciclo;Particular;1
+13001;2026;10;Remolque;No registra;8
+13001;2026;10;Retroexcavadora;No registra;1
+13001;2026;10;Semiremolque;No registra;1768
+13001;2026;10;Tractocamion;Oficial;3
+13001;2026;10;Tractocamion;Particular;15
+13001;2026;10;Tractocamion;Público;59
+13001;2026;10;Tricimoto;Particular;1
+13001;2026;10;Volqueta;Oficial;3
+13001;2026;10;Volqueta;Particular;82
+13001;2026;10;Volqueta;Público;89
+13052;2026;10;Autohormigonera;No registra;1
+13052;2026;10;Automovil;Oficial;18
+13052;2026;10;Automovil;Particular;1322
+13052;2026;10;Automovil;Público;10
+13052;2026;10;Bus;Particular;1
+13052;2026;10;Bus;Público;240
+13052;2026;10;Buseta;Público;116
+13052;2026;10;Camion;Oficial;5
+13052;2026;10;Camion;Particular;66
+13052;2026;10;Camion;Público;483
+13052;2026;10;Camioneta;Oficial;81
+13052;2026;10;Camioneta;Particular;759
+13052;2026;10;Camioneta;Público;350
+13052;2026;10;Camión grúa;No registra;3
+13052;2026;10;Campero;Oficial;13
+13052;2026;10;Campero;Particular;115
+13052;2026;10;Campero;Público;7
+13052;2026;10;Cargador;No registra;7
+13052;2026;10;Ciclomotor;Particular;1224
+13052;2026;10;Compactador;No registra;1
+13052;2026;10;Cuadriciclo;Oficial;4
+13052;2026;10;Cuadriciclo;Particular;1
+13052;2026;10;Cuatrimoto;Oficial;11
+13052;2026;10;Cuatrimoto;Particular;42
+13052;2026;10;Excavadora;No registra;5
+13052;2026;10;Grua;No registra;1
+13052;2026;10;Microbus;Oficial;1
+13052;2026;10;Microbus;Particular;1
+13052;2026;10;Microbus;Público;176
+13052;2026;10;Minicargador;No registra;5
+13052;2026;10;Montacargas;No registra;11
+13052;2026;10;Motocarro;Oficial;4
+13052;2026;10;Motocarro;Particular;2661
+13052;2026;10;Motocarro;Público;172
+13052;2026;10;Motocicleta;Oficial;1113
+13052;2026;10;Motocicleta;Otros;3
+13052;2026;10;Motocicleta;Particular;94115
+13052;2026;10;Motoniveladora;No registra;1
+13052;2026;10;Remolque;No registra;2
+13052;2026;10;Retroexcavadora;No registra;8
+13052;2026;10;Semiremolque;No registra;4
+13052;2026;10;Tractocamion;Particular;1
+13052;2026;10;Tractocamion;Público;29
+13052;2026;10;Tricimoto;Particular;1
+13052;2026;10;Vibrocompactadora;No registra;1
+13052;2026;10;Volqueta;Oficial;4
+13052;2026;10;Volqueta;Particular;6
+13052;2026;10;Volqueta;Público;104
+13222;2026;10;Automovil;Particular;4186
+13222;2026;10;Automovil;Público;8
+13222;2026;10;Buldozer;No registra;4
+13222;2026;10;Bus;Público;7
+13222;2026;10;Buseta;Público;1
+13222;2026;10;Camion;Particular;9
+13222;2026;10;Camion;Público;30
+13222;2026;10;Camioneta;Oficial;2
+13222;2026;10;Camioneta;Particular;2233
+13222;2026;10;Camioneta;Público;106
+13222;2026;10;Campero;Particular;58
+13222;2026;10;Campero;Público;6
+13222;2026;10;Cargador;No registra;3
+13222;2026;10;Ciclomotor;Particular;488
+13222;2026;10;Cuatrimoto;Particular;41
+13222;2026;10;Excavadora;No registra;6
+13222;2026;10;Microbus;Público;8
+13222;2026;10;Minicargador;No registra;4
+13222;2026;10;Montacargas;No registra;1
+13222;2026;10;Motocarro;Particular;3250
+13222;2026;10;Motocarro;Público;1
+13222;2026;10;Motocicleta;Oficial;15
+13222;2026;10;Motocicleta;Particular;137539
+13222;2026;10;Motoniveladora;No registra;1
+13222;2026;10;Retroexcavadora;No registra;4
+13222;2026;10;Tricimoto;Particular;1
+13222;2026;10;Vibrocompactadora;No registra;2
+13222;2026;10;Volqueta;Público;4
+13244;2026;10;Automovil;Oficial;2
+13244;2026;10;Automovil;Particular;392
+13244;2026;10;Automovil;Público;24
+13244;2026;10;Bus;Público;13
+13244;2026;10;Buseta;Público;11
+13244;2026;10;Camion;Particular;89
+13244;2026;10;Camion;Público;166
+13244;2026;10;Camioneta;Oficial;2
+13244;2026;10;Camioneta;Particular;355
+13244;2026;10;Camioneta;Público;78
+13244;2026;10;Campero;Oficial;5
+13244;2026;10;Campero;Particular;463
+13244;2026;10;Campero;Público;134
+13244;2026;10;Cuatrimoto;Particular;9
+13244;2026;10;Maq. agricola;Particular;5
+13244;2026;10;Maq. industrial;Particular;10
+13244;2026;10;Microbus;Particular;4
+13244;2026;10;Microbus;Público;41
+13244;2026;10;Minicargador;No registra;1
+13244;2026;10;Motocarro;Oficial;1
+13244;2026;10;Motocarro;Particular;69
+13244;2026;10;Motocicleta;Oficial;117
+13244;2026;10;Motocicleta;Otros;3
+13244;2026;10;Motocicleta;Particular;37661
+13244;2026;10;Mototriciclo;Particular;5
+13244;2026;10;Tractocamion;Particular;15
+13244;2026;10;Tractocamion;Público;105
+13244;2026;10;Volqueta;Particular;19
+13244;2026;10;Volqueta;Público;45
+13430;2026;10;Automovil;Particular;494
+13430;2026;10;Automovil;Público;302
+13430;2026;10;Bus;Oficial;1
+13430;2026;10;Bus;Particular;1
+13430;2026;10;Bus;Público;3
+13430;2026;10;Buseta;Público;12
+13430;2026;10;Camion;Oficial;3
+13430;2026;10;Camion;Particular;46
+13430;2026;10;Camion;Público;47
+13430;2026;10;Camioneta;Oficial;21
+13430;2026;10;Camioneta;Particular;361
+13430;2026;10;Camioneta;Público;41
+13430;2026;10;Campero;Oficial;4
+13430;2026;10;Campero;Particular;383
+13430;2026;10;Campero;Público;196
+13430;2026;10;Ciclomotor;Particular;4
+13430;2026;10;Cuatrimoto;Particular;10
+13430;2026;10;Maq. agricola;Oficial;1
+13430;2026;10;Maq. agricola;Particular;10
+13430;2026;10;Microbus;Oficial;6
+13430;2026;10;Microbus;Particular;3
+13430;2026;10;Microbus;Público;92
+13430;2026;10;Motocarro;Particular;725
+13430;2026;10;Motocicleta;Oficial;1
+13430;2026;10;Motocicleta;Particular;42852
+13430;2026;10;Sin clase;Particular;1
+13430;2026;10;Volqueta;Particular;25
+13430;2026;10;Volqueta;Público;4
+13468;2026;10;Automovil;Oficial;1
+13468;2026;10;Automovil;Particular;133
+13468;2026;10;Automovil;Público;60
+13468;2026;10;Bus;Público;1
+13468;2026;10;Buseta;Público;2
+13468;2026;10;Camion;Oficial;1
+13468;2026;10;Camion;Particular;17
+13468;2026;10;Camion;Público;12
+13468;2026;10;Camioneta;Oficial;9
+13468;2026;10;Camioneta;Particular;205
+13468;2026;10;Camioneta;Público;37
+13468;2026;10;Campero;Oficial;1
+13468;2026;10;Campero;Particular;150
+13468;2026;10;Campero;Público;17
+13468;2026;10;Cuadriciclo;Particular;1
+13468;2026;10;Cuatrimoto;Particular;3
+13468;2026;10;Maq. agricola;Particular;1
+13468;2026;10;Microbus;Particular;1
+13468;2026;10;Microbus;Público;6
+13468;2026;10;Motocarro;Particular;586
+13468;2026;10;Motocarro;Público;49
+13468;2026;10;Motocicleta;Oficial;1
+13468;2026;10;Motocicleta;Particular;13527
+13468;2026;10;Mototriciclo;Particular;1
+13468;2026;10;Tractocamion;Público;6
+13468;2026;10;Volqueta;Oficial;2
+13468;2026;10;Volqueta;Particular;8
+13468;2026;10;Volqueta;Público;3
+13657;2026;10;Aplanadora;No registra;1
+13657;2026;10;Automovil;Particular;86
+13657;2026;10;Camion;Público;1
+13657;2026;10;Camioneta;Oficial;2
+13657;2026;10;Camioneta;Particular;69
+13657;2026;10;Camioneta;Público;8
+13657;2026;10;Campero;Particular;9
+13657;2026;10;Ciclomotor;Particular;2
+13657;2026;10;Minicargador;No registra;1
+13657;2026;10;Motocarro;Particular;352
+13657;2026;10;Motocicleta;Oficial;2
+13657;2026;10;Motocicleta;Otros;94
+13657;2026;10;Motocicleta;Particular;12070
+13657;2026;10;Retroexcavadora;No registra;1
+13673;2026;10;Motocicleta;Particular;1
+13683;2026;10;Automovil;Oficial;38
+13683;2026;10;Automovil;Otros;49
+13683;2026;10;Automovil;Particular;6900
+13683;2026;10;Automovil;Público;1036
+13683;2026;10;Bus;Oficial;13
+13683;2026;10;Bus;Otros;3
+13683;2026;10;Bus;Particular;79
+13683;2026;10;Bus;Público;159
+13683;2026;10;Buseta;Oficial;2
+13683;2026;10;Buseta;Otros;1
+13683;2026;10;Buseta;Particular;20
+13683;2026;10;Buseta;Público;9
+13683;2026;10;Camion;Oficial;86
+13683;2026;10;Camion;Otros;10
+13683;2026;10;Camion;Particular;1018
+13683;2026;10;Camion;Público;577
+13683;2026;10;Camioneta;Oficial;161
+13683;2026;10;Camioneta;Otros;31
+13683;2026;10;Camioneta;Particular;2723
+13683;2026;10;Camioneta;Público;616
+13683;2026;10;Campero;Oficial;103
+13683;2026;10;Campero;Otros;45
+13683;2026;10;Campero;Particular;2280
+13683;2026;10;Campero;Público;508
+13683;2026;10;Cuatrimoto;Particular;21
+13683;2026;10;Excavadora;No registra;6
+13683;2026;10;Grua;No registra;2
+13683;2026;10;Maq. agricola;Otros;3
+13683;2026;10;Maq. agricola;Particular;20
+13683;2026;10;Maq. agricola;Público;3
+13683;2026;10;Maq. industrial;Otros;1
+13683;2026;10;Maq. industrial;Particular;6
+13683;2026;10;Maq. industrial;Público;6
+13683;2026;10;Microbus;Oficial;2
+13683;2026;10;Microbus;Otros;3
+13683;2026;10;Microbus;Particular;62
+13683;2026;10;Microbus;Público;20
+13683;2026;10;Montacargas;No registra;22
+13683;2026;10;Motocarro;Otros;1
+13683;2026;10;Motocarro;Particular;190
+13683;2026;10;Motocicleta;Oficial;52
+13683;2026;10;Motocicleta;Otros;1010
+13683;2026;10;Motocicleta;Particular;18360
+13683;2026;10;Retroexcavadora;No registra;2
+13683;2026;10;Tractocamion;Otros;7
+13683;2026;10;Tractocamion;Particular;14
+13683;2026;10;Tractocamion;Público;102
+13683;2026;10;Tractor;No registra;1
+13683;2026;10;Vibrocompactadora;No registra;1
+13683;2026;10;Volqueta;Oficial;3
+13683;2026;10;Volqueta;Particular;164
+13683;2026;10;Volqueta;Público;109
+13836;2026;10;Apilador;No registra;3
+13836;2026;10;Aplanadora;No registra;3
+13836;2026;10;Autohormigonera;No registra;7
+13836;2026;10;Automovil;Oficial;2
+13836;2026;10;Automovil;Particular;18776
+13836;2026;10;Automovil;Público;67
+13836;2026;10;Buldozer;No registra;206
+13836;2026;10;Bus;Oficial;1
+13836;2026;10;Bus;Particular;4
+13836;2026;10;Bus;Público;354
+13836;2026;10;Buseta;Oficial;1
+13836;2026;10;Buseta;Particular;5
+13836;2026;10;Buseta;Público;191
+13836;2026;10;Camion;Oficial;12
+13836;2026;10;Camion;Particular;220
+13836;2026;10;Camion;Público;928
+13836;2026;10;Camioneta;Oficial;64
+13836;2026;10;Camioneta;Particular;8692
+13836;2026;10;Camioneta;Público;1742
+13836;2026;10;Camión;No registra;3
+13836;2026;10;Camión grúa;No registra;5
+13836;2026;10;Campero;Oficial;5
+13836;2026;10;Campero;Particular;1229
+13836;2026;10;Campero;Público;61
+13836;2026;10;Cargador;No registra;221
+13836;2026;10;Cargadora frontal;No registra;2
+13836;2026;10;Carretilla apiladora;No registra;5
+13836;2026;10;Carretilla elevadora;No registra;10
+13836;2026;10;Ciclomotor;Particular;298
+13836;2026;10;Compactador;No registra;22
+13836;2026;10;Cosechadora;No registra;3
+13836;2026;10;Cribas;No registra;2
+13836;2026;10;Cuadriciclo;Particular;5
+13836;2026;10;Cuatrimoto;Oficial;7
+13836;2026;10;Cuatrimoto;Particular;47
+13836;2026;10;Draga;No registra;1
+13836;2026;10;Dumper (volqueta articulada);No registra;22
+13836;2026;10;Excavadora;No registra;620
+13836;2026;10;Fresadora;No registra;3
+13836;2026;10;Gator;No registra;1
+13836;2026;10;Grua;No registra;31
+13836;2026;10;Hormigonera para túneles;No registra;3
+13836;2026;10;Jumbo de perforacion;No registra;12
+13836;2026;10;Manipulador cargador telescopico;No registra;1
+13836;2026;10;Manipulador telescopico;No registra;3
+13836;2026;10;Maq. agricola;Particular;1
+13836;2026;10;Maq. industrial;Particular;9
+13836;2026;10;Microbus;Oficial;5
+13836;2026;10;Microbus;Particular;43
+13836;2026;10;Microbus;Público;606
+13836;2026;10;Mini excavadora;No registra;36
+13836;2026;10;Minicargador;No registra;251
+13836;2026;10;Montacargas;No registra;67
+13836;2026;10;Motocarro;Particular;520
+13836;2026;10;Motocarro;Público;79
+13836;2026;10;Motocicleta;Oficial;94
+13836;2026;10;Motocicleta;Otros;2
+13836;2026;10;Motocicleta;Particular;15931
+13836;2026;10;Motoniveladora;No registra;54
+13836;2026;10;Mototriciclo;Particular;1
+13836;2026;10;Pala draga;No registra;1
+13836;2026;10;Pavimentadora;No registra;7
+13836;2026;10;Perforadora;No registra;23
+13836;2026;10;Piloteadora;No registra;10
+13836;2026;10;Planta de asfalto contraflujo;No registra;2
+13836;2026;10;Recicladora de lodo;No registra;1
+13836;2026;10;Remolque;No registra;6
+13836;2026;10;Retrocargador;No registra;30
+13836;2026;10;Retroexcavadora;No registra;368
+13836;2026;10;Semiremolque;No registra;76
+13836;2026;10;Tractocamion;Oficial;1
+13836;2026;10;Tractocamion;Particular;4
+13836;2026;10;Tractocamion;Público;234
+13836;2026;10;Tractor;No registra;91
+13836;2026;10;Tractor sobre oruga;No registra;24
+13836;2026;10;Transplantadora;No registra;1
+13836;2026;10;Trituradora;No registra;11
+13836;2026;10;Vibrocompactadora;No registra;67
+13836;2026;10;Volqueta;Particular;22
+13836;2026;10;Volqueta;Público;259
+13836;2026;10;Volqueta sobre oruga;No registra;4
+13836;2026;10;Zanjadora;No registra;2

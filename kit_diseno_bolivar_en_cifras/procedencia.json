@@ -1,0 +1,26 @@
+{
+  "referencia": "Auditoria_tablero_mercado_laboral_2026-12-04\\02_reproduccion\\code\\tablero_mercado_laboral\\plantilla_mercado_laboral_v3c.html",
+  "sha256": "27c97a4075a522b95261ab656168cf5252fbb519790530eed246383c519951fb",
+  "css_extraido_literalmente": true,
+  "datos_reales_incluidos": false,
+  "version": "1.4",
+  "actualizacion": {
+    "fecha": "2026-12-07",
+    "marca": "marca_cabecera.html",
+    "ubicacion": "cabecera principal compartida",
+    "portada_fuente": "../../Bolivar-en-Cifras.html.html",
+    "sha256_portada": "47a3fef74142ba3a278303aea552b5266ba38899ced8ea84151a41cd30b214fc",
+    "css_cuerpo_encapsulado": true,
+    "alineacion_titulo": "izquierda y mayúsculas",
+    "portada_marca": false,
+    "filtros": "agrupados; descarga CSV a la izquierda y restablecer a la derecha; ambos compactos y accesibles",
+    "tooltips": "compactos, tratamiento Dato clave, accesibles por teclado y toque",
+    "descarga_csv": "obligatoria en todos los tableros; datos completos de la vista y filtros vigentes, a granularidad de fuente",
+    "filtros_variante_comercio_exterior": "CSV compacto arriba y restablecer debajo, apilados a la derecha en el mismo contenedor",
+    "paneles_comercio_exterior": "mapa + top 10 empresas; serie mensual + top 10 productos; paneles iguales y apilados hasta 1000 px",
+    "vistas_comercio_exterior": "Exportaciones/importaciones en pesta?as accesibles; entrada 1000 ms, actualizacion 700 ms; respeta movimiento reducido"
+  },
+  "version_kit": "1.5",
+  "dato_clave_visible": "obligatorio en paneles de graficos; se actualiza con filtros, pestanas y elemento seleccionado",
+  "tablas_detalle": "no duplicar el detalle en tablas expandibles cuando el CSV completo cubra los filtros vigentes"
+}

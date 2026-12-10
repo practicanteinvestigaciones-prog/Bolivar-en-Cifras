@@ -1,0 +1,581 @@
+Año;Mes;Ciudad;Número índice;mes_numero;fecha
+2022;Enero;Valle del Aburrá*;101,471;1;2022-01
+2022;Febrero;Valle del Aburrá*;103,227;2;2022-02
+2022;Marzo;Valle del Aburrá*;104,235;3;2022-03
+2022;Abril;Valle del Aburrá*;106,297;4;2022-04
+2022;Mayo;Valle del Aburrá*;107,779;5;2022-05
+2022;Junio;Valle del Aburrá*;108,405;6;2022-06
+2022;Julio;Valle del Aburrá*;109,019;7;2022-07
+2022;Agosto;Valle del Aburrá*;109,314;8;2022-08
+2022;Septiembre;Valle del Aburrá*;109,223;9;2022-09
+2022;Octubre;Valle del Aburrá*;109,447;10;2022-10
+2022;Noviembre;Valle del Aburrá*;109,616;11;2022-11
+2022;Diciembre;Valle del Aburrá*;109,951;12;2022-12
+2023;Enero;Valle del Aburrá*;115,31;1;2023-01
+2023;Febrero;Valle del Aburrá*;117,86;2;2023-02
+2023;Marzo;Valle del Aburrá*;118,67;3;2023-03
+2023;Abril;Valle del Aburrá*;119,31;4;2023-04
+2023;Mayo;Valle del Aburrá*;119,34;5;2023-05
+2023;Junio;Valle del Aburrá*;119,26;6;2023-06
+2023;Julio;Valle del Aburrá*;119,22;7;2023-07
+2023;Agosto;Valle del Aburrá*;118,86;8;2023-08
+2023;Septiembre;Valle del Aburrá*;118,47;9;2023-09
+2023;Octubre;Valle del Aburrá*;118,19;10;2023-10
+2023;Noviembre;Valle del Aburrá*;117,88;11;2023-11
+2023;Diciembre;Valle del Aburrá*;117,98;12;2023-12
+2024;Enero;Valle del Aburrá*;121,38;1;2024-01
+2024;Febrero;Valle del Aburrá*;123,07;2;2024-02
+2024;Marzo;Valle del Aburrá*;123,03;3;2024-03
+2024;Abril;Valle del Aburrá*;123,36;4;2024-04
+2024;Mayo;Valle del Aburrá*;123,62;5;2024-05
+2022;Enero;Barranquilla AM*;101,505;1;2022-01
+2022;Febrero;Barranquilla AM*;102,87;2;2022-02
+2022;Marzo;Barranquilla AM*;103,768;3;2022-03
+2022;Abril;Barranquilla AM*;105,673;4;2022-04
+2022;Mayo;Barranquilla AM*;107,1;5;2022-05
+2022;Junio;Barranquilla AM*;107,666;6;2022-06
+2022;Julio;Barranquilla AM*;108,318;7;2022-07
+2022;Agosto;Barranquilla AM*;108,564;8;2022-08
+2022;Septiembre;Barranquilla AM*;108,442;9;2022-09
+2022;Octubre;Barranquilla AM*;108,665;10;2022-10
+2022;Noviembre;Barranquilla AM*;108,812;11;2022-11
+2022;Diciembre;Barranquilla AM*;109,144;12;2022-12
+2023;Enero;Barranquilla AM*;114,71;1;2023-01
+2023;Febrero;Barranquilla AM*;117,16;2;2023-02
+2023;Marzo;Barranquilla AM*;117,53;3;2023-03
+2023;Abril;Barranquilla AM*;118,29;4;2023-04
+2023;Mayo;Barranquilla AM*;118,3;5;2023-05
+2023;Junio;Barranquilla AM*;118,25;6;2023-06
+2023;Julio;Barranquilla AM*;118,19;7;2023-07
+2023;Agosto;Barranquilla AM*;117,85;8;2023-08
+2023;Septiembre;Barranquilla AM*;117,4;9;2023-09
+2023;Octubre;Barranquilla AM*;117,1;10;2023-10
+2023;Noviembre;Barranquilla AM*;116,77;11;2023-11
+2023;Diciembre;Barranquilla AM*;116,9;12;2023-12
+2024;Enero;Barranquilla AM*;120,35;1;2024-01
+2024;Febrero;Barranquilla AM*;121,78;2;2024-02
+2024;Marzo;Barranquilla AM*;121,58;3;2024-03
+2024;Abril;Barranquilla AM*;122,04;4;2024-04
+2024;Mayo;Barranquilla AM*;122,31;5;2024-05
+2022;Enero;Bogotá Cundinamarca AR*;101,253;1;2022-01
+2022;Febrero;Bogotá Cundinamarca AR*;103,439;2;2022-02
+2022;Marzo;Bogotá Cundinamarca AR*;104,388;3;2022-03
+2022;Abril;Bogotá Cundinamarca AR*;106,488;4;2022-04
+2022;Mayo;Bogotá Cundinamarca AR*;108,001;5;2022-05
+2022;Junio;Bogotá Cundinamarca AR*;108,753;6;2022-06
+2022;Julio;Bogotá Cundinamarca AR*;109,393;7;2022-07
+2022;Agosto;Bogotá Cundinamarca AR*;109,657;8;2022-08
+2022;Septiembre;Bogotá Cundinamarca AR*;109,51;9;2022-09
+2022;Octubre;Bogotá Cundinamarca AR*;109,759;10;2022-10
+2022;Noviembre;Bogotá Cundinamarca AR*;109,917;11;2022-11
+2022;Diciembre;Bogotá Cundinamarca AR*;110,321;12;2022-12
+2023;Enero;Bogotá Cundinamarca AR*;115,52;1;2023-01
+2023;Febrero;Bogotá Cundinamarca AR*;118,02;2;2023-02
+2023;Marzo;Bogotá Cundinamarca AR*;119,12;3;2023-03
+2023;Abril;Bogotá Cundinamarca AR*;119,77;4;2023-04
+2023;Mayo;Bogotá Cundinamarca AR*;119,8;5;2023-05
+2023;Junio;Bogotá Cundinamarca AR*;119,59;6;2023-06
+2023;Julio;Bogotá Cundinamarca AR*;119,54;7;2023-07
+2023;Agosto;Bogotá Cundinamarca AR*;119,29;8;2023-08
+2023;Septiembre;Bogotá Cundinamarca AR*;119,0;9;2023-09
+2023;Octubre;Bogotá Cundinamarca AR*;118,72;10;2023-10
+2023;Noviembre;Bogotá Cundinamarca AR*;118,38;11;2023-11
+2023;Diciembre;Bogotá Cundinamarca AR*;118,44;12;2023-12
+2024;Enero;Bogotá Cundinamarca AR*;121,84;1;2024-01
+2024;Febrero;Bogotá Cundinamarca AR*;123,72;2;2024-02
+2024;Marzo;Bogotá Cundinamarca AR*;123,8;3;2024-03
+2024;Abril;Bogotá Cundinamarca AR*;124,03;4;2024-04
+2024;Mayo;Bogotá Cundinamarca AR*;124,28;5;2024-05
+2022;Enero;Cartagena AU*;101,637;1;2022-01
+2022;Febrero;Cartagena AU*;103,229;2;2022-02
+2022;Marzo;Cartagena AU*;104,099;3;2022-03
+2022;Abril;Cartagena AU*;105,937;4;2022-04
+2022;Mayo;Cartagena AU*;107,348;5;2022-05
+2022;Junio;Cartagena AU*;107,921;6;2022-06
+2022;Julio;Cartagena AU*;108,586;7;2022-07
+2022;Agosto;Cartagena AU*;108,964;8;2022-08
+2022;Septiembre;Cartagena AU*;108,963;9;2022-09
+2022;Octubre;Cartagena AU*;109,589;10;2022-10
+2022;Noviembre;Cartagena AU*;109,789;11;2022-11
+2022;Diciembre;Cartagena AU*;110,116;12;2022-12
+2023;Enero;Cartagena AU*;115,45;1;2023-01
+2023;Febrero;Cartagena AU*;117,93;2;2023-02
+2023;Marzo;Cartagena AU*;118,48;3;2023-03
+2023;Abril;Cartagena AU*;119,12;4;2023-04
+2023;Mayo;Cartagena AU*;119,12;5;2023-05
+2023;Junio;Cartagena AU*;119,09;6;2023-06
+2023;Julio;Cartagena AU*;118,95;7;2023-07
+2023;Agosto;Cartagena AU*;118,6;8;2023-08
+2023;Septiembre;Cartagena AU*;118,13;9;2023-09
+2023;Octubre;Cartagena AU*;117,81;10;2023-10
+2023;Noviembre;Cartagena AU*;117,53;11;2023-11
+2023;Diciembre;Cartagena AU*;117,68;12;2023-12
+2024;Enero;Cartagena AU*;121,04;1;2024-01
+2024;Febrero;Cartagena AU*;122,5;2;2024-02
+2024;Marzo;Cartagena AU*;122,35;3;2024-03
+2024;Abril;Cartagena AU*;122,74;4;2024-04
+2024;Mayo;Cartagena AU*;122,92;5;2024-05
+2022;Enero;Tunja AU*;101,333;1;2022-01
+2022;Febrero;Tunja AU*;103,568;2;2022-02
+2022;Marzo;Tunja AU*;104,577;3;2022-03
+2022;Abril;Tunja AU*;106,7;4;2022-04
+2022;Mayo;Tunja AU*;108,222;5;2022-05
+2022;Junio;Tunja AU*;108,855;6;2022-06
+2022;Julio;Tunja AU*;109,352;7;2022-07
+2022;Agosto;Tunja AU*;109,841;8;2022-08
+2022;Septiembre;Tunja AU*;109,575;9;2022-09
+2022;Octubre;Tunja AU*;109,747;10;2022-10
+2022;Noviembre;Tunja AU*;109,904;11;2022-11
+2022;Diciembre;Tunja AU*;110,357;12;2022-12
+2023;Enero;Tunja AU*;115,62;1;2023-01
+2023;Febrero;Tunja AU*;118,06;2;2023-02
+2023;Marzo;Tunja AU*;119,15;3;2023-03
+2023;Abril;Tunja AU*;119,59;4;2023-04
+2023;Mayo;Tunja AU*;119,61;5;2023-05
+2023;Junio;Tunja AU*;119,47;6;2023-06
+2023;Julio;Tunja AU*;119,54;7;2023-07
+2023;Agosto;Tunja AU*;119,44;8;2023-08
+2023;Septiembre;Tunja AU*;119,18;9;2023-09
+2023;Octubre;Tunja AU*;118,78;10;2023-10
+2023;Noviembre;Tunja AU*;118,54;11;2023-11
+2023;Diciembre;Tunja AU*;118,55;12;2023-12
+2024;Enero;Tunja AU*;121,71;1;2024-01
+2024;Febrero;Tunja AU*;123,57;2;2024-02
+2024;Marzo;Tunja AU*;123,59;3;2024-03
+2024;Abril;Tunja AU*;123,81;4;2024-04
+2024;Mayo;Tunja AU*;124,11;5;2024-05
+2022;Enero;Manizales AU*;101,798;1;2022-01
+2022;Febrero;Manizales AU*;103,14;2;2022-02
+2022;Marzo;Manizales AU*;104,214;3;2022-03
+2022;Abril;Manizales AU*;106,465;4;2022-04
+2022;Mayo;Manizales AU*;107,71;5;2022-05
+2022;Junio;Manizales AU*;108,168;6;2022-06
+2022;Julio;Manizales AU*;108,823;7;2022-07
+2022;Agosto;Manizales AU*;109,168;8;2022-08
+2022;Septiembre;Manizales AU*;109,054;9;2022-09
+2022;Octubre;Manizales AU*;109,433;10;2022-10
+2022;Noviembre;Manizales AU*;109,515;11;2022-11
+2022;Diciembre;Manizales AU*;109,894;12;2022-12
+2023;Enero;Manizales AU*;115,55;1;2023-01
+2023;Febrero;Manizales AU*;118,27;2;2023-02
+2023;Marzo;Manizales AU*;118,85;3;2023-03
+2023;Abril;Manizales AU*;119,56;4;2023-04
+2023;Mayo;Manizales AU*;119,38;5;2023-05
+2023;Junio;Manizales AU*;119,32;6;2023-06
+2023;Julio;Manizales AU*;119,33;7;2023-07
+2023;Agosto;Manizales AU*;119,0;8;2023-08
+2023;Septiembre;Manizales AU*;118,6;9;2023-09
+2023;Octubre;Manizales AU*;118,22;10;2023-10
+2023;Noviembre;Manizales AU*;117,93;11;2023-11
+2023;Diciembre;Manizales AU*;118,09;12;2023-12
+2024;Enero;Manizales AU*;121,82;1;2024-01
+2024;Febrero;Manizales AU*;123,45;2;2024-02
+2024;Marzo;Manizales AU*;123,5;3;2024-03
+2024;Abril;Manizales AU*;123,83;4;2024-04
+2024;Mayo;Manizales AU*;124,03;5;2024-05
+2022;Enero;Popayán AU*;101,451;1;2022-01
+2022;Febrero;Popayán AU*;103,059;2;2022-02
+2022;Marzo;Popayán AU*;104,088;3;2022-03
+2022;Abril;Popayán AU*;106,258;4;2022-04
+2022;Mayo;Popayán AU*;107,668;5;2022-05
+2022;Junio;Popayán AU*;108,192;6;2022-06
+2022;Julio;Popayán AU*;108,729;7;2022-07
+2022;Agosto;Popayán AU*;109,185;8;2022-08
+2022;Septiembre;Popayán AU*;109,05;9;2022-09
+2022;Octubre;Popayán AU*;109,429;10;2022-10
+2022;Noviembre;Popayán AU*;109,556;11;2022-11
+2022;Diciembre;Popayán AU*;109,895;12;2022-12
+2023;Enero;Popayán AU*;114,73;1;2023-01
+2023;Febrero;Popayán AU*;117,72;2;2023-02
+2023;Marzo;Popayán AU*;118,53;3;2023-03
+2023;Abril;Popayán AU*;119,06;4;2023-04
+2023;Mayo;Popayán AU*;119,05;5;2023-05
+2023;Junio;Popayán AU*;118,91;6;2023-06
+2023;Julio;Popayán AU*;119,05;7;2023-07
+2023;Agosto;Popayán AU*;118,62;8;2023-08
+2023;Septiembre;Popayán AU*;118,25;9;2023-09
+2023;Octubre;Popayán AU*;117,97;10;2023-10
+2023;Noviembre;Popayán AU*;117,7;11;2023-11
+2023;Diciembre;Popayán AU*;117,82;12;2023-12
+2024;Enero;Popayán AU*;120,84;1;2024-01
+2024;Febrero;Popayán AU*;122,52;2;2024-02
+2024;Marzo;Popayán AU*;122,29;3;2024-03
+2024;Abril;Popayán AU*;122,65;4;2024-04
+2024;Mayo;Popayán AU*;122,82;5;2024-05
+2022;Enero;Valledupar AU*;101,567;1;2022-01
+2022;Febrero;Valledupar AU*;103,014;2;2022-02
+2022;Marzo;Valledupar AU*;104,089;3;2022-03
+2022;Abril;Valledupar AU*;105,991;4;2022-04
+2022;Mayo;Valledupar AU*;107,375;5;2022-05
+2022;Junio;Valledupar AU*;107,898;6;2022-06
+2022;Julio;Valledupar AU*;108,584;7;2022-07
+2022;Agosto;Valledupar AU*;109,139;8;2022-08
+2022;Septiembre;Valledupar AU*;109,022;9;2022-09
+2022;Octubre;Valledupar AU*;109,223;10;2022-10
+2022;Noviembre;Valledupar AU*;109,312;11;2022-11
+2022;Diciembre;Valledupar AU*;109,645;12;2022-12
+2023;Enero;Valledupar AU*;115,22;1;2023-01
+2023;Febrero;Valledupar AU*;117,75;2;2023-02
+2023;Marzo;Valledupar AU*;118,23;3;2023-03
+2023;Abril;Valledupar AU*;119,07;4;2023-04
+2023;Mayo;Valledupar AU*;119,13;5;2023-05
+2023;Junio;Valledupar AU*;119,1;6;2023-06
+2023;Julio;Valledupar AU*;119,12;7;2023-07
+2023;Agosto;Valledupar AU*;118,68;8;2023-08
+2023;Septiembre;Valledupar AU*;118,3;9;2023-09
+2023;Octubre;Valledupar AU*;117,88;10;2023-10
+2023;Noviembre;Valledupar AU*;117,53;11;2023-11
+2023;Diciembre;Valledupar AU*;117,69;12;2023-12
+2024;Enero;Valledupar AU*;121,24;1;2024-01
+2024;Febrero;Valledupar AU*;122,6;2;2024-02
+2024;Marzo;Valledupar AU*;122,35;3;2024-03
+2024;Abril;Valledupar AU*;122,7;4;2024-04
+2024;Mayo;Valledupar AU*;122,96;5;2024-05
+2022;Enero;Montería AU*;102,059;1;2022-01
+2022;Febrero;Montería AU*;103,157;2;2022-02
+2022;Marzo;Montería AU*;104,108;3;2022-03
+2022;Abril;Montería AU*;106,408;4;2022-04
+2022;Mayo;Montería AU*;108,012;5;2022-05
+2022;Junio;Montería AU*;108,471;6;2022-06
+2022;Julio;Montería AU*;109,136;7;2022-07
+2022;Agosto;Montería AU*;109,559;8;2022-08
+2022;Septiembre;Montería AU*;109,594;9;2022-09
+2022;Octubre;Montería AU*;109,659;10;2022-10
+2022;Noviembre;Montería AU*;109,916;11;2022-11
+2022;Diciembre;Montería AU*;110,158;12;2022-12
+2023;Enero;Montería AU*;115,96;1;2023-01
+2023;Febrero;Montería AU*;118,43;2;2023-02
+2023;Marzo;Montería AU*;119,0;3;2023-03
+2023;Abril;Montería AU*;119,74;4;2023-04
+2023;Mayo;Montería AU*;119,77;5;2023-05
+2023;Junio;Montería AU*;119,98;6;2023-06
+2023;Julio;Montería AU*;119,93;7;2023-07
+2023;Agosto;Montería AU*;119,51;8;2023-08
+2023;Septiembre;Montería AU*;119,09;9;2023-09
+2023;Octubre;Montería AU*;119,01;10;2023-10
+2023;Noviembre;Montería AU*;118,48;11;2023-11
+2023;Diciembre;Montería AU*;118,7;12;2023-12
+2024;Enero;Montería AU*;122,07;1;2024-01
+2024;Febrero;Montería AU*;123,34;2;2024-02
+2024;Marzo;Montería AU*;123,25;3;2024-03
+2024;Abril;Montería AU*;123,76;4;2024-04
+2024;Mayo;Montería AU*;124,13;5;2024-05
+2022;Enero;Neiva AU*;101,8;1;2022-01
+2022;Febrero;Neiva AU*;103,425;2;2022-02
+2022;Marzo;Neiva AU*;104,527;3;2022-03
+2022;Abril;Neiva AU*;106,479;4;2022-04
+2022;Mayo;Neiva AU*;107,692;5;2022-05
+2022;Junio;Neiva AU*;108,056;6;2022-06
+2022;Julio;Neiva AU*;108,577;7;2022-07
+2022;Agosto;Neiva AU*;108,927;8;2022-08
+2022;Septiembre;Neiva AU*;108,763;9;2022-09
+2022;Octubre;Neiva AU*;109,13;10;2022-10
+2022;Noviembre;Neiva AU*;109,241;11;2022-11
+2022;Diciembre;Neiva AU*;109,559;12;2022-12
+2023;Enero;Neiva AU*;114,4;1;2023-01
+2023;Febrero;Neiva AU*;117,4;2;2023-02
+2023;Marzo;Neiva AU*;117,91;3;2023-03
+2023;Abril;Neiva AU*;118,47;4;2023-04
+2023;Mayo;Neiva AU*;118,36;5;2023-05
+2023;Junio;Neiva AU*;118,27;6;2023-06
+2023;Julio;Neiva AU*;118,38;7;2023-07
+2023;Agosto;Neiva AU*;118,02;8;2023-08
+2023;Septiembre;Neiva AU*;117,59;9;2023-09
+2023;Octubre;Neiva AU*;117,4;10;2023-10
+2023;Noviembre;Neiva AU*;117,22;11;2023-11
+2023;Diciembre;Neiva AU*;117,39;12;2023-12
+2024;Enero;Neiva AU*;120,72;1;2024-01
+2024;Febrero;Neiva AU*;122,5;2;2024-02
+2024;Marzo;Neiva AU*;122,47;3;2024-03
+2024;Abril;Neiva AU*;122,69;4;2024-04
+2024;Mayo;Neiva AU*;122,92;5;2024-05
+2022;Enero;Santa Marta AU*;101,683;1;2022-01
+2022;Febrero;Santa Marta AU*;102,97;2;2022-02
+2022;Marzo;Santa Marta AU*;104,058;3;2022-03
+2022;Abril;Santa Marta AU*;106,01;4;2022-04
+2022;Mayo;Santa Marta AU*;107,375;5;2022-05
+2022;Junio;Santa Marta AU*;107,985;6;2022-06
+2022;Julio;Santa Marta AU*;108,585;7;2022-07
+2022;Agosto;Santa Marta AU*;108,895;8;2022-08
+2022;Septiembre;Santa Marta AU*;108,947;9;2022-09
+2022;Octubre;Santa Marta AU*;109,235;10;2022-10
+2022;Noviembre;Santa Marta AU*;109,368;11;2022-11
+2022;Diciembre;Santa Marta AU*;109,707;12;2022-12
+2023;Enero;Santa Marta AU*;114,91;1;2023-01
+2023;Febrero;Santa Marta AU*;117,37;2;2023-02
+2023;Marzo;Santa Marta AU*;117,81;3;2023-03
+2023;Abril;Santa Marta AU*;118,45;4;2023-04
+2023;Mayo;Santa Marta AU*;118,53;5;2023-05
+2023;Junio;Santa Marta AU*;118,49;6;2023-06
+2023;Julio;Santa Marta AU*;118,37;7;2023-07
+2023;Agosto;Santa Marta AU*;117,96;8;2023-08
+2023;Septiembre;Santa Marta AU*;117,49;9;2023-09
+2023;Octubre;Santa Marta AU*;117,21;10;2023-10
+2023;Noviembre;Santa Marta AU*;116,87;11;2023-11
+2023;Diciembre;Santa Marta AU*;117,0;12;2023-12
+2024;Enero;Santa Marta AU*;120,31;1;2024-01
+2024;Febrero;Santa Marta AU*;121,95;2;2024-02
+2024;Marzo;Santa Marta AU*;121,84;3;2024-03
+2024;Abril;Santa Marta AU*;122,24;4;2024-04
+2024;Mayo;Santa Marta AU*;122,48;5;2024-05
+2022;Enero;Villavicencio AU*;101,277;1;2022-01
+2022;Febrero;Villavicencio AU*;103,569;2;2022-02
+2022;Marzo;Villavicencio AU*;104,457;3;2022-03
+2022;Abril;Villavicencio AU*;106,374;4;2022-04
+2022;Mayo;Villavicencio AU*;107,885;5;2022-05
+2022;Junio;Villavicencio AU*;108,511;6;2022-06
+2022;Julio;Villavicencio AU*;109,157;7;2022-07
+2022;Agosto;Villavicencio AU*;109,43;8;2022-08
+2022;Septiembre;Villavicencio AU*;109,337;9;2022-09
+2022;Octubre;Villavicencio AU*;109,354;10;2022-10
+2022;Noviembre;Villavicencio AU*;109,554;11;2022-11
+2022;Diciembre;Villavicencio AU*;109,901;12;2022-12
+2023;Enero;Villavicencio AU*;115,38;1;2023-01
+2023;Febrero;Villavicencio AU*;117,77;2;2023-02
+2023;Marzo;Villavicencio AU*;118,81;3;2023-03
+2023;Abril;Villavicencio AU*;119,47;4;2023-04
+2023;Mayo;Villavicencio AU*;119,54;5;2023-05
+2023;Junio;Villavicencio AU*;119,38;6;2023-06
+2023;Julio;Villavicencio AU*;119,5;7;2023-07
+2023;Agosto;Villavicencio AU*;119,34;8;2023-08
+2023;Septiembre;Villavicencio AU*;119,12;9;2023-09
+2023;Octubre;Villavicencio AU*;118,78;10;2023-10
+2023;Noviembre;Villavicencio AU*;118,33;11;2023-11
+2023;Diciembre;Villavicencio AU*;118,37;12;2023-12
+2024;Enero;Villavicencio AU*;121,63;1;2024-01
+2024;Febrero;Villavicencio AU*;123,41;2;2024-02
+2024;Marzo;Villavicencio AU*;123,84;3;2024-03
+2024;Abril;Villavicencio AU*;124,02;4;2024-04
+2024;Mayo;Villavicencio AU*;124,24;5;2024-05
+2022;Enero;Pasto AU*;101,396;1;2022-01
+2022;Febrero;Pasto AU*;103,06;2;2022-02
+2022;Marzo;Pasto AU*;104,247;3;2022-03
+2022;Abril;Pasto AU*;106,46;4;2022-04
+2022;Mayo;Pasto AU*;107,843;5;2022-05
+2022;Junio;Pasto AU*;108,327;6;2022-06
+2022;Julio;Pasto AU*;108,843;7;2022-07
+2022;Agosto;Pasto AU*;109,194;8;2022-08
+2022;Septiembre;Pasto AU*;109,037;9;2022-09
+2022;Octubre;Pasto AU*;109,352;10;2022-10
+2022;Noviembre;Pasto AU*;109,553;11;2022-11
+2022;Diciembre;Pasto AU*;109,756;12;2022-12
+2023;Enero;Pasto AU*;114,44;1;2023-01
+2023;Febrero;Pasto AU*;117,43;2;2023-02
+2023;Marzo;Pasto AU*;118,26;3;2023-03
+2023;Abril;Pasto AU*;118,79;4;2023-04
+2023;Mayo;Pasto AU*;118,72;5;2023-05
+2023;Junio;Pasto AU*;118,5;6;2023-06
+2023;Julio;Pasto AU*;118,65;7;2023-07
+2023;Agosto;Pasto AU*;118,19;8;2023-08
+2023;Septiembre;Pasto AU*;117,7;9;2023-09
+2023;Octubre;Pasto AU*;117,49;10;2023-10
+2023;Noviembre;Pasto AU*;117,27;11;2023-11
+2023;Diciembre;Pasto AU*;117,35;12;2023-12
+2024;Enero;Pasto AU*;120,26;1;2024-01
+2024;Febrero;Pasto AU*;121,98;2;2024-02
+2024;Marzo;Pasto AU*;121,84;3;2024-03
+2024;Abril;Pasto AU*;122,19;4;2024-04
+2024;Mayo;Pasto AU*;122,35;5;2024-05
+2022;Enero;Cúcuta AM*;101,212;1;2022-01
+2022;Febrero;Cúcuta AM*;102,557;2;2022-02
+2022;Marzo;Cúcuta AM*;103,816;3;2022-03
+2022;Abril;Cúcuta AM*;105,703;4;2022-04
+2022;Mayo;Cúcuta AM*;107,276;5;2022-05
+2022;Junio;Cúcuta AM*;107,749;6;2022-06
+2022;Julio;Cúcuta AM*;108,43;7;2022-07
+2022;Agosto;Cúcuta AM*;108,604;8;2022-08
+2022;Septiembre;Cúcuta AM*;108,389;9;2022-09
+2022;Octubre;Cúcuta AM*;108,687;10;2022-10
+2022;Noviembre;Cúcuta AM*;108,711;11;2022-11
+2022;Diciembre;Cúcuta AM*;109,153;12;2022-12
+2023;Enero;Cúcuta AM*;114,85;1;2023-01
+2023;Febrero;Cúcuta AM*;117,17;2;2023-02
+2023;Marzo;Cúcuta AM*;117,58;3;2023-03
+2023;Abril;Cúcuta AM*;118,27;4;2023-04
+2023;Mayo;Cúcuta AM*;118,32;5;2023-05
+2023;Junio;Cúcuta AM*;118,49;6;2023-06
+2023;Julio;Cúcuta AM*;118,64;7;2023-07
+2023;Agosto;Cúcuta AM*;118,21;8;2023-08
+2023;Septiembre;Cúcuta AM*;117,68;9;2023-09
+2023;Octubre;Cúcuta AM*;117,53;10;2023-10
+2023;Noviembre;Cúcuta AM*;117,14;11;2023-11
+2023;Diciembre;Cúcuta AM*;117,24;12;2023-12
+2024;Enero;Cúcuta AM*;120,86;1;2024-01
+2024;Febrero;Cúcuta AM*;122,57;2;2024-02
+2024;Marzo;Cúcuta AM*;122,31;3;2024-03
+2024;Abril;Cúcuta AM*;122,83;4;2024-04
+2024;Mayo;Cúcuta AM*;123,13;5;2024-05
+2022;Enero;Armenia AU*;101,463;1;2022-01
+2022;Febrero;Armenia AU*;102,958;2;2022-02
+2022;Marzo;Armenia AU*;103,978;3;2022-03
+2022;Abril;Armenia AU*;106,222;4;2022-04
+2022;Mayo;Armenia AU*;107,401;5;2022-05
+2022;Junio;Armenia AU*;107,796;6;2022-06
+2022;Julio;Armenia AU*;108,437;7;2022-07
+2022;Agosto;Armenia AU*;108,811;8;2022-08
+2022;Septiembre;Armenia AU*;108,605;9;2022-09
+2022;Octubre;Armenia AU*;108,816;10;2022-10
+2022;Noviembre;Armenia AU*;108,982;11;2022-11
+2022;Diciembre;Armenia AU*;109,258;12;2022-12
+2023;Enero;Armenia AU*;114,15;1;2023-01
+2023;Febrero;Armenia AU*;116,93;2;2023-02
+2023;Marzo;Armenia AU*;117,95;3;2023-03
+2023;Abril;Armenia AU*;118,48;4;2023-04
+2023;Mayo;Armenia AU*;118,37;5;2023-05
+2023;Junio;Armenia AU*;118,15;6;2023-06
+2023;Julio;Armenia AU*;118,29;7;2023-07
+2023;Agosto;Armenia AU*;118,01;8;2023-08
+2023;Septiembre;Armenia AU*;117,57;9;2023-09
+2023;Octubre;Armenia AU*;117,13;10;2023-10
+2023;Noviembre;Armenia AU*;116,9;11;2023-11
+2023;Diciembre;Armenia AU*;117,1;12;2023-12
+2024;Enero;Armenia AU*;120,48;1;2024-01
+2024;Febrero;Armenia AU*;122,06;2;2024-02
+2024;Marzo;Armenia AU*;121,82;3;2024-03
+2024;Abril;Armenia AU*;122,15;4;2024-04
+2024;Mayo;Armenia AU*;122,4;5;2024-05
+2022;Enero;Centro Occidente AM*;101,526;1;2022-01
+2022;Febrero;Centro Occidente AM*;103,161;2;2022-02
+2022;Marzo;Centro Occidente AM*;103,983;3;2022-03
+2022;Abril;Centro Occidente AM*;105,975;4;2022-04
+2022;Mayo;Centro Occidente AM*;107,14;5;2022-05
+2022;Junio;Centro Occidente AM*;107,583;6;2022-06
+2022;Julio;Centro Occidente AM*;108,343;7;2022-07
+2022;Agosto;Centro Occidente AM*;108,761;8;2022-08
+2022;Septiembre;Centro Occidente AM*;108,577;9;2022-09
+2022;Octubre;Centro Occidente AM*;108,745;10;2022-10
+2022;Noviembre;Centro Occidente AM*;108,87;11;2022-11
+2022;Diciembre;Centro Occidente AM*;109,192;12;2022-12
+2023;Enero;Centro Occidente AM*;114,36;1;2023-01
+2023;Febrero;Centro Occidente AM*;117,24;2;2023-02
+2023;Marzo;Centro Occidente AM*;118,15;3;2023-03
+2023;Abril;Centro Occidente AM*;118,66;4;2023-04
+2023;Mayo;Centro Occidente AM*;118,53;5;2023-05
+2023;Junio;Centro Occidente AM*;118,42;6;2023-06
+2023;Julio;Centro Occidente AM*;118,56;7;2023-07
+2023;Agosto;Centro Occidente AM*;118,26;8;2023-08
+2023;Septiembre;Centro Occidente AM*;117,83;9;2023-09
+2023;Octubre;Centro Occidente AM*;117,39;10;2023-10
+2023;Noviembre;Centro Occidente AM*;117,1;11;2023-11
+2023;Diciembre;Centro Occidente AM*;117,26;12;2023-12
+2024;Enero;Centro Occidente AM*;120,66;1;2024-01
+2024;Febrero;Centro Occidente AM*;122,32;2;2024-02
+2024;Marzo;Centro Occidente AM*;122,15;3;2024-03
+2024;Abril;Centro Occidente AM*;122,5;4;2024-04
+2024;Mayo;Centro Occidente AM*;122,68;5;2024-05
+2022;Enero;Bucaramanga AM*;101,307;1;2022-01
+2022;Febrero;Bucaramanga AM*;102,597;2;2022-02
+2022;Marzo;Bucaramanga AM*;103,936;3;2022-03
+2022;Abril;Bucaramanga AM*;106,18;4;2022-04
+2022;Mayo;Bucaramanga AM*;107,765;5;2022-05
+2022;Junio;Bucaramanga AM*;108,278;6;2022-06
+2022;Julio;Bucaramanga AM*;108,849;7;2022-07
+2022;Agosto;Bucaramanga AM*;108,904;8;2022-08
+2022;Septiembre;Bucaramanga AM*;108,781;9;2022-09
+2022;Octubre;Bucaramanga AM*;109,145;10;2022-10
+2022;Noviembre;Bucaramanga AM*;109,269;11;2022-11
+2022;Diciembre;Bucaramanga AM*;109,653;12;2022-12
+2023;Enero;Bucaramanga AM*;115,01;1;2023-01
+2023;Febrero;Bucaramanga AM*;117,36;2;2023-02
+2023;Marzo;Bucaramanga AM*;117,84;3;2023-03
+2023;Abril;Bucaramanga AM*;118,47;4;2023-04
+2023;Mayo;Bucaramanga AM*;118,64;5;2023-05
+2023;Junio;Bucaramanga AM*;118,71;6;2023-06
+2023;Julio;Bucaramanga AM*;118,68;7;2023-07
+2023;Agosto;Bucaramanga AM*;118,33;8;2023-08
+2023;Septiembre;Bucaramanga AM*;117,95;9;2023-09
+2023;Octubre;Bucaramanga AM*;117,77;10;2023-10
+2023;Noviembre;Bucaramanga AM*;117,22;11;2023-11
+2023;Diciembre;Bucaramanga AM*;117,4;12;2023-12
+2024;Enero;Bucaramanga AM*;120,96;1;2024-01
+2024;Febrero;Bucaramanga AM*;122,51;2;2024-02
+2024;Marzo;Bucaramanga AM*;122,31;3;2024-03
+2024;Abril;Bucaramanga AM*;122,8;4;2024-04
+2024;Mayo;Bucaramanga AM*;123,09;5;2024-05
+2022;Enero;Ibagué AU*;101,789;1;2022-01
+2022;Febrero;Ibagué AU*;103,419;2;2022-02
+2022;Marzo;Ibagué AU*;104,468;3;2022-03
+2022;Abril;Ibagué AU*;106,33;4;2022-04
+2022;Mayo;Ibagué AU*;107,511;5;2022-05
+2022;Junio;Ibagué AU*;107,884;6;2022-06
+2022;Julio;Ibagué AU*;108,426;7;2022-07
+2022;Agosto;Ibagué AU*;108,717;8;2022-08
+2022;Septiembre;Ibagué AU*;108,629;9;2022-09
+2022;Octubre;Ibagué AU*;108,941;10;2022-10
+2022;Noviembre;Ibagué AU*;109,138;11;2022-11
+2022;Diciembre;Ibagué AU*;109,42;12;2022-12
+2023;Enero;Ibagué AU*;114,18;1;2023-01
+2023;Febrero;Ibagué AU*;117,03;2;2023-02
+2023;Marzo;Ibagué AU*;117,65;3;2023-03
+2023;Abril;Ibagué AU*;118,14;4;2023-04
+2023;Mayo;Ibagué AU*;118,07;5;2023-05
+2023;Junio;Ibagué AU*;118,12;6;2023-06
+2023;Julio;Ibagué AU*;118,17;7;2023-07
+2023;Agosto;Ibagué AU*;117,59;8;2023-08
+2023;Septiembre;Ibagué AU*;117,25;9;2023-09
+2023;Octubre;Ibagué AU*;116,95;10;2023-10
+2023;Noviembre;Ibagué AU*;116,9;11;2023-11
+2023;Diciembre;Ibagué AU*;117,14;12;2023-12
+2024;Enero;Ibagué AU*;120,24;1;2024-01
+2024;Febrero;Ibagué AU*;122,04;2;2024-02
+2024;Marzo;Ibagué AU*;121,78;3;2024-03
+2024;Abril;Ibagué AU*;122,22;4;2024-04
+2024;Mayo;Ibagué AU*;122,51;5;2024-05
+2022;Enero;Cali AU*;101,592;1;2022-01
+2022;Febrero;Cali AU*;103,168;2;2022-02
+2022;Marzo;Cali AU*;104,037;3;2022-03
+2022;Abril;Cali AU*;105,981;4;2022-04
+2022;Mayo;Cali AU*;107,514;5;2022-05
+2022;Junio;Cali AU*;108,02;6;2022-06
+2022;Julio;Cali AU*;108,555;7;2022-07
+2022;Agosto;Cali AU*;109,024;8;2022-08
+2022;Septiembre;Cali AU*;109,052;9;2022-09
+2022;Octubre;Cali AU*;109,118;10;2022-10
+2022;Noviembre;Cali AU*;109,19;11;2022-11
+2022;Diciembre;Cali AU*;109,428;12;2022-12
+2023;Enero;Cali AU*;114,54;1;2023-01
+2023;Febrero;Cali AU*;117,73;2;2023-02
+2023;Marzo;Cali AU*;118,68;3;2023-03
+2023;Abril;Cali AU*;119,01;4;2023-04
+2023;Mayo;Cali AU*;118,99;5;2023-05
+2023;Junio;Cali AU*;118,93;6;2023-06
+2023;Julio;Cali AU*;119,42;7;2023-07
+2023;Agosto;Cali AU*;118,63;8;2023-08
+2023;Septiembre;Cali AU*;118,23;9;2023-09
+2023;Octubre;Cali AU*;117,92;10;2023-10
+2023;Noviembre;Cali AU*;117,64;11;2023-11
+2023;Diciembre;Cali AU*;117,74;12;2023-12
+2024;Enero;Cali AU*;120,85;1;2024-01
+2024;Febrero;Cali AU*;122,61;2;2024-02
+2024;Marzo;Cali AU*;122,38;3;2024-03
+2024;Abril;Cali AU*;122,61;4;2024-04
+2024;Mayo;Cali AU*;122,72;5;2024-05
+2022;Enero;Total;101,471;1;2022-01
+2022;Febrero;Total;103,227;2;2022-02
+2022;Marzo;Total;104,235;3;2022-03
+2022;Abril;Total;106,297;4;2022-04
+2022;Mayo;Total;107,779;5;2022-05
+2022;Junio;Total;108,405;6;2022-06
+2022;Julio;Total;109,019;7;2022-07
+2022;Agosto;Total;109,314;8;2022-08
+2022;Septiembre;Total;109,223;9;2022-09
+2022;Octubre;Total;109,447;10;2022-10
+2022;Noviembre;Total;109,616;11;2022-11
+2022;Diciembre;Total;109,951;12;2022-12
+2023;Enero;Total;115,31;1;2023-01
+2023;Febrero;Total;117,86;2;2023-02
+2023;Marzo;Total;118,67;3;2023-03
+2023;Abril;Total;119,31;4;2023-04
+2023;Mayo;Total;119,34;5;2023-05
+2023;Junio;Total;119,26;6;2023-06
+2023;Julio;Total;119,22;7;2023-07
+2023;Agosto;Total;118,86;8;2023-08
+2023;Septiembre;Total;118,47;9;2023-09
+2023;Octubre;Total;118,19;10;2023-10
+2023;Noviembre;Total;117,88;11;2023-11
+2023;Diciembre;Total;117,98;12;2023-12
+2024;Enero;Total;121,38;1;2024-01
+2024;Febrero;Total;123,07;2;2024-02
+2024;Marzo;Total;123,03;3;2024-03
+2024;Abril;Total;123,36;4;2024-04
+2024;Mayo;Total;123,62;5;2024-05

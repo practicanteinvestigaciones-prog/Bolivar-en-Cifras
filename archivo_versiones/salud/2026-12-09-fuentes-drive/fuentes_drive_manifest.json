@@ -1,0 +1,91 @@
+﻿{
+    "downloaded":  "2026-12-09",
+    "drive_folder":  "https://drive.google.com/drive/folders/15kQt184StbTttzMQpTwXQU7AvUXstXS4",
+    "files":  [
+                  {
+                      "path":  "fact_afiliacion.csv",
+                      "bytes":  10939,
+                      "sha256":  "FABFE9B80A6F22F2D518B0D709FEEAE1EA07DD657162439CE0AAA5BE5F67DA47"
+                  },
+                  {
+                      "path":  "fact_capinstalada.csv",
+                      "bytes":  362749,
+                      "sha256":  "A1A09B443EA18E511D46426CF9FCA16FA85D0630BEEDFB91FEE112D49877AF0E"
+                  },
+                  {
+                      "path":  "fact_estado_red.csv",
+                      "bytes":  43382,
+                      "sha256":  "B54D1C3EF2747AD371EEE2750F7C0C56648E08BD52697BC993AE203BA3D03492"
+                  },
+                  {
+                      "path":  "fact_mortalidad_eevv_departamento.csv",
+                      "bytes":  23905,
+                      "sha256":  "DFC27FAF1AC10596D5FD0592922565968B804B1599FDD1E9A0FE67810CE82D73"
+                  },
+                  {
+                      "path":  "fact_mortalidad_eevv_municipio.csv",
+                      "bytes":  104652,
+                      "sha256":  "B6E822263DDDAC63533B986442611A65AD702A67B72605EA450ACDA488748C0C"
+                  },
+                  {
+                      "path":  "fact_sedes.csv",
+                      "bytes":  2507,
+                      "sha256":  "3D90BF99EF0E9F24C7D5D0D989900CB319DBFD515974753B4AE5F58A62838538"
+                  },
+                  {
+                      "path":  "fact_servicios.csv",
+                      "bytes":  152330,
+                      "sha256":  "F6ACCD54F363F5F99C56ED0803B8D98C4A637011A5407534B946B5BAEAE46D84"
+                  },
+                  {
+                      "path":  "fact_vacunacion.csv",
+                      "bytes":  117698,
+                      "sha256":  "C8FF1D52C994E7D418C43B34DB3AA9F97F94C2AEA360C1970676D88A9B86FD91"
+                  },
+                  {
+                      "path":  "fact_vacunacion_municipio.csv",
+                      "bytes":  756161,
+                      "sha256":  "8039B0D73653478132F817F24095D4F44A5D3591EBE4F50E048C3200F9E62AE4"
+                  },
+                  {
+                      "path":  "indicadores_mortalidad_eevv.csv",
+                      "bytes":  1448,
+                      "sha256":  "4A79742502EB7C1013CC397E2E73069AC259D166026BE675AB082FC381F38C54"
+                  },
+                  {
+                      "path":  "CSV_Indicadores\\Demografia\\demografia.csv",
+                      "bytes":  289194,
+                      "sha256":  "F254281900086B4965514BA6B19DAF15F55E1A9FAC43D417A7D449F87567012E"
+                  },
+                  {
+                      "path":  "CSV_Indicadores\\_dimensiones\\dim_territorio.csv",
+                      "bytes":  61228,
+                      "sha256":  "9C6543EF614DF66A7F2FA6A6DD662CFFFD33EB792CA345F9013D571477A5E312"
+                  },
+                  {
+                      "path":  "Desempleo\\tablero_v3c\\retrato_informal_v2_2022.csv",
+                      "bytes":  277355,
+                      "sha256":  "27DBA24069B23E9CA31F6C08EB8855B84FC45F54D48B36012B3E1B10B5C2D78B"
+                  },
+                  {
+                      "path":  "Desempleo\\tablero_v3c\\retrato_informal_v2_2023.csv",
+                      "bytes":  277283,
+                      "sha256":  "BF37499DAE1A7EC9AC1E4EAE8A89E0D6A2BACDEC5BFF79249889458A87C05F2C"
+                  },
+                  {
+                      "path":  "Desempleo\\tablero_v3c\\retrato_informal_v2_2024.csv",
+                      "bytes":  276106,
+                      "sha256":  "4A8479615532B87ED044777B885E12E517ECB641BDEF5B64DEB3658AEE66F394"
+                  },
+                  {
+                      "path":  "Desempleo\\tablero_v3c\\retrato_informal_v2_2025.csv",
+                      "bytes":  276411,
+                      "sha256":  "3EE17A2A3740FFE42122B1301C54D02A18CFC3FD7CFAD5292AA04DC38AAA3990"
+                  },
+                  {
+                      "path":  "geografia\\bolivar_municipios.geojson",
+                      "bytes":  331699,
+                      "sha256":  "86B4E8EA678F02BDBE9E069372DDE36D16E846A14571E3D0B8DDB70E1383F822"
+                  }
+              ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3777">
+  <title>Producto interno bruto | Bolívar en Cifras</title>
+  <link rel="stylesheet" href="../../../../recursos/tableros/pib_kit/vendor/fuentes.css">
+  <link rel="stylesheet" href="../../../../recursos/tableros/pib_kit/cabecera.css">
+  <link rel="stylesheet" href="../../../../recursos/tableros/pib_kit/estilos_bec.css">
+</head>
+<body>
+  <a class="salto-sitio" href="#principal">Saltar al contenido</a>
+  __CABECERA__
+  <div class="tablero-bec">
+  <header class="portada" id="portada">__PORTADA__</header>
+  <div class="marco">
+    <aside class="lateral">
+      <nav class="indice" id="indice" aria-label="Secciones de esta pestaña"></nav>
+    </aside>
+    <main id="principal" tabindex="-1">
+      <nav class="pestanas" aria-label="Secciones del PIB">
+        <a href="#caribe" data-vista="caribe">El Caribe</a>
+        <a href="#contexto" data-vista="contexto">Bolívar en contexto</a>
+      </nav>
+      <div class="filtros" aria-label="Filtros del tablero" role="group">
+        <div class="filtros-pib">
+          <div class="campo" id="campo-territorio"><label for="territorio">Departamento</label><select id="territorio"></select></div>
+          <div class="fila-filtros">
+          <div class="campo"><label for="anio">Año</label><select id="anio"></select></div>
+          <div class="campo" id="campo-actividad"><label for="actividad">Actividad</label><select id="actividad"></select></div>
+          </div>
+        </div>
+        <div class="acciones-filtros">
+        <button class="btn accion-icono" id="descargar" type="button" aria-label="Descargar CSV completo" title="Descargar CSV completo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span class="ayuda-accion" role="tooltip">Descargar CSV completo</span></button>
+        <button class="btn accion-icono" id="reiniciar" type="button" aria-label="Restablecer filtros" title="Restablecer filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 7M4 3v6h6"/></svg><span class="ayuda-accion" role="tooltip">Restablecer filtros</span></button>
+        </div>
+      </div>
+      <p class="titular lead" id="resumen" role="status"></p>
+      <div class="contenido" id="contenido"></div>
+      <footer class="fuentes-tablero" aria-label="Fuentes del tablero"><div class="linea"></div><p id="fuentes"></p></footer>
+      <template id="tarjeta">
+        <article class="kpi tarjeta">
+          <h3 class="con-ayuda et"><button class="titulo-ayuda" type="button"></button><span class="ayuda" role="tooltip" hidden></span></h3>
+          <strong class="valor v"></strong><span class="tendencia chip" hidden></span><p class="detalle p"></p>
+        </article>
+      </template>
+      <template id="panel">
+        <article class="panel">
+          <h3 class="con-ayuda"><button class="titulo-ayuda" type="button"></button><span class="ayuda" role="tooltip" hidden></span></h3>
+          <p class="subtitulo sub"></p><p class="frase clave" hidden></p><div class="grafico graf"></div><p class="sin-datos" hidden>No hay datos para este año.</p>
+        </article>
+      </template>
+    </main>
+  </div>
+  </div>
+  <script src="../../../../recursos/tableros/pib_kit/cabecera.js"></script>
+  <script src="../../../../recursos/tableros/pib_kit/vendor/echarts.min.js"></script>
+  <script src="../../../../recursos/tableros/pib_kit/bec.js"></script>
+  <script src="../../../../recursos/tableros/pib_kit/controles_tableros.js"></script>
+  <script type="application/json" id="datos-pib">__DATOS_PIB__</script>
+  <script src="../../../../recursos/tableros/pib_kit/integracion.js"></script>
+  <script src="../../../../recursos/tableros/pib_kit/informacion.js"></script>
+  <script src="../../../../recursos/tableros/pib_kit/mapa_pib.js"></script>
+  <script src="../../../../recursos/tableros/pib_kit/pib.js"></script>
+</body>
+</html>

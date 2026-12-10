@@ -1,0 +1,82 @@
+{
+  "errores": [],
+  "vistas": [
+    {
+      "seccion": "poblacion",
+      "ancho": 1440,
+      "lecturas": {
+        "clave-piramide": "Bolívar · Ambos sexos. En 2026 el grupo más numeroso es el de 10 a 14 años. Los menores de 15 años representan el 25,7 % y el grupo de 65 años o más, el 9,4 %.",
+        "clave-mapa-poblacion": "2026 · Ambos sexos. Población proyectada: Cartagena de Indias presenta el valor más alto, 1.010.995 personas."
+      }
+    },
+    {
+      "seccion": "poblacion",
+      "ancho": 390,
+      "lecturas": {
+        "clave-piramide": "Bolívar · Ambos sexos. En 2026 el grupo más numeroso es el de 10 a 14 años. Los menores de 15 años representan el 25,7 % y el grupo de 65 años o más, el 9,4 %.",
+        "clave-mapa-poblacion": "2026 · Ambos sexos. Población proyectada: Cartagena de Indias presenta el valor más alto, 1.010.995 personas."
+      }
+    },
+    {
+      "seccion": "poblacion",
+      "ancho": 320,
+      "lecturas": {
+        "clave-piramide": "Bolívar · Ambos sexos. En 2026 el grupo más numeroso es el de 10 a 14 años. Los menores de 15 años representan el 25,7 % y el grupo de 65 años o más, el 9,4 %.",
+        "clave-mapa-poblacion": "2026 · Ambos sexos. Población proyectada: Cartagena de Indias presenta el valor más alto, 1.010.995 personas."
+      }
+    },
+    {
+      "seccion": "poblacion",
+      "ancho": 1440,
+      "lecturas": {
+        "clave-piramide": "Bolívar · Ambos sexos. En 2026 el grupo más numeroso es el de 10 a 14 años. Los menores de 15 años representan el 25,7 % y el grupo de 65 años o más, el 9,4 %.",
+        "clave-mapa-poblacion": "2026 · Ambos sexos. Población proyectada: Cartagena de Indias presenta el valor más alto, 1.010.995 personas."
+      }
+    },
+    {
+      "seccion": "vitales",
+      "ancho": 1440,
+      "lecturas": {
+        "clave-serie": "Bolívar · 2026 (1 de enero al 31 de julio) · Ambos sexos. Nacimientos: 13.440; Defunciones no fetales: 6.856. Corte parcial. Para medir un cambio anual hace falta el mismo intervalo del año anterior.",
+        "clave-mapa-vital": "2026 (1 de enero al 31 de julio) · Ambos sexos. Tasa bruta de natalidad: Santa Rosa del Sur presenta el valor más alto, 10,5 ‰.",
+        "lectura-mortalidad": "6.856 defunciones registradas.",
+        "lectura-causas": "6.856 defunciones no fetales en 66 categorías. Las causas definidas se ordenan de mayor a menor según su total."
+      }
+    },
+    {
+      "seccion": "vitales",
+      "ancho": 390,
+      "lecturas": {
+        "clave-serie": "Bolívar · 2026 (1 de enero al 31 de julio) · Ambos sexos. Nacimientos: 13.440; Defunciones no fetales: 6.856. Corte parcial. Para medir un cambio anual hace falta el mismo intervalo del año anterior.",
+        "clave-mapa-vital": "2026 (1 de enero al 31 de julio) · Ambos sexos. Tasa bruta de natalidad: Santa Rosa del Sur presenta el valor más alto, 10,5 ‰.",
+        "lectura-mortalidad": "6.856 defunciones registradas.",
+        "lectura-causas": "6.856 defunciones no fetales en 66 categorías. Las causas definidas se ordenan de mayor a menor según su total."
+      }
+    },
+    {
+      "seccion": "vitales",
+      "ancho": 320,
+      "lecturas": {
+        "clave-serie": "Bolívar · 2026 (1 de enero al 31 de julio) · Ambos sexos. Nacimientos: 13.440; Defunciones no fetales: 6.856. Corte parcial. Para medir un cambio anual hace falta el mismo intervalo del año anterior.",
+        "clave-mapa-vital": "2026 (1 de enero al 31 de julio) · Ambos sexos. Tasa bruta de natalidad: Santa Rosa del Sur presenta el valor más alto, 10,5 ‰.",
+        "lectura-mortalidad": "6.856 defunciones registradas.",
+        "lectura-causas": "6.856 defunciones no fetales en 66 categorías. Las causas definidas se ordenan de mayor a menor según su total."
+      }
+    },
+    {
+      "seccion": "vitales",
+      "ancho": 1440,
+      "lecturas": {
+        "clave-serie": "Bolívar · 2026 (1 de enero al 31 de julio) · Ambos sexos. Nacimientos: 13.440; Defunciones no fetales: 6.856. Corte parcial. Para medir un cambio anual hace falta el mismo intervalo del año anterior.",
+        "clave-mapa-vital": "2026 (1 de enero al 31 de julio) · Ambos sexos. Tasa bruta de natalidad: Santa Rosa del Sur presenta el valor más alto, 10,5 ‰.",
+        "lectura-mortalidad": "6.856 defunciones registradas.",
+        "lectura-causas": "6.856 defunciones no fetales en 66 categorías. Las causas definidas se ordenan de mayor a menor según su total."
+      }
+    }
+  ],
+  "comparacion_mercado_laboral": {
+    "tarjetas_paneles_tipografia": "coinciden",
+    "lateral_px": 210,
+    "portada_ancho_completo": true
+  }
+}

@@ -1,0 +1,397 @@
+﻿DepartamentoID,AñoID,Sector Zona,SEDES
+1,1,Oficial Urbana,130
+1,1,Oficial Rural,75
+1,1,No oficial Urbana,90
+1,1,No oficial Rural,1
+2,1,Oficial Urbana,249
+2,1,Oficial Rural,986
+2,1,No oficial Urbana,42
+2,1,No oficial Rural,1
+3,1,Oficial Urbana,181
+3,1,Oficial Rural,885
+3,1,No oficial Urbana,72
+3,1,No oficial Rural,2
+4,1,Oficial Urbana,156
+4,1,Oficial Rural,1134
+4,1,No oficial Urbana,69
+4,1,No oficial Rural,15
+5,1,Oficial Urbana,76
+5,1,Oficial Rural,95
+5,1,No oficial Urbana,20
+5,1,No oficial Rural,5
+6,1,Oficial Urbana,196
+6,1,Oficial Rural,684
+6,1,No oficial Urbana,68
+6,1,No oficial Rural,14
+7,1,Oficial Urbana,8
+7,1,Oficial Rural,17
+7,1,No oficial Urbana,8
+7,1,No oficial Rural,1
+8,1,Oficial Urbana,142
+8,1,Oficial Rural,673
+8,1,No oficial Urbana,61
+8,1,No oficial Rural,0
+9,1,Oficial Urbana,8781
+9,1,Oficial Rural,34383
+9,1,No oficial Urbana,9023
+9,1,No oficial Rural,508
+1,2,Oficial Urbana,129
+1,2,Oficial Rural,75
+1,2,No oficial Urbana,89
+1,2,No oficial Rural,1
+2,2,Oficial Urbana,246
+2,2,Oficial Rural,987
+2,2,No oficial Urbana,55
+2,2,No oficial Rural,2
+3,2,Oficial Urbana,180
+3,2,Oficial Rural,856
+3,2,No oficial Urbana,73
+3,2,No oficial Rural,2
+4,2,Oficial Urbana,155
+4,2,Oficial Rural,1196
+4,2,No oficial Urbana,73
+4,2,No oficial Rural,14
+5,2,Oficial Urbana,75
+5,2,Oficial Rural,132
+5,2,No oficial Urbana,19
+5,2,No oficial Rural,5
+6,2,Oficial Urbana,195
+6,2,Oficial Rural,679
+6,2,No oficial Urbana,83
+6,2,No oficial Rural,12
+7,2,Oficial Urbana,8
+7,2,Oficial Rural,16
+7,2,No oficial Urbana,10
+7,2,No oficial Rural,1
+8,2,Oficial Urbana,140
+8,2,Oficial Rural,670
+8,2,No oficial Urbana,63
+8,2,No oficial Rural,0
+9,2,Oficial Urbana,8731
+9,2,Oficial Rural,34436
+9,2,No oficial Urbana,9215
+9,2,No oficial Rural,504
+1,3,Oficial Urbana,130
+1,3,Oficial Rural,75
+1,3,No oficial Urbana,92
+1,3,No oficial Rural,1
+2,3,Oficial Urbana,243
+2,3,Oficial Rural,976
+2,3,No oficial Urbana,60
+2,3,No oficial Rural,1
+3,3,Oficial Urbana,180
+3,3,Oficial Rural,854
+3,3,No oficial Urbana,72
+3,3,No oficial Rural,2
+4,3,Oficial Urbana,153
+4,3,Oficial Rural,1147
+4,3,No oficial Urbana,78
+4,3,No oficial Rural,17
+5,3,Oficial Urbana,75
+5,3,Oficial Rural,144
+5,3,No oficial Urbana,26
+5,3,No oficial Rural,5
+6,3,Oficial Urbana,236
+6,3,Oficial Rural,704
+6,3,No oficial Urbana,100
+6,3,No oficial Rural,13
+7,3,Oficial Urbana,8
+7,3,Oficial Rural,16
+7,3,No oficial Urbana,9
+7,3,No oficial Rural,1
+8,3,Oficial Urbana,140
+8,3,Oficial Rural,666
+8,3,No oficial Urbana,62
+8,3,No oficial Rural,0
+9,3,Oficial Urbana,8767
+9,3,Oficial Rural,34713
+9,3,No oficial Urbana,9114
+9,3,No oficial Rural,466
+1,4,Oficial Urbana,129
+1,4,Oficial Rural,77
+1,4,No oficial Urbana,93
+1,4,No oficial Rural,1
+2,4,Oficial Urbana,244
+2,4,Oficial Rural,980
+2,4,No oficial Urbana,72
+2,4,No oficial Rural,2
+3,4,Oficial Urbana,179
+3,4,Oficial Rural,862
+3,4,No oficial Urbana,76
+3,4,No oficial Rural,2
+4,4,Oficial Urbana,153
+4,4,Oficial Rural,1174
+4,4,No oficial Urbana,81
+4,4,No oficial Rural,15
+5,4,Oficial Urbana,78
+5,4,Oficial Rural,447
+5,4,No oficial Urbana,34
+5,4,No oficial Rural,6
+6,4,Oficial Urbana,221
+6,4,Oficial Rural,680
+6,4,No oficial Urbana,107
+6,4,No oficial Rural,14
+7,4,Oficial Urbana,8
+7,4,Oficial Rural,16
+7,4,No oficial Urbana,9
+7,4,No oficial Rural,1
+8,4,Oficial Urbana,139
+8,4,Oficial Rural,665
+8,4,No oficial Urbana,67
+8,4,No oficial Rural,1
+9,4,Oficial Urbana,8704
+9,4,Oficial Rural,35329
+9,4,No oficial Urbana,9306
+9,4,No oficial Rural,467
+1,5,Oficial Urbana,128
+1,5,Oficial Rural,76
+1,5,No oficial Urbana,95
+1,5,No oficial Rural,2
+2,5,Oficial Urbana,243
+2,5,Oficial Rural,974
+2,5,No oficial Urbana,76
+2,5,No oficial Rural,3
+3,5,Oficial Urbana,178
+3,5,Oficial Rural,856
+3,5,No oficial Urbana,83
+3,5,No oficial Rural,3
+4,5,Oficial Urbana,156
+4,5,Oficial Rural,1219
+4,5,No oficial Urbana,83
+4,5,No oficial Rural,16
+5,5,Oficial Urbana,76
+5,5,Oficial Rural,442
+5,5,No oficial Urbana,34
+5,5,No oficial Rural,6
+6,5,Oficial Urbana,199
+6,5,Oficial Rural,660
+6,5,No oficial Urbana,107
+6,5,No oficial Rural,14
+7,5,Oficial Urbana,8
+7,5,Oficial Rural,17
+7,5,No oficial Urbana,9
+7,5,No oficial Rural,1
+8,5,Oficial Urbana,139
+8,5,Oficial Rural,666
+8,5,No oficial Urbana,68
+8,5,No oficial Rural,1
+9,5,Oficial Urbana,8622
+9,5,Oficial Rural,35384
+9,5,No oficial Urbana,9354
+9,5,No oficial Rural,489
+1,6,Oficial Urbana,126
+1,6,Oficial Rural,76
+1,6,No oficial Urbana,100
+1,6,No oficial Rural,2
+2,6,Oficial Urbana,244
+2,6,Oficial Rural,979
+2,6,No oficial Urbana,88
+2,6,No oficial Rural,3
+3,6,Oficial Urbana,179
+3,6,Oficial Rural,853
+3,6,No oficial Urbana,92
+3,6,No oficial Rural,3
+4,6,Oficial Urbana,157
+4,6,Oficial Rural,1229
+4,6,No oficial Urbana,85
+4,6,No oficial Rural,16
+5,6,Oficial Urbana,76
+5,6,Oficial Rural,441
+5,6,No oficial Urbana,35
+5,6,No oficial Rural,6
+6,6,Oficial Urbana,197
+6,6,Oficial Rural,655
+6,6,No oficial Urbana,104
+6,6,No oficial Rural,13
+7,6,Oficial Urbana,7
+7,6,Oficial Rural,14
+7,6,No oficial Urbana,9
+7,6,No oficial Rural,1
+8,6,Oficial Urbana,139
+8,6,Oficial Rural,664
+8,6,No oficial Urbana,70
+8,6,No oficial Rural,1
+9,6,Oficial Urbana,8573
+9,6,Oficial Rural,35383
+9,6,No oficial Urbana,9321
+9,6,No oficial Rural,519
+1,7,Oficial Urbana,121
+1,7,Oficial Rural,76
+1,7,No oficial Urbana,103
+1,7,No oficial Rural,2
+2,7,Oficial Urbana,243
+2,7,Oficial Rural,974
+2,7,No oficial Urbana,98
+2,7,No oficial Rural,3
+3,7,Oficial Urbana,180
+3,7,Oficial Rural,845
+3,7,No oficial Urbana,95
+3,7,No oficial Rural,4
+4,7,Oficial Urbana,155
+4,7,Oficial Rural,1240
+4,7,No oficial Urbana,85
+4,7,No oficial Rural,16
+5,7,Oficial Urbana,78
+5,7,Oficial Rural,442
+5,7,No oficial Urbana,36
+5,7,No oficial Rural,6
+6,7,Oficial Urbana,198
+6,7,Oficial Rural,652
+6,7,No oficial Urbana,62
+6,7,No oficial Rural,5
+7,7,Oficial Urbana,7
+7,7,Oficial Rural,14
+7,7,No oficial Urbana,9
+7,7,No oficial Rural,1
+8,7,Oficial Urbana,140
+8,7,Oficial Rural,662
+8,7,No oficial Urbana,70
+8,7,No oficial Rural,1
+9,7,Oficial Urbana,8567
+9,7,Oficial Rural,35286
+9,7,No oficial Urbana,9353
+9,7,No oficial Rural,513
+1,8,Oficial Urbana,119
+1,8,Oficial Rural,81
+1,8,No oficial Urbana,101
+1,8,No oficial Rural,2
+2,8,Oficial Urbana,240
+2,8,Oficial Rural,977
+2,8,No oficial Urbana,94
+2,8,No oficial Rural,3
+3,8,Oficial Urbana,182
+3,8,Oficial Rural,851
+3,8,No oficial Urbana,92
+3,8,No oficial Rural,4
+4,8,Oficial Urbana,155
+4,8,Oficial Rural,1237
+4,8,No oficial Urbana,85
+4,8,No oficial Rural,15
+5,8,Oficial Urbana,76
+5,8,Oficial Rural,438
+5,8,No oficial Urbana,35
+5,8,No oficial Rural,7
+6,8,Oficial Urbana,197
+6,8,Oficial Rural,652
+6,8,No oficial Urbana,69
+6,8,No oficial Rural,5
+7,8,Oficial Urbana,8
+7,8,Oficial Rural,14
+7,8,No oficial Urbana,9
+7,8,No oficial Rural,0
+8,8,Oficial Urbana,139
+8,8,Oficial Rural,661
+8,8,No oficial Urbana,68
+8,8,No oficial Rural,1
+9,8,Oficial Urbana,8526
+9,8,Oficial Rural,35346
+9,8,No oficial Urbana,9148
+9,8,No oficial Rural,519
+1,9,Oficial Urbana,119
+1,9,Oficial Rural,89
+1,9,No oficial Urbana,104
+1,9,No oficial Rural,2
+2,9,Oficial Urbana,238
+2,9,Oficial Rural,971
+2,9,No oficial Urbana,100
+2,9,No oficial Rural,4
+3,9,Oficial Urbana,182
+3,9,Oficial Rural,851
+3,9,No oficial Urbana,93
+3,9,No oficial Rural,4
+4,9,Oficial Urbana,153
+4,9,Oficial Rural,1228
+4,9,No oficial Urbana,83
+4,9,No oficial Rural,15
+5,9,Oficial Urbana,73
+5,9,Oficial Rural,440
+5,9,No oficial Urbana,36
+5,9,No oficial Rural,7
+6,9,Oficial Urbana,198
+6,9,Oficial Rural,649
+6,9,No oficial Urbana,70
+6,9,No oficial Rural,4
+7,9,Oficial Urbana,8
+7,9,Oficial Rural,14
+7,9,No oficial Urbana,9
+7,9,No oficial Rural,0
+8,9,Oficial Urbana,139
+8,9,Oficial Rural,659
+8,9,No oficial Urbana,75
+8,9,No oficial Rural,1
+9,9,Oficial Urbana,8523
+9,9,Oficial Rural,35298
+9,9,No oficial Urbana,9037
+9,9,No oficial Rural,519
+1,10,Oficial Urbana,118
+1,10,Oficial Rural,86
+1,10,No oficial Urbana,114
+1,10,No oficial Rural,2
+2,10,Oficial Urbana,238
+2,10,Oficial Rural,968
+2,10,No oficial Urbana,102
+2,10,No oficial Rural,6
+3,10,Oficial Urbana,181
+3,10,Oficial Rural,850
+3,10,No oficial Urbana,98
+3,10,No oficial Rural,4
+4,10,Oficial Urbana,156
+4,10,Oficial Rural,1224
+4,10,No oficial Urbana,82
+4,10,No oficial Rural,15
+5,10,Oficial Urbana,73
+5,10,Oficial Rural,440
+5,10,No oficial Urbana,41
+5,10,No oficial Rural,8
+6,10,Oficial Urbana,198
+6,10,Oficial Rural,646
+6,10,No oficial Urbana,77
+6,10,No oficial Rural,5
+7,10,Oficial Urbana,7
+7,10,Oficial Rural,14
+7,10,No oficial Urbana,9
+7,10,No oficial Rural,0
+8,10,Oficial Urbana,138
+8,10,Oficial Rural,659
+8,10,No oficial Urbana,80
+8,10,No oficial Rural,1
+9,10,Oficial Urbana,8505
+9,10,Oficial Rural,35209
+9,10,No oficial Urbana,9076
+9,10,No oficial Rural,537
+1,11,Oficial Urbana,118
+1,11,Oficial Rural,87
+1,11,No oficial Urbana,121
+1,11,No oficial Rural,2
+2,11,Oficial Urbana,237
+2,11,Oficial Rural,963
+2,11,No oficial Urbana,112
+2,11,No oficial Rural,6
+3,11,Oficial Urbana,180
+3,11,Oficial Rural,848
+3,11,No oficial Urbana,101
+3,11,No oficial Rural,5
+4,11,Oficial Urbana,156
+4,11,Oficial Rural,1216
+4,11,No oficial Urbana,82
+4,11,No oficial Rural,15
+5,11,Oficial Urbana,74
+5,11,Oficial Rural,442
+5,11,No oficial Urbana,44
+5,11,No oficial Rural,9
+6,11,Oficial Urbana,198
+6,11,Oficial Rural,643
+6,11,No oficial Urbana,77
+6,11,No oficial Rural,5
+7,11,Oficial Urbana,7
+7,11,Oficial Rural,14
+7,11,No oficial Urbana,9
+7,11,No oficial Rural,0
+8,11,Oficial Urbana,135
+8,11,Oficial Rural,655
+8,11,No oficial Urbana,77
+8,11,No oficial Rural,1
+9,11,Oficial Urbana,8511
+9,11,Oficial Rural,35111
+9,11,No oficial Urbana,9055
+9,11,No oficial Rural,538

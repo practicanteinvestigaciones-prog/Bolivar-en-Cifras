@@ -1,0 +1,32 @@
+{
+  "resultado": "correcto",
+  "sha256_datos": "8efe46282f5b894f7afc3a64d487750355121aabe6a3a8dbb80e1d21c5706deb",
+  "html_aprobado_intacto": true,
+  "animacion_normal": "entrada 1000ms; actualizacion 700ms; revelado 700ms",
+  "errores": [],
+  "vistas": [
+    {
+      "ancho": 1440,
+      "sin_desborde": true,
+      "marca_cabecera_unica": true,
+      "fuente_ibm_plex": true,
+      "prefers_reduced_motion": true,
+      "pestañas_y_filtros": "correctos",
+      "navegacion_teclado": "correcta",
+      "tooltips_dato_clave": "mapa, ranking, perfil e histórico accesibles",
+      "csv": "detalle completo del año y filtros vigentes verificado"
+    },
+    {
+      "ancho": 390,
+      "sin_desborde": true,
+      "marca_cabecera_unica": true,
+      "fuente_ibm_plex": true,
+      "prefers_reduced_motion": true,
+      "pestañas_y_filtros": "correctos",
+      "navegacion_teclado": "correcta",
+      "tooltips_dato_clave": "mapa, ranking, perfil e histórico accesibles",
+      "csv": "detalle completo del año y filtros vigentes verificado"
+    }
+  ],
+  "descargas_csv_verificadas": 24
+}

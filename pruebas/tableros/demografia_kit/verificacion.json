@@ -1,0 +1,41 @@
+{
+  "resultado": "correcto",
+  "datos_sha256": "2de98ad3a5998f918e1b781d12654f18ea0ba6d9fa3e6215fbadfd8424582db7",
+  "html_aprobado_sin_cambios": true,
+  "errores": [],
+  "vistas": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "no_horizontal_overflow": true,
+      "single_header_brand": true,
+      "IBM_Plex_Sans": true,
+      "filters_reset_tabs_keyboard": true,
+      "CSV_all_records": true,
+      "chart_tooltips_keyboard": true,
+      "reduced_motion": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "no_horizontal_overflow": true,
+      "single_header_brand": true,
+      "IBM_Plex_Sans": true,
+      "filters_reset_tabs_keyboard": true,
+      "CSV_all_records": true,
+      "chart_tooltips_keyboard": true,
+      "reduced_motion": true
+    }
+  ],
+  "paisaje_animado_con_parallax": true,
+  "csv_population_rows": 277,
+  "csv_vital_rows": 1073,
+  "csv_verified": true,
+  "chart_tooltips_keyboard": true,
+  "csv_filtered_year_sex_municipality_comparison": true,
+  "csv_cause_codes": true,
+  "responsive_after_resize": true,
+  "annual_card_escape_focus": true,
+  "motion_preference_change": true,
+  "movimiento_normal": "revelado de secciones y animación de gráficos activo"
+}

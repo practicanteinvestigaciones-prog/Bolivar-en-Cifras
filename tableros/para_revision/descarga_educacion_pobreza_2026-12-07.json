@@ -1,0 +1,55 @@
+{
+  "fecha_descarga": "2026-12-07",
+  "carpeta_origen": "https://drive.google.com/drive/folders/1MAlRGz5XciRXHJ0VPpnC9gk8g752enaA",
+  "respaldo_anterior": "archivo_versiones/tableros_antes_descarga_2026-12-07",
+  "archivos": [
+    {
+      "archivo": "educacion/educacion.html",
+      "drive_id": "1v-6mTxsJtKNzZS80Ah3-Zs5YOF0kaEza",
+      "url": "https://drive.google.com/file/d/1v-6mTxsJtKNzZS80Ah3-Zs5YOF0kaEza/view?usp=drivesdk",
+      "modificado_drive_utc": "2026-12-07T14:31:08.064Z",
+      "bytes": 1234819,
+      "md5": "d81c475c0080a7eead62ce22bcd5136a"
+    },
+    {
+      "archivo": "educacion/plantilla_educacion.html",
+      "drive_id": "1OBw03PffeNsLsnQsSDlfNTwtiVoBwzmg",
+      "url": "https://drive.google.com/file/d/1OBw03PffeNsLsnQsSDlfNTwtiVoBwzmg/view?usp=drivesdk",
+      "modificado_drive_utc": "2026-12-07T14:31:06.616Z",
+      "bytes": 83892,
+      "md5": "22bb57cb113252755a7cd0b77991d388"
+    },
+    {
+      "archivo": "educacion/build_educacion.py",
+      "drive_id": "132idrSPzb-JBzO7AR_G-bfvKdBI4Njne",
+      "url": "https://drive.google.com/file/d/132idrSPzb-JBzO7AR_G-bfvKdBI4Njne/view?usp=drivesdk",
+      "modificado_drive_utc": "2026-11-30T18:19:54.085Z",
+      "bytes": 6370,
+      "md5": "a6a8eda7b7ebb4978e621a8f61e8005a"
+    },
+    {
+      "archivo": "pobreza_servicios/pobreza_servicios.html",
+      "drive_id": "1vny45a9E73mg9wluFt60jDLuHosrYfcm",
+      "url": "https://drive.google.com/file/d/1vny45a9E73mg9wluFt60jDLuHosrYfcm/view?usp=drivesdk",
+      "modificado_drive_utc": "2026-12-07T16:17:03.313Z",
+      "bytes": 155908,
+      "md5": "d0035bb58dd2dcf9bd08448df373faa5"
+    },
+    {
+      "archivo": "pobreza_servicios/plantilla_pobreza_servicios.html",
+      "drive_id": "1W2KOkVtUUQil02GNtE5mNVsSQRJdslgY",
+      "url": "https://drive.google.com/file/d/1W2KOkVtUUQil02GNtE5mNVsSQRJdslgY/view?usp=drivesdk",
+      "modificado_drive_utc": "2026-12-07T16:17:02.062Z",
+      "bytes": 87064,
+      "md5": "15b0b0cdf10c18118b4d4284368b4a7d"
+    },
+    {
+      "archivo": "pobreza_servicios/build_pobreza_servicios.py",
+      "drive_id": "12wdIU_CVzkSTDrMY6ZvLC2DI1QoBy4jW",
+      "url": "https://drive.google.com/file/d/12wdIU_CVzkSTDrMY6ZvLC2DI1QoBy4jW/view?usp=drivesdk",
+      "modificado_drive_utc": "2026-12-07T15:47:47.309Z",
+      "bytes": 5638,
+      "md5": "f176a8243020f960f422dc0934166a09"
+    }
+  ]
+}

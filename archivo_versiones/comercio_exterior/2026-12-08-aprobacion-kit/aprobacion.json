@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-08",
+  "autorizacion_usuario": "Tablero aprobado",
+  "ruta_vigente": "tableros/aprobados/comercio_exterior/comercio_exterior/comercio_exterior.html",
+  "sha256_aprobado_anterior": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+  "sha256_revision_aprobada": "9f4e3dc48f107bed4a29c56b438ab65618b3eb0b90f5dfd6a4f52c070ffbe954",
+  "estado": "aprobado",
+  "sha256_html_vigente": "90cad95f84bf2413472c1d16c24cbbc938b5cd5b6791adb3eaade627cf1ccee8",
+  "verificacion": {
+    "kit_escritorio_movil": "correcto",
+    "fob_meses": 103,
+    "combinaciones_filtros_fob": 49,
+    "csv_fob": 3,
+    "accesos_portada": 3,
+    "recursos_y_enlaces_locales": "correctos",
+    "datos_y_controlador_iguales_a_revision": true,
+    "estilos_y_runtime_iguales_a_revision": true
+  },
+  "copia_revision_retirada": true,
+  "fuentes_originales_archivadas": {
+    "build_comercio_exterior.py": "32489f2084014203b05075f45b75b153eddfbc3761e424eaaae4c0cf61ca7f76",
+    "comercio_exterior_revision.html": "db7e5d6e2b83ed725d58f0190683d9a57d5a2473bab6de2a56ea017b7a76c3d0",
+    "plantilla_comercio_exterior.html": "2ea2970fc2e53c4e4e0e48c96680d6bed2925ac881b6cae3fc729f21c834c100"
+  },
+  "carpetas_revision_retiradas": true,
+  "retirado_del_indice_pendientes": true
+}

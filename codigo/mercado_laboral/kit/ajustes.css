@@ -1,0 +1,28 @@
+:scope { display:flow-root; font-family:'IBM Plex Sans',system-ui,sans-serif; }
+* { box-sizing:border-box; }
+header h1 { text-transform:uppercase; }
+header .marca { display:none; }
+.marco, main, .dos, .tres, .mini3, .panel, .mapa-caja, .graf, .mini-graf { min-width:0; }
+.marco { grid-template-columns:210px minmax(0,1fr); }
+.dos { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.tres { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.mini3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.filtros { position:static; padding:12px; gap:12px; flex-wrap:nowrap; border:1.5px solid #FC8900; border-radius:20px; background:#fff; }
+.filtros-campos { display:flex; flex:1; min-width:0; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; }
+.filtros-acciones-verticales { display:flex; flex:none; flex-direction:column; align-self:center; gap:6px; margin-left:auto; }
+.filtros label { gap:6px; min-width:0; }
+.filtros select { min-width:0; max-width:100%; }
+.accion-icono { flex:none; width:40px; height:40px; display:grid; place-items:center; background:#fff; color:#0B3777; border:1.5px solid #FC8900; border-radius:50%; cursor:pointer; }
+.accion-icono svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; }
+:focus-visible { outline:3px solid #FC8900; outline-offset:3px; }
+.tarjeta .def { width:min(310px,calc(100vw - 48px)); max-height:65vh; overflow:auto; }
+.bec-consulta { font-size:.8rem; line-height:1.5; color:#0B3777; background:#FFF4E6; border-radius:12px; padding:10px; overflow-wrap:anywhere; }
+[hidden] { display:none !important; }
+@media(max-width:1099px) { .marco { display:block; } }
+@media(max-width:1000px) { .tres, .dos { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:620px) {
+  .mini3 { grid-template-columns:minmax(0,1fr); }
+  .filtros label, .filtros label:first-child { flex:1 1 100%; }
+  .tarjeta { padding:12px 10px; }
+  .tarjeta .def { position:fixed; top:auto; bottom:16px; left:24px !important; right:24px !important; z-index:60; }
+}

@@ -1,0 +1,244 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolívar en Cifras · Mercado Laboral</title>
+<style>
+/* Réplica de la página MLABORAL del .pbix (lienzo 1920×1080). Posiciones, colores y tamaños salen del Layout del informe. */
+:root{--navy:#2d2d83;--teal:#1ABABF;--lime:#B1D715;--yel:#FDC60F}
+*{box-sizing:border-box}
+html,body{margin:0;background:#dfe0e4;font-family:"Segoe UI",system-ui,sans-serif}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #cfd1da;position:sticky;top:0;z-index:50}
+.bar button{font:inherit;font-size:13px;border:1px solid #c3c6d6;background:#fff;color:#2d2d83;padding:6px 14px;border-radius:999px;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar span{margin-left:auto;font-size:12px;color:#6b7090}
+#wrap{width:1920px;height:1080px;transform-origin:0 0}
+#stage{position:relative;width:1920px;height:1080px;background:#fff;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#000}
+.a{position:absolute}
+.bg{inset:0;background:url({{img:bg}}) center/cover;opacity:.7}
+.din{font-family:DIN,"DIN Alternate",Bahnschrift,"Segoe UI",sans-serif}
+/* menú lateral */
+.side{left:0;top:0;width:350px;height:1079px;background:url({{img:side}}) center/100% 100%}
+.logo{left:0;top:33px;width:350px;height:160px;object-fit:contain}
+.nav{left:31px;width:293px;height:64px;border-radius:16px;border:2px solid var(--yel);background:var(--navy);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;padding-left:60px;cursor:default}
+.nav.on{background:#fff;color:var(--navy)}
+.pg{width:83px;height:64px;padding:0;justify-content:center}
+.ico{left:37px;width:50px;height:45px;object-fit:contain}
+/* tarjetas */
+.card{background:#fff;border:2px solid var(--navy);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card b{color:var(--navy);font-weight:700;line-height:1.1}
+.card i{font-style:normal;font-size:13px;color:#000;margin-top:2px}
+.tiles{display:flex;gap:4px;padding:4px;background:#fff;border-radius:29px}
+.tiles.v{flex-direction:column}
+.tile{flex:1;border:1px solid var(--teal);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff}
+.tile b{font-size:39px;color:var(--navy);font-weight:700;line-height:1.1}
+.tile i{font-style:normal;font-size:13px;margin-top:2px}
+.sx{background:#fff;border:2px solid #fff;border-radius:20px;display:flex;gap:4px;padding:4px}
+.sx .tile{border:none}
+.sx .tile b{font-size:36px}
+.panel{background:#fff;border-radius:20px}
+.slc{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:8px 10px}
+.slc label{display:block;font-weight:700;color:var(--navy);font-size:16px;margin-bottom:6px}
+.slc select{width:100%;font:inherit;font-size:16px;border:none;border-bottom:1px solid #b9bccf;background:transparent;padding:4px 0;color:#222;outline:none}
+.chartbox{background:#fff;border:1px solid #fff;border-radius:20px}
+.chartbox h3{margin:10px 0 0;text-align:center;font-size:17px;color:var(--navy)}
+.chartbox .c{position:absolute;left:6px;right:6px;top:40px;bottom:6px}
+.chartbox .rst{position:absolute;right:14px;top:12px;font-size:12px;color:var(--navy);cursor:pointer;display:none;text-decoration:underline}
+/* verificación */
+#ver{display:none;max-width:1280px;margin:0 auto;padding:16px;font-size:14px}
+.vc{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 10px #1c1f3a12}
+.vc h2{margin:0 0 2px;font-size:16px;color:var(--navy)}.vc p{margin:0 0 8px;font-size:12px;color:#6b7090}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e3e6f0;vertical-align:top}
+th{color:#6b7090;font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:#1f8a4c;font-weight:700}.warn{color:#b86e00;font-weight:700}
+.sel{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sel label{font-size:12px;color:#6b7090;display:flex;flex-direction:column;gap:3px}
+.sel select{font:inherit;padding:7px 9px;border:1px solid #c3c6d6;border-radius:8px}
+@media(max-width:900px){.vg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><button id="b1" class="on">Réplica de la página</button><button id="b2">Verificación de conexiones</button><span>Réplica de la página MLABORAL de «BOLIVAR EN CIFRAS 2025 v_final1.pbix» con los CSV del pipeline</span></div>
+<div id="rep"><div id="wrap"><div id="stage">
+  <div class="a bg"></div>
+  <div class="a side"></div>
+  <img class="a logo" src="{{img:logo}}" alt="">
+
+  <div class="a nav" style="top:266px">Demografía</div><img class="a ico" style="top:275px" src="{{img:demo}}" alt="">
+  <div class="a nav" style="top:344px">Condiciones de Vida</div><img class="a ico" style="top:354px" src="{{img:costo}}" alt="">
+  <div class="a nav" style="top:423px">Finanzas Públicas</div><img class="a ico" style="top:433px" src="{{img:fin}}" alt="">
+  <div class="a nav" style="top:501px">Producto Interno Bruto</div><img class="a ico" style="top:511px" src="{{img:eco}}" alt="">
+  <div class="a nav" style="top:580px">Comercio Exterior</div><img class="a ico" style="top:580px" src="{{img:pob}}" alt="">
+  <div class="a nav" style="top:659px">Costo de Vida</div><img class="a ico" style="top:668px" src="{{img:merc}}" alt="">
+  <div class="a nav on" style="top:737px">Mercado Laboral</div><img class="a ico" style="top:746px" src="{{img:mercl}}" alt="">
+  <div class="a nav" style="top:816px">Construcción</div><img class="a ico" style="top:823px;height:50px" src="{{img:constr}}" alt="">
+  <div class="a nav pg on" style="left:31px;top:937px">01</div>
+  <div class="a nav pg" style="left:129px;top:937px">02</div>
+
+  <div class="a din" style="left:390px;top:22px;width:700px;height:70px;font-size:58px;font-weight:700;color:var(--navy);line-height:70px">Mercado Laboral</div>
+
+  <div class="a slc" style="left:390px;top:117px;width:190px;height:113px"><label>Año</label><select id="fAno"></select></div>
+  <div class="a slc" style="left:598px;top:117px;width:190px;height:113px"><label>Departamento</label><select id="fDep"></select></div>
+  <div class="a card" style="left:803px;top:117px;width:477px;height:113px;border-width:1px"><b id="vIng" style="font-size:45px;color:var(--teal)"></b><i id="lIng">Ingreso promedio ocupados</i></div>
+
+  <div class="a panel" style="left:390px;top:258px;width:890px;height:517px"></div>
+  <div class="a" style="left:441px;top:299px;width:767px;height:448px">
+    <svg class="a" style="left:0;top:0" width="767" height="448" fill="none" stroke="#7f7f7f" stroke-width="1.3">
+      <path d="M458 84V106M300 106H620M300 106V128M620 106V128M300 212V236M148 236H453M148 236V259M453 236V258"/>
+    </svg>
+    <div class="a card" style="left:312px;top:0;width:293px;height:84px"><b id="vPET" style="font-size:38px"></b><i>Población en Edad de Trabajar</i></div>
+    <div class="a card" style="left:154px;top:128px;width:293px;height:84px"><b id="vFT" style="font-size:38px"></b><i>Fuerza de Trabajo</i></div>
+    <div class="a card" style="left:474px;top:128px;width:293px;height:84px"><b id="vFFT" style="font-size:38px"></b><i>Población Fuera de la Fuerza de Trabajo</i></div>
+    <div class="a tiles v" style="left:0;top:259px;width:297px;height:189px"><div class="tile"><b id="vOCU"></b><i>Ocupados</i></div><div class="tile"><b id="vTO"></b><i>Tasa de ocupación</i></div></div>
+    <div class="a tiles v" style="left:307px;top:258px;width:292px;height:190px"><div class="tile"><b id="vD"></b><i>Desocupados</i></div><div class="tile"><b id="vTD"></b><i>Tasa de desocupación</i></div></div>
+  </div>
+
+  <img class="a" style="left:547px;top:795px;width:122px;height:103px;object-fit:contain" src="{{img:hombre}}" alt="">
+  <img class="a" style="left:1003px;top:795px;width:137px;height:103px;object-fit:contain" src="{{img:mujer}}" alt="">
+  <div class="a sx" style="left:390px;top:880px;width:435px;height:115px"><div class="tile"><b id="vTOH" style="color:var(--lime)"></b><i>T. ocupación</i></div><div class="tile"><b id="vTDH" style="color:var(--lime)"></b><i>T. desocupación</i></div></div>
+  <div class="a sx" style="left:862px;top:882px;width:418px;height:113px"><div class="tile"><b id="vTOM" style="color:var(--teal)"></b><i>T. Ocupación</i></div><div class="tile"><b id="vTDM" style="color:var(--teal)"></b><i>T. Desocupación</i></div></div>
+
+  <div class="a chartbox" style="left:1312px;top:117px;width:572px;height:460px"><h3>Ocupados por sector económico</h3><span class="rst" id="rstSec">quitar selección</span><div class="c" id="sec"></div></div>
+  <div class="a chartbox" style="left:1312px;top:605px;width:572px;height:390px"><h3>Ocupados por Nivel Educativo</h3><div class="c" id="edu"></div></div>
+
+  <div class="a din" style="left:390px;top:1015px;width:700px;font-size:16px;font-style:italic;line-height:1.25"><b>Fuente:</b> Departamento Administrativo Nacional de Estadísticas - DANE<br>Gran Encuesta Integrada de Hogares - GEIH</div>
+</div></div></div>
+
+<div id="ver">
+  <div class="vc"><h2 id="vTit"></h2><p>Cada fila cruza dos tablas distintas del pipeline; así se comprueba que las conexiones del modelo cierran.</p>
+    <div class="sel"><label>Año<select id="vAno"></select></label><label>Departamento<select id="vDep"></select></label></div>
+    <div id="vTab"></div></div>
+  <div class="vg">
+    <div class="vc"><h2>Cobertura y llaves</h2><p>Estado estructural de las tablas cargadas</p><div id="vEst"></div></div>
+    <div class="vc"><h2>Dinamismo: qué cambia solo al agregar datos</h2><p>Todo se deriva de los datos, nada está escrito a mano</p><div id="vDin"></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script>
+const D = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const T = D.terr, M = D.meta, anos = M.anos, cods = Object.keys(T);
+const TA = {}; D.tasas.forEach(r => TA[r.c+'|'+r.a] = r);
+const ACT = {}, EDU = {};
+D.act.forEach(([c,a,id,s,o,i]) => (ACT[c+'|'+a] ||= []).push({id,s,o,i}));
+D.edu.forEach(([c,a,id,o]) => (EDU[c+'|'+a] ||= []).push({id,o}));
+const nf = (x,d=0) => x==null||isNaN(x) ? '' : x.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pers = x => x==null ? '(En blanco)' : nf(Math.round(x));
+const mil = x => x==null ? '' : Math.abs(x)>=1000 ? nf(x/1000, Math.abs(x)>=1e5?0:1)+' mil' : nf(x);
+const dec = x => x==null ? '(En blanco)' : nf(x,1);
+const peso = x => x==null||isNaN(x) ? 's.d.' : '$'+nf(Math.round(x));
+const mean = a => a.reduce((s,x)=>s+x,0)/a.length;
+const NOMB = c => T[c].n.toUpperCase();
+
+// ---- selectores (valores salen de los datos; por defecto el último año y Bolívar) ----
+$('fAno').innerHTML = anos.map(a=>`<option>${a}</option>`).join(''); $('fAno').value = anos[anos.length-1];
+$('fDep').innerHTML = cods.map(c=>`<option value="${c}">${NOMB(c)}</option>`).join(''); $('fDep').value = '13';
+let selSec = null;
+const COL = {navy:'#2d2d83', teal:'#1ABABF', lime:'#b1d715'};
+const sec = echarts.init($('sec')), edu = echarts.init($('edu'));
+
+function bars(ch, cats, vals, color, fmtLbl, tipFn, selIdx, labelsId){
+  ch.setOption({
+    animation:false, grid:{left:8,right:70,top:6,bottom:6,containLabel:true},
+    tooltip:{trigger:'item',confine:true,formatter:p=>tipFn(p.dataIndex)},
+    xAxis:{type:'value',show:false},
+    yAxis:{type:'category',inverse:true,data:cats,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#444',fontSize:13,width:200,overflow:'truncate'}},
+    series:[{type:'bar',barWidth:'62%',data:vals.map((v,i)=>({value:v,itemStyle:{color,opacity:selIdx==null||selIdx===i?1:.35}})),
+      label:{show:true,position:'right',color:'#222',fontSize:13,formatter:p=>fmtLbl(p.value)}}]
+  },true);
+}
+
+function render(){
+  const a=+$('fAno').value, c=$('fDep').value, r=TA[c+'|'+a], L=ACT[c+'|'+a]||[], E=EDU[c+'|'+a]||[];
+  const set = (id,t)=>{ $(id).textContent = t; };
+  set('vPET', r?pers(r.PET):'(En blanco)'); set('vFT', r?pers(r.FT):'(En blanco)'); set('vFFT', r?pers(r.FFT):'(En blanco)');
+  set('vOCU', r?mil(r.OCU):'(En blanco)'); set('vTO', r?dec(r.TO):'(En blanco)');
+  set('vD', r?pers(r.D):'(En blanco)'); set('vTD', r?dec(r.TD):'(En blanco)');
+  set('vTOH', r?dec(r.TO_H):'(En blanco)'); set('vTDH', r?dec(r.TD_H):'(En blanco)');
+  set('vTOM', r?dec(r.TO_M):'(En blanco)'); set('vTDM', r?dec(r.TD_M):'(En blanco)');
+
+  // sector: ocupados (suma) e ingreso (PROMEDIO SIMPLE de INGRESO_PROMEDIO, como en el tablero)
+  const S = {}; L.forEach(x=>{ const s=(S[x.s] ||= {o:0,i:[],iw:0}); s.o+=x.o; s.i.push(x.i); s.iw+=x.i*x.o; });
+  const sk = Object.keys(S).map(Number).sort((x,y)=>S[y].o-S[x].o);
+  if(selSec!=null && !S[selSec]) selSec=null;
+  const ingSel = selSec==null ? L.map(x=>x.i) : (S[selSec]?S[selSec].i:[]);
+  set('vIng', ingSel.length ? nf(Math.round(mean(ingSel))) : '(En blanco)');
+  $('rstSec').style.display = selSec==null?'none':'block';
+  const sNom = k => D.sect[k]==null ? '(En blanco)' : D.sect[k];
+  if(!sk.length){ sec.clear(); edu.clear(); }
+  else {
+    bars(sec, sk.map(sNom), sk.map(k=>Math.round(S[k].o)), COL.teal, mil,
+      i=>{const k=sk[i], s=S[k]; return `<b>${sNom(k)}</b><br>Ocupados: ${pers(s.o)}<br>Ingreso promedio: ${peso(mean(s.i))}<br><span style="color:#888">Ponderado por ocupados: ${peso(s.iw/s.o)}</span>`;},
+      selSec==null?null:sk.indexOf(selSec));
+    const ek = E.slice().sort((x,y)=>y.o-x.o);
+    bars(edu, ek.map(x=>D.edun[x.id]), ek.map(x=>Math.round(x.o)), COL.lime, mil,
+      i=>`<b>${D.edun[ek[i].id]}</b><br>Ocupados: ${pers(ek[i].o)}`, null);
+  }
+  renderVer(a,c);
+}
+sec.on('click',p=>{ const a=+$('fAno').value, c=$('fDep').value; const L=ACT[c+'|'+a]||[]; const S={}; L.forEach(x=>S[x.s]=(S[x.s]||0)+x.o);
+  const sk=Object.keys(S).map(Number).sort((x,y)=>S[y]-S[x]); const k=sk[p.dataIndex]; selSec = selSec===k?null:k; render(); });
+$('rstSec').onclick=()=>{selSec=null;render();};
+['fAno','fDep'].forEach(i=>$(i).addEventListener('change',()=>{ $('vAno').value=$('fAno').value; $('vDep').value=$('fDep').value; selSec=null; render(); }));
+
+// ---- verificación ----
+$('vAno').innerHTML = $('fAno').innerHTML; $('vDep').innerHTML = $('fDep').innerHTML;
+$('vAno').value=$('fAno').value; $('vDep').value=$('fDep').value;
+['vAno','vDep'].forEach(i=>$(i).addEventListener('change',()=>{ $('fAno').value=$('vAno').value; $('fDep').value=$('vDep').value; selSec=null; render(); }));
+const CH = {}; D.chk.forEach(r => CH[r[0]+'|'+r[1]] = r.slice(2));
+const CK = [
+ ['act','Σ ocupados por actividad (fact_ocu_act) frente a ocupados totales (fact_to)','%',0.001],
+ ['edu','Σ ocupados por nivel educativo (fact_ocu_edu) frente a ocupados totales (fact_to)','%',0.001],
+ ['hm','Ocupados hombres + mujeres − total (fact_to)','personas',1],
+ ['pet','Población en edad de trabajar: fact_to − fact_tgp','personas',0],
+ ['ft','Fuerza de trabajo: fact_td − fact_tgp','personas',0],
+ ['ffm','PET − fuerza de trabajo − fuera de la fuerza de trabajo','personas',1],
+ ['to','Tasa de ocupación: recalculada − publicada','pp',0.001],
+ ['td','Tasa de desocupación: recalculada − publicada','pp',0.001],
+ ['tgp','Tasa global de participación: recalculada − publicada','pp',0.001]];
+const IDX = {act:0,edu:1,hm:2,pet:3,ft:4,to:5,td:6,tgp:7,ffm:8};
+function renderVer(a,c){
+  $('vTit').textContent = `Cruces entre tablas · ${T[c].n}, ${a}`;
+  const row = CH[c+'|'+a];
+  let h = '<table><tr><th>Verificación</th><th class="n">Resultado</th><th class="n">Tolerancia</th><th>Estado</th><th class="n">Peor caso (todos los depto-año)</th></tr>';
+  CK.forEach(([k,txt,u,tol])=>{
+    const v=row?row[IDX[k]]:null, todos=D.chk.map(r=>r[2+IDX[k]]).filter(x=>x!=null), peor=todos.length?Math.max(...todos.map(Math.abs)):null;
+    const f = x => x==null?'sin dato':nf(x,u==='personas'?0:4)+' '+u;
+    const est = v==null ? '<span class="warn">⚠ sin cruce</span>' : Math.abs(v)<=tol ? '<span class="ok">✓ cierra</span>' : '<span class="warn">⚠ difiere</span>';
+    h += `<tr><td>${txt}</td><td class="n">${f(v)}</td><td class="n">≤ ${tol} ${u}</td><td>${est}</td><td class="n">${f(peor)}</td></tr>`;
+  });
+  const L=ACT[c+'|'+a];
+  if(L){ let s=0,w=0; L.forEach(x=>{s+=x.i*x.o; w+=x.o}); const simple=mean(L.map(x=>x.i)), pond=s/w;
+    h += `<tr><td>Ingreso promedio: el tablero usa el <b>promedio simple</b> de INGRESO_PROMEDIO de las ${L.length} actividades (cada actividad pesa igual); ponderado por ocupados daría otra cifra</td><td class="n">${peso(simple)} vs ${peso(pond)}</td><td class="n">—</td><td><span class="warn">⚠ ${nf(Math.abs(simple/pond-1)*100,0)}% de diferencia</span></td><td class="n">—</td></tr>`; }
+  $('vTab').innerHTML = h+'</table>';
+  const ok='<span class="ok">✓</span>', no='<span class="warn">⚠</span>', nm=l=>l.map(x=>T[x]?T[x].n:x).join(', ')||'ninguno';
+  const caribe = cods.filter(x=>T[x].car);
+  $('vEst').innerHTML = `<table>
+   <tr><td>Filas por archivo</td><td>${Object.entries(M.archivos).map(([k,v])=>`${k}: ${nf(v)}`).join(' · ')}</td></tr>
+   <tr><td>${M.sin_dim.length?no:ok} Llaves cod_divipola sin dim_territorio</td><td>${nm(M.sin_dim)}</td></tr>
+   <tr><td>${M.sin_desglose.length?no:ok} Departamentos con tasas pero sin desglose por actividad / educación / ingreso</td><td>${nm(M.sin_desglose)} (en la réplica, las barras y el ingreso salen «en blanco»)</td></tr>
+   <tr><td>${M.huerfanos_act_ing?no:ok} Cruce ocupados × ingreso por actividad (llave depto-año-actividad)</td><td>${nf(M.union_act_ing)} filas cruzan; ${nf(M.huerfanos_act_ing)} huérfanas</td></tr>
+   <tr><td>${M.act_ids_sin_nombre.length?no:ok} Códigos de actividad sin nombre</td><td>${M.act_ids_sin_nombre.join(', ')||'ninguno'}</td></tr>
+   <tr><td>${M.edu_ids_sin_nombre.length?no:ok} Códigos de nivel educativo sin nombre</td><td>${M.edu_ids_sin_nombre.join(', ')||'ninguno'}</td></tr>
+   <tr><td>Departamentos de la Región Caribe presentes</td><td>${nm(caribe)}${caribe.length<8?' (San Andrés no está en la GEIH departamental)':''}</td></tr></table>`;
+  $('vDin').innerHTML = `<table>
+   <tr><td>Años detectados</td><td>${anos.join(', ')} → el filtro «Año» se arma con estos; por defecto el último</td></tr>
+   <tr><td>Departamentos detectados</td><td>${cods.length} → el filtro «Departamento» se arma con estos (el tablero actual excluye «BOGOTÁ» porque sus datos antiguos eran erróneos; ya hay datos GEIH de Bogotá, así que aquí se incluye)</td></tr>
+   <tr><td>Sectores y niveles educativos</td><td>salen de las tablas auxiliares (sect_mercado, edu_mercado); un código nuevo sin nombre aparecería en la lista de arriba</td></tr>
+   <tr><td>CSV leídos al construir</td><td>última modificación: ${M.ult_mod}</td></tr>
+   <tr><td>Para incorporar un año nuevo</td><td>correr <code>mercado_laboral.py</code> y luego <code>build_mercado_laboral.py</code>; la página no se edita</td></tr></table>`;
+}
+
+// ---- escala del lienzo 1920×1080 al ancho de la ventana ----
+function fit(){ const s=Math.min(innerWidth/1920, 1.6); $('wrap').style.transform=`scale(${s})`; $('rep').style.height=(1080*s)+'px'; $('rep').style.width=(1920*s)+'px'; $('rep').style.overflow='hidden'; [sec,edu].forEach(c=>c.resize()); }
+function tab(v){ $('rep').style.display=v?'none':'block'; $('ver').style.display=v?'block':'none'; $('b1').classList.toggle('on',!v); $('b2').classList.toggle('on',v); if(!v) fit(); }
+$('b1').onclick=()=>tab(false); $('b2').onclick=()=>tab(true);
+addEventListener('resize',fit);
+render(); fit();
+</script>
+</body>
+</html>
+

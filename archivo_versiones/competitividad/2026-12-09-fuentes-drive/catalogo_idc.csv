@@ -1,0 +1,136 @@
+codigo;nivel;nombre;cod_pilar;cod_subpilar;factor;inversa;periodo;orden;definicion
+GENERAL;General;Puntaje general;;;;;;0;
+F1;Factor;Condiciones habilitantes;;;Condiciones habilitantes;;;1;
+INS;Pilar;Instituciones;INS;;Condiciones habilitantes;;;2;
+INS-1;Subpilar;Desempeño administrativo;INS;INS-1;Condiciones habilitantes;;;3;
+INS-1-1;Indicador;Gestión de recursos;INS;INS-1;Condiciones habilitantes;No;2020-2024;4;Suma de los puntajes obtenidos por los departamentos en los componentes de movilización de recursos y de ejecución de recursos de la medición de desempeño departamental (valor entre 0 y 200). (2020 - 2024).
+INS-1-2;Indicador;Gestión de regalías;INS;INS-1;Condiciones habilitantes;No;2021-2025;5;Promedio anual del IGPR de los gobiernos departamentales (Valor entre 0 y 100). (2021 - 2025)
+INS-1-3;Indicador;Índice de Gobierno Digital;INS;INS-1;Condiciones habilitantes;No;2022-2024;6;Puntaje de la gobernación en el Índice de Gobierno Digital (valor entre 0 y 100). (2022- 2024)
+INS-1-4;Indicador;Procesos de contratación en SECOP II;INS;INS-1;Condiciones habilitantes;No;2019-2025;7;Porcentaje de procesos de contratación del departamento que se adelantan a través de la plataforma SECOP II, respecto al total inscritos en SECOP I y SECOP II. (2019 - 2025)
+INS-2;Subpilar;Gestión fiscal;INS;INS-2;Condiciones habilitantes;;;8;
+INS-2-1;Indicador;Autonomía fiscal;INS;INS-2;Condiciones habilitantes;No;2017-2025;9;Ingresos corrientes sin transferencias sobre el total de ingresos de los departamentos. (2017 - 2025)
+INS-2-2;Indicador;Capacidad local de recaudo;INS;INS-2;Condiciones habilitantes;No;2017-2024;10;Participación de los ingresos tributarios de los departamentos sobre el PIB departamental. (2017 - 2024)
+INS-2-3;Indicador;Capacidad de ahorro;INS;INS-2;Condiciones habilitantes;No;2017-2024;11;Puntaje del indicador de capacidad de ahorro de las gobernaciones departamentales en el índice de desempeño fiscal (0 - 100). (2017 - 2024)
+INS-3;Subpilar;Seguridad y justicia;INS;INS-3;Condiciones habilitantes;;;12;
+INS-3-1;Indicador;Tasa de homicidios;INS;INS-3;Condiciones habilitantes;Sí;2018-2025;13;Número de homicidios en el departamento por cada 100.000 habitantes. (2018 -2025)
+INS-3-2;Indicador;Tasa de secuestro;INS;INS-3;Condiciones habilitantes;Sí;2018-2025;14;Número de secuestros en el departamento por cada 100.000 habitantes. (2018 - 2025)
+INS-3-3;Indicador;Tasa de extorsión;INS;INS-3;Condiciones habilitantes;Sí;2018-2025;15;Número de casos de extorsión en el departamento por cada 100.000 habitantes. (2018 - 2025)
+INS-3-4;Indicador;Eficiencia de la justicia;INS;INS-3;Condiciones habilitantes;No;2017-2025;16;Número de casos resueltos para la jurisdicción ordinaria y administrativa en cada departamento (egresos efectivos), como porcentaje del total de casos que ingresan (ingresos efectivos) y los que están sin resolver (inventario inicial). (2017 - 2025)
+INS-3-5;Indicador;Productividad de los juzgados;INS;INS-3;Condiciones habilitantes;No;2017-2025;17;Total de casos resueltos sobre el número de juzgados en la jurisdicción ordinaria y administrativa de cada departamento. (2017 - 2025)
+INS-3-6;Indicador;Eficiencia de los métodos de resolución de conflictos;INS;INS-3;Condiciones habilitantes;No;2017-2025;18;Suma de conciliaciones resueltas (total o parcialmente) y de laudos arbitrales, como porcentaje del total de solicitudes de conciliaciones y de arbitrajes por departamento (porcentaje). (2017 - 2025)
+INF;Pilar;Infraestructura;INF;;Condiciones habilitantes;;;19;
+INF-1;Subpilar;Infraestructura de servicios;INF;INF-1;Condiciones habilitantes;;;20;
+INF-1-1;Indicador;Cobertura de acueducto;INF;INF-1;Condiciones habilitantes;No;2018-2025;21;Porcentaje de viviendas con el servicio de acueducto en el departamento. (2018 - 2025)
+INF-1-2;Indicador;Cobertura efectiva de gas natural y GLP;INF;INF-1;Condiciones habilitantes;No;2018-2025;22;Porcentaje de usuarios residenciales con conexión de gas natural o gas licuado de petróleo respecto al catastro poblacional del departamento. (2018 - 2025)
+INF-1-3;Indicador;Cobertura de la energía eléctrica;INF;INF-1;Condiciones habilitantes;No;2018-2025;23;Porcentaje de viviendas con el servicio de energía eléctrica en el departamento. (2018 - 2023)
+INF-1-4;Indicador;Costo de la energía eléctrica;INF;INF-1;Condiciones habilitantes;Sí;2018-2025;24;Valor mediano facturado por unidad de consumo (Incluye el consumo residencial y no residencial). (2018 - 2025)
+INF-1-5;Indicador;Cobertura de alcantarillado;INF;INF-1;Condiciones habilitantes;No;2018-2025;25;Porcentaje de viviendas con el servicio de alcantarillado en el departamento. (2018 - 2025)
+INF-2;Subpilar;Infraestructura vial;INF;INF-2;Condiciones habilitantes;;;26;
+INF-2-1;Indicador;Red vial primaria por cada 100.000 habitantes;INF;INF-2;Condiciones habilitantes;No;2018-2024;27;Kilómetros de inventario vial del orden nacional por cada 100.000 habitantes. (2018-2024)
+INF-2-2;Indicador;Red vial primaria por área;INF;INF-2;Condiciones habilitantes;No;2018-2024;28;Kilómetros de inventario vial del orden nacional por cada 100 kilómetros cuadrados de superficie. (2018-2024)
+INF-2-3;Indicador;Porcentaje de vías primarias en buen estado;INF;INF-2;Condiciones habilitantes;No;2018-2024;29;Kilómetros de vías primarias pavimentadas en muy buen estado y buen estado como porcentaje del total de vías primarias pavimentadas. (2018-2024)
+INF-2-4;Indicador;Red vial a cargo del departamento por cada 100.000 habitantes;INF;INF-2;Condiciones habilitantes;No;2018-2025;30;Kilómetros de vías pavimentadas a cargo del departamento por cada 100.000 habitantes. (2018-2025)
+INF-2-5;Indicador;Red vial a cargo del departamento por área;INF;INF-2;Condiciones habilitantes;No;2018-2025;31;Kilómetros de vías pavimentadas a cargo del departamento por cada 100 kilómetros cuadrados de superficie. (2018-2023)
+INF-2-6;Indicador;Porcentaje de vías a cargo del departamento en buen estado;INF;INF-2;Condiciones habilitantes;No;2018-2025;32;Kilómetros de vías pavimentadas a cargo del departamento en buen estado como porcentaje del total de vías pavimentadas a cargo del departamento. (2018-2025)
+INF-3;Subpilar;Conectividad;INF;INF-3;Condiciones habilitantes;;;33;
+INF-3-1;Indicador;Costo de transporte terrestre a mercado interno;INF;INF-3;Condiciones habilitantes;Sí;2018-2025;34;Aproxima el costo logístico terrestre que enfrenta cada departamento para movilizar mercancías. Para hacerlo comparable entre territorios, el cálculo considera el valor pagado por el transporte, la carga movilizada y la distancia recorrida. El resultado se expresa como costo por tonelada-kilómetro.(2018-2025)
+INF-3-2;Indicador;Costo de transporte terrestre a aduanas;INF;INF-3;Condiciones habilitantes;Sí;2018-2025;35;Aproxima el costo logístico terrestre que enfrenta cada departamento para movilizar mercancías. Para hacerlo comparable entre territorios, el cálculo considera el valor pagado por el transporte, la carga movilizada y la distancia recorrida. El resultado se expresa como costo por tonelada-kilómetro.(2018 - 2025)
+INF-3-3;Indicador;Pasajeros movilizados vía aérea;INF;INF-3;Condiciones habilitantes;No;2018-2025;36;Número de pasajeros a bordo en tráfico aéreo en los aeropuertos del departamento. Tipo de vuelo regular. (2018 - 2024)
+INF-3-4;Indicador;Índice de conectividad aérea;INF;INF-3;Condiciones habilitantes;No;2018-2025;37;El índice de conectividad aérea determina en qué medida los departamentos están conectados a las redes mundiales de transporte aéreo de pasajeros. El cálculo se realiza sobre la base de cinco componentes del sector del transporte aéreo de pasajeros: número de vuelos promedio, promedio mensual de pasajeros, el número máximo de pasajeros, el número de servicios (tipos de vuelo) y el numero de destinos. (2018 - 2025)
+TIC;Pilar;Adopción de tic;TIC;;Condiciones habilitantes;;;38;
+TIC-1;Subpilar;Infraestructura TIC;TIC;TIC-1;Condiciones habilitantes;;;39;
+TIC-1-1;Indicador;Penetración de internet banda ancha fijo;TIC;TIC-1;Condiciones habilitantes;No;2018-2025;40;Porcentaje de la población con suscripción a internet fijo banda ancha. (2018 - 2025)
+TIC-1-2;Indicador;Ancho de banda de internet;TIC;TIC-1;Condiciones habilitantes;No;2018-2025;41;Promedio ponderado de la cantidad de información o de datos que se puede descargar a través de una conexión banda ancha fija de red por unidad de tiempo (Mbps). (2018 - 2025)
+TIC-1-3;Indicador;Hogares con computador, portátil o Tablet;TIC;TIC-1;Condiciones habilitantes;No;2020-2025;42;Porcentaje de hogares que cuentan con computador, portátil o Tablet para uso doméstico. (2020-2025)
+TIC-1-4;Indicador;Uso de Internet;TIC;TIC-1;Condiciones habilitantes;No;2020-2025;43;Porcentaje de la población mayor de cinco años que usa Internet con frecuencia. (2020 - 2025)
+TIC-2;Subpilar;Capacidades TIC;TIC;TIC-2;Condiciones habilitantes;;;44;
+TIC-2-1;Indicador;Matriculados en programas TIC;TIC;TIC-2;Condiciones habilitantes;No;2018-2024;45;Matriculados en programas de pregrado TIC en el departamento por cada cien mil habitantes entre 17 y 21 años. (2018 - 2024)
+TIC-2-2;Indicador;Graduados en programas TIC;TIC;TIC-2;Condiciones habilitantes;No;2018-2024;46;Graduados en programas de pregrado TIC por cada cien mil habitantes. (2018 - 2024)
+TIC-2-3;Indicador;Programas TIC;TIC;TIC-2;Condiciones habilitantes;No;2018-2024;47;Número de programas TIC como proporción del total de instituciones de educación superior en el departamento. (2018 - 2024)
+AMB;Pilar;Sostenibilidad ambiental;AMB;;Condiciones habilitantes;;;48;
+AMB-1;Subpilar;Activos naturales;AMB;AMB-1;Condiciones habilitantes;;;49;
+AMB-1-1;Indicador;Deforestación;AMB;AMB-1;Condiciones habilitantes;Sí;2018-2024;50;Superficie deforestada sobre el total de superficie cubierta por el bosque natural . (2018 - 2024)
+AMB-1-2;Indicador;Intensidad eléctrica del PIB;AMB;AMB-1;Condiciones habilitantes;Sí;2018-2024;51;Cantidad de energía eléctica consumida durante el año en relación con la producción de COP 1.000 millones de producto interno bruto. (2018 - 2024)
+AMB-1-3;Indicador;Eficiencia en el uso del agua;AMB;AMB-1;Condiciones habilitantes;Sí;2018-2024;52;Cantidad de agua consumida durante el año por habitante. (2018 - 2024)
+AMB-2;Subpilar;Crecimiento verde;AMB;AMB-2;Condiciones habilitantes;;;53;
+AMB-2-1;Indicador;Negocios verdes;AMB;AMB-2;Condiciones habilitantes;No;2018-2025;54;Proporción de empresas con acreditación de negocios verdes sobre el total nacional. (2018 - 2025)
+AMB-2-2;Indicador;Empleos verdes;AMB;AMB-2;Condiciones habilitantes;No;2021-2025;55;Proporción de la población ocupada vinculada a empleos verdes . (2021 - 2025)
+F2;Factor;Capital humano;;;Capital humano;;;56;
+SAL;Pilar;Salud;SAL;;Capital humano;;;57;
+SAL-1;Subpilar;Acceso a salud;SAL;SAL-1;Capital humano;;;58;
+SAL-1-1;Indicador;Cobertura de vacunación triple viral;SAL;SAL-1;Capital humano;No;2017-2024;59;Total de vacunas de triple viral suministradas en relación con la población objetivo (hasta 1 año) (porcentaje). (2017 - 2024)
+SAL-1-2;Indicador;Cobertura de vacunación pentavalente (DTP);SAL;SAL-1;Capital humano;No;2017-2024;60;Total de vacunas DTP suministradas en relación con la población objetivo (hasta 1 año) (porcentaje). (2017 - 2024)
+SAL-1-3;Indicador;Controles prenatales;SAL;SAL-1;Capital humano;No;2017-2024;61;Porcentaje de nacidos vivos con tres o más controles prenatales (porcentaje). (2017-2024)
+SAL-2;Subpilar;Resultados en salud;SAL;SAL-2;Capital humano;;;62;
+SAL-2-1;Indicador;Mortalidad infantil;SAL;SAL-2;Capital humano;Sí;2017-2024;63;Número de defunciones durante el primer año de vida por cada 1.000 nacimientos vivos registrados. (2017 - 2024)
+SAL-2-2;Indicador;Mortalidad materna;SAL;SAL-2;Capital humano;Sí;2017-2024;64;Defunciones maternas según municipio de residencia y grupos de causas de defunción por cada 10.000 nacimientos. (2017 - 2024)
+SAL-3;Subpilar;Calidad en salud;SAL;SAL-3;Capital humano;;;65;
+SAL-3-1;Indicador;Comunidad de la salud;SAL;SAL-3;Capital humano;No;2018-2024;66;Total de graduados universitarios en ciencias de la salud que laboran y cotizan al sistema de salud y pensión, desagregados por el territorio donde realizan sus labores. El valor se expresa por cada 10.000 habitantes observados en SISPRO, ajustado territorialmente con base en la señal relativa de la GEIH sobre residencia y ocupación. El ajuste se aplica en el numerador y preserva el total nacional anual de SISPRO.(2018 - 2024)
+SAL-3-2;Indicador;Médicos generales;SAL;SAL-3;Capital humano;No;2018-2024;67;Número de médicos generales observados en SISPRO, ajustado territorialmente con base en la señal relativa de la GEIH sobre residencia y ocupación. El ajuste se aplica al numerador, preserva el total nacional anual de SISPRO y el resultado se relativiza por cada 10.000 habitantes. (2018 - 2024)
+SAL-3-3;Indicador;Médicos especialistas;SAL;SAL-3;Capital humano;No;2018-2024;68;Número de médicos especialistas observados en SISPRO, ajustado territorialmente con base en la señal relativa de la GEIH sobre residencia y ocupación. El ajuste se aplica al numerador, preserva el total nacional anual de SISPRO y el resultado se relativiza por cada 10.000 habitantes. (2018 - 2024)
+SAL-3-4;Indicador;Camas generales y especializadas;SAL;SAL-3;Capital humano;No;2018-2025;69;Número de camas disponibles por cada 100.000 habitantes. (2018 - 2025)
+EDU;Pilar;Educación básica y media;EDU;;Capital humano;;;70;
+EDU-1;Subpilar;Cobertura en educación;EDU;EDU-1;Capital humano;;;71;
+EDU-1-1;Indicador;Cobertura neta en preescolar;EDU;EDU-1;Capital humano;No;2018-2024;72;Cociente entre el número de matriculados en transición y la población de 5 años (porcentaje). (2018 - 2024)
+EDU-1-2;Indicador;Cobertura neta en educación primaria;EDU;EDU-1;Capital humano;No;2018-2024;73;Cociente entre el número de matriculados en primaria sobre la población entre 6 y 10 años (porcentaje). (2018 - 2024)
+EDU-1-3;Indicador;Cobertura neta en educación secundaria;EDU;EDU-1;Capital humano;No;2018-2024;74;Cociente entre el número de matriculados en secundaria y la población entre 11 y 14 años (porcentaje). (2018 - 2024)
+EDU-1-4;Indicador;Cobertura neta en educación media;EDU;EDU-1;Capital humano;No;2018-2024;75;Cociente entre el número de matriculados en educación media y la población entre 15 y 16 años (porcentaje). (2018 - 2024)
+EDU-1-5;Indicador;Deserción escolar en educación básica y media;EDU;EDU-1;Capital humano;Sí;2018-2024;76;Estudiantes que abandonan el sistema escolar antes de que finalice el año lectivo, como porcentaje de los alumnos matriculados. (2018 - 2024)
+EDU-2;Subpilar;Calidad en educación;EDU;EDU-2;Capital humano;;;77;
+EDU-2-1;Indicador;Puntaje pruebas Saber 11;EDU;EDU-2;Capital humano;No;2020-2025;78;Promedio de los puntajes obtenidos por los estudiantes en el departamento que presentaron las pruebas Saber 11. (2020-2025)
+EDU-2-2;Indicador;Puntaje pruebas Saber 11 en colegios oficiales;EDU;EDU-2;Capital humano;No;2020-2025;79;Promedio de los puntajes obtenidos por los estudiantes de colegios oficiales en el departamento que presentaron las pruebas Saber 11. (2020 - 2025)
+EDU-2-3;Indicador;Docentes de colegios oficiales con posgrado;EDU;EDU-2;Capital humano;No;2017-2023;80;Relación entre los docentes con posgrado y el total de docentes de colegios oficiales en el departamento. (2017-2023)
+EDS;Pilar;Educación superior y formación para el trabajo;EDS;;Capital humano;;;81;
+EDS-1;Subpilar;Cobertura en educación superior;EDS;EDS-1;Capital humano;;;82;
+EDS-1-1;Indicador;Cobertura bruta en formación universitaria;EDS;EDS-1;Capital humano;No;2017-2024;83;Porcentaje de la población entre 17 y 21 años matriculada en formación universitaria. Este es un indicador ajustado que utiliza como base la cobertura observada en el SNIES y la pondera con la población universitaria residente estimada a partir de la Encuesta de Calidad de Vida (ECV), con el fin de corregir parcialmente el sesgo derivado de la concentración territorial de la oferta de educación superior.​(2017 - 2024)
+EDS-1-2;Indicador;Graduados en posgrado;EDS;EDS-1;Capital humano;No;2017-2024;84;Número total de graduados en posgrado por cada 100.000 habitantes. (2017 - 2024)
+EDS-1-3;Indicador;Cobertura bruta en formación técnica y tecnológica;EDS;EDS-1;Capital humano;No;2017-2024;85;Porcentaje de la población entre 18 y 24 años matriculada en programas técnicos o tecnológicos de educación superior.Medir la proporción de jóvenes que asisten a formación técnica y tecnológica, combinando la cobertura localizada en SNIES con la participación universitaria de jóvenes residentes estimada en la ECV.​ (2017 - 2024)
+EDS-2;Subpilar;Calidad en educación superior;EDS;EDS-2;Capital humano;;;86;
+EDS-2-1;Indicador;Puntaje pruebas Saber Pro;EDS;EDS-2;Capital humano;No;2017-2023;87;Puntaje promedio del departamento en el módulo de competencias genéricas (escritura, lectura crítica y razonamiento cuantitativo) de las pruebas Saber Pro. (2017-2023)
+EDS-2-2;Indicador;Calidad de docentes de educación superior;EDS;EDS-2;Capital humano;No;2018-2024;88;Proporción de docentes con doctorado o postdoctorado en Instituciones de Educación Superior sobre el total de docentes universitarios en el departamento (Porcentaje). (2018 - 2024)
+EDS-2-3;Indicador;Cobertura instituciones de educación superior con acreditación de alta calidad;EDS;EDS-2;Capital humano;No;2018-2024;89;Porcentaje de estudiantes matriculados en instituciones de educación superior con acreditación de alta calidad sobre el total de matriculados en educación superior del departamento. (2017 - 2024)
+EDS-2-4;Indicador;Dominio de inglés;EDS;EDS-2;Capital humano;No;2017-2023;90;Estudiantes que obtienen nivel B1 o B+ en la prueba de inglés del Saber Pro como porcentaje del total de estudiantes que presentaron la prueba. (2017 - 2023)
+EDS-3;Subpilar;Educación para el trabajo y el desarrollo humano;EDS;EDS-3;Capital humano;;;91;
+EDS-3-1;Indicador;Proporción de estudiantes en IETDH matriculados en instituciones certificadas;EDS;EDS-3;Capital humano;No;2017-2023;92;Proporción de matriculados en instituciones de Educación para el Trabajo y el Desarrollo Humano certificadas sobre el total. (2017 - 2023)
+EDS-3-2;Indicador;Egresados del SENA vinculados al mercado laboral;EDS;EDS-3;Capital humano;No;2018-2025;93;Egresados del Servicio Nacional de Aprendizaje vinculados al mercado laboral como porcentaje del total de egresados. (2018 - 2025)
+F3;Factor;Eficiencia de los mercados;;;Eficiencia de los mercados;;;94;
+NEG;Pilar;Entorno para los negocios;NEG;;Eficiencia de los mercados;;;95;
+NEG-1;Subpilar;Trámites y especialización empresarial;NEG;NEG-1;Eficiencia de los mercados;;;96;
+NEG-1-1;Indicador;Facilitación de trámites;NEG;NEG-1;Eficiencia de los mercados;No;2022-2025;97;Proporción del número de trámites racionalizados o puestos en línea en el departamento sobre el total de trámites inscritos durante el año. (2022 - 2025)
+NEG-1-2;Indicador;Concentración en el sector secundario;NEG;NEG-1;Eficiencia de los mercados;Sí;2020-2025;98;Índice Herfindahl-Hirschman de los ingresos operacionales de las empresas que hacen parte del sector minería e industria que están registradas en el departamento. (2020 - 2025)
+NEG-1-3;Indicador;Concentración en el sector terciario;NEG;NEG-1;Eficiencia de los mercados;Sí;2020-2025;99;Índice Herfindahl-Hirschman de los ingresos operacionales de las empresas que hacen parte del sector servicios (excepto servicios públicos, comunales y de administración pública) que están registradas en el departamento. (2020 - 2025)
+NEG-2;Subpilar;Dinámica empresarial;NEG;NEG-2;Eficiencia de los mercados;;;100;
+NEG-2-1;Indicador;Tasa de registro empresarial;NEG;NEG-2;Eficiencia de los mercados;No;2018-2025;101;Diferencia entre el número de sociedades nacientes y canceladas por cada 10.000 habitantes. (2018 - 2025)
+NEG-2-2;Indicador;Densidad empresarial;NEG;NEG-2;Eficiencia de los mercados;No;2018-2025;102;Sociedades empresariales en el departamento por cada 100.000 habitantes. (2018 - 2025)
+NEG-2-3;Indicador;Participación de medianas y grandes empresas;NEG;NEG-2;Eficiencia de los mercados;No;2018-2025;103;Proporción del total de sociedades empresariales medianas y grandes sobre el total de sociedades empresariales en el departamento. (2018 - 2025)
+LAB;Pilar;Mercado laboral;LAB;;Eficiencia de los mercados;;;104;
+LAB-1-1;Indicador;Tasa global de participación;LAB;;Eficiencia de los mercados;No;2018-2025;105;Población económicamente activa sobre la población en edad de trabajar. (2018 - 2025)
+LAB-1-2;Indicador;Tasa de desempleo;LAB;;Eficiencia de los mercados;Sí;2018-2025;106;Porcentaje de desocupación entre la población económicamente activa. (2018 - 2025)
+LAB-1-3;Indicador;Formalidad laboral;LAB;;Eficiencia de los mercados;No;2018-2025;107;Porcentaje de ocupados que contribuyen a salud y pensión. (2018 - 2025)
+LAB-1-4;Indicador;Subocupación;LAB;;Eficiencia de los mercados;Sí;2018-2025;108;Ocupados que se consideran subempleados en términos de ingresos, horas, y competencias y que han hecho una gestión para cambiar esta situación. (2018 - 2025)
+LAB-1-5;Indicador;Empleo vulnerable;LAB;;Eficiencia de los mercados;Sí;2018-2025;109;Porcentaje de los ocupados que son cuenta propia o trabajadores familiares no remunerados. (2018 - 2025)
+FIN;Pilar;Sistema financiero;FIN;;Eficiencia de los mercados;;;110;
+FIN-1-1;Indicador;Cobertura de establecimientos financieros;FIN;;Eficiencia de los mercados;No;2017-2024;111;Suma del total de oficinas de bancos, compañías de financiamiento, cooperativas SES Y SFC y de corresponsales bancarios en el departamento por cada 10.000 habitantes mayores de 18 años. (2017 - 2024)
+FIN-1-2;Indicador;Cuentas de ahorro;FIN;;Eficiencia de los mercados;No;2017-2024;112;Cuentas de ahorro activas en el departamento por cada 100 habitantes mayores de 18 años en el departamento. (2017 - 2024)
+FIN-1-3;Indicador;Cobertura de seguros;FIN;;Eficiencia de los mercados;No;2017-2024;113;Cociente entre el monto total de primas emitidas en el departamento sobre el PIB departamental (porcentaje). (2017 - 2024)
+FIN-1-4;Indicador;Índice de profundización crediticia;FIN;;Eficiencia de los mercados;No;2017-2024;114;Porcentaje de cartera total del departamento con respecto al PIB departamental. (2017 - 2024)
+TAM;Pilar;Tamaño del mercado;TAM;;Eficiencia de los mercados;;;115;
+TAM-1;Subpilar;Tamaño del mercado interno;TAM;TAM-1;Eficiencia de los mercados;;;116;
+TAM-1-1;Indicador;Tamaño del mercado interno;TAM;TAM-1;Eficiencia de los mercados;No;2017-2024;117;Logaritmo natural de la suma del PIB y las importaciones menos las exportaciones. (2017-2024)
+TAM-2;Subpilar;Tamaño del mercado externo;TAM;TAM-2;Eficiencia de los mercados;;;118;
+TAM-2-1;Indicador;Tamaño del mercado externo;TAM;TAM-2;Eficiencia de los mercados;No;2018-2025;119;Logaritmo natural de las exportaciones del departamento. (2018-2024)
+TAM-2-2;Indicador;Grado de apertura comercial;TAM;TAM-2;Eficiencia de los mercados;No;2017-2024;120;Participación del comercio exterior de doble vía sobre el PIB departamental. (2017 - 2024)
+F4;Factor;Ecosistema innovador;;;Ecosistema innovador;;;121;
+SOF;Pilar;Sofisticación y diversificación;SOF;;Ecosistema innovador;;;122;
+SOF-1-1;Indicador;Diversificación de mercados de destino de exportaciones;SOF;;Ecosistema innovador;Sí;2018-2025;123;Índice Herfindahl-Hirschman de los mercados a los que exporta cada departamento (donde un menor valor significa una mayor diversificación de los mercados de destino). (2018 - 2025)
+SOF-1-2;Indicador;Diversificación de la canasta exportadora;SOF;;Ecosistema innovador;Sí;2018-2025;124;Índice Herfindahl-Hirschman de los productos que exporta cada departamento (donde un menor valor significa una mayor diversificación de la canasta exportadora). (2018 - 2025)
+INN;Pilar;Innovación;INN;;Ecosistema innovador;;;125;
+INN-1;Subpilar;Investigación;INN;INN-1;Ecosistema innovador;;;126;
+INN-1-1;Indicador;Investigadores activos;INN;INN-1;Ecosistema innovador;No;2018-2024;127;Investigadores activos institucionalmente vinculados en el departamento y año de referencia, relativizados por la población departamental del mismo año y expresados por cada 100.000 habitantes. (2018 - 2024).
+INN-1-2;Indicador;Producción bibliográfica por investigador activo;INN;INN-1;Ecosistema innovador;No;2018-2024;128;Producción científica de nuevo conocimiento departamentalizada. Se operacionaliza como el indicador normalizado MBA-ISP-02 o, en una versión básica, como la suma de artículos científicos, libros académicos y capítulos de libro, evitando doble conteo de componentes bibliográficos. (2018 - 2024)
+INN-1-3;Indicador;Sinergia de la investigación;INN;INN-1;Ecosistema innovador;No;2017-2025;129;Proporción de todas las publicaciones que han tenido la participación de 2 o más actores nacionales en el departamento sobre el total de productos de investigación.(2017-2025)
+INN-2;Subpilar;Registros de propiedad industrial;INN;INN-2;Ecosistema innovador;;;130;
+INN-2-1;Indicador;Patentes;INN;INN-2;Ecosistema innovador;No;2017-2024;131;Promedio móvil de los últimos tres años de patentes concendidas en el departamento por cada millón de habitantes. (2017 - 2024)
+INN-2-2;Indicador;Modelos de utilidad;INN;INN-2;Ecosistema innovador;No;2017-2024;132;Promedio móvil de los últimos tres años de los modelos de utilidad concendidos en el departamento por cada millón de habitantes. (2017 - 2024)
+INN-2-3;Indicador;Diseños industriales;INN;INN-2;Ecosistema innovador;No;2017-2024;133;Promedio móvil de los últimos tres años de los diseños industriales concendidos en el departamento por cada millón de habitantes. (2017 - 2024)
+INN-2-4;Indicador;Marcas;INN;INN-2;Ecosistema innovador;No;2017-2024;134;Promedio móvil de los últimos tres años de las marcas concendidas en el departamento por cada millón de habitantes. (2017-2024)

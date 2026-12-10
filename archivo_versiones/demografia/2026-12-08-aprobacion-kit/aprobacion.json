@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-08",
+  "indicador": "Demografia",
+  "estado": "aprobado por el usuario",
+  "destino_aprobado": "tableros/aprobados/sociales/demografia/poblacion.html",
+  "version_kit": "1.8",
+  "sha256_html_aprobado": "303a89ffada90a34eec25c80c872c00aff22f26606fdfb834f0e67d44f517a5b",
+  "sha256_datos": "2de98ad3a5998f918e1b781d12654f18ea0ba6d9fa3e6215fbadfd8424582db7",
+  "version_aprobada_anterior": "fuentes_originales/poblacion_aprobada_antes_kit.html",
+  "sha256_version_aprobada_anterior": "0d82aecdd60174cdb3377a8a842841c0866d64dfd7e2bd93c1a1a4de5b12474e",
+  "revision_aprobada": "revision_aprobada/poblacion.html",
+  "sha256_revision_aprobada": "90bc900f0c5b53f3c44142415fdfba21373fe27462ec370840dcd483a223f237",
+  "copia_retirada_de_para_revision": "revision_para_aprobacion/poblacion.html",
+  "sha256_copia_retirada_de_para_revision": "90bc900f0c5b53f3c44142415fdfba21373fe27462ec370840dcd483a223f237"
+}

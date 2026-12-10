@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Cartagena · Bolívar · Colombia</p>
+      <h1>Bolívar <span>en Cifras</span></h1>
+      <p>Un encuentro para conocer los datos sociales, económicos y de comercio exterior de Bolívar.</p>
+      <a class="button" href="#indicadores">Explorar indicadores</a>
+    </div>
+  </section>
+  <section class="featured" id="indicadores" aria-labelledby="titulo-indicadores">
+    <div class="wrap">
+      <h2 id="titulo-indicadores">Indicadores</h2>
+      <p class="status">Datos ficticios para la demostración del sitio.</p>
+      <div class="cards">
+{% for ficha in fichas %}
+        <a class="card" href="{{ raiz }}{{ ficha.ruta }}">
+          <span class="tag">{{ ficha.indicador.tema }}</span>
+          <h3>{{ ficha.indicador.nombre }}</h3>
+{% if ficha.reciente %}
+          <strong>{{ ficha.reciente.valor|valor_es }} <small>{{ ficha.indicador.unidad }}</small></strong>
+          <span>{{ ficha.territorio }} · {{ ficha.reciente.periodo }}</span>
+{% else %}
+          <strong>Sin dato</strong>
+          <span>{{ ficha.territorio }}</span>
+{% endif %}
+        </a>
+{% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="wrap event" id="evento" aria-labelledby="titulo-evento">
+    <h2 id="titulo-evento">Sobre Bolívar en Cifras</h2>
+    <p>Las fichas presentan la evolución de cada indicador, explican qué mide y permiten consultar su fuente.</p>
+  </section>
+{% endblock %}
+{% block credito %}
+  <p>Vista desde La Popa, por Norma Gòmez. Fotografía recortada y con tratamiento de color.
+    <a href="https://commons.wikimedia.org/wiki/File:Atardecer_en_Cartagena_de_Indias_desde_La_Popa..jpg">Original</a> ·
+    <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+  </p>
+{% endblock %}

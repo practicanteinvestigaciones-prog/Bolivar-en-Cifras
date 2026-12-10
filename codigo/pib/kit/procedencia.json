@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-07",
+  "origen": "../../aprobados/economicos/pib/pib.html",
+  "sha256_html_aprobado": "dd0de7825ff7a0774654c591154d3342bb4f71492f761b21e6b7aeddc7f960ab",
+  "sha256_datos": "e33fa4d2a04ed99261732489e6ade7856626744aa139c1da8fcd42a109c22568",
+  "kit": "../../../kit_diseno_bolivar_en_cifras",
+  "estado": "Aprobado por el usuario y promovido a tableros/aprobados/economicos/pib/ el 7 de diciembre de 2026.",
+  "version_anterior": "../../../archivo_versiones/pib/2026-12-07-pib-aprobado-antes-kit.html"
+}

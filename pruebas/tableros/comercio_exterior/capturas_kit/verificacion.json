@@ -1,0 +1,81 @@
+{
+  "resultado": "correcto",
+  "datos_sha256": "24976d362188d18d60241cad47cb957622962a7ff87f6f97941c4eca078b4f96",
+  "html_aprobado_sha256": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+  "html_aprobado_sin_cambios": true,
+  "errores_navegador": [],
+  "vistas": [
+    {
+      "viewport": 1440,
+      "reduced_motion": true,
+      "no_horizontal_overflow": true,
+      "brand_in_header": 1,
+      "kpis": 4,
+      "top_companies_max": 10,
+      "paired_panels": 2,
+      "map_flow_toggle": "passed",
+      "product_flow_toggle": "passed",
+      "filters_actions_right_stacked": "passed",
+      "keyboard_tabs": "passed",
+      "csv_download": "passed",
+      "product_axis_units": "passed",
+      "chart_entry_ms": 1000,
+      "chart_update_ms": 700,
+      "keyboard_header": "passed",
+      "tooltip": "passed",
+      "x_axis_formatter": "v => { if (!v.endsWith('-01')) return ''; const year = Number(v.slice(0, 4)); return innerWidth <= 520 && year % 2 ? '' : v.slice(0, 4); }",
+      "contrato_visual": {
+        "title": "30.4px",
+        "kpi": "24.8px",
+        "panel": "rgb(11, 55, 119)",
+        "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+        "radius": "0px",
+        "underline": [
+          "64px",
+          "4px",
+          "rgb(252, 137, 0)"
+        ],
+        "tab": "rgb(252, 137, 0)",
+        "pill": "100px",
+        "importaciones": "#D96A00",
+        "tarjetas": 4
+      }
+    },
+    {
+      "viewport": 390,
+      "reduced_motion": true,
+      "no_horizontal_overflow": true,
+      "brand_in_header": 1,
+      "kpis": 4,
+      "top_companies_max": 10,
+      "paired_panels": 2,
+      "map_flow_toggle": "passed",
+      "product_flow_toggle": "passed",
+      "filters_actions_right_stacked": "passed",
+      "keyboard_tabs": "passed",
+      "csv_download": "passed",
+      "product_axis_units": "passed",
+      "chart_entry_ms": 1000,
+      "chart_update_ms": 700,
+      "keyboard_header": "passed",
+      "tooltip": "passed",
+      "x_axis_formatter": "v => { if (!v.endsWith('-01')) return ''; const year = Number(v.slice(0, 4)); return innerWidth <= 520 && year % 2 ? '' : v.slice(0, 4); }",
+      "contrato_visual": {
+        "title": "24px",
+        "kpi": "20px",
+        "panel": "rgb(11, 55, 119)",
+        "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+        "radius": "0px",
+        "underline": [
+          "64px",
+          "4px",
+          "rgb(252, 137, 0)"
+        ],
+        "tab": "rgb(252, 137, 0)",
+        "pill": "100px",
+        "importaciones": "#D96A00",
+        "tarjetas": 4
+      }
+    }
+  ]
+}

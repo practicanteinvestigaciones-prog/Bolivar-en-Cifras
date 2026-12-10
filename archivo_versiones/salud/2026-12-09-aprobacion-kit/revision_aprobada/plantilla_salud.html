@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salud · Bolívar en cifras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script src="../../../recursos/tableros/mercado_laboral_kit/bec.js"></script>
+<style>
+/* Bolívar en Cifras · hoja común de las páginas web (v5).
+   Mismo sistema visual de los prototipos del tablero (Comercio exterior, Mercado laboral, Pobreza):
+   fondo gris azulado, tarjetas blancas, verde azulado = ingresos / serie principal, ámbar = gastos / ciudad elegida,
+   azul marino solo para estructura y selección. Figtree para texto y cifras, Bricolage Grotesque para títulos.
+   Poco texto: las definiciones van en tarjetas flotantes y las fuentes al pie. */
+:root {
+  --bg: #F2F4FA; --surface: #FFFFFF; --band: #F7F8FC; --soft: #EBEEF8;
+  --ink: #151A3B; --ink2: #475079; --muted: #5E6690; --line: #E1E5F2; --line2: #CDD2E6;
+  --brand: #2D2D83; --brand-2: #151A3B; --acento: #D9730D; --oro: #F2B33D;
+  --ing: #0B8E9B; --gas: #D9730D; --gas-t: #A4520A; --neg: #6F4BC4; --otros: #B5BAD3; --proy: #5E6690;
+  --s0: #9A4A06; --s1: #D9730D; --s2: #EE9A45; --s3: #F6BE84; --s4: #FBDDBC;
+  --heat0: #E6F4F5; --heat1: #0A6A75;
+  --t0: #064F57; --t1: #0A6A75; --t2: #0B8E9B; --t3: #6FC3CB; --t4: #C5E8EB;
+  --up-bg: #E8E8F6; --up-ink: #2D2D83; --dn-bg: #E0F2F4; --dn-ink: #0A6A75;
+  --shadow: 0 1px 2px rgba(21,26,59,.05), 0 8px 24px -12px rgba(21,26,59,.12);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --gap: 18px;
+}
+/* Siempre en modo claro. El modo oscuro solo se activa poniendo data-theme="dark" en <html>. */
+:root[data-theme="dark"] {
+  --bg: #0C0F2E; --surface: #151A45; --band: #11163C; --soft: #1D2352;
+  --ink: #EEF0FF; --ink2: #B6BCE3; --muted: #98A0CC; --line: #262C62; --line2: #353C7A;
+  --brand: #9C9AFF; --brand-2: #EEF0FF; --acento: #F59E3B; --oro: #FFC23D;
+  --ing: #36C5D1; --gas: #F59E3B; --gas-t: #F7B468; --neg: #C3A4FF; --otros: #4B5388; --proy: #B6BCE3;
+  --s0: #FFD089; --s1: #F7B468; --s2: #F59E3B; --s3: #C46A12; --s4: #8A4A0E;
+  --heat0: #1C3A63; --heat1: #36C5D1;
+  --t0: #D5EEF0; --t1: #9EDCE2; --t2: #36C5D1; --t3: #1F8A94; --t4: #165E66;
+  --up-bg: #262C62; --up-ink: #C9C8FF; --dn-bg: #0E4650; --dn-ink: #9FE7EC; --shadow: none;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body); font-variant-numeric: tabular-nums; padding-bottom: 40px; overflow-x: hidden; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.num, .mono { font-variant-numeric: tabular-nums; }
+a { color: var(--brand); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ---------- cabecera ---------- */
+.top .wrap { padding-top: 26px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.eyebrow a { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: 13px; color: var(--muted); text-decoration: none; }
+.eyebrow a:hover { color: var(--brand); text-decoration: underline; }
+.eyebrow a[aria-current="page"] { color: var(--ink); }
+h1 { font: 700 clamp(30px, 4.4vw, 46px)/1.05 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.fuente { color: var(--muted); font-size: 13px; margin: 0; max-width: 46ch; }
+.fuente b { color: var(--ink2); font-weight: 600; }
+.alerta-carga { background: #FFF6E8; color: #6B3A00; border: 1px solid #F5C77E; padding: 10px 14px; border-radius: 10px; margin: 12px 0; }
+
+/* pestañas de tema (página de precios) */
+.temas { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 12px; margin: 0 0 4px; max-width: 100%; overflow-x: auto; }
+.temas button { font: 600 15px var(--f-body); min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--ink2); padding: 6px 16px; cursor: pointer; white-space: nowrap; }
+.temas button:hover { color: var(--ink); }
+.temas button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(21,26,59,.12); }
+[role="tabpanel"][hidden] { display: none !important; }
+
+/* ---------- barra de filtros (fija al hacer scroll) ---------- */
+.barra { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.filtros { padding-top: 10px; padding-bottom: 10px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.campo { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.campo[hidden] { display: none; }
+.campo label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.campo select { font: 600 14px var(--f-body); min-height: 38px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 34px 8px 12px; max-width: 100%; min-width: 0; cursor: pointer; appearance: none;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6690' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.campo select:hover { border-color: var(--brand); }
+.reset, .limpiar { font: 600 14px var(--f-body); color: var(--brand); background: none; border: 0; cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; min-height: 38px; }
+.reset[hidden], .limpiar[hidden] { display: none; }
+.csv, .miga button { font: 600 13px var(--f-body); min-height: 32px; color: var(--brand); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; padding: 4px 10px; }
+.csv:hover, .miga button:hover { border-color: var(--brand); }
+.csv::before { content: "↓ "; }
+.corte { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 13px; color: var(--ink2); margin: 0 0 0 auto; padding: 2px 8px; border-radius: 8px; transition: background-color .2s ease; }
+.corte.aviso { background: #FFF1DE; }
+.corte .cambio { color: var(--gas-t); font-weight: 600; }
+.corte .per { display: none; }
+.etq { display: inline-block; font: 600 12px var(--f-body); color: var(--gas-t); background: #FFF1DE; border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
+.etq.gris { color: var(--ink2); background: var(--soft); }
+
+/* chips de variación: azul marino = sube, verde azulado = baja (nunca rojo/verde) */
+.chip { display: inline-flex; align-items: center; gap: 3px; font: 700 12.5px/1.5 var(--f-body); font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 6px; white-space: nowrap; }
+.chip.up { background: var(--up-bg); color: var(--up-ink); }
+.chip.dn { background: var(--dn-bg); color: var(--dn-ink); }
+.chip.eq, .chip.na { background: var(--soft); color: var(--muted); }
+
+/* ---------- tarjetas ---------- */
+.card, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: var(--gap); }
+.kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi { position: relative; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 5px; cursor: default; }
+.kpi:focus { outline: none; } .kpi:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.kpi h2 { font: 600 11.5px/1.25 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 6px; }
+.kpi h2::after { content: "i"; flex: none; margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line2); color: var(--muted); font: 700 10px/13px var(--f-body); text-align: center; letter-spacing: 0; text-transform: none; }
+.kpi.sin-def h2::after { display: none; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.kpi .v { font: 700 clamp(22px, 2.3vw, 30px)/1.05 var(--f-display); letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
+.kpi .v small { font: 500 .5em var(--f-body); color: var(--ink2); letter-spacing: 0; margin-left: 3px; }
+.kpi .d { font-size: 13px; color: var(--ink2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.kpi .d b { color: var(--ink); font-weight: 600; }
+.kpi .na { font-size: 15px; color: var(--muted); font-family: var(--f-body); }
+.kpi .r { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; margin-top: auto; }
+/* tarjeta flotante con la definición: aparece al pasar el cursor, con el foco del teclado o al tocar */
+.kpi .def { position: absolute; left: 10px; right: 10px; top: calc(100% - 6px); z-index: 40; width: min(310px, calc(100vw - 48px)); max-height: 65vh; overflow: auto; margin: 0; padding: 12px 14px; border: 0; border-top: 4px solid var(--acento); border-radius: 12px;
+  background: #FFF4E6; color: #1F2937; font: 400 13px/1.45 var(--f-body); box-shadow: 0 16px 40px rgba(11,55,119,.25);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s ease, transform .18s ease, visibility .18s; pointer-events: none; }
+.kpi .def-label { display: block; margin-bottom: 3px; color: var(--brand); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.kpi:hover .def, .kpi:focus .def, .kpi:focus-within .def { opacity: 1; visibility: visible; transform: none; }
+.rango { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; font: 500 11.5px var(--f-body); color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+.rango .pista { position: relative; height: 4px; background: var(--soft); border-radius: 2px; }
+.rango .pista i { position: absolute; top: -4px; width: 3px; height: 12px; border-radius: 2px; background: var(--brand); transform: translateX(-1px); }
+.rango-t { font-size: 11.5px; color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+.rango-t + .rango { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* ---------- paneles ---------- */
+.panel { padding: 20px 22px 16px; margin-bottom: var(--gap); }
+.cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.cab > div:first-child { min-width: 0; flex: 1 1 240px; }
+.acciones { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+.panel h2 { font: 700 20px/1.2 var(--f-display); margin: 0 0 4px; letter-spacing: -.01em; text-wrap: pretty; color: var(--ink); }
+.panel .sub { color: var(--ink2); font-size: 14px; margin: 0 0 12px; max-width: 82ch; }
+.desliza { display: none; font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink2); margin: 4px 0 8px; align-items: center; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.leyenda .grad { width: 80px; background: linear-gradient(90deg, var(--heat0), var(--heat1)); }
+.leyenda .vac { background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 3px, var(--line2) 3px, var(--line2) 5px); }
+.leyenda .neg { background: var(--neg); }
+.leyenda .pr { width: 22px; height: 0; border: 0; border-top: 2px dashed var(--proy); border-radius: 0; vertical-align: 4px; }
+.leyenda .bd { background: var(--otros); opacity: .5; }
+.nota { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.clave { display: block; margin: 8px 0 12px; padding: 10px 14px; border: 0; border-radius: 12px; background: #FFF4E6; color: #1F2937; font-size: 14px; line-height: 1.5; }
+.clave::before { content: "Dato clave"; display: inline-block; margin: 2px 8px 0 0; padding: 3px 7px; border-radius: 6px; background: var(--acento); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
+.clave b { color: var(--brand); }
+.clave:empty { display: none; }
+@keyframes destelloClave { 0% { background: #FFE0B8; transform: scale(.99); } 100% { background: #FFF4E6; transform: none; } }
+.clave.nuevo { animation: destelloClave .9s ease-out; }
+.nota:empty { display: none; }
+.nota.proy::before { content: ""; display: inline-block; width: 16px; border-top: 2px dashed var(--proy); vertical-align: middle; margin-right: 6px; }
+
+/* tira de cifras del gráfico */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0; background: var(--band); border-radius: 12px; margin: 0 0 10px; padding: 2px 0; }
+.stats > div { padding: 6px 12px; min-width: 0; }
+.stats > div + div { border-left: 1px solid var(--line); }
+.stats dt { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats dd { margin: 1px 0 0; font: 700 15px/1.3 var(--f-body); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats dd small { font-weight: 400; color: var(--muted); }
+.stats dd.proy { color: var(--proy); }
+
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sankey-box { position: relative; min-width: 820px; }
+.cols { position: relative; height: 34px; }
+.cols div { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+.cols div span { display: block; font: 700 14px var(--f-body); letter-spacing: 0; text-transform: none; }
+#sankey { height: 400px; width: 100%; }
+#treemap { height: 340px; width: 100%; }
+#ritmo { height: 270px; width: 100%; }
+#heat { height: 220px; width: 100%; min-width: 820px; }
+
+/* tabla de datos (plegada) y descarga */
+details.datos { margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--brand); width: fit-content; }
+summary::marker { color: var(--brand); }
+.datos .csv { margin: 8px 0 0; }
+.tabla { overflow: auto; margin-top: 6px; max-height: 420px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+caption { caption-side: bottom; text-align: left; font-size: 12px; color: var(--muted); padding-top: 6px; }
+th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+th button::after { content: " ↕"; color: var(--line2); }
+th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--acento); }
+th[aria-sort="descending"] button::after { content: " ↓"; color: var(--acento); }
+thead th { position: sticky; top: 0; background: var(--surface); }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { font: 600 11.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+tbody tr:hover td { background: var(--band); }
+tr.grupo td { font-weight: 600; background: var(--band); }
+td.sd, .sd { color: var(--muted); }
+
+.fila2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-bottom: var(--gap); align-items: stretch; }
+.fila2 > .panel { margin-bottom: 0; }
+/* selector de vista dentro de un panel (control segmentado) */
+.tabs { display: inline-flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 10px; margin: 0 0 10px; max-width: 100%; overflow-x: auto; }
+.tab { font: 600 13.5px var(--f-body); min-height: 32px; border: 0; border-radius: 8px; background: none; color: var(--ink2); padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(21,26,59,.12); }
+.miga { font-size: 13.5px; color: var(--ink2); margin: 0 0 4px; min-height: 18px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.miga button { padding: 1px 8px; min-height: 28px; }
+
+/* ---------- pie: cómo leer las cifras y fuentes ---------- */
+footer { margin-top: 8px; color: var(--ink2); font-size: 13px; }
+footer p { margin: 0 0 6px; max-width: 120ch; }
+footer b { color: var(--ink); font-weight: 600; }
+footer .sigue { font-size: 15px; color: var(--ink); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 28px; }
+footer .sigue a { font-weight: 600; }
+footer .sigue span { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .kpis, .kpis.k3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fila2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) { .desliza { display: block; } }
+@media (max-width: 767px) {
+  :root { --gap: 14px; }
+  .top .wrap { padding-top: 16px; }
+  .campo select, .reset, .csv, .tab, .temas button, .miga button, summary { min-height: 44px; }
+  summary { display: flex; align-items: center; }
+  .barra { position: static; }
+  .campo { flex: 1 1 100%; } .campo label { min-width: 92px; } .campo select { flex: 1; }
+  .corte { margin-left: 0; }
+  .kpis, .kpis.k3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 12px 12px 10px; } .kpi .v { font-size: 22px; } .kpi .rango, .kpi .rango-t { display: none; }
+  .kpi .def { position: fixed; top: auto; bottom: 16px; left: 24px !important; right: 24px !important; z-index: 60; width: auto; max-height: 65vh; }
+  .kpis.k3 .kpi:first-child { grid-column: 1 / -1; }
+  .panel { padding: 16px 14px 12px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats > div:nth-child(odd) { border-left: 0; }
+  #treemap { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* propios de esta página */
+.kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aviso-muestra { background: var(--band); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--ink2); margin: 0 0 var(--gap); }
+.aviso-muestra b { color: var(--ink); }
+#afComp, #afSlope { height: 340px; width: 100%; }
+#afSerie { height: 320px; width: 100%; }
+#vaHeat { height: 470px; width: 100%; min-width: 760px; }
+#vaDots, #vaSerie { height: 330px; width: 100%; }
+#moMapa { height: 460px; width: 100%; }
+#moBarras { height: 350px; width: 100%; }
+#moEmbudo { height: 460px; width: 100%; }
+#moCausas, #moMan { height: 380px; width: 100%; }
+#caMapa { height: 480px; width: 100%; }
+#caDiv { height: 480px; width: 100%; }
+#caConc, #caTipo { height: 340px; width: 100%; }
+#reEstado { height: 520px; width: 100%; }
+#reGrid, #reAnios { height: 300px; width: 100%; }
+.leyenda .pre { width: 22px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink2); vertical-align: 4px; }
+.leyenda .hueco { background: var(--surface); border: 1.5px solid var(--gas); border-radius: 50%; }
+@media (max-width: 860px) { #vaHeat { min-width: 760px; } }
+.kpi .v.txt { white-space: normal; font-size: 20px; line-height: 1.15; }
+@media (max-width: 767px) { .temas { display: flex; flex-wrap: wrap; } .temas button { flex: 1 1 auto; } .kpi .v.txt { font-size: 17px; } }
+@media (max-width: 767px) { #moMapa, #caMapa { height: 340px; } #moEmbudo { height: 380px; } }
+.sv-lect { margin: 0 0 16px; padding: 14px 20px; border-left: 5px solid var(--t1); border-radius: 12px; background: var(--surface); font-size: 17px; color: var(--ink2); box-shadow: 0 6px 20px rgba(21,26,59,.07); }
+.sv-lect b { color: var(--ink); }
+.sv-lect.clave { margin: 0 0 16px; padding: 10px 14px; border: 0; border-radius: 12px; background: #FFF4E6; color: #1F2937; font-size: 14px; line-height: 1.5; box-shadow: none; }
+.sv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.sv-card { padding: 22px; } .sv-card h2 { margin: 0 0 8px; font-size: 19px; }
+.sv-ley { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.sv-ley i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+.sv-ley i.si { background: var(--t1); } .sv-ley i.ot { background: var(--t3); } .sv-ley i.no { background: var(--gas); }
+.sv-sub { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.sv-f { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.sv-f:hover, .sv-f[aria-pressed="true"] { background: var(--soft); }
+.sv-f i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-weight: 700; color: #fff; background: var(--t1); }
+.sv-f.e0 i { background: var(--gas); } .sv-f.e1 i { background: var(--t3); }
+.sv-f em { font-style: normal; font-size: 12.5px; color: var(--muted); text-align: right; }
+.sv-big { font-size: 46px; font-weight: 800; line-height: 1; margin: 6px 0 8px; } .sv-big small { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.sv-pasos { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; margin: 4px 0 10px; } .sv-pasos i { height: 14px; border-radius: 4px; background: var(--gas); } .sv-pasos i.on { background: var(--t1); }
+.sv-chips { display: flex; flex-wrap: wrap; gap: 8px; } .sv-chips button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 0; background: var(--soft); color: var(--ink); cursor: pointer; }
+.sv-chips button em { font-style: normal; font-weight: 700; opacity: .75; margin-left: 4px; }
+.sv-chips button.e2 { background: var(--t1); color: #fff; } .sv-chips button.e1 { background: var(--t3); color: var(--ink); } .sv-chips button.e0 { background: none; color: #A8530A; box-shadow: inset 0 0 0 1.5px var(--gas); }
+.sv-todos { margin-top: 14px; } .sv-todos summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.sv-todos h3 { margin: 12px 0 4px; font-size: 14px; } .sv-todos ul { margin: 0; padding-left: 18px; columns: 2; font-size: 13px; color: var(--ink2); }
+@media (max-width: 900px) { .sv-grid { grid-template-columns: minmax(0, 1fr); } .sv-todos ul { columns: 1; } }
+.ayuda { position: relative; margin-bottom: 10px; } .ayuda h2 { margin: 0; }
+.ayuda .tp { cursor: help; border-bottom: 1px dotted var(--line2); }
+.ayuda .i { display: inline-block; width: 15px; height: 15px; margin-left: 7px; border: 1.5px solid var(--line2); border-radius: 50%; font: 700 10px/12px var(--f-body); text-align: center; color: var(--muted); vertical-align: middle; }
+.ayuda .tip { position: absolute; left: 0; top: calc(100% + 6px); z-index: 40; width: min(360px, calc(100vw - 40px)); max-height: min(60vh, 420px); overflow: auto; padding: 10px 12px; border: 1px solid var(--acento); border-radius: 10px; background: #FFF4E6; color: var(--ink); font-size: 13px; line-height: 1.5; box-shadow: 0 10px 26px rgba(11,55,119,.18); opacity: 0; visibility: hidden; }
+.ayuda .tp:hover ~ .tip, .ayuda:has(.tp:hover) .tip, .ayuda:has(.tp:focus) .tip { opacity: 1; visibility: visible; }
+.ayuda .tip b { color: var(--gas-t); }
+.ayuda .tip .def-label { display: block; margin: 0 0 2px; color: var(--brand); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tooltip-bec { box-sizing: border-box; width: min(252px, calc(100vw - 34px)); padding: 9px 11px; border: 1px solid #FC8900; border-radius: 13px; background: #FFF4E6; color: #2D2727; font: 400 .78rem/1.38 'IBM Plex Sans', system-ui, sans-serif; box-shadow: 0 10px 26px rgba(11,55,119,.18); white-space: normal; overflow-wrap: anywhere; }
+.tooltip-bec__tag { display: inline-block; margin: 0 6px 5px 0; padding: 2px 6px; border-radius: 5px; background: var(--acento); color: #fff; font-size: .62rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tooltip-bec__title { display: block; color: #0B3777; font-size: .84rem; line-height: 1.3; }
+.tooltip-bec p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.tooltip-bec p b { color: #0B3777; }
+.tooltip-bec p:nth-of-type(2) { margin: 3px 0 5px; color: #0B3777; font-size: .96rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tooltip-bec p:nth-of-type(5) { padding-top: 5px; border-top: 1px solid #F0C88A; }
+@media (max-width: 620px) { .ayuda .tip { position: fixed; top: auto; right: 16px; bottom: 16px; left: 16px; z-index: 60; width: auto; max-width: none; max-height: 55vh; } }
+#p-afil .panel { padding: 22px; } #p-afil > .panel { margin-top: var(--gap); }
+.rg-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.rg { border-top: 5px solid var(--c); padding-top: 10px; }
+.rg-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rg-cab svg { width: 34px; height: 34px; fill: var(--c); } .rg-cab b { font: 800 44px/1 var(--f-display); color: var(--ink); }
+.rg h3 { margin: 8px 0 2px; font-size: 15px; color: var(--ink); } .rg p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); min-height: 3.2em; }
+.rg p.rg-n { min-height: 0; margin: 6px 0 10px; font-weight: 700; color: var(--ink2); font-size: 13.5px; }
+.rg-gente { display: block; width: 100%; fill: var(--c); }
+@media (max-width: 560px) { .rg-fila { grid-template-columns: minmax(0, 1fr); } .rg p { min-height: 0; } .rg-gente { max-width: 220px; } }
+.vc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 14px; margin-top: 18px; }
+.vc-et { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.vc-et h3 { margin: 0 0 4px; font-size: 13px; padding-top: 18px; position: relative; border-top: 3px solid var(--t1); }
+.vc-et h3::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--t1); }
+.vc-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.vc { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; text-align: left; font: inherit; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+.vc[aria-pressed="true"] { border-color: var(--gas); background: var(--surface); }
+.vc-n { grid-column: 1 / -1; font-size: 13px; font-weight: 600; }
+.vc-v { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.vc-d { font-size: 12px; font-weight: 600; color: var(--muted); }
+.vc-d small { font-weight: 400; color: var(--muted); }
+.vc-d.sube { color: var(--t1); } .vc-d.baja { color: #b4461b; }
+.vc-b { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.vc-b i { display: block; height: 100%; background: var(--t1); }
+.vc-tip { position: absolute; left: 0; bottom: calc(100% + 6px); width: max-content; max-width: 230px; background: var(--ink); color: var(--surface); font-size: 12px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; z-index: 20; display: none; pointer-events: none; }
+.vc:hover .vc-tip, .vc:focus-visible .vc-tip { display: block; }
+@media (max-width: 860px) { .vc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .vc-grid { grid-template-columns: 1fr; } }
+.kpis[hidden] { display: none; }
+.mo-top { align-items: stretch; }
+.mo-frase { font-size: 21px; line-height: 1.35; margin: 4px 0 14px; color: var(--ink); }
+.mo-frase .mo-n { font-size: 46px; font-weight: 700; color: var(--gas); line-height: 1; padding: 0 2px; }
+.mo-dots svg { width: 100%; height: auto; display: block; }
+.mo-dots .d { fill: var(--line); } .mo-dots .on { fill: var(--gas); }
+.mo-cap { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.mo-dato { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink2); }
+.mo-dato b { color: var(--ink); font-size: 22px; }
+.mo-lista { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.mo-fila { display: grid; grid-template-columns: 1fr 92px 112px; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 2px solid transparent; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.mo-fila:hover { background: var(--soft); }
+.mo-fila[aria-pressed="true"] { border-color: var(--gas); background: var(--surface); }
+.mo-fila .nm { font-size: 14px; font-weight: 600; } .mo-fila .nm small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.mo-fila svg { width: 92px; height: 30px; display: block; }
+.mo-fila .v { text-align: right; font-weight: 700; font-size: 17px; } .mo-fila .v small { display: block; font-weight: 600; font-size: 11.5px; }
+.mo-fila .v .mas { color: #b4461b; } .mo-fila .v .menos { color: var(--t1); } .mo-fila .v .ig { color: var(--muted); }
+@media (max-width: 480px) { .mo-fila { grid-template-columns: 1fr 64px 70px; } .mo-fila svg { width: 64px; } .mo-frase { font-size: 18px; } .mo-frase .mo-n { font-size: 38px; } }
+.mo-mapa { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 767px) { .mo-mapa { grid-template-columns: 1fr; } }
+.mo-sub { margin: 4px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.mo-sel { margin: 2px 0 8px; font-size: 14px; color: var(--ink2); } .mo-sel select { font: inherit; font-weight: 600; color: var(--ink); padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.mo-res { margin: 4px 0 8px; font-size: 15px; color: var(--ink2); } .mo-res b { color: var(--ink); }
+.mo-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 2px 0 4px; }
+.mo-num .mo-n { font-size: 52px; font-weight: 700; line-height: 1.05; color: var(--ink); }
+.mo-num .mo-u { font-size: 14px; color: var(--muted); }
+.mo-chips { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--ink2); margin-bottom: 6px; }
+.mo-barra { display: block; height: 6px; border-radius: 3px; background: var(--line); margin-top: 5px; overflow: hidden; } .mo-barra i { display: block; height: 100%; background: var(--t1); }
+.mo-fila.est { cursor: default; } .mo-fila.est:hover { background: none; }
+.mo-fila.col .nm { font-style: italic; color: var(--ink2); }
+.mo-fila.on .mo-barra i { background: var(--gas); }
+.mo-fila .nm small b { font-weight: 600; color: var(--ink2); }
+.ca-sel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(128px, 1fr); gap: 10px; overflow-x: auto; padding: 2px 2px 6px; margin-bottom: var(--gap); }
+.ca-b { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 11px 13px; cursor: pointer; box-shadow: var(--shadow); }
+.ca-b:hover { border-color: var(--t3); } .ca-b[aria-pressed="true"] { border-color: var(--gas); }
+.ca-b svg { width: 26px; height: 26px; stroke: var(--t1); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ca-b[aria-pressed="true"] svg { stroke: var(--gas); }
+.ca-b .n { font-size: 13px; font-weight: 600; } .ca-b .v { font-size: 24px; font-weight: 700; line-height: 1.1; } .ca-b .h { font-size: 11.5px; color: var(--muted); }
+.ca-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; margin-bottom: var(--gap); align-items: stretch; }
+.ca-top > .panel { margin-bottom: 0; }
+@media (max-width: 767px) { .ca-top { grid-template-columns: minmax(0, 1fr); } }
+#caMapa { height: 500px; width: 100%; } #caConc { height: 96px; width: 100%; } #caTipo { height: 270px; width: 100%; }
+.ca-med { display: inline-flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 10px; margin: 2px 0 4px; }
+.ca-med button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink2); background: none; border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.ca-med button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.ca-sinw { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (max-width: 767px) { #caMapa { height: 360px; } }
+.ca-comp { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin: 14px 0 8px; background: var(--line); }
+.ca-comp i { display: block; height: 100%; }
+.ca-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink2); } .ca-ley b { color: var(--ink); }
+.ca-ley span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: var(--c); }
+.ca-sinp { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink2); } .ca-sinp b { color: var(--ink); font-size: 20px; }
+.ca-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ca-chip { font: inherit; font-size: 13px; color: var(--ink2); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; } .ca-chip:hover { border-color: var(--gas); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><h1>Salud</h1></div>
+</header>
+<div class="contenido-bec">
+  <aside class="indice" aria-label="Secciones del tablero">
+    <div class="tit">En este tablero</div>
+    <nav class="temas" role="tablist" aria-label="Secciones de Salud">
+      <button role="tab" id="tab-afil" aria-controls="p-afil" data-tema="afil" aria-selected="true">Aseguramiento</button>
+      <button role="tab" id="tab-vac" aria-controls="p-vac" data-tema="vac" aria-selected="false">Vacunaci&#243;n</button>
+      <button role="tab" id="tab-mort" aria-controls="p-mort" data-tema="mort" aria-selected="false">Mortalidad</button>
+      <button role="tab" id="tab-cap" aria-controls="p-cap" data-tema="cap" aria-selected="false">Capacidad instalada</button>
+      <button role="tab" id="tab-serv" aria-controls="p-serv" data-tema="serv" aria-selected="false">Servicios por municipio</button>
+    </nav>
+  </aside>
+  <div class="contenido-principal">
+
+<div class="barra">
+  <div class="wrap filtros" role="group" aria-label="Filtros"><div class="filtros-campos">
+    <div class="campo" data-en="afil vac"><label for="fDep">Departamento</label><select id="fDep"></select></div>
+    <div class="campo" data-en="afil"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo" data-en="vac"><label for="fBio">Vacuna</label><select id="fBio"></select></div>
+    <div class="campo" data-en="vac"><label for="fVy">Periodo</label><select id="fVy"></select></div>
+    <div class="campo" data-en=""><label for="fInd">Indicador</label><select id="fInd"></select></div>
+    <div class="campo" data-en="mort"><label for="fPer">Periodo</label><select id="fPer"></select></div>
+    <div class="campo" data-en="vac mort cap"><label for="fMun">Municipio</label><select id="fMun"></select></div>
+    <div class="campo" data-en="serv"><label for="fSmun">Municipio</label><select id="fSmun"></select></div>
+    <div class="campo" data-en="serv"><label for="fServ">Servicio en el mapa</label><select id="fServ"></select></div>
+    <div class="campo" data-en=""><label for="fGrp">Grupo</label><select id="fGrp"></select></div>
+    <div class="campo" data-en="serv cap"><label for="fNaju">Naturaleza</label><select id="fNaju"></select></div>
+    <div class="campo" data-en=""><label for="fMed">Medida</label><select id="fMed"><option value="cant">Cantidad</option><option value="hab">Por 1.000 habitantes</option></select></div>
+    <div class="campo" data-en="red"><label for="fRmun">Municipio</label><select id="fRmun"></select></div>
+    <div class="campo" data-en="red"><label for="fInt">Intervención</label><select id="fInt"></select></div>
+    </div><p class="corte" id="corte" aria-live="polite"></p>
+  </div>
+</div>
+
+<noscript><p class="wrap alerta-carga">Esta página necesita JavaScript para dibujar los gráficos y las tablas.</p></noscript>
+<main class="wrap" id="principal">
+
+  <!-- 1. Aseguramiento -->
+  <div role="tabpanel" id="p-afil" aria-labelledby="tab-afil">
+    <p class="sv-lect" id="afLect"></p>
+    <section class="kpis" aria-label="Resumen de afiliación" id="kAfil"></section>
+    <div class="fila2">
+      <section class="panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="afTit">Regímenes de afiliación</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">De cada 100 afiliados del departamento y año elegidos. Cada figura es 1 de cada 100.</div></div><div class="rg-fila" id="afGrupos"></div></section>
+      <section class="panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tAfComp">Frente al Caribe</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Parte de los afiliados en cada régimen, ordenados por peso del subsidiado. Clic en un departamento para elegirlo.</div></div><p class="leyenda" id="lAfComp"></p><div id="afComp" role="img"></div></section>
+    </div>
+    <section class="panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tAfInf">Donde hay más informalidad, hay menos afiliados al contributivo</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">Cada punto es un departamento del Caribe en el año elegido. Hacia la derecha, más ocupados informales (DANE, GEIH); hacia arriba, más afiliados en el contributivo. Son solo 7 departamentos: San Andrés no tiene dato de informalidad. Clic en un punto para elegirlo.</div></div><div id="afInf" role="img" style="height:380px"></div><p class="nota" id="afInfNota"></p></section>
+    <section class="panel"><div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tAfSerie">Más afiliados, con el mismo reparto</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">La altura de cada barra es el número de afiliados; dentro, el porcentaje de cada régimen. Clic en un año para elegirlo.</div></div><p class="leyenda" id="lAfSerie"></p><div id="afSerie" role="img"></div></section>
+  </div>
+
+  <!-- 2. Vacunación -->
+  <div role="tabpanel" id="p-vac" aria-labelledby="tab-vac" hidden>
+    <p class="sv-lect" id="vaLect"></p>
+    <div class="fila2">
+      <section class="panel" aria-labelledby="tVaMapa">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tVaMapa">Municipios de Bolívar</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sVaMapa"></div></div>
+        <p class="leyenda" id="lVaMapa"></p>
+        <div id="vaMapa" role="img" style="height:500px"></div>
+        <p class="clave" id="nVaMapa" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel" aria-labelledby="tVaDots">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tVaDots">Frente al Caribe</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip">La misma vacuna y el mismo año en los 8 departamentos del Caribe. Clic en un departamento para elegirlo.</div></div>
+        <div id="vaDots" role="img" style="height:500px"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3. Mortalidad -->
+  <div role="tabpanel" id="p-mort" aria-labelledby="tab-mort" hidden>
+    <div class="fila2 mo-top">
+      <section class="panel" aria-labelledby="tMoLista">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tMoLista">Principales indicadores</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sMoLista"></div></div>
+        <div id="moLista" class="mo-lista"></div>
+        <p class="nota" id="nMoLista"></p>
+      </section>
+      <section class="panel" aria-labelledby="tMoHero">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tMoHero"></span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sMoHero"></div></div>
+        <div id="moNum"></div>
+        <p class="leyenda" id="lMoBarras"></p>
+        <div id="moBarras" role="img"></div>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="tMoMapa">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tMoMapa">Municipios de Bolívar</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sMoMapa"></div></div>
+      <div class="mo-mapa">
+        <div><div id="moMapa" role="img"></div><p class="clave" id="nMoMapa" role="status" aria-live="polite"></p></div>
+        <div><h3 class="mo-sub">Donde hay más casos</h3><div id="moTop" class="mo-lista"></div></div>
+      </div>
+    </section>
+    <div class="fila2">
+      <section class="panel" aria-labelledby="tMoCausas">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tMoCausas">Muertes de menores de 5 años por causa</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sMoCausas"></div></div>
+        <div id="moCausas" role="img"></div>
+        <p class="nota" id="nMoCausas"></p>
+      </section>
+      <section class="panel" aria-labelledby="tMoMan">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tMoMan">Frente al Caribe: antes y ahora</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sMoMan"></div></div>
+        <p class="mo-sel">Comparar <select id="moA" aria-label="Año de partida"></select> con <select id="moB" aria-label="Año final"></select></p>
+        <p class="leyenda" id="lMoMan"></p>
+        <div id="moMan" role="img"></div>
+        <p class="nota" id="nMoMan"></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4. Capacidad instalada -->
+  <div role="tabpanel" id="p-serv" aria-labelledby="tab-serv" hidden>
+    <p class="sv-lect clave" id="svLect" role="status" aria-live="polite"></p>
+    <div class="sv-grid">
+      <section class="card sv-card"><h2 id="svTit"></h2><div class="sv-ley"><span><i class="si"></i>Se atiende en una sede</span><span><i class="ot"></i>Solo a distancia, en casa o en jornadas</span><span><i class="no"></i>No habilitado</span></div><div id="svMapa" style="height:620px" role="img"></div></section>
+      <section class="card sv-card"><h2 id="svMunTit"></h2><div class="sv-big" id="svBig"></div><div class="sv-pasos" id="svPasos" aria-hidden="true"></div><p class="sv-sub" id="svMunSub"></p><h3 class="mo-sub" id="svFaltaT"></h3><div class="sv-chips" id="svFalta"></div><details class="sv-todos"><summary id="svSum"></summary><div id="svTodos"></div></details></section>
+    </div>
+    <section class="card sv-card" style="margin-top:20px"><h2>Cobertura de los servicios principales</h2><p class="sv-sub">Cada columna es un municipio, ordenados de más a menos servicios; cada fila, un servicio. Clic en una columna para ver el municipio y en una fila para verla en el mapa.</p><div class="sv-ley"><span><i class="si"></i>En una sede</span><span><i class="ot"></i>Solo a distancia, en casa o en jornadas</span><span><i class="no"></i>No habilitado</span></div><div style="overflow-x:auto"><div id="svCuad" style="min-width:980px;height:560px" role="img"></div></div></section>
+  </div>
+
+  <div role="tabpanel" id="p-cap" aria-labelledby="tab-cap" hidden>
+    <div id="caSel" class="ca-sel" role="group" aria-label="Recurso"></div>
+    <div class="ca-top">
+      <section class="panel" aria-labelledby="tCaMapa">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tCaMapa">Municipios de Bolívar</span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sCaMapa"></div></div>
+        <div class="ca-med" role="group" aria-label="Medida del mapa"><button type="button" data-m="hab">Por 1.000 habitantes</button><button type="button" data-m="cant">Cantidad</button></div>
+        <div id="caMapa" role="img"></div>
+        <p class="clave" id="nCaMapa" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel" aria-labelledby="tCaFicha">
+        <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tCaFicha"></span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sCaFicha"></div></div>
+        <div id="caFicha"></div>
+        <h3 class="mo-sub" style="margin-top:16px">Tipo</h3>
+        <div id="caTipo" role="img"></div>
+        <p class="nota" id="nCaFicha"></p>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="tCaConc">
+      <div class="ayuda"><h2><span class="tp" tabindex="0"><span id="tCaConc"></span><span class="i" aria-hidden="true">i</span></span></h2><div class="tip" role="tooltip" id="sCaConc"></div></div>
+      <div id="caConc" role="img"></div>
+      <div class="ca-ley" id="caConcLey" style="margin-top:10px"></div>
+      <p class="nota" id="nCaConc"></p>
+      <div class="ca-sinw"><h3 class="mo-sub" id="caSinT"></h3><div id="caSin" class="ca-chips"></div></div>
+    </section>
+  </div>
+
+  <!-- 5. Estado de la red -->
+  <div role="tabpanel" id="p-red" aria-labelledby="tab-red" hidden>
+    <p class="aviso-muestra" id="avRed"></p>
+    <section class="kpis" aria-label="Resumen del estado de la red" id="kRed"></section>
+    <section class="panel" aria-labelledby="tReEstado">
+      <h2 id="tReEstado">Estado físico de las edificaciones</h2>
+      <p class="sub" id="sReEstado"></p>
+      <p class="leyenda" id="lReEstado"></p>
+      <div id="reEstado" role="img"></div>
+      <details class="datos" data-tabla="reEstado"><summary>Ver las cifras en tabla</summary><div class="tabla"></div><button class="csv" data-csv="reEstado">Descargar CSV</button></details>
+    </section>
+    <div class="fila2">
+      <section class="panel" aria-labelledby="tReGrid">
+        <h2 id="tReGrid">Estudio de vulnerabilidad y refuerzo</h2>
+        <p class="sub">Número de edificios. Un edificio sin estudio no sabe si necesita refuerzo.</p>
+        <div id="reGrid" role="img"></div>
+      </section>
+      <section class="panel" aria-labelledby="tReAnios">
+        <h2 id="tReAnios">Cuándo se construyeron</h2>
+        <p class="sub">Edificios por década de construcción.</p>
+        <div id="reAnios" role="img"></div>
+        <p class="nota" id="nReAnios"></p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p id="pieComo"></p>
+    <p id="fuente"></p>
+    <p id="pieDatos" hidden></p>
+    <p class="sigue"><span>Bolívar en cifras · Departamento de Investigaciones Económicas, Cámara de Comercio de Cartagena</span></p>
+  </footer>
+</main>
+  </div>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+if (typeof echarts === 'undefined') {
+  document.getElementById('principal').insertAdjacentHTML('afterbegin', '<p class="alerta-carga" role="alert">No se pudo cargar la librería de gráficos (se descarga de cdnjs.cloudflare.com; revisa la conexión). Las cifras están en el archivo, pero los gráficos no se pueden dibujar sin ella.</p>');
+  throw new Error('ECharts no disponible');
+}
+const FUENTE = '"IBM Plex Sans", system-ui, sans-serif';
+echarts.registerTheme('ccc', { textStyle: { fontFamily: FUENTE }, tooltip: { textStyle: { fontFamily: FUENTE } } });
+echarts.registerMap('bolivar', D.geo);
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const cssv = n => getComputedStyle(document.querySelector('.tablero-bec') || document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const pct = (v, d = 1) => v == null ? 'sin dato' : miles(v, d) + ' %';
+const signo = v => (v > 0 ? '+' : v < 0 ? '−' : '±');
+const chip = (dif, txt) => '<span class="chip ' + (dif > 0 ? 'up' : dif < 0 ? 'dn' : 'eq') + '">' + (dif > 0 ? '▲ ' : dif < 0 ? '▼ ' : '') + txt + '</span>';
+const tip = () => ({ confine: true, backgroundColor: '#FFF4E6', borderColor: '#FC8900', borderWidth: 1, padding: 10, textStyle: { color: '#2D2727', fontFamily: FUENTE, fontSize: 12 }, extraCssText: 'max-width:300px;white-space:normal;box-shadow:0 10px 26px #0b37772e' });
+const posicionFichaMapa = (p, params, dom, rect, size) => { const [w, h] = size.viewSize, [cw, ch] = size.contentSize; const x = p[0] > w / 2 ? 6 : Math.max(6, w - cw - 6), y = p[1] > h / 2 ? 6 : Math.max(6, h - ch - 6); return [Math.min(Math.max(6, x), Math.max(6, w - cw - 6)), Math.min(Math.max(6, y), Math.max(6, h - ch - 6))]; };
+const pieFuente = f => '<br><span style="color:' + cssv('--muted') + ';font-size:12px">Fuente: ' + f + '</span>';
+const MOVIMIENTO = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const DUR = MOVIMIENTO ? 220 : 0;
+const MAP_DUR = MOVIMIENTO ? 1800 : 0, MAP_ZOOM = { mun: false, serv: false }, MAP_SELECTED = { mun: false, serv: false };
+function geoCentroMunicipio(cod) {
+  const f = D.geo.features.find(x => x.properties.cod_divipola === cod); if (!f) return undefined;
+  const pts = []; const walk = x => { if (!Array.isArray(x)) return; if (typeof x[0] === 'number') pts.push(x); else x.forEach(walk); }; walk(f.geometry.coordinates);
+  if (!pts.length) return undefined;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+}
+function elegirMunicipio(tipo, cod, desdeMapa = false) {
+  const campo = tipo === 'serv' ? 'smun' : 'mun', mismo = S[campo] === cod;
+  S[campo] = desdeMapa && mismo ? cod : cod;
+  MAP_SELECTED[tipo] = !!cod;
+  MAP_ZOOM[tipo] = desdeMapa && mismo ? !MAP_ZOOM[tipo] : !!cod;
+  render(); avisar(cod ? 'Municipio: ' + nom(cod) : 'Todo Bolívar');
+}
+function focoMapa(tipo, cod) { const activo = MAP_ZOOM[tipo] && cod; return { center: activo ? geoCentroMunicipio(cod) : undefined, zoom: activo ? 3.2 : 1, animationDuration: MAP_DUR, animationDurationUpdate: MAP_DUR, animationEasingUpdate: 'cubicInOut' }; }
+function mostrarFichaSeleccionada() {
+  const tipo = S.tema === 'serv' ? 'serv' : 'mun', cod = tipo === 'serv' ? S.smun : S.mun;
+  if (!MAP_SELECTED[tipo] || !cod) return;
+  const id = tipo === 'serv' ? 'svMapa' : ({ vac: 'vaMapa', mort: 'moMapa', cap: 'caMapa' })[S.tema], ch = id && CH[id];
+  if (!ch || ch.isDisposed()) return;
+  const series = ch.getOption().series || [], i = series.findIndex(s => s.type === 'map'), si = series[i];
+  const di = si && (si.data || []).findIndex(d => d.name === cod);
+  if (i >= 0 && di >= 0) ch.dispatchAction({ type: 'showTip', seriesIndex: i, dataIndex: di });
+}
+const ejeX = extra => Object.assign({ axisLine: { lineStyle: { color: cssv('--line') } }, axisTick: { show: false }, axisLabel: { color: cssv('--muted'), fontSize: 12 }, splitLine: { lineStyle: { color: cssv('--line') } } }, extra || {});
+function mostrarVacio(ch, mensaje) {
+  const el = ch.getDom(); if (el.dataset.alto === undefined) el.dataset.alto = el.style.height || '';
+  el.style.height = '110px'; ch.clear(); ch.resize();
+  ch.setOption({ graphic: { type: 'text', left: 'center', top: 'middle', style: { text: mensaje, fill: cssv('--muted'), font: '14px ' + FUENTE, width: 300, overflow: 'break' } } }, true);
+}
+function listo(ch) { const el = ch.getDom(); if (el.dataset.alto !== undefined) { el.style.height = el.dataset.alto; delete el.dataset.alto; ch.resize(); } }
+function alto(ch, px) { const el = ch.getDom(); if (el.style.height !== px + 'px') { el.style.height = px + 'px'; ch.resize(); } }
+const CH = {};
+function grafico(id, onClick) {
+  if (!CH[id]) {
+    CH[id] = echarts.init($(id), 'ccc', { renderer: 'svg' });
+    const ch = CH[id], set = ch.setOption.bind(ch);
+    ch.setOption = (o, ...args) => {
+      if (o && o.tooltip) {
+        const ponerEstilo = t => ({ ...tip(), ...t, confine: true, backgroundColor: '#FFF4E6', borderColor: '#FC8900', borderWidth: 1, padding: 10,
+          textStyle: { ...(t.textStyle || {}), color: '#2D2727', fontFamily: FUENTE, fontSize: 12 }, extraCssText: 'max-width:300px;white-space:normal;box-shadow:0 10px 26px #0b37772e' });
+        o = { ...o, tooltip: Array.isArray(o.tooltip) ? o.tooltip.map(ponerEstilo) : ponerEstilo(o.tooltip) };
+      }
+      return set(o, ...args);
+    };
+    if (onClick) CH[id].on('click', p => { CH[id].dispatchAction({ type: 'hideTip' }); setTimeout(() => onClick(p), 0); });
+  }
+  return CH[id];
+}
+const tarjeta = (t, def, v, d) => '<article class="card kpi" tabindex="0"><h2>' + t + '</h2>' + v + (d || '') + '<p class="def" role="tooltip"><span class="def-label">Definición</span>' + def + '</p></article>';
+function fichaMapa(titulo, subtitulo, valor, unidad, descripcion, interpretacion, fuente, detalle = '') {
+  return BEC.tooltip({ titulo, periodo: subtitulo, valor: valor == null ? 'Sin dato' : valor, unidad, definicion: descripcion, descripcion: detalle, interpretacion, fuente });
+}
+const ayudaIndicador = (definicion, lectura, fuente = '') => '<span class="def-label">Definición</span>' + esc(definicion) + (lectura ? '<br><span class="def-label" style="margin-top:8px">Cómo leerlo</span>' + esc(lectura) : '') + (fuente ? '<br><span class="def-label" style="margin-top:8px">Fuente</span>' + esc(fuente) : '');
+function actualizarClave(id, texto) { const el = $(id); if (!el) return; if (window.BEC && BEC.actualizarClave) BEC.actualizarClave(el, texto); else el.textContent = texto; }
+const SD = '<div class="v na">Sin dato</div>';
+const leyenda = items => items.map(([st, t]) => '<span><i aria-hidden="true" style="' + st + '"></i>' + t + '</span>').join('');
+const nom = c => D.nom[c] || c;
+const BOL = '13';
+
+/* ---------- estado ---------- */
+const VPER = [...new Set(D.vac.map(v => v[1]))].sort();                 // '2018' … '2025', '2026-08'
+const VANUAL = VPER.filter(p => !p.includes('-'));
+const MANIOS = [...new Set(D.md.map(r => r[1]))].sort();
+const MDEF = MANIOS.filter(y => !D.prelim.includes(y));
+const GRUPOS = [[MDEF[0], MDEF[0] + 2], [MDEF[0] + 3, MDEF[0] + 5]].filter(x => x[1] <= MDEF[MDEF.length - 1]);
+const PERIODOS = [...MANIOS.slice().reverse().map(y => ({ k: String(y), a: y, b: y })), ...GRUPOS.reverse().map(([a, b]) => ({ k: a + '-' + b, a, b }))];
+const GRUPOS_CAP = ['CAMAS', 'CONSULTORIOS', 'CAMILLAS', 'SALAS', 'SILLAS', 'AMBULANCIAS', 'UNIDAD MOVIL'];
+const NGRP = { CAMAS: 'Camas', CONSULTORIOS: 'Consultorios', CAMILLAS: 'Camillas', SALAS: 'Salas', SILLAS: 'Sillas', AMBULANCIAS: 'Ambulancias', 'UNIDAD MOVIL': 'Unidades móviles' };
+const INTERV = [...new Set(D.red.map(r => r[12] || 'Sin dato'))].sort((a, b) => a.localeCompare(b, 'es'));
+const INICIAL = { dep: BOL, y: Math.max(...Object.values(D.af[BOL]).map(r => r[0])), bio: 1, vy: VANUAL[VANUAL.length - 1], smun: '13001', serv: 'ATENCIÓN DEL PARTO', ind: D.mi[0][0], per: String(MANIOS[MANIOS.length - 1]), manA: MANIOS[0], manB: MANIOS[MANIOS.length - 1], mun: '', grp: 'CAMAS', naju: '', med: 'hab', rmun: '', intv: '' };
+const S = Object.assign({ tema: 'afil' }, INICIAL);
+// «Estado de la red» quitada el 7-dic-2026 (datos sin actualizar). Para volver: pestaña, 'red' aquí y red=RED en build_salud.py
+const TEMAS = ['afil', 'vac', 'mort', 'cap', 'serv'];
+const CLAVE = [['URGENCIAS', 'Urgencias'], ['MEDICINA GENERAL', 'Medicina general'], ['ATENCIÓN DEL PARTO', 'Atención del parto'], ['GINECOBSTETRICIA', 'Ginecobstetricia'], ['PEDIATRÍA', 'Pediatría'], ['MEDICINA INTERNA', 'Medicina interna'], ['HOSPITALIZACIÓN ADULTOS', 'Hospitalización de adultos'], ['HOSPITALIZACIÓN PEDIÁTRICA', 'Hospitalización pediátrica'], ['CIRUGÍA GENERAL', 'Cirugía general'], ['PSICOLOGÍA', 'Psicología'], ['PSIQUIATRÍA', 'Psiquiatría'], ['CUIDADO INTENSIVO ADULTOS', 'Cuidado intensivo de adultos'], ['TRANSPORTE ASISTENCIAL BASICO', 'Ambulancia básica']];
+const nomS = s => (CLAVE.find(c => c[0] === s) || [])[1] || s.charAt(0) + s.slice(1).toLowerCase().replace(/\s+/g, ' ').replace('diagnosticas', 'diagnósticas');
+// [grupo, sedes con atención en sede, de ellas públicas, sedes solo en otra modalidad], según la naturaleza elegida
+const datoS = (m, s) => { const x = (D.serv[m] || {})[s]; if (!x) return null; const l = Object.entries(x[1]).filter(([n]) => !S.naju || n === S.naju); if (!l.length) return null;
+  return [x[0], l.reduce((a, [, v]) => a + v[0], 0), l.reduce((a, [n, v]) => a + (n === 'Pública' ? v[0] : 0), 0), l.reduce((a, [, v]) => a + v[1], 0)]; };
+const estadoS = (m, s) => { const x = datoS(m, s); return !x ? 0 : x[1] > 0 ? 2 : 1; };
+
+function opciones(sel, pares) { $(sel).innerHTML = pares.map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + '</option>').join(''); }
+function initFiltros() {
+  opciones('fDep', D.caribe.map(d => [d, nom(d)]).sort((a, b) => (a[0] !== BOL) - (b[0] !== BOL) || a[1].localeCompare(b[1], 'es')));
+  opciones('fAnio', D.af[BOL].map(r => [r[0], r[0]]).reverse());
+  opciones('fBio', D.bios.map((b, i) => [i, b[1]]));
+  opciones('fVy', VPER.slice().reverse().map(p => [p, p.includes('-') ? p.slice(0, 4) + ' ene–ago (avance)' : p]));
+  opciones('fInd', D.mi.map(m => [m[0], m[1]]));
+  opciones('fPer', PERIODOS.map(p => [p.k, p.a === p.b ? p.k + (D.prelim.includes(p.a) ? ' (preliminar)' : '') : p.a + '–' + p.b + ' (agrupado)']));
+  opciones('fMun', [['', 'Todo Bolívar'], ...D.mun.map(m => [m, nom(m)])]);
+  opciones('fSmun', D.mun.map(m => [m, nom(m)]));
+  const otros = [...new Set(Object.values(D.serv).flatMap(o => Object.keys(o)))].filter(s => !CLAVE.some(c => c[0] === s)).sort((a, b) => a.localeCompare(b, 'es'));
+  $('fServ').innerHTML = [['Principales', CLAVE.map(c => c[0])], ['Todos los demás', otros]].map(([g, l]) => '<optgroup label="' + g + '">' + l.map(s => '<option value="' + esc(s) + '">' + esc(nomS(s)) + '</option>').join('') + '</optgroup>').join('');
+  opciones('fGrp', GRUPOS_CAP.map(g => [g, NGRP[g]]));
+  opciones('fNaju', [['', 'Todas'], ['Pública', 'Pública'], ['Privada', 'Privada'], ['Mixta', 'Mixta']]);
+  const munRed = [...new Set(D.red.map(r => r[0]))].sort((a, b) => nom(a).localeCompare(nom(b), 'es'));
+  opciones('fRmun', [['', 'Todos (44)'], ...munRed.map(m => [m, nom(m)])]);
+  opciones('fInt', [['', 'Todas'], ...INTERV.map(t => [t, t])]);
+  const mapa = { fDep: 'dep', fAnio: 'y', fBio: 'bio', fVy: 'vy', fInd: 'ind', fPer: 'per', fMun: 'mun', fGrp: 'grp', fNaju: 'naju', fMed: 'med', fRmun: 'rmun', fInt: 'intv', fSmun: 'smun', fServ: 'serv' };
+  Object.entries(mapa).forEach(([id, k]) => $(id).onchange = e => { const v = e.target.value; S[k] = ['y', 'bio', 'ind'].includes(k) ? +v : v; if (k === 'mun') { MAP_ZOOM.mun = !!v; MAP_SELECTED.mun = !!v; } if (k === 'smun') { MAP_ZOOM.serv = !!v; MAP_SELECTED.serv = !!v; } render(); });
+  document.querySelectorAll('[data-tema]').forEach(t => t.onclick = () => { S.tema = t.dataset.tema; render(); });
+  document.querySelector('.temas').addEventListener('keydown', e => { const i = TEMAS.indexOf(S.tema);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S.tema = TEMAS[(i + (e.key === 'ArrowRight' ? 1 : TEMAS.length - 1)) % TEMAS.length]; render(); $('tab-' + S.tema).focus(); } });
+}
+function syncFiltros() {
+  const v = { fDep: S.dep, fAnio: S.y, fBio: S.bio, fVy: S.vy, fInd: S.ind, fPer: S.per, fMun: S.mun, fGrp: S.grp, fNaju: S.naju, fMed: S.med, fRmun: S.rmun, fInt: S.intv, fSmun: S.smun, fServ: S.serv };
+  Object.entries(v).forEach(([id, x]) => $(id).value = x);
+}
+function leerHash() {
+  const h = new URLSearchParams(location.hash.slice(1)), g = k => h.get(k);
+  if (TEMAS.includes(g('t'))) S.tema = g('t');
+  if (D.caribe.includes(g('d'))) S.dep = g('d');
+  if (D.mun.includes(g('sm'))) { S.smun = g('sm'); MAP_SELECTED.serv = true; }
+  if (D.mun.includes(g('m'))) { S.mun = g('m'); MAP_SELECTED.mun = true; }
+  if (g('s') && Object.values(D.serv).some(o => o[g('s')])) S.serv = g('s');
+  if (D.af[BOL].some(r => r[0] === +g('y'))) S.y = +g('y');
+  const b = D.bios.findIndex(x => x[0] === g('v')); if (b >= 0) S.bio = b;
+  if (VPER.includes(g('vy'))) S.vy = g('vy');
+  if (D.mi.some(m => m[0] === +g('i'))) S.ind = +g('i');
+  if (PERIODOS.some(p => p.k === g('p'))) S.per = g('p');
+  if (g('m') === '' || D.mun.includes(g('m'))) S.mun = g('m');
+  if (GRUPOS_CAP.includes(g('g'))) S.grp = g('g');
+  if (['', 'Pública', 'Privada', 'Mixta'].includes(g('n'))) S.naju = g('n');
+  if (['cant', 'hab'].includes(g('me'))) S.med = g('me');
+  if (g('rm') === '' || D.red.some(r => r[0] === g('rm'))) S.rmun = g('rm');
+  if (g('ti') === '' || INTERV.includes(g('ti'))) S.intv = g('ti');
+}
+function escribirHash() {
+  const p = { t: S.tema };
+  if (S.tema === 'afil') Object.assign(p, { d: S.dep, y: S.y });
+  if (S.tema === 'vac') Object.assign(p, { d: S.dep, v: D.bios[S.bio][0], vy: S.vy, m: S.mun });
+  if (S.tema === 'mort') Object.assign(p, { i: S.ind, p: S.per, m: S.mun });
+  if (S.tema === 'cap') Object.assign(p, { g: S.grp, n: S.naju, me: S.med, m: S.mun });
+  if (S.tema === 'red') Object.assign(p, { rm: S.rmun, ti: S.intv });
+  if (S.tema === 'serv') Object.assign(p, { sm: S.smun, s: S.serv, n: S.naju });
+  history.replaceState(null, '', '#' + new URLSearchParams(p));
+}
+function pintarEstado() {
+  const claves = { serv: ['smun', 'serv', 'naju'], afil: ['dep', 'y'], vac: ['dep', 'bio', 'vy'], mort: ['ind', 'per', 'mun'], cap: ['grp', 'naju', 'med', 'mun'], red: ['rmun', 'intv'] }[S.tema];
+  const inicial = claves.every(k => S[k] === INICIAL[k]);
+  let h = '';
+  if (S.tema === 'vac' && S.vy.includes('-')) h += '<span class="etq">Avance ene–ago ' + S.vy.slice(0, 4) + ': no comparable con un año completo</span>';
+  if (S.tema === 'mort' && perActual().b >= Math.min(...D.prelim)) h += '<span class="etq">' + D.prelim.join(', ') + ': cifra preliminar</span>';
+  if (S.tema === 'serv') h += '<span class="etq gris">Foto al ' + D.corte_serv + '</span>';
+  if (S.tema === 'cap') h += '<span class="etq gris">Foto al ' + D.corte_reps + '</span>';
+  if (S.tema === 'red') h += '<span class="etq gris">Muestra de la red pública, sin año</span>';
+  const csvVista = { afil: 'afSerie', vac: 'vaMapa', mort: 'moMapa', cap: 'caMapa', serv: 'serv' }[S.tema];
+  $('corte').innerHTML = h + '<div class="filtros-acciones-verticales" role="group" aria-label="Acciones de filtros"><button type="button" class="accion-icono" id="bec-csv" data-csv="' + csvVista + '" aria-label="Descargar datos de la vista actual" title="Descargar datos de la vista actual en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button><button type="button" class="accion-icono" id="reset" aria-label="Restablecer filtros" title="Restablecer todos los filtros"' + (inicial ? ' hidden' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button></div>';
+  $('reset').onclick = () => { claves.forEach(k => S[k] = INICIAL[k]); if (S.tema === 'vac' || S.tema === 'mort' || S.tema === 'cap') { MAP_SELECTED.mun = false; MAP_ZOOM.mun = false; } if (S.tema === 'serv') { MAP_SELECTED.serv = false; MAP_ZOOM.serv = false; } render(); };
+  escribirHash();
+}
+let tAviso;
+function avisar(msg) { const c = $('corte'); c.insertAdjacentHTML('afterbegin', '<span class="cambio">' + esc(msg) + '</span>'); c.classList.add('aviso'); clearTimeout(tAviso); tAviso = setTimeout(() => c.classList.remove('aviso'), 900); }
+
+/* ---------- CSV y tablas (las tablas muestran las mismas filas que el CSV) ---------- */
+let CAPTURA = null;
+function descargarCSV(nombre, encabezado, filas) {
+  if (CAPTURA) { CAPTURA = [nombre, encabezado, filas]; return; }
+  const celda = v => v === null || v === undefined ? '' : typeof v === 'number' ? String(v).replace('.', ',') : '"' + String(v).replace(/"/g, '""') + '"';
+  const txt = '﻿' + [encabezado, ...filas].map(f => f.map(celda).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+  a.download = nombre + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
+const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+function datos(k) { CAPTURA = true; try { CSV[k](); return CAPTURA === true ? null : CAPTURA; } finally { CAPTURA = null; } }
+const ORDEN = {};
+const fmtCelda = v => v === '' ? '<span class="sd" title="no aplica">—</span>' : v === null || v === undefined ? '<span class="sd">sin dato</span>'
+  : typeof v === 'number' ? (Number.isInteger(v) && Math.abs(v) >= 10000 ? miles(v) : Number.isInteger(v) ? String(v) : miles(v, Math.abs(v) >= 100 ? 1 : 2)) : esc(v);
+function pintarTablaDatos(det) {
+  const k = det.dataset.tabla, d = datos(k), caja = det.querySelector('.tabla'); if (!d || !caja) return;
+  const [, enc, filas0] = d, [col, dir] = ORDEN[k] || [null, 1];
+  const filas = col === null ? filas0 : filas0.slice().sort((a, b) => { const x = a[col], y = b[col];
+    if (x === null || x === undefined || x === '') return 1; if (y === null || y === undefined || y === '') return -1;
+    return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })) * dir; });
+  caja.innerHTML = '<table><caption>' + miles(filas.length) + ' filas · «sin dato» = la fuente no trae el valor (no es cero) · «—» = no aplica</caption><thead><tr>' +
+    enc.map((h, i) => '<th scope="col"' + (i === col ? ' aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-col="' + i + '">' + esc(h) + '</button></th>').join('') + '</tr></thead><tbody>' +
+    filas.map(f => '<tr>' + f.map((v, i) => '<td' + (i ? ' class="num"' : '') + '>' + fmtCelda(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  caja.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { const c = +b.dataset.col; ORDEN[k] = [c, ORDEN[k] && ORDEN[k][0] === c ? -ORDEN[k][1] : 1]; pintarTablaDatos(det); });
+}
+document.querySelectorAll('details[data-tabla]').forEach(det => det.addEventListener('toggle', () => { if (det.open) pintarTablaDatos(det); }));
+const refrescarTablas = () => document.querySelectorAll('details[data-tabla][open]').forEach(pintarTablaDatos);
+document.addEventListener('click', e => { const b = e.target.closest('[data-csv]'); if (b && CSV[b.dataset.csv]) CSV[b.dataset.csv](); });
+const r1 = v => v == null ? null : Math.round(v * 10) / 10, r2 = v => v == null ? null : Math.round(v * 100) / 100;
+
+/* =====================================================================================
+   1. ASEGURAMIENTO (afiliación por régimen; solo departamentos del Caribe)
+   fila de D.af[dep]: [año, contributivo, subsidiado, excepción, afiliados, población DANE]
+   ===================================================================================== */
+const REG = ['Contributivo', 'Subsidiado', 'Excepción y especiales'];
+const COLREG = () => [cssv('--t1'), cssv('--gas'), cssv('--otros')];
+const afFila = (d, y) => D.af[d].find(r => r[0] === y) || null;
+const por100 = r => r && r[5] ? r[4] / r[5] * 100 : null;
+// valores: millones, miles o unidades según el tamaño
+const corto = n => n >= 1e6 ? [miles(n / 1e6, 2), 'millones'] : n >= 1e4 ? [miles(n / 1e3), 'mil'] : [miles(n), ''];
+const cortoT = n => corto(n).join(' ').trim();
+const FRAC = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10]];
+const fraccion = p => { const f = FRAC.find(([a, b]) => Math.abs(p - a / b) <= .025); return f ? f[0] + ' de cada ' + f[1] : Math.round(p * 100) + ' de cada 100'; };
+// partes de 100 que suman exactamente 100 (mayor residuo)
+const de100 = vals => { const t = vals.reduce((a, b) => a + b, 0), x = vals.map(v => v / t * 100), n = x.map(Math.floor);
+  x.map((v, i) => [v - n[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - n.reduce((a, b) => a + b, 0)).forEach(([, i]) => n[i]++); return n; };
+const ICOREG = ['<path d="M9 6V4h6v2h5v14H4V6h5zm2 0h2V5.5h-2V6z"/>', '<path d="M12 3l9 8h-3v10h-4v-6h-4v6H6V11H3z"/>', '<path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.600-2-8-6-8-11V5z"/>'];
+const QUIEN = ['Cotiza por su trabajo o pensión, y su familia', 'No tiene capacidad de pago: lo paga el Estado', 'Fuerzas Militares, Policía, magisterio, Ecopetrol y universidades públicas'];
+// de lo que creció la afiliación desde el primer año, cuánto fue en el subsidiado
+function tarjetaNuevos(r) {
+  const a = D.af[S.dep][0], dT = r[4] - a[4], dS = r[2] - a[2];
+  const def = 'Del aumento de afiliados entre ' + a[0] + ' y el año elegido, la parte que corresponde al régimen subsidiado. Es la diferencia entre los dos años, no un seguimiento de cada persona. Fuente: Ministerio de Salud, BDUA.';
+  const titulo = 'Nuevos afiliados desde ' + a[0] + ' que están en el subsidiado';
+  if (S.y === a[0]) return tarjeta(titulo, def, '<div class="v na">Elige un año posterior</div>', '');
+  if (dT > 0 && dS >= 0 && dS <= dT) return tarjeta(titulo, def, '<div class="v num">' + Math.round(dS / dT * 100) + '<small>de cada 100</small></div>', '<span class="d">+' + cortoT(dT) + ' afiliados en total</span>');
+  // si algún régimen bajó, la proporción no tiene sentido: se muestran los cambios
+  const f = x => signo(x) + cortoT(Math.abs(x));
+  return tarjeta('Cambio del subsidiado desde ' + a[0], def, '<div class="v num">' + f(dS) + '</div>', '<span class="d">Afiliados en total: ' + f(dT) + '</span>');
+}
+function renderAfil() {
+  const r = afFila(S.dep, S.y), p = afFila(S.dep, S.y - 1), dn = nom(S.dep), cr = COLREG();
+  const def0 = ' Fuente: Ministerio de Salud, base de afiliados (BDUA).';
+  const dPers = (a, b) => a == null || b == null ? '<span class="d">Sin dato para ' + (S.y - 1) + '</span>' : '<span class="d">' + chip(a - b, signo(a - b) + cortoT(Math.abs(a - b))) + '<span>vs ' + (S.y - 1) + '</span></span>';
+  const v = x => { if (x == null) return SD; const c = corto(x); return '<div class="v num">' + c[0] + '<small>' + c[1] + '</small></div>'; };
+  $('kAfil').innerHTML =
+    tarjeta('Afiliados', 'Contributivo + subsidiado + excepción y especiales, al cierre del año.' + def0, v(r && r[4]), dPers(r && r[4], p && p[4])) +
+    tarjeta('Régimen subsidiado', 'Afiliados cuyo aseguramiento paga el Estado.' + def0, v(r && r[2]), dPers(r && r[2], p && p[2])) +
+    tarjeta('Régimen contributivo', 'Afiliados que cotizan, y sus beneficiarios.' + def0, v(r && r[1]), dPers(r && r[1], p && p[1])) +
+    tarjetaNuevos(r);
+  const deps = D.caribe.filter(d => afFila(d, S.y)).sort((a, b) => afFila(b, S.y)[2] / afFila(b, S.y)[4] - afFila(a, S.y)[2] / afFila(a, S.y)[4]);
+  const y0 = D.af[S.dep][0][0], r0 = afFila(S.dep, y0), n = de100([r[1], r[2], r[3]]), n0 = de100([r0[1], r0[2], r0[3]]);
+  /* lectura */
+  const puesto = deps.slice().sort((a, b) => afFila(b, S.y)[1] / afFila(b, S.y)[4] - afFila(a, S.y)[1] / afFila(a, S.y)[4]).indexOf(S.dep) + 1;
+  let lec = 'De cada 100 afiliados en ' + esc(dn) + ', <b>' + n[1] + ' están en el régimen subsidiado</b> y <b>' + n[0] + ' en el contributivo</b>. ';
+  if (S.y > y0) lec += Math.abs(n[0] - n0[0]) <= 2 ? 'La composición <b>casi no ha cambiado desde ' + y0 + '</b>, cuando ' + n0[0] + ' de cada 100 estaban en el contributivo. ' : 'El peso del contributivo ' + (n[0] > n0[0] ? 'subió' : 'bajó') + ' de ' + n0[0] + ' en ' + y0 + ' a ' + n[0] + ' en ' + S.y + '. ';
+  lec += 'Es el <b>' + puesto + '.º de ' + deps.length + ' departamentos del Caribe</b> en peso del contributivo.';
+  $('afLect').innerHTML = lec;
+  /* tres grupos de personas */
+  const g = r[2] >= r[1] ? 1 : 0;
+  $('afTit').textContent = fraccion(r[g + 1] / r[4]).replace(/^./, c => c.toUpperCase()) + ' afiliados están en el ' + (g ? 'subsidiado' : 'contributivo');
+  $('afGrupos').innerHTML = [1, 0, 2].map(i => {
+    let s = '<svg class="rg-gente" viewBox="0 0 200 ' + (Math.max(1, Math.ceil(n[i] / 10)) * 28) + '" aria-hidden="true">';
+    for (let k = 0; k < n[i]; k++) s += '<g transform="translate(' + (k % 10 * 20 + 3) + ',' + (Math.floor(k / 10) * 28 + 2) + ')"><circle cx="7" cy="5" r="4.5"/><path d="M0 24v-7a7 6.500 0 0 1 14 0v7z"/></g>';
+    return '<div class="rg" style="--c:' + (i === 2 ? cssv('--muted') : cr[i]) + '"><div class="rg-cab"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICOREG[i === 1 ? 1 : i === 0 ? 0 : 2] + '</svg><b>' + n[i] + '</b></div><h3>' + ['Contributivo', 'Subsidiado', 'Excepción y especiales'][i] + '</h3><p>' + QUIEN[i] + '</p><p class="rg-n">' + cortoT(r[i + 1]) + (r[i + 1] >= 1e6 ? ' de personas' : ' personas') + '</p>' + s + '</svg></div>';
+  }).join('');
+  /* comparación del Caribe */
+  $('lAfComp').innerHTML = leyenda(REG.map((x, i) => ['background:' + cr[i], x]));
+  const chC = grafico('afComp', q => { if (q.componentType === 'series' || q.componentType === 'yAxis') { S.dep = deps[q.dataIndex]; render(); avisar('Departamento: ' + nom(S.dep)); } });
+  chC.setOption({ animationDuration: DUR, grid: { left: 8, right: 16, top: 6, bottom: 22, containLabel: true },
+    tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => { const d = deps[ps[0].dataIndex], f = afFila(d, S.y); return '<b>' + esc(nom(d)) + ', ' + S.y + '</b><br>' + ps.map((q, i) => q.marker + REG[i] + ': ' + pct(q.value) + ' (' + miles(f[i + 1]) + ')').join('<br>') + '<br>Afiliados: ' + miles(f[4]) + pieFuente('Ministerio de Salud (BDUA)'); } },
+    xAxis: ejeX({ type: 'value', max: 100, axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => v + ' %' } }),
+    yAxis: { type: 'category', inverse: true, triggerEvent: true, data: deps.map(d => nom(d).replace('San Andrés y Providencia', 'San Andrés')), axisTick: { show: false }, axisLine: { show: false },
+      axisLabel: { fontSize: 12.5, color: cssv('--ink2'), formatter: (v, i) => deps[i] === S.dep ? '{s|' + v + '}' : v, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: 12.5 } } } },
+    series: REG.map((x, i) => ({ name: x, type: 'bar', stack: 'r', barWidth: '62%', itemStyle: { color: cr[i] }, label: { show: i < 2, color: i === 0 ? '#fff' : cssv('--ink'), fontSize: 11.5, formatter: q => q.value >= 8 ? miles(q.value, 0) + ' %' : '' }, emphasis: { focus: 'none' },
+      data: deps.map(d => { const f = afFila(d, S.y); return { value: r1(f[i + 1] / f[4] * 100), itemStyle: { opacity: d === S.dep ? 1 : .55 } }; }) })) }, true);
+  // el título de la historia se ajusta a lo que pasó en el departamento elegido
+  const creceT = r[4] / r0[4] - 1;
+  $('tAfSerie').textContent = S.y === y0 ? 'Afiliados por régimen, año a año' : (creceT > .02 ? 'Más afiliados' : creceT < -.02 ? 'Menos afiliados' : 'Casi los mismos afiliados') + (Math.abs(n[0] - n0[0]) <= 2 ? ', con el mismo reparto' : ', y el contributivo ' + (n[0] > n0[0] ? 'gana' : 'pierde') + ' peso');
+  /* informalidad laboral frente a peso del contributivo */
+  const inf = D.inf[String(S.y)], chI = grafico('afInf', q => { if (q.data && q.data.cod) { S.dep = q.data.cod; render(); avisar('Departamento: ' + nom(S.dep)); } });
+  const pts = inf ? deps.filter(d => inf[d] != null).map(d => ({ cod: d, value: [inf[d], r1(afFila(d, S.y)[1] / afFila(d, S.y)[4] * 100)] })) : [];
+  $('afInfNota').textContent = !inf ? '' : 'Las dos cosas van juntas, pero esto no demuestra que una cause la otra.' + (inf[S.dep] == null ? ' ' + dn + ' no tiene dato de informalidad.' : '');
+  if (!pts.length) mostrarVacio(chI, 'La informalidad está disponible desde ' + Object.keys(D.inf)[0] + ': elige ese año o uno posterior.');
+  else {
+    listo(chI);
+    const lado = { '20': 'left', '47': 'top', '23': 'top', '70': 'bottom' };
+    chI.setOption({ animationDuration: DUR, grid: { left: 52, right: 40, top: 28, bottom: 46 },
+      tooltip: { ...tip(), trigger: 'item', formatter: q => '<b>' + esc(nom(q.data.cod)) + ', ' + S.y + '</b><br>Informalidad laboral: ' + pct(q.value[0]) + '<br>Afiliados en contributivo: ' + pct(q.value[1]) + pieFuente('DANE (GEIH) y Ministerio de Salud (BDUA)') },
+      xAxis: ejeX({ type: 'value', min: v => Math.floor((v.min - 4) / 5) * 5, max: v => Math.ceil((v.max + 3) / 5) * 5, name: 'Informalidad laboral (% de los ocupados) →', nameLocation: 'middle', nameGap: 30, nameTextStyle: { color: cssv('--muted'), fontSize: 12.5 }, axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => v + ' %' } }),
+      yAxis: { type: 'value', min: 0, max: v => Math.ceil((v.max + 5) / 10) * 10, name: 'Afiliados en contributivo ↑', nameTextStyle: { color: cssv('--muted'), fontSize: 12.5, align: 'left', padding: [0, 0, 0, -44] }, axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => v + ' %' }, splitLine: { lineStyle: { color: cssv('--line') } } },
+      series: [{ type: 'scatter', data: pts.map(p => { const sel = p.cod === S.dep; return { cod: p.cod, value: p.value, symbolSize: sel ? 22 : 15, itemStyle: { color: sel ? cssv('--gas') : cssv('--t1'), opacity: sel ? 1 : .65 },
+        label: { show: true, position: lado[p.cod] || 'right', color: sel ? cssv('--ink') : cssv('--ink2'), fontWeight: sel ? 700 : 500, fontSize: 12.5, formatter: nom(p.cod) } }; }) }] }, true);
+  }
+  /* historia: personas afiliadas por régimen (alto = total) con el peso de cada uno dentro */
+  const filas = D.af[S.dep], chR = grafico('afSerie', q => { if (q.componentType === 'series') { S.y = +q.name; render(); avisar('Año: ' + S.y); } });
+  $('lAfSerie').innerHTML = leyenda(REG.map((x, i) => ['background:' + cr[i], x]));
+  const angosto = $('afSerie').clientWidth < 600, parte = (f, i) => f[i + 1] / f[4] * 100;
+  chR.setOption({ animationDuration: DUR, grid: { left: 8, right: 8, top: 30, bottom: 26 },
+    tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => { const f = filas[ps[0].dataIndex]; return '<b>' + esc(dn) + ', ' + f[0] + '</b><br>' + REG.map((x, i) => x + ': ' + miles(f[i + 1]) + ' (' + pct(parte(f, i)) + ')').join('<br>') + '<br><b>Afiliados: ' + miles(f[4]) + '</b>' + pieFuente('Ministerio de Salud (BDUA)'); } },
+    xAxis: { type: 'category', data: filas.map(f => String(f[0])), axisTick: { show: false }, axisLine: { lineStyle: { color: cssv('--line') } }, axisLabel: { color: cssv('--muted'), fontSize: angosto ? 10.5 : 12.5, interval: 0, formatter: v => +v === S.y ? '{s|' + v + '}' : v, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: angosto ? 10.5 : 12.5 } } } },
+    yAxis: { type: 'value', show: false, max: v => v.max * 1.02 },
+    series: [1, 0, 2].map(i => ({ name: REG[i], type: 'bar', stack: 'a', barWidth: angosto ? '78%' : '58%', itemStyle: { color: cr[i] },
+      label: { show: i < 2, color: i === 0 ? '#fff' : cssv('--ink'), fontSize: angosto ? 10 : 12.5, fontWeight: 600, formatter: q => miles(parte(filas[q.dataIndex], i), 0) + (angosto ? '' : ' %') },
+      data: filas.map(f => ({ value: f[i + 1], itemStyle: { opacity: f[0] === S.y ? 1 : .62 } })) }))
+      // el total va encima de cada barra (se cuelga del último tramo)
+      .map((s, k) => k < 2 ? s : Object.assign(s, { label: { show: true, position: 'top', color: cssv('--ink'), fontSize: angosto ? 10 : 13, fontWeight: 700, formatter: q => { const t = filas[q.dataIndex][4]; return angosto ? (t >= 1e6 ? miles(t / 1e6, 1) + ' M' : miles(t / 1e3) + ' mil') : cortoT(t); } } })) }, true);
+}
+
+/* =====================================================================================
+   2. VACUNACIÓN (cobertura administrativa del PAI; solo departamentos)
+   fila de D.vac: [dep, periodo, índice de vacuna, cobertura (fracción), índice de fuente, índice de nota]
+   ===================================================================================== */
+const vac = (d, per, b) => D.vac.find(v => v[0] === d && v[1] === per && v[2] === b) || null;
+const NOTA_QUIEBRE = D.notas.findIndex(n => /no comparable con años anteriores/i.test(n));
+const FUENTE_PC = D.fuentes.findIndex(f => /por confirmar/i.test(f));
+const etqPer = p => p.includes('-') ? p.slice(0, 4) + ' ene–ago' : p;
+const marca = v => !v ? '' : (v[5] === NOTA_QUIEBRE ? '†' : '') + (v[4] === FUENTE_PC ? '°' : '');
+const detalleVac = v => (v[4] >= 0 ? '<br>Fuente: ' + esc(D.fuentes[v[4]]) : '') + (v[5] >= 0 ? '<br><i>' + esc(D.notas[v[5]]) + '</i>' : '');
+/* carné de vacunación: [etapa, [índices de D.bios]] y de qué protege cada vacuna */
+const ETAPAS = [['Al nacer', ['BCG']], ['Primeros meses', ['R2D', 'N2Dm', 'PENTA3']], ['Alrededor del año', ['TV', 'HA.UD', 'FA']], ['Refuerzos: 18 meses y 5 años', ['DPT.1R', 'TVR18M', 'DPT.2R', 'VAR2REF5A']], ['Gestantes', ['TdaP_Gest']]];
+const VINFO = { BCG: ['BCG', 'formas graves de tuberculosis'], R2D: ['Rotavirus, 2.ª dosis', 'diarrea grave por rotavirus'], N2Dm: ['Neumococo, 2.ª dosis', 'neumonía, meningitis y otras infecciones por neumococo'], PENTA3: ['Pentavalente, 3.ª dosis', 'difteria, tosferina, tétanos, hepatitis B y Haemophilus influenzae tipo b'],
+  TV: ['Triple viral', 'sarampión, rubéola y paperas'], 'HA.UD': ['Hepatitis A', 'hepatitis A'], FA: ['Fiebre amarilla', 'fiebre amarilla'], 'DPT.1R': ['DPT, 1.er refuerzo', 'difteria, tosferina y tétanos'], TVR18M: ['Triple viral, refuerzo', 'sarampión, rubéola y paperas'], 'DPT.2R': ['DPT, 2.º refuerzo', 'difteria, tosferina y tétanos'], VAR2REF5A: ['Varicela, refuerzo', 'varicela'], TdaP_Gest: ['Tdap', 'tétanos, difteria y tosferina; también protege al recién nacido'] };
+const vIdx = c => D.bios.findIndex(x => x[0] === c);
+const vNom = i => VINFO[D.bios[i][0]][0];
+function renderVac() {
+  [...$('fVy').options].filter(o => o.value.includes('-')).forEach(o => o.remove());   // el avance parcial no entra al carné
+  if (S.vy.includes('-')) S.vy = VANUAL[VANUAL.length - 1];
+  $('fVy').value = S.vy;
+  const dn = nom(S.dep), y = S.vy, ant = String(+y - 1);
+  const dato = i => {
+    const v = vac(S.dep, y, i); if (!v) return null;
+    const noComp = v[5] === NOTA_QUIEBRE, p = VPER.includes(ant) ? vac(S.dep, ant, i) : null;
+    return { v, c: v[3] * 100, noComp, d: !noComp && p ? Math.round(v[3] * 100) - Math.round(p[3] * 100) : null };
+  };
+  /* lectura */
+  const todos = D.bios.map((_, i) => ({ i, x: dato(i) })).filter(o => o.x), comp = todos.filter(o => !o.x.noComp);
+  const prom = e => { const l = ETAPAS[e][1].map(c => dato(vIdx(c))).filter(Boolean); return l.length ? l.reduce((a, x) => a + x.c, 0) / l.length : null; };
+  const pm = prom(1), rf = prom(3), bajo = comp.slice().sort((a, b) => a.x.c - b.x.c)[0];
+  const con = comp.filter(o => o.x.d != null), sub = con.filter(o => o.x.d > 0).length, baj = con.filter(o => o.x.d < 0).length;
+  let l = '';
+  if (pm != null && rf != null) l += 'En ' + esc(dn) + ', ' + y + ', las vacunas de los <b>primeros meses</b> llegaron en promedio a <b>' + Math.round(pm) + ' de cada 100</b> y los <b>refuerzos</b> a <b>' + Math.round(rf) + '</b>. ';
+  if (bajo) l += 'La cobertura más baja fue <b>' + esc(vNom(bajo.i)) + '</b> (' + Math.round(bajo.x.c) + '). ';
+  if (con.length) l += 'Frente a ' + ant + ', de ' + con.length + ' vacunas comparables <b>' + sub + (sub === 1 ? ' subió' : ' subieron') + '</b> y <b>' + baj + (baj === 1 ? ' bajó' : ' bajaron') + '</b>.';
+  $('vaLect').innerHTML = l || 'Sin datos para este periodo.';
+  const i = S.bio, cH = cssv('--t1');
+  /* mapa de los 46 municipios (repositorio del Ministerio) para la vacuna y el año elegidos */
+  const vm = (m, per, b) => D.vacm.find(x => x[0] === m && x[1] === per && x[2] === b) || null;
+  const filasM = D.mun.map(m => ({ m, x: vm(m, y, i) })), conD = filasM.filter(f => f.x);
+  const BINS = [[0, 60, 'menos de 60'], [60, 80, '60–79'], [80, 90, '80–89'], [90, 100, '90–99'], [100, 1e9, '100 o más']], PAL = [cssv('--gas'), '#F2B26B', cssv('--t3'), cssv('--t2'), cssv('--t1')];
+  const bin = c => BINS.findIndex(b => c >= b[0] && c < b[1]);
+  $('tVaMapa').textContent = 'Municipios de Bolívar · ' + vNom(i) + ', ' + y;
+  $('sVaMapa').innerHTML = ayudaIndicador('Dosis aplicadas divididas por la población meta para ' + vNom(i).toLowerCase() + ' en cada municipio.', 'Es una cobertura administrativa y puede superar 100 %. En municipios pequeños cambia más de un año a otro. El mapa muestra Bolívar aunque cambies el departamento; elige vacuna y año en los filtros.', 'Ministerio de Salud, repositorio de coberturas municipales');
+  $('lVaMapa').innerHTML = BINS.map((b, k) => '<span><i aria-hidden="true" style="background:' + PAL[k] + '"></i>' + b[2] + '</span>').join('') + '<span><i aria-hidden="true" style="background:#EEF0F6;border:1px solid var(--line)"></i>sin dato</span>';
+  const chM = grafico('vaMapa', q => { if (q.data && q.data.name) elegirMunicipio('mun', q.data.name, true); });
+  if (!conD.length) { mostrarVacio(chM, 'Sin datos municipales para esta vacuna y año'); actualizarClave('nVaMapa', ''); }
+  else {
+    listo(chM);
+    chM.setOption({ animation: MOVIMIENTO, animationDuration: 900, animationDurationUpdate: MAP_DUR, animationEasingUpdate: 'cubicInOut',
+      tooltip: { ...tip(), show: true, trigger: 'item', triggerOn: 'mousemove|click', alwaysShowContent: MAP_SELECTED.mun, position: posicionFichaMapa, formatter: q => { const f = filasM.find(z => z.m === q.name); if (!f) return ''; return fichaMapa(nom(f.m), vNom(i) + ' · ' + y, f.x ? pct(f.x[3] * 100) : null, '', 'Dosis aplicadas divididas por la población meta para esta vacuna.', f.x ? 'Es una cobertura administrativa; puede superar 100 % y fluctúa más en municipios pequeños.' : 'No hay observación municipal para esta vacuna y año.', 'Ministerio de Salud, coberturas municipales', f.x && f.x[4] >= 0 ? D.notasm[f.x[4]] : ''); } },
+      series: [{ type: 'map', map: 'bolivar', nameProperty: 'cod_divipola', roam: false, selectedMode: false, ...focoMapa('mun', S.mun), layoutCenter: ['50%', '50%'], layoutSize: '100%',
+        itemStyle: { borderColor: cssv('--surface'), borderWidth: .7 }, emphasis: { label: { show: false }, itemStyle: { areaColor: cssv('--oro') } },
+        data: filasM.map(f => ({ name: f.m, value: f.x ? r1(f.x[3] * 100) : null, itemStyle: { areaColor: f.x ? PAL[bin(f.x[3] * 100)] : '#EEF0F6', ...(f.m === S.mun ? { borderColor: cssv('--gas'), borderWidth: 2.5 } : {}) } })) }] }, false);
+    const ord = conD.slice().sort((a, b) => b.x[3] - a.x[3]), alto = ord[0], bajo = ord[ord.length - 1], nb = conD.filter(f => f.x[3] * 100 < 80).length;
+    const selVa = S.mun && filasM.find(f => f.m === S.mun && f.x);
+    let claveVa = selVa ? nom(selVa.m) + ': ' + pct(selVa.x[3] * 100) + ' de cobertura de ' + vNom(i).toLowerCase() + ' en ' + y + '. ' + nb + (nb === 1 ? ' municipio tiene' : ' municipios tienen') + ' menos de 80 de cada 100.' : S.mun ? nom(S.mun) + ': sin dato municipal para esta vacuna y año.' : 'Mayor cobertura: ' + nom(alto.m) + ' (' + pct(alto.x[3] * 100) + '). Menor: ' + nom(bajo.m) + ' (' + pct(bajo.x[3] * 100) + '). ' + nb + (nb === 1 ? ' municipio tiene' : ' municipios tienen') + ' menos de 80 de cada 100.';
+    claveVa += (y === '2020' ? ' 2020 no cuadra con la cifra departamental: el repositorio usa una meta menor que SISPRO.' : '') + (dato(i) && dato(i).noComp ? ' Nota: en ' + y + ' cambió la población meta de esta vacuna; no se compara con años anteriores.' : '');
+    actualizarClave('nVaMapa', claveVa);
+    chM.__csv = conD.map(f => [nom(f.m), f.m, y, vNom(i), r1(f.x[3] * 100)]);
+  }
+  /* la misma vacuna en el Caribe */
+  const rk = D.caribe.map(d => vac(d, y, i)).filter(Boolean).sort((a, c) => c[3] - a[3]);
+  $('tVaDots').textContent = 'Frente al Caribe, ' + y;
+  const chD = grafico('vaDots', q => { if (q.componentType === 'series' && q.data.dep) { S.dep = q.data.dep; render(); avisar('Departamento: ' + nom(S.dep)); } });
+  if (!rk.length) mostrarVacio(chD, 'Sin datos para esta vacuna y año');
+  else {
+    listo(chD);
+    chD.setOption({ animationDuration: DUR, grid: { left: 8, right: 36, top: 6, bottom: 6, containLabel: true },
+      tooltip: { ...tip(), trigger: 'item', formatter: q => '<b>' + esc(nom(q.data.v[0])) + '</b><br>' + pct(q.data.v[3] * 100) + detalleVac(q.data.v) },
+      xAxis: { type: 'value', show: false, min: 0 },
+      yAxis: { type: 'category', inverse: true, data: rk.map(x => nom(x[0]).replace('San Andrés y Providencia', 'San Andrés')), axisTick: { show: false }, axisLine: { show: false }, axisLabel: { fontSize: 12.5, color: cssv('--ink2'), formatter: (t, k) => rk[k][0] === S.dep ? '{s|' + t + '}' : t, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: 12.5 } } } },
+      series: [{ type: 'bar', barWidth: '66%', data: rk.map(x => ({ value: r1(x[3] * 100), dep: x[0], v: x, itemStyle: { color: x[0] === S.dep ? cssv('--gas') : cH, opacity: x[0] === S.dep ? 1 : .6, borderRadius: [0, 4, 4, 0] } })),
+        label: { show: true, position: 'right', fontSize: 12, fontWeight: 600, color: cssv('--ink2'), formatter: q => miles(q.value, 0) } }] }, true);
+  }
+}
+
+/* =====================================================================================
+   3. MORTALIDAD (DANE, Estadísticas Vitales; municipio de residencia)
+   fila de D.md / D.mm: [territorio, año, indicador, numerador (muertes), denominador, valor publicado]
+   ===================================================================================== */
+const MI = Object.fromEntries(D.mi.map(m => [m[0], { nombre: m[1], unidad: m[2], def: m[3], fuente: m[4], k: m[5] }]));
+const CORTOI = { 6260: 'Mortalidad infantil', 6261: 'Mortalidad en la niñez', 6249: 'Mortalidad materna', 6265: 'Mortalidad por IRA', 6264: 'Mortalidad por EDA', 6611: 'Mortalidad por desnutrición', 9263: 'Suicidio' };
+const perActual = () => PERIODOS.find(p => p.k === S.per);
+const perPrevio = p => { if (p.a === p.b) return p.a - 1 >= MANIOS[0] ? { k: String(p.a - 1), a: p.a - 1, b: p.a - 1 } : null; const n = p.b - p.a + 1; return p.a - n >= MANIOS[0] ? { k: (p.a - n) + '-' + (p.a - 1), a: p.a - n, b: p.a - 1 } : null; };
+const etqP = p => p.a === p.b ? String(p.a) + (D.prelim.includes(p.a) ? ' (preliminar)' : '') : p.a + '–' + p.b;
+/* suma de numeradores y denominadores en el periodo; la tasa se recalcula (nunca se promedian tasas) */
+function agregado(filas, cod, ind, p) {
+  let n = 0, d = 0, hay = false;
+  for (const r of filas) if (r[0] === cod && r[2] === ind && r[1] >= p.a && r[1] <= p.b) { hay = true; n += r[3] || 0; d += r[4] || 0; }
+  if (!hay || !d) return null;
+  return { n, d, t: n / d * MI[ind].k };
+}
+const unidadCorta = ind => MI[ind].unidad.replace('por ', '× ').replace(' nacidos vivos', ' nac. vivos').replace(' menores de 5 años', ' menores de 5').replace(' habitantes', ' hab.');
+function renderMort() {
+  const ind = S.ind, m = MI[ind], p = perActual(), pp = perPrevio(p), cod = S.mun || BOL, fuente = 'DANE, Estadísticas Vitales (EEVV)';
+  const filas = S.mun ? D.mm : D.md, tn = S.mun ? nom(S.mun) : 'Bolívar';
+  const a = agregado(filas, cod, ind, p), b = pp ? agregado(filas, cod, ind, pp) : null, co = agregado(D.md, '00', ind, p), bo = agregado(D.md, BOL, ind, p);
+  const munCon = D.mun.filter(x => { const g = agregado(D.mm, x, ind, p); return g && g.n > 0; }).length;
+  // municipios con más muertes de las que explicaría el azar (límite superior del 95 % alrededor de la tasa de Bolívar)
+  const sobre = bo ? D.mun.filter(x => { const g = agregado(D.mm, x, ind, p); return g && g.d > 0 && g.n > 0 && colaPoisson(g.n, bo.n / bo.d * g.d) < 0.025; }) : [], nSobre = sobre.length;
+  const nomC = x => nom(x).replace('Cartagena de Indias', 'Cartagena');
+  mortHero(ind, m, p, pp, a, b, co, bo, tn, filas, cod, fuente);
+  mortLista(ind, p, tn, filas, cod);
+  mortMancuernas(ind, m, p, fuente);
+  /* mapa */
+  const filasMun = D.mun.map(x => { const g = agregado(D.mm, x, ind, p); return { cod: x, g }; });
+  const maxT = Math.max(...filasMun.map(f => f.g ? f.g.t : 0));
+  const chM = grafico('moMapa', q => { if (q.data && q.data.name) elegirMunicipio('mun', q.data.name, true); });
+  $('sMoMapa').innerHTML = ayudaIndicador(m.nombre + ' por municipio de residencia, en ' + m.unidad + '.', 'El color representa la tasa; el color de 0 es un dato real. El contorno oscuro marca cifras que superan lo esperable por azar según una distribución de Poisson (cálculo propio). En municipios pequeños, lee también el número de muertes. La lista ordena por casos, no por tasa. Selecciona un municipio para ver su ficha; vuelve a hacer clic para alejar.', fuente);
+  const seleccionado = S.mun && filasMun.find(f => f.cod === S.mun), gm = seleccionado && seleccionado.g;
+  actualizarClave('nMoMapa', (gm ? nom(S.mun) + ': ' + miles(gm.n) + ' muertes; tasa de ' + miles(gm.t, 1) + ' ' + m.unidad + '. ' : nSobre ? 'El contorno oscuro señala municipios con más muertes de las que el azar explicaría. ' : '') + 'Con 0 a 2 casos la tasa municipal es inestable: mira también el número de muertes.');
+  chM.setOption({ animation: MOVIMIENTO, animationDuration: 900, animationDurationUpdate: MAP_DUR, animationEasingUpdate: 'cubicInOut',
+      tooltip: { ...tip(), show: true, trigger: 'item', triggerOn: 'mousemove|click', alwaysShowContent: MAP_SELECTED.mun, position: posicionFichaMapa, formatter: q => { const f = filasMun.find(x => x.cod === q.name); if (!f) return ''; const g = f.g;
+      return fichaMapa(nom(q.name), m.nombre + ' · ' + etqP(p), g ? miles(g.t, 1) : null, m.unidad, 'Muertes observadas en relación con el denominador del indicador.', g ? (g.n <= 2 ? 'La tasa se basa en pocos casos y puede variar mucho; léase junto con el número de muertes.' : 'Compare la tasa con el número de muertes y el periodo seleccionado; no equivale al volumen de casos.') : 'No hay registro para este municipio, indicador y periodo.', fuente, g ? 'Casos observados: ' + miles(g.n) + ' · Denominador: ' + miles(g.d) : ''); } },
+    visualMap: { type: 'continuous', min: 0, max: Math.max(1, maxT), left: 0, bottom: 0, itemHeight: 120, itemWidth: 10, text: [miles(maxT, 0), '0'], textStyle: { color: cssv('--muted'), fontSize: 12 }, inRange: { color: [cssv('--heat0'), cssv('--t3'), cssv('--heat1')] }, calculable: false },
+    series: [{ type: 'map', map: 'bolivar', nameProperty: 'cod_divipola', roam: false, selectedMode: false, ...focoMapa('mun', S.mun), layoutCenter: ['54%', '50%'], layoutSize: '98%',
+      itemStyle: { borderColor: cssv('--surface'), borderWidth: .6, areaColor: cssv('--soft') }, emphasis: { label: { show: false }, itemStyle: { areaColor: cssv('--oro') } },
+      data: filasMun.map(f => ({ name: f.cod, value: f.g ? r1(f.g.t) : null, itemStyle: f.cod === S.mun ? { borderColor: cssv('--gas'), borderWidth: 3 } : sobre.includes(f.cod) ? { borderColor: cssv('--ink'), borderWidth: 2 } : undefined })) }] }, false);
+  const top = filasMun.filter(f => f.g && f.g.n > 0).sort((x, y) => y.g.n - x.g.n || y.g.t - x.g.t).slice(0, 5), totN = bo ? bo.n : 0, mxN = top.length ? top[0].g.n : 1;
+  $('moTop').innerHTML = top.length ? top.map(f => { const sh = totN ? f.g.n / totN * 100 : 0; return '<button type="button" class="mo-fila" style="grid-template-columns:1fr 96px" data-c="' + f.cod + '" aria-pressed="' + (f.cod === S.mun) + '"><span class="nm">' + esc(nomC(f.cod)) + '<small>Tasa <b>' + miles(f.g.t, 1) + '</b>' + (sobre.includes(f.cod) ? ' · sobre lo esperable' : '') + '</small><span class="mo-barra"><i style="width:' + (f.g.n / mxN * 100).toFixed(0) + '%"></i></span></span><span class="v">' + miles(f.g.n) + '<small class="ig">' + (sh >= 1 ? miles(sh, 0) + ' % del total' : '< 1 % del total') + '</small></span></button>'; }).join('') : '<p class="nota">Sin muertes de este tipo en el periodo.</p>';
+  $('moTop').querySelectorAll('.mo-fila').forEach(bt => bt.onclick = () => elegirMunicipio('mun', bt.dataset.c));
+  chM.__csv = filasMun.map(f => [nom(f.cod), f.cod, etqP(p), f.g ? f.g.n : null, f.g ? f.g.d : null, f.g ? r1(f.g.t) : null]);
+  /* causas en menores de 5 años, en número de muertes */
+  const CAUS = [6265, 6264, 6611], colC = [cssv('--t1'), cssv('--gas'), cssv('--brand')];
+  const chC = grafico('moCausas', q => { if (q.componentType === 'series') { S.per = String(MANIOS[q.dataIndex]); render(); avisar('Periodo: ' + S.per); } });
+  $('sMoCausas').textContent = tn + ': IRA (infección respiratoria aguda), EDA (enfermedad diarreica aguda) y desnutrición. Es el número de muertes, no la tasa. ' + D.prelim.join(', ') + ' es preliminar (barras más claras).';
+  const vA = VANUAL[VANUAL.length - 1], cR = vac(BOL, vA, vIdx('R2D')), cN = vac(BOL, vA, vIdx('N2Dm'));
+  $('nMoCausas').textContent = cR && cN ? 'La vacuna contra el rotavirus (diarrea) y la del neumococo (neumonía) previenen parte de estas muertes. En Bolívar, ' + vA + ', su cobertura fue de ' + Math.round(cR[3] * 100) + ' y ' + Math.round(cN[3] * 100) + ' de cada 100 (ver Vacunación).' : '';
+  const valC = MANIOS.map(y => CAUS.map(c => { const g = agregado(filas, cod, c, { a: y, b: y }); return g ? g.n : null; }));
+  chC.setOption({ animationDuration: DUR, grid: { left: 36, right: 10, top: 34, bottom: 26 },
+    legend: { top: 0, left: 0, itemWidth: 10, itemHeight: 10, icon: 'roundRect', textStyle: { color: cssv('--ink2'), fontSize: 12, fontFamily: FUENTE }, data: ['IRA', 'EDA', 'Desnutrición'] },
+    tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => '<b>' + esc(tn) + ', ' + MANIOS[ps[0].dataIndex] + (D.prelim.includes(MANIOS[ps[0].dataIndex]) ? ' (preliminar)' : '') + '</b><br>' + ps.map(q => q.marker + q.seriesName + ': ' + (q.value == null ? 'sin dato' : miles(q.value) + ' muertes')).join('<br>') + pieFuente(fuente) },
+    xAxis: { type: 'category', data: MANIOS.map(y => D.prelim.includes(y) ? y + '*' : String(y)), axisTick: { show: false }, axisLine: { lineStyle: { color: cssv('--line') } }, axisLabel: { color: cssv('--muted'), fontSize: 12 } },
+    yAxis: { type: 'value', minInterval: 1, axisLabel: { color: cssv('--muted'), fontSize: 12 }, splitLine: { lineStyle: { color: cssv('--line') } } },
+    series: ['IRA', 'EDA', 'Desnutrición'].map((n, i) => ({ name: n, type: 'bar', stack: 'c', barWidth: '54%', itemStyle: { color: colC[i] },
+      data: valC.map((v, j) => ({ value: v[i], itemStyle: { opacity: D.prelim.includes(MANIOS[j]) ? .55 : 1 } })) })) }, true);
+  chC.__csv = MANIOS.map((y, j) => [tn, y, ...valC[j], D.prelim.includes(y) ? 'Preliminar' : 'Definitiva']);
+}
+
+/* ---- piezas de la pestaña ---- */
+const MOREF = () => S.mun ? ['Bolívar', BOL, D.md] : ['Colombia', '00', D.md];
+function sparkSVG(ys, iSel, W, H) {
+  const val = ys.filter(v => v != null); if (val.length < 2) return '';
+  const mn = Math.min(...val), mx = Math.max(...val), rg = mx - mn || 1, n = ys.length;
+  const X = i => 3 + i * (W - 6) / (n - 1), Y = v => H - 4 - (v - mn) / rg * (H - 8), iD = MANIOS.lastIndexOf(MDEF[MDEF.length - 1]);
+  const pts = (de, a2) => ys.map((v, i) => i >= de && i <= a2 && v != null ? X(i).toFixed(1) + ',' + Y(v).toFixed(1) : null).filter(Boolean).join(' ');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline points="' + pts(0, iD) + '" fill="none" stroke="' + cssv('--t1') + '" stroke-width="2" stroke-linejoin="round"/>' + (iD < n - 1 ? '<polyline points="' + pts(iD, n - 1) + '" fill="none" stroke="' + cssv('--t1') + '" stroke-width="2" stroke-dasharray="3 3"/>' : '') + (iSel >= 0 && ys[iSel] != null ? '<circle cx="' + X(iSel).toFixed(1) + '" cy="' + Y(ys[iSel]).toFixed(1) + '" r="3.4" fill="' + cssv('--gas') + '"/>' : '') + '</svg>';
+}
+const serieAnios = (filas, cod, id) => MANIOS.map(y => { const q = agregado(filas, cod, id, { a: y, b: y }); return q ? q.t : null; });
+const cmpTxt = (g, rf, nom2) => { if (!g || !rf) return ''; const d = g.t - rf.t; return Math.abs(d) < .05 ? '<small class="ig">= ' + nom2 + '</small>' : d > 0 ? '<small class="mas">▲ sobre ' + nom2 + '</small>' : '<small class="menos">▼ bajo ' + nom2 + '</small>'; };
+/* cifra principal del indicador elegido y su evolución en barras */
+function mortHero(ind, m, p, pp, a, b, co, bo, tn, filas, cod, fuente) {
+  const [rn, rc, rf0] = MOREF(), rf = agregado(rf0, rc, ind, p), nm = CORTOI[ind] || m.nombre;
+  $('tMoHero').textContent = nm + ' · ' + tn;
+  $('sMoHero').innerHTML = ayudaIndicador(m.def, 'La tasa se expresa en ' + m.unidad + '. En municipios con pocos casos puede variar mucho; revisa también los conteos y el periodo seleccionado.', m.fuente + '. ' + D.prelim.join(', ') + ' es preliminar (barra más clara). Clic en una barra para elegir ese año.');
+  if (!a) $('moNum').innerHTML = '<p class="nota">Sin datos para este indicador y periodo.</p>';
+  else {
+    let c = '';
+    if (b) { const d = a.t - b.t; c += '<span>' + chip(d, signo(d) + miles(Math.abs(d), 1)) + ' frente a ' + etqP(pp) + ' (' + miles(b.t, 1) + ')</span>'; }
+    if (rf) { const d = a.t - rf.t; c += '<span>' + (Math.abs(d) < .05 ? 'Igual que ' + rn : '<b>' + (d > 0 ? 'Por encima' : 'Por debajo') + ' de ' + rn + '</b> (' + miles(rf.t, 1) + ')') + '</span>'; }
+    if (!S.mun) { const rk = D.caribe.map(d => ({ d, g: agregado(D.md, d, ind, p) })).filter(f => f.g).sort((x, y) => x.g.t - y.g.t), i = rk.findIndex(f => f.d === BOL), n = rk.length;
+      if (i >= 0 && n > 2) { const bajo = i < n / 2, k = bajo ? i + 1 : n - i, otro = bajo ? rk[0] : rk[n - 1];
+        c += '<span><b>' + (k === 1 ? (bajo ? 'La tasa más baja' : 'La tasa más alta') : k + '.º ' + (bajo ? 'más bajo' : 'más alto')) + ' de los ' + n + ' departamentos del Caribe</b>' + (k > 1 ? ' (' + (bajo ? 'el más bajo' : 'el más alto') + ': ' + esc(nom(otro.d).replace('San Andrés y Providencia', 'San Andrés')) + ', ' + miles(otro.g.t, 1) + ')' : '') + '</span>'; } }
+    c += '<span><b>' + miles(a.n) + '</b> ' + (a.n === 1 ? 'muerte' : 'muertes') + (b ? ' (' + (a.n === b.n ? 'las mismas que en ' + etqP(pp) : miles(Math.abs(a.n - b.n)) + (a.n < b.n ? ' menos' : ' más')) + ')' : '') + '</span>';
+    $('moNum').innerHTML = '<div class="mo-num"><span class="mo-n">' + miles(a.t, 1) + '</span><span class="mo-u">' + esc(m.unidad) + ' · ' + etqP(p) + '</span></div><div class="mo-chips">' + c + '</div>';
+  }
+  $('lMoBarras').innerHTML = leyenda([['background:' + cssv('--t1'), tn], ['height:0;border-radius:0;border-top:2px solid ' + cssv('--ink2') + ';vertical-align:3px', rn]]);
+  const ch = grafico('moBarras', q => { if (q.componentType === 'series') { const y = MANIOS[q.dataIndex]; if (y) { S.per = String(y); render(); avisar('Periodo: ' + y); } } });
+  const ys = serieAnios(filas, cod, ind), rs = serieAnios(rf0, rc, ind), dec = m.k >= 100000 ? 1 : 1;
+  ch.setOption({ animationDuration: DUR, grid: { left: 8, right: 8, top: 26, bottom: 24 },
+    tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => { const i = ps[0].dataIndex, y = MANIOS[i], g = agregado(filas, cod, ind, { a: y, b: y });
+      return '<b>' + esc(tn) + ', ' + y + (D.prelim.includes(y) ? ' (preliminar)' : '') + '</b><br>' + (g ? 'Tasa: <b>' + miles(g.t, 1) + '</b> · ' + miles(g.n) + (g.n === 1 ? ' muerte' : ' muertes') : 'sin dato') + (rs[i] != null ? '<br>' + rn + ': ' + miles(rs[i], 1) : '') + pieFuente(fuente); } },
+    xAxis: { type: 'category', data: MANIOS.map(y => D.prelim.includes(y) ? y + '*' : String(y)), axisTick: { show: false }, axisLine: { lineStyle: { color: cssv('--line') } }, axisLabel: { color: cssv('--muted'), fontSize: 12 } },
+    yAxis: { type: 'value', show: false, min: 0 },
+    series: [{ type: 'bar', barWidth: '58%', data: ys.map((v, i) => { const y = MANIOS[i], sel = y >= p.a && y <= p.b; return { value: v == null ? null : r2(v), itemStyle: { color: sel ? cssv('--gas') : cssv('--t1'), opacity: sel ? 1 : D.prelim.includes(y) ? .45 : .75, borderRadius: [4, 4, 0, 0] } }; }),
+      label: { show: true, position: 'top', fontSize: 12, fontWeight: 600, color: cssv('--ink2'), formatter: q => q.value == null ? '' : miles(q.value, dec) } },
+      { type: 'line', data: rs.map(v => v == null ? null : r2(v)), symbol: 'circle', symbolSize: 5, z: 5, lineStyle: { color: cssv('--ink2'), width: 1.8 }, itemStyle: { color: cssv('--ink2') } }] }, true);
+  ch.__csv = MANIOS.map((y, i) => [tn, y, ys[i] == null ? null : r1(ys[i]), rn, rs[i] == null ? null : r1(rs[i]), D.prelim.includes(y) ? 'Preliminar' : 'Definitiva']);
+}
+/* los 7 indicadores: elegir uno con un clic */
+function mortLista(ind, p, tn, filas, cod) {
+  const ids = [6260, 6261, 6249, 6265, 6264, 6611, 9263].filter(i => MI[i]), [rn, rc, rf0] = MOREF(), iSel = MANIOS.indexOf(p.b);
+  $('sMoLista').textContent = 'Cada fila es un indicador de mortalidad de ' + tn + '. El número es la tasa en ' + etqP(p) + '; la línea, su evolución desde ' + MANIOS[0] + ' (el último tramo punteado es preliminar). Verde: más baja que ' + rn + '; naranja: más alta. Cada indicador tiene su propia unidad. Clic en una fila para verla en detalle.';
+  $('nMoLista').textContent = 'La comparación con ' + rn + ' es solo de la tasa: con pocos casos, una diferencia puede ser azar.';
+  $('moLista').innerHTML = ids.map(id => {
+    const g = agregado(filas, cod, id, p), rf = agregado(rf0, rc, id, p), sp = sparkSVG(serieAnios(filas, cod, id), iSel, 92, 30);
+    return '<button type="button" class="mo-fila" data-id="' + id + '" aria-pressed="' + (id === ind) + '"><span class="nm">' + esc(CORTOI[id] || MI[id].nombre) + '<small>' + esc(unidadCorta(id)) + '</small></span>' + (sp || '<span></span>') + '<span class="v">' + (g ? miles(g.t, 1) : 'Sin dato') + cmpTxt(g, rf, rn) + '</span></button>';
+  }).join('');
+  $('moLista').querySelectorAll('.mo-fila').forEach(bt => bt.onclick = () => { S.ind = +bt.dataset.id; render(); avisar(CORTOI[S.ind]); });
+}
+/* antes y ahora: dos años a elegir (por defecto el primero y el último), por departamento */
+function mortMancuernas(ind, m, p, fuente) {
+  const opt = y => '<option value="' + y + '">' + y + (D.prelim.includes(y) ? ' (preliminar)' : '') + '</option>';
+  if (!$('moA').options.length) { $('moA').innerHTML = $('moB').innerHTML = MANIOS.map(opt).join(''); $('moA').onchange = () => { S.manA = +$('moA').value; if (S.manA > S.manB) [S.manA, S.manB] = [S.manB, S.manA]; render(); }; $('moB').onchange = () => { S.manB = +$('moB').value; if (S.manA > S.manB) [S.manA, S.manB] = [S.manB, S.manA]; render(); }; }
+  $('moA').value = S.manA; $('moB').value = S.manB;
+  const A = { a: S.manA, b: S.manA }, B = { a: S.manB, b: S.manB };
+  const fila = c => { const x = agregado(D.md, c, ind, A), y = agregado(D.md, c, ind, B); return x && y ? { c, x: x.t, y: y.t, nx: x.n, ny: y.n } : null; };
+  const filas = [...D.caribe, '00'].map(fila).filter(Boolean).sort((u, v) => (u.y - u.x) - (v.y - v.x));
+  const nomD = c => c === '00' ? 'Colombia' : nom(c).replace('San Andrés y Providencia', 'San Andrés');
+  const etq = q => String(q.a) + (D.prelim.includes(q.a) ? '*' : '');
+  $('sMoMan').textContent = (CORTOI[ind] || m.nombre) + ', ' + m.unidad + '. Compara la tasa de dos años a elegir (por defecto, el primero y el último). Verde: la tasa bajó; naranja: subió. Los departamentos van ordenados de la mayor baja a la mayor subida. ' + D.prelim.join(', ') + '* es preliminar. En departamentos pequeños, como San Andrés, la tasa de un año cambia mucho por azar.';
+  $('lMoMan').innerHTML = leyenda([['background:#fff;border:2px solid ' + cssv('--ink2') + ';border-radius:50%', etq(A)], ['background:' + cssv('--ink2') + ';border-radius:50%', etq(B)], ['background:' + cssv('--t1') + ';height:4px;border-radius:2px;vertical-align:3px', 'bajó'], ['background:' + cssv('--gas') + ';height:4px;border-radius:2px;vertical-align:3px', 'subió']]);
+  const ch = grafico('moMan', null);
+  if (S.manA === S.manB) { mostrarVacio(ch, 'Elige dos años distintos para comparar'); $('nMoMan').textContent = ''; return; }
+  if (!filas.length) { mostrarVacio(ch, 'Sin datos para este indicador'); return; }
+  listo(ch);
+  const bol = filas.find(f => f.c === BOL), col = f => f.y < f.x ? cssv('--t1') : f.y > f.x ? cssv('--gas') : cssv('--muted');
+  $('nMoMan').textContent = bol ? 'Bolívar: de ' + miles(bol.x, 1) + ' en ' + S.manA + ' a ' + miles(bol.y, 1) + ' en ' + S.manB + (bol.y < bol.x ? ' (bajó ' : bol.y > bol.x ? ' (subió ' : ' (igual ') + (bol.x ? miles(Math.abs(bol.y - bol.x) / bol.x * 100, 0) + ' %)' : ')') + '. Con pocos casos, las diferencias pequeñas pueden ser azar.' : '';
+  ch.setOption({ animationDuration: DUR, grid: { left: 8, right: 44, top: 10, bottom: 26, containLabel: true },
+    tooltip: { ...tip(), trigger: 'item', formatter: q => { const f = filas[q.dataIndex]; if (!f) return ''; return '<b>' + esc(nomD(f.c)) + '</b><br>' + etq(A) + ': ' + miles(f.x, 1) + ' (' + miles(f.nx) + ' muertes)<br>' + etq(B) + ': <b>' + miles(f.y, 1) + '</b> (' + miles(f.ny) + ' muertes)' + pieFuente(fuente); } },
+    xAxis: { type: 'value', scale: true, min: v => Math.max(0, Math.floor(v.min - (v.max - v.min) * .12)), axisLabel: { color: cssv('--muted'), fontSize: 12 }, splitLine: { lineStyle: { color: cssv('--line') } } },
+    yAxis: { type: 'category', inverse: true, data: filas.map(f => nomD(f.c)), axisTick: { show: false }, axisLine: { show: false }, axisLabel: { fontSize: 12.5, color: cssv('--ink2'), formatter: (v, i) => filas[i].c === BOL ? '{s|' + v + '}' : v, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: 12.5 } } } },
+    series: [
+      { type: 'custom', silent: true, z: 1, data: filas.map((f, i) => [f.x, f.y, i]), renderItem: (pr, api) => { const i = api.value(2), a = api.coord([api.value(0), i]), b = api.coord([api.value(1), i]); return { type: 'line', shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: { stroke: col(filas[i]), lineWidth: filas[i].c === BOL ? 5 : 3, opacity: filas[i].c === BOL ? 1 : .6, lineCap: 'round' } }; } },
+      { type: 'scatter', z: 3, symbolSize: q => 11, data: filas.map((f, i) => ({ value: [f.x, i], itemStyle: { color: '#fff', borderColor: cssv('--ink2'), borderWidth: 2 } })) },
+      { type: 'scatter', z: 4, data: filas.map((f, i) => ({ value: [f.y, i], symbolSize: f.c === BOL ? 15 : 11, itemStyle: { color: f.c === BOL ? col(f) : cssv('--ink2'), borderColor: '#fff', borderWidth: 1.5 }, label: { show: true, position: f.y >= f.x ? 'right' : 'left', fontSize: 12, fontWeight: 600, color: cssv('--ink2'), formatter: miles(f.y, 1) } })) }] }, true);
+}
+/* probabilidad de ver g.n muertes o más si el municipio tuviera la tasa de Bolívar (Poisson exacto) */
+function colaPoisson(n, mu) { let s = 0, term = Math.exp(-mu); for (let i = 0; i < n; i++) { s += term; term *= mu / (i + 1); } return Math.max(0, 1 - s); }
+function lim1(z, n, p0, k) { const l = p0 * n; return [(l + z * Math.sqrt(l)) / n * k, Math.max(0, (l - z * Math.sqrt(l)) / n * k)]; }
+
+/* =====================================================================================
+   4. CAPACIDAD INSTALADA (REPS, una foto; sin nombres de prestadores ni sedes)
+   fila de D.cap: [municipio, grupo, concepto, naturaleza jurídica, cantidad]
+   ===================================================================================== */
+const capSum = (f = () => true) => D.cap.reduce((a, r) => a + (f(r) ? r[4] : 0), 0);
+function renderServ() {
+  const s = S.serv, m = S.smun, n = nomS(s), min = n.toLowerCase();
+  const est = D.mun.map(c => ({ c, e: estadoS(c, s), x: datoS(c, s) }));
+  const con = est.filter(f => f.e === 2).length, solo = est.filter(f => f.e === 1).length, sin = 46 - con - solo;
+  const deQuien = S.naju ? ' en la oferta ' + { 'Pública': 'pública', 'Privada': 'privada', 'Mixta': 'mixta' }[S.naju] : '';
+  const estadoSel = est.find(f => f.c === m);
+  actualizarClave('svLect', nom(m) + ': ' + (estadoSel ? (estadoSel.e === 2 ? 'se atiende en ' + estadoSel.x[1] + (estadoSel.x[1] === 1 ? ' sede' : ' sedes') : estadoSel.e === 1 ? 'solo está habilitado a distancia, en casa o en jornadas' : 'no está habilitado') : 'sin dato') + '. ' + (deQuien ? 'Oferta ' + deQuien.split(' ').pop() + ': ' : '') + con + ' de 46 municipios tienen ' + min + ' en una sede' + (solo ? '; ' + solo + ' solo a distancia' : '') + (sin ? '; ' + sin + ' sin habilitación.' : '.'));
+  $('svTit').textContent = '¿Dónde hay ' + min + deQuien + '?';
+  const COLS = [cssv('--gas'), cssv('--t3'), cssv('--t1')], NOMBRES = ['No habilitado', 'Solo a distancia, en casa o en jornadas', 'Se atiende en una sede'];
+  const ch = grafico('svMapa', q => { if (q.data && q.data.name) elegirMunicipio('serv', q.data.name, true); });
+  ch.setOption({ animation: MOVIMIENTO, animationDuration: 900, animationDurationUpdate: MAP_DUR, animationEasingUpdate: 'cubicInOut',
+    tooltip: { ...tip(), show: true, trigger: 'item', triggerOn: 'mousemove|click', alwaysShowContent: MAP_SELECTED.serv, position: posicionFichaMapa, formatter: q => { const f = est.find(x => x.c === q.name); if (!f) return ''; const val = f.e === 2 ? miles(f.x[1]) : NOMBRES[f.e]; return fichaMapa(nom(f.c), nomS(s) + (S.naju ? ' · ' + S.naju : '') + ' · ' + D.corte_serv, val, f.e === 2 ? (f.x[1] === 1 ? 'sede' : 'sedes') : '', 'Estado de habilitación del servicio en el municipio.', f.e === 2 ? 'Figura con atención en sede; el registro no informa horarios ni disponibilidad diaria.' : f.e === 1 ? 'Está habilitado en otra modalidad, pero no figura atención en sede.' : 'No figura habilitado para el filtro seleccionado.', 'Ministerio de Salud, REPS · corte ' + D.corte_serv, f.e === 2 && !S.naju ? f.x[2] + ' sedes públicas · ' + f.x[3] + ' en otras modalidades' : ''); } },
+    series: [{ type: 'map', map: 'bolivar', nameProperty: 'cod_divipola', roam: false, selectedMode: false, ...focoMapa('serv', S.smun), layoutCenter: ['50%', '50%'], layoutSize: '100%',
+      itemStyle: { borderColor: cssv('--surface'), borderWidth: .7 }, emphasis: { label: { show: false }, itemStyle: { areaColor: cssv('--oro') } },
+      data: est.map(f => ({ name: f.c, value: f.e, itemStyle: Object.assign({ areaColor: COLS[f.e] }, f.c === m ? { borderColor: cssv('--gas'), borderWidth: 2.5 } : {}) })) }] }, false);
+  const cnt = c => CLAVE.filter(k => estadoS(c, k[0]) === 2).length, tiene = cnt(m), sd = Object.entries(D.nsedes[m] || {}).filter(([k]) => !S.naju || k === S.naju).reduce((a, [, v]) => a + v, 0);
+  const orden = D.mun.slice().sort((a, b) => cnt(b) - cnt(a) || nom(a).localeCompare(nom(b), 'es')), puesto = orden.indexOf(m) + 1;
+  $('svMunTit').textContent = 'Atención en ' + nom(m);
+  $('svBig').innerHTML = tiene + '<small>de ' + CLAVE.length + ' servicios principales con atención en sede</small>';
+  $('svPasos').innerHTML = CLAVE.map((c, i) => '<i class="' + (i < tiene ? 'on' : '') + '"></i>').join('');
+  $('svMunSub').innerHTML = 'Puesto <b>' + puesto + ' de 46</b> municipios · ' + miles(sd) + (sd === 1 ? ' sede' : ' sedes') + ' de salud. En cada servicio, el número es el de sedes; clic para verlo en el mapa.';
+  $('svFaltaT').textContent = 'Servicios principales';
+  $('svFalta').innerHTML = CLAVE.slice().sort((x, y) => estadoS(m, y[0]) - estadoS(m, x[0])).map(([k, n]) => { const e = estadoS(m, k), x = datoS(m, k);
+    const det = e === 2 ? x[1] + (x[1] === 1 ? ' sede' : ' sedes') + (S.naju ? '' : x[2] ? ' · ' + x[2] + (x[2] === 1 ? ' pública' : ' públicas') : ' · ninguna pública') : e === 1 ? 'solo a distancia o en jornadas' : 'no habilitado';
+    return '<button type="button" class="e' + e + '" data-s="' + esc(k) + '" title="' + esc(det) + '">' + ['✕', '◐', '✓'][e] + ' ' + n + (e === 2 ? ' <em>' + x[1] + '</em>' : '') + '</button>'; }).join('');
+  document.querySelectorAll('#svFalta button').forEach(b => b.onclick = () => { S.serv = b.dataset.s; render(); avisar('Mapa: ' + nomS(S.serv)); });
+  /* cuadrícula de cobertura + barras por servicio */
+  const nS = CLAVE.length, nombresS = CLAVE.map(c => c[1]), tot = CLAVE.map(c => D.mun.filter(x => estadoS(x, c[0]) === 2).length), sel = orden.indexOf(m);
+  const celdas = []; orden.forEach((c, xi) => CLAVE.forEach((k, yi) => { const e = estadoS(c, k[0]); celdas.push({ value: [xi, yi, e], itemStyle: { color: COLS[e], borderColor: xi === sel ? cssv('--ink') : cssv('--surface'), borderWidth: xi === sel ? 2 : 1.5 } }); }));
+  const chc = grafico('svCuad', q => { if (q.seriesType === 'heatmap') { elegirMunicipio('serv', orden[q.value[0]]); } else if (q.seriesType === 'bar') { S.serv = CLAVE[q.dataIndex][0]; render(); avisar('Mapa: ' + nomS(S.serv)); } else if (q.componentType === 'yAxis') { const k = CLAVE.find(c => c[1] === q.value); if (k) { S.serv = k[0]; render(); avisar('Mapa: ' + k[1]); } } });
+  chc.setOption({ animation: false,
+    grid: [{ left: 190, right: 190, top: 6, bottom: 120 }, { left: 'auto', right: 70, width: 100, top: 6, bottom: 120 }],
+    xAxis: [{ type: 'category', gridIndex: 0, data: orden.map(nom), axisTick: { show: false }, axisLine: { show: false }, axisLabel: { interval: 0, rotate: 90, fontSize: 10.5, color: cssv('--ink2'), formatter: v => v === nom(m) ? '{b|' + v + '}' : v, rich: { b: { fontWeight: 800, color: cssv('--ink'), fontSize: 11 } } } },
+            { type: 'value', gridIndex: 1, max: 46, show: false }],
+    yAxis: [{ type: 'category', gridIndex: 0, data: nombresS, inverse: true, triggerEvent: true, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { fontSize: 12.5, color: cssv('--ink'), margin: 10, formatter: v => v === nomS(S.serv) ? '{b|' + v + '}' : v, rich: { b: { fontWeight: 800, color: cssv('--brand'), fontSize: 13 } } } },
+            { type: 'category', gridIndex: 1, data: nombresS, inverse: true, show: false }],
+    tooltip: { ...tip(), trigger: 'item', formatter: q => q.seriesType === 'heatmap' ? '<b>' + esc(orden.map(nom)[q.value[0]]) + '</b> · ' + esc(nombresS[q.value[1]]) + '<br>' + NOMBRES[q.value[2]] : '<b>' + esc(nombresS[q.dataIndex]) + '</b><br>' + tot[q.dataIndex] + ' de 46 municipios (' + pct(tot[q.dataIndex] / 46 * 100, 0) + ')' },
+    series: [{ type: 'heatmap', xAxisIndex: 0, yAxisIndex: 0, data: celdas, emphasis: { itemStyle: { borderColor: cssv('--oro'), borderWidth: 2 } } },
+      { type: 'bar', xAxisIndex: 1, yAxisIndex: 1, barWidth: '58%', data: tot.map((v, i) => ({ value: v, itemStyle: { color: CLAVE[i][0] === S.serv ? cssv('--brand') : cssv('--t2'), borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', formatter: q => q.value + ' de 46', fontSize: 12, width: 60, overflow: 'none', color: cssv('--ink2') }, showBackground: true, backgroundStyle: { color: cssv('--soft'), borderRadius: [0, 4, 4, 0] } }] }, true);
+  const todos = Object.keys(D.serv[m] || {}).map(k => [k, datoS(m, k)]).filter(([, v]) => v && v[1] > 0), grupos = [...new Set(todos.map(x => x[1][0]))].sort((a, b) => a.localeCompare(b, 'es'));
+  $('svSum').textContent = 'Ver los ' + todos.length + ' servicios con atención en sede';
+  $('svTodos').innerHTML = grupos.map(g => '<h3>' + esc(g) + '</h3><ul>' + todos.filter(x => x[1][0] === g).map(x => '<li>' + esc(nomS(x[0])) + '</li>').sort().join('') + '</ul>').join('');
+}
+
+const ICO = { CAMAS: '<path d="M3 19V6M3 14h18v5M21 14v-2.5A2.5 2.5 0 0 0 18.500 9H11v5"/>', CONSULTORIOS: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>', CAMILLAS: '<path d="M2 11h20M4 11v6M20 11v6M6 11V8h9v3"/><circle cx="7" cy="19" r="1.300"/><circle cx="17" cy="19" r="1.300"/>', SALAS: '<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/>', SILLAS: '<path d="M7 4v10h10M7 14v6M17 14v6M7 9h6"/>', AMBULANCIAS: '<path d="M2 16V8h11v8M13 11h4l4 3v2h-8"/><circle cx="6" cy="17" r="1.700"/><circle cx="17" cy="17" r="1.700"/><path d="M7.500 10v3M6 11.500h3"/>', 'UNIDAD MOVIL': '<path d="M3 16V7h13l5 5v4"/><circle cx="7" cy="17" r="1.700"/><circle cx="17" cy="17" r="1.700"/><path d="M8 9.500v3M6.500 11h3"/>' };
+const DEFCAP = { CAMAS: 'Camas habilitadas en todos los servicios (adultos, pediátricas, cuidado intermedio e intensivo, obstetricia, salud mental…).', CONSULTORIOS: 'Consultorios de consulta externa y de urgencias habilitados.', AMBULANCIAS: 'Ambulancias básicas y medicalizadas habilitadas.' };
+/* recuadros altos: se dibujan sobre la página y se ajustan a la ventana, para que no se corten */
+const TIPALTO = { appendToBody: true, confine: true, extraCssText: 'max-width:min(560px,calc(100vw - 64px));box-sizing:border-box;white-space:normal;z-index:2000' };
+/* lista en columnas para el recuadro flotante (filas ya en HTML) */
+const listaCols = filas => '<div style="display:grid;' + (filas.length > 24 ? 'grid-auto-flow:column;grid-template-rows:repeat(' + Math.ceil(filas.length / 2) + ',auto);column-gap:26px;' : '') + 'margin-top:4px">' + filas.map(f => '<div style="white-space:nowrap;display:flex;justify-content:space-between;gap:14px"><span>' + f[0] + '</span><span><b>' + f[1] + '</b> · ' + f[2] + '</span></div>').join('') + '</div>';
+function renderCap() {
+  const g = S.grp, ng = NGRP[g], lg = ng.toLowerCase(), esM = g === 'CONSULTORIOS', rg = esM ? 'registrados' : 'registradas', hb = esM ? 'habilitados' : 'habilitadas', art = esM ? 'los' : 'las', fuente = 'Ministerio de Salud, REPS (corte ' + D.corte_reps + ')';
+  const pobT = Object.values(D.pob).reduce((a, b) => a + b, 0), pobS = S.mun ? D.pob[S.mun] : pobT, tn = S.mun ? nom(S.mun) : 'Bolívar';
+  const enMun = r => !S.mun || r[0] === S.mun, enNaju = r => !S.naju || r[3] === S.naju, etqNaju = S.naju ? ' (' + S.naju.toLowerCase() + ')' : '';
+  const nomC = c => nom(c).replace('Cartagena de Indias', 'Cartagena');
+  /* selector de recurso */
+  $('caSel').innerHTML = GRUPOS_CAP.map(gr => { const tot = capSum(r => r[1] === gr && enMun(r) && enNaju(r));
+    return '<button type="button" class="ca-b" data-g="' + gr + '" aria-pressed="' + (gr === g) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[gr] + '</svg><span class="n">' + NGRP[gr] + '</span><span class="v">' + miles(tot) + '</span></button>'; }).join('');
+  $('caSel').querySelectorAll('.ca-b').forEach(b => b.onclick = () => { S.grp = b.dataset.g; render(); avisar(NGRP[S.grp]); });
+  /* ficha del recurso elegido */
+  const tot = capSum(r => r[1] === g && enMun(r) && enNaju(r)), tAll = capSum(r => r[1] === g && enMun(r));
+  const pubA = capSum(r => r[1] === g && enMun(r) && r[3] === 'Pública'), priA = capSum(r => r[1] === g && enMun(r) && r[3] === 'Privada'), mixA = capSum(r => r[1] === g && enMun(r) && r[3] === 'Mixta');
+  const porMun = D.mun.map(c => { const v = capSum(r => r[0] === c && r[1] === g && enNaju(r)); return { cod: c, v, h: D.pob[c] ? v / D.pob[c] * 1000 : null, pub: capSum(r => r[0] === c && r[1] === g && r[3] === 'Pública'), pri: capSum(r => r[0] === c && r[1] === g && r[3] === 'Privada'), mix: capSum(r => r[0] === c && r[1] === g && r[3] === 'Mixta') }; });
+  const sinL = porMun.filter(f => f.v === 0), nSin = sinL.length;
+  $('tCaFicha').textContent = ng + ' · ' + tn + etqNaju;
+  $('sCaFicha').innerHTML = ayudaIndicador(DEFCAP[g] || ng + ' ' + hb + ' en el REPS.', 'Es un corte del registro, no una serie. Tener capacidad registrada no confirma que esté en funcionamiento.', 'Ministerio de Salud, REPS (Registro Especial de Prestadores de Servicios de Salud), corte ' + D.corte_reps + '.');
+  const seg = [['Pública', pubA, '--t1'], ['Privada', priA, '--gas'], ['Mixta', mixA, '--otros']];
+  const sedes = D.chequeos.capacidad_sedes_prestadores[0], prest = D.chequeos.capacidad_sedes_prestadores[1];
+  $('caFicha').innerHTML = '<div class="mo-num"><span class="mo-n">' + (pobS ? miles(tot / pobS * 1000, 2) : '—') + '</span><span class="mo-u">' + lg + etqNaju + ' por 1.000 habitantes · ' + esc(tn) + '</span></div>' +
+    (tAll ? '<div class="ca-comp" role="img" aria-label="Naturaleza jurídica">' + seg.map(([n, v, c]) => '<i style="width:' + (v / tAll * 100).toFixed(2) + '%;background:var(' + c + ')"></i>').join('') + '</div><div class="ca-ley">' + seg.filter(s => s[1] > 0).map(([n, v, c]) => '<span style="--c:var(' + c + ')">' + n + ' <b>' + pct(v / tAll * 100, 0) + '</b> (' + miles(v) + ')</span>').join('') + '</div>' : '<p class="nota">Sin ' + lg + ' ' + rg + ' en ' + esc(tn) + '.</p>');
+  $('nCaFicha').textContent = miles(sedes) + ' sedes con capacidad registrada, de ' + miles(prest) + ' prestadores · corte ' + D.corte_reps + '.';
+  /* mapa */
+  document.querySelectorAll('.ca-med button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.m === S.med); b.onclick = () => { S.med = b.dataset.m; render(); }; });
+  const med = f => S.med === 'hab' ? f.h : f.v, fmt = v => v == null ? 'sin dato' : S.med === 'hab' ? miles(v, 2) : miles(v);
+  const chM = grafico('caMapa', q => { if (q.data && q.data.name) elegirMunicipio('mun', q.data.name, true); });
+  $('sCaMapa').innerHTML = ayudaIndicador(ng + etqNaju + (S.med === 'hab' ? ' por 1.000 habitantes; usa la población DANE de ' + D.anio_pob + '.' : ', en cantidad registrada.'), 'Los colores dividen los municipios en quintiles; gris indica que no hay registro. Cambia entre tasa y cantidad con los controles. Selecciona un municipio para ver su ficha; vuelve a hacer clic para alejar.', 'Ministerio de Salud, REPS, corte ' + D.corte_reps + '.');
+  const vs = porMun.map(med).filter(v => v > 0).sort((a, b) => a - b), q5 = [.2, .4, .6, .8].map(p => vs[Math.floor(p * (vs.length - 1))]);
+  const cortes = [...new Set(q5)], col = [cssv('--heat0'), '#A9DCE1', cssv('--t3'), cssv('--t2'), cssv('--heat1')];
+  const pieces = [{ value: 0, label: 'Sin registro', color: cssv('--soft') }];
+  let ant = 0; [...cortes, Infinity].forEach((c, i) => { pieces.push({ gt: ant, lte: c === Infinity ? undefined : c, label: c === Infinity ? 'más de ' + fmt(ant) : fmt(ant) + '–' + fmt(c), color: col[Math.min(i + (5 - cortes.length - 1), 4)] }); ant = c; });
+  const selCa = S.mun && porMun.find(f => f.cod === S.mun), valorSel = selCa && med(selCa);
+  let claveCa;
+  if (selCa && valorSel != null) claveCa = nom(selCa.cod) + ': ' + fmt(valorSel) + (S.med === 'hab' ? ' por 1.000 habitantes' : ' ' + (selCa.v === 1 ? 'recurso' : 'recursos')) + ' de ' + lg + ' registrados.';
+  else if (S.mun) claveCa = nom(S.mun) + ': sin registro de ' + lg + ' para este filtro.';
+  else if (vs.length) { const ordenCa = porMun.filter(f => med(f) != null).sort((a, b) => med(b) - med(a)); claveCa = 'Mayor registro: ' + nom(ordenCa[0].cod) + ' (' + fmt(med(ordenCa[0])) + (S.med === 'hab' ? ' por 1.000 habitantes' : '') + '). Usa el mapa para consultar un municipio.'; }
+  else claveCa = 'Ningún municipio tiene ' + lg + ' ' + rg + ' con este filtro.';
+  actualizarClave('nCaMapa', claveCa);
+  chM.setOption({ animation: MOVIMIENTO, animationDuration: 900, animationDurationUpdate: MAP_DUR, animationEasingUpdate: 'cubicInOut',
+    tooltip: { ...tip(), show: true, trigger: 'item', triggerOn: 'mousemove|click', alwaysShowContent: MAP_SELECTED.mun, position: posicionFichaMapa, formatter: q => { const f = porMun.find(x => x.cod === q.name); if (!f) return ''; const v = med(f), valor = v == null ? (S.med === 'hab' ? null : miles(f.v)) : fmt(v); return fichaMapa(nom(q.name), ng + etqNaju + ' · ' + D.corte_reps, valor, S.med === 'hab' ? 'por 1.000 habitantes' : 'unidades registradas', DEFCAP[g] || ng + ' registradas en el REPS.', f.v > 0 ? 'La tasa expresa disponibilidad relativa a la población; no mide calidad, oportunidad ni condiciones de uso.' : 'El corte no registra unidades de este grupo para el municipio.', fuente, 'Cantidad: ' + miles(f.v) + ' · Pública: ' + miles(f.pub) + ' · Privada: ' + miles(f.pri) + (f.mix ? ' · Mixta: ' + miles(f.mix) : '')); } },
+    visualMap: { type: 'piecewise', pieces, left: 0, bottom: 0, itemWidth: 12, itemHeight: 10, textStyle: { color: cssv('--muted'), fontSize: 11.500 } },
+    series: [{ type: 'map', map: 'bolivar', nameProperty: 'cod_divipola', roam: false, selectedMode: false, ...focoMapa('mun', S.mun), layoutCenter: ['56%', '50%'], layoutSize: '98%',
+      itemStyle: { borderColor: cssv('--surface'), borderWidth: .6, areaColor: cssv('--soft') }, emphasis: { label: { show: false }, itemStyle: { areaColor: cssv('--oro') } },
+      data: porMun.map(f => ({ name: f.cod, value: med(f) == null ? null : r2(med(f)), itemStyle: f.cod === S.mun ? { borderColor: cssv('--gas'), borderWidth: 3 } : undefined })) }] }, false);
+  chM.__csv = porMun.map(f => [nom(f.cod), f.cod, ng, S.naju || 'Todas', f.v, D.pob[f.cod] || null, f.h == null ? null : r2(f.h), f.pub, f.pri, f.mix]);
+  /* quién tiene el recurso: una sola barra al 100 % */
+  const conc = porMun.filter(f => f.v > 0).sort((a, b) => b.v - a.v), totB = conc.reduce((a, f) => a + f.v, 0);
+  const top = conc.slice(0, 5), resto = conc.slice(5), vR = resto.reduce((a, f) => a + f.v, 0);
+  $('tCaConc').textContent = '¿Quién tiene ' + art + ' ' + lg + '?';
+  $('sCaConc').textContent = 'Cada tramo es un municipio y su ancho, su parte del total de ' + lg + etqNaju + ' de Bolívar (' + miles(totB) + '). Se muestran los cinco con más y el resto agrupado; pasa el cursor sobre «Resto» para ver cuáles son y cuánto tienen.';
+  const chK = grafico('caConc');
+  if (!conc.length) { mostrarVacio(chK, 'Sin ' + lg + ' ' + rg); $('nCaConc').textContent = ''; }
+  else {
+    listo(chK);
+    const segs = [...top.map((f, i) => ({ n: nomC(f.cod), v: f.v, c: [cssv('--t1'), cssv('--t2'), cssv('--t3'), cssv('--brand'), cssv('--otros')][i], tx: [ '#fff', '#fff', cssv('--ink'), '#fff', cssv('--ink')][i] })), ...(vR ? [{ n: 'Resto (' + resto.length + ')', v: vR, c: '#E4E8F2', tx: cssv('--ink2') }] : [])];
+    $('caConcLey').innerHTML = segs.map(s => '<span style="--c:' + s.c + '">' + esc(s.n) + ' <b>' + pct(s.v / totB * 100, s.v / totB < .1 ? 1 : 0) + '</b> (' + miles(s.v) + ')</span>').join('');
+    chK.setOption({ animationDuration: DUR, grid: { left: 0, right: 0, top: 4, bottom: 4 },
+      tooltip: { ...tip(), ...TIPALTO, trigger: 'item', formatter: q => q.seriesName.startsWith('Resto') ? '<b>Resto: ' + resto.length + (resto.length === 1 ? ' municipio' : ' municipios') + '</b> · ' + miles(vR) + ' ' + lg + ' (' + pct(vR / totB * 100, 1) + ')' + listaCols(resto.map(f => [esc(nomC(f.cod)), miles(f.v), pct(f.v / totB * 100, 1)])) + pieFuente(fuente) : '<b>' + esc(q.seriesName) + '</b><br>' + miles(q.value) + ' ' + lg + ' (' + pct(q.value / totB * 100, 1) + ')' + pieFuente(fuente) },
+      xAxis: { type: 'value', show: false, max: totB }, yAxis: { type: 'category', show: false, data: [''] },
+      series: segs.map(s => ({ name: s.n, type: 'bar', stack: 'a', barWidth: '90%', itemStyle: { color: s.c, borderColor: '#fff', borderWidth: 1 }, data: [s.v],
+        label: { show: s.v / totB >= .09, formatter: s.n + '  ' + pct(s.v / totB * 100, 0), color: s.tx, fontSize: 13, fontWeight: 600, overflow: 'truncate' } })) }, true);
+    $('nCaConc').textContent = nomC(top[0].cod) + ' reúne ' + pct(top[0].v / totB * 100, 0) + ' de ' + art + ' ' + lg + etqNaju + ' de Bolívar' + (conc.length > 3 ? '; los cinco municipios con más suman ' + pct((totB - vR) / totB * 100, 0) + '.' : '.');
+  }
+  /* qué tipo: mosaico por área, los 6 mayores y «otros» */
+  const fm = r => r[1] === g && enMun(r) && enNaju(r);
+  const conceptos = [...new Set(D.cap.filter(fm).map(r => r[2]))].map(c => ({ c, pub: capSum(r => fm(r) && r[2] === c && r[3] === 'Pública'), pri: capSum(r => fm(r) && r[2] === c && r[3] === 'Privada'), mix: capSum(r => fm(r) && r[2] === c && r[3] === 'Mixta') }))
+    .map(f => ({ ...f, v: f.pub + f.pri + f.mix })).sort((a, b) => b.v - a.v);
+  $('sCaFicha').textContent += ' Mosaico «Tipo»: ' + lg + etqNaju + ' por tipo en ' + tn + '; el área de cada recuadro es proporcional a la cantidad, con los 6 tipos mayores y el resto en «Otros».';
+  const chT = grafico('caTipo');
+  if (!conceptos.length) mostrarVacio(chT, 'Sin ' + lg + ' en ' + tn);
+  else {
+    listo(chT);
+    const mayores = conceptos.slice(0, 6), otros = conceptos.slice(6), paleta = [[cssv('--t1'), '#fff'], [cssv('--gas'), '#fff'], [cssv('--brand'), '#fff'], [cssv('--t2'), '#fff'], [cssv('--t3'), cssv('--ink')], [cssv('--otros'), cssv('--ink')], [cssv('--soft'), cssv('--ink2')]];
+    const nodos = [...mayores, ...(otros.length ? [{ c: 'Otros (' + otros.length + ' tipos)', v: otros.reduce((a, f) => a + f.v, 0), pub: otros.reduce((a, f) => a + f.pub, 0), pri: otros.reduce((a, f) => a + f.pri, 0), mix: otros.reduce((a, f) => a + f.mix, 0), otros }] : [])];
+    const totT = nodos.reduce((a, f) => a + f.v, 0);
+    chT.setOption({ animationDuration: DUR,
+      tooltip: { ...tip(), ...TIPALTO, trigger: 'item', formatter: q => { const f = q.data.f; if (f.otros) return '<b>' + esc(f.c) + '</b> · ' + miles(f.v) + ' (' + pct(f.v / totT * 100, 1) + ')<br>Pública: ' + miles(f.pub) + ' · privada: ' + miles(f.pri) + (f.mix ? ' · mixta: ' + miles(f.mix) : '') + listaCols(f.otros.map(o => [esc(o.c), miles(o.v), pct(o.v / totT * 100, 1)])) + pieFuente(fuente); return '<b>' + esc(f.c) + '</b><br>' + miles(f.v) + ' (' + pct(f.v / totT * 100, 0) + ')<br>Pública: ' + miles(f.pub) + ' · privada: ' + miles(f.pri) + (f.mix ? ' · mixta: ' + miles(f.mix) : '') + pieFuente(fuente); } },
+      series: [{ type: 'treemap', top: 0, left: 0, right: 0, bottom: 0, roam: false, nodeClick: false, breadcrumb: { show: false }, squareRatio: 1.2,
+        itemStyle: { borderColor: cssv('--surface'), borderWidth: 3, gapWidth: 2, borderRadius: 6 },
+        label: { show: true, position: 'insideTopLeft', fontSize: 13, fontWeight: 600, padding: [6, 8], formatter: q => q.data.f.c + '\n' + miles(q.data.f.v), overflow: 'truncate' },
+        data: nodos.map((f, i) => ({ name: f.c, value: f.v, f, itemStyle: { color: paleta[i][0] }, label: { color: paleta[i][1] } })) }] }, true);
+  }
+  chT.__csv = conceptos.map(f => [ng, f.c, tn, f.pub, f.pri, f.mix, f.v]);
+  /* municipios sin el recurso: complementa a la barra de quién tiene */
+  $('caSinT').textContent = nSin ? nSin + (nSin === 1 ? ' municipio sin ' : ' municipios sin ') + lg + etqNaju + ':' : 'Los 46 municipios tienen ' + lg + etqNaju + ' ' + rg + '.';
+  $('sCaConc').textContent += ' Debajo, los municipios que no tienen ' + lg + ' ' + rg + ' en el REPS' + etqNaju + '; puede que atiendan a su población en otro municipio. Clic en uno para ver sus datos.';
+  $('caSin').innerHTML = nSin ? sinL.map(f => '<button type="button" class="ca-chip" data-c="' + f.cod + '">' + esc(nomC(f.cod)) + '</button>').join('') : '';
+  $('caSin').querySelectorAll('.ca-chip').forEach(b => b.onclick = () => { S.mun = b.dataset.c; render(); avisar('Municipio: ' + nom(S.mun)); });
+}
+
+/* =====================================================================================
+   5. ESTADO DE LA RED (muestra de edificios de la red pública; una foto sin año)
+   fila de D.red: [mun, sede, edificio, pisos, área m², año constr., año remod., % buen, % regular, % mal,
+                   estudio vulnerabilidad, refuerzo, intervención, causa deterioro, uso, licenciamiento, sistema]
+   ===================================================================================== */
+function renderRed() {
+  const filas = D.red.filter(r => (!S.rmun || r[0] === S.rmun) && (!S.intv || (r[12] || 'Sin dato') === S.intv));
+  const [ned, nsed, nmun] = D.chequeos.red_edificios_sedes_municipios, nReps = D.chequeos.capacidad_sedes_prestadores[0];
+  $('avRed').innerHTML = '<b>Es una muestra de la red pública, no toda la red de salud de Bolívar:</b> ' + miles(ned) + ' edificios de ' + miles(nsed) + ' sedes en ' + nmun + ' municipios. El REPS registra ' + miles(nReps) + ' sedes con capacidad instalada. Los datos no tienen fecha de levantamiento.';
+  const area = filas.reduce((a, r) => a + (r[4] || 0), 0), pond = i => filas.reduce((a, r) => a + (r[4] || 0) * (r[i] || 0), 0) / (area || 1);
+  const sinEst = filas.filter(r => r[10] === 'NO').length, sedesF = new Set(filas.map(r => r[17])).size;
+  const ambito = (S.rmun ? nom(S.rmun) : 'los ' + nmun + ' municipios') + (S.intv ? ' · intervención: ' + S.intv.toLowerCase() : '');
+  $('kRed').innerHTML =
+    tarjeta('Edificios', 'Edificios de la red pública con información de estado físico (una fila por edificio de una sede).', '<div class="v num">' + miles(filas.length) + '</div>', '<span class="d">' + miles(sedesF) + ' sedes · ' + esc(ambito) + '</span>') +
+    tarjeta('Área construida', 'Suma del área construida de los edificios, en metros cuadrados.', filas.length ? '<div class="v num">' + miles(area / 1000, 1) + '<small>mil m²</small></div>' : SD, '<span class="d">' + esc(ambito) + '</span>') +
+    tarjeta('Área en mal estado', 'Porcentaje del área construida en mal estado: el porcentaje de cada edificio pesa según su área (un hospital grande pesa más que un puesto de salud). Cálculo propio sobre los datos de la fuente.', filas.length ? '<div class="v num">' + miles(pond(9), 1) + '<small>%</small></div>' : SD, filas.length ? '<span class="d">Regular ' + pct(pond(8)) + ' · buen estado ' + pct(pond(7)) + '</span>' : '') +
+    tarjeta('Sin estudio de vulnerabilidad', 'Edificios sin estudio de vulnerabilidad sísmica: no se sabe si necesitan refuerzo estructural.', filas.length ? '<div class="v num">' + miles(sinEst) + '<small>de ' + filas.length + '</small></div>' : SD, filas.length ? '<span class="d"><b>' + pct(sinEst / filas.length * 100, 0) + '</b> de los edificios</span>' : '');
+  /* estado por municipio (o por edificio si hay municipio elegido), ponderado por área */
+  const colE = [cssv('--t1'), cssv('--otros'), cssv('--gas')], NE = ['Buen estado', 'Regular', 'Mal estado'];
+  let grupos;
+  if (S.rmun) grupos = filas.map(r => ({ k: r[2] === r[1] ? r[1] : r[1] + ' · ' + r[2], area: r[4], p: [r[7], r[8], r[9]], n: 1, filas: [r] }));
+  else { const m = new Map(); filas.forEach(r => { if (!m.has(r[0])) m.set(r[0], []); m.get(r[0]).push(r); });
+    grupos = [...m].map(([c, fs]) => { const a = fs.reduce((s, r) => s + (r[4] || 0), 0); return { k: nom(c), cod: c, area: a, n: fs.length, filas: fs, p: [7, 8, 9].map(i => fs.reduce((s, r) => s + (r[4] || 0) * (r[i] || 0), 0) / (a || 1)) }; }); }
+  grupos.sort((a, b) => b.p[2] - a.p[2] || b.area - a.area);
+  const chE = grafico('reEstado', q => { const g0 = grupos[q.dataIndex]; if (g0 && g0.cod) { S.rmun = g0.cod; render(); avisar('Municipio: ' + nom(S.rmun)); } });
+  $('sReEstado').textContent = S.rmun ? nom(S.rmun) + ': cada barra es un edificio, ordenados por % en mal estado.' : '% del área construida en cada estado, por municipio (ponderado por área). Ordenados por % en mal estado. Clic en un municipio para ver sus edificios.';
+  $('lReEstado').innerHTML = leyenda(NE.map((n, i) => ['background:' + colE[i], n]));
+  if (!grupos.length) { mostrarVacio(chE, 'Sin edificios con este filtro'); chE.__csv = []; }
+  else {
+    listo(chE); alto(chE, Math.max(200, grupos.length * 21 + 40));
+    chE.setOption({ animationDuration: DUR, grid: { left: 8, right: 16, top: 6, bottom: 22, containLabel: true },
+      tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => { const g0 = grupos[ps[0].dataIndex]; return '<b>' + esc(g0.k) + '</b><br>' + (g0.n > 1 ? g0.n + ' edificios · ' : '') + miles(g0.area) + ' m²<br>' + NE.map((n, i) => n + ': ' + pct(g0.p[i])).join('<br>') +
+        (S.rmun ? '<br>Construido: ' + (g0.filas[0][5] || 'sin dato válido') + ' · estudio de vulnerabilidad: ' + g0.filas[0][10].toLowerCase() + '<br>Causa de deterioro: ' + (g0.filas[0][13] || 'sin dato') : '') + pieFuente('Secretaría de Salud de Bolívar, estado de la red pública'); } },
+      xAxis: ejeX({ type: 'value', max: 100, axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => v + ' %' } }),
+      yAxis: { type: 'category', inverse: true, data: grupos.map(g0 => g0.k), axisTick: { show: false }, axisLine: { show: false }, axisLabel: { fontSize: 11.5, color: cssv('--ink2'), width: S.rmun ? 230 : 150, overflow: 'truncate' } },
+      series: NE.map((n, i) => ({ name: n, type: 'bar', stack: 'e', barWidth: '68%', data: grupos.map(g0 => r1(g0.p[i])), itemStyle: { color: colE[i] },
+        label: { show: i === 2, position: 'insideLeft', fontSize: 11, color: '#fff', formatter: q => q.value >= 8 ? miles(q.value, 0) + ' %' : '' } })) }, true);
+    chE.__csv = grupos.map(g0 => [g0.k, g0.n, Math.round(g0.area), r1(g0.p[0]), r1(g0.p[1]), r1(g0.p[2])]);
+  }
+  /* cuadrícula estudio × refuerzo */
+  const EST = ['SI', 'NO'], REF = ['TOTAL', 'PARCIAL', 'NINGUNO', 'NO REQUERIDO'];
+  const cnt = (e, f) => filas.filter(r => r[10] === e && r[11] === f).length, mxG = Math.max(1, ...EST.flatMap(e => REF.map(f => cnt(e, f))));
+  const chG = grafico('reGrid');
+  chG.setOption({ animation: false, grid: { left: 8, right: 8, top: 34, bottom: 8, containLabel: true },
+    tooltip: { ...tip(), formatter: q => 'Estudio de vulnerabilidad: <b>' + (q.data[1] === 0 ? 'sí' : 'no') + '</b><br>Refuerzo estructural: <b>' + REF[q.data[0]].toLowerCase() + '</b><br>' + q.data[2] + ' edificios' },
+    xAxis: { type: 'category', position: 'top', data: ['Refuerzo total', 'Parcial', 'Ninguno', 'No requerido'], axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: cssv('--ink2'), fontSize: 12, fontWeight: 600 } },
+    yAxis: { type: 'category', inverse: true, data: ['Con estudio', 'Sin estudio'], axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: cssv('--ink2'), fontSize: 12.5, fontWeight: 600 } },
+    visualMap: { show: false, min: 0, max: mxG, inRange: { color: [cssv('--band'), cssv('--t3'), cssv('--heat1')] } },
+    series: [{ type: 'heatmap', data: EST.flatMap((e, i) => REF.map((f, j) => [j, i, cnt(e, f)])), itemStyle: { borderColor: cssv('--surface'), borderWidth: 3 },
+      label: { show: true, fontSize: 18, fontWeight: 700, fontFamily: FUENTE, formatter: q => q.data[2], color: cssv('--ink') } }] }, true);
+  /* años de construcción por década (sin los años imposibles) */
+  const val = filas.filter(r => r[5]), mal = filas.length - val.length, dec = {};
+  val.forEach(r => { const d = Math.floor(r[5] / 10) * 10; dec[d] = (dec[d] || 0) + 1; });
+  const decs = Object.keys(dec).map(Number).sort((a, b) => a - b), todas = decs.length ? Array.from({ length: (decs[decs.length - 1] - decs[0]) / 10 + 1 }, (_, i) => decs[0] + i * 10) : [];
+  const chA = grafico('reAnios');
+  $('nReAnios').textContent = mal ? mal + ' edificio' + (mal > 1 ? 's' : '') + ' con un año de construcción imposible en la fuente (por ejemplo 1, 15 o 1300) no se grafica' + (mal > 1 ? 'n' : '') + '.' : '';
+  if (!todas.length) mostrarVacio(chA, 'Sin años de construcción válidos');
+  else { listo(chA);
+    chA.setOption({ animationDuration: DUR, grid: { left: 34, right: 8, top: 16, bottom: 26 },
+      tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => '<b>' + todas[ps[0].dataIndex] + '–' + (todas[ps[0].dataIndex] + 9) + '</b><br>' + ps[0].value + ' edificios' },
+      xAxis: { type: 'category', data: todas.map(d => d + '–' + String(d + 9).slice(2)), axisTick: { show: false }, axisLine: { lineStyle: { color: cssv('--line') } }, axisLabel: { color: cssv('--muted'), fontSize: 12 } },
+      yAxis: { type: 'value', minInterval: 1, axisLabel: { color: cssv('--muted'), fontSize: 12 }, splitLine: { lineStyle: { color: cssv('--line') } } },
+      series: [{ type: 'bar', barWidth: '64%', data: todas.map(d => dec[d] || 0), itemStyle: { color: cssv('--t2'), borderRadius: [3, 3, 0, 0] }, label: { show: true, position: 'top', fontSize: 11.5, color: cssv('--ink2'), formatter: q => q.value || '' } }] }, true); }
+}
+
+/* ---------- CSV de cada gráfico ---------- */
+const g = id => (CH[id] && CH[id].__csv) || [];
+const CSV = {
+  afComp: () => descargarCSV('afiliacion_regimen_caribe_' + S.y, ['Departamento', 'Año', 'Contributivo', 'Subsidiado', 'Excepción y especiales', 'Afiliados', '% contributivo', '% subsidiado', '% excepción y especiales'], g('afComp')),
+  afSlope: () => descargarCSV('afiliados_por_100_hab_' + D.af[BOL][0][0] + '_' + S.y, ['Departamento', 'Afiliados por 100 hab. ' + D.af[BOL][0][0], 'Afiliados por 100 hab. ' + S.y, 'Cambio'], g('afSlope')),
+  afSerie: () => descargarCSV('afiliacion_' + slug(nom(S.dep)), ['Año', 'Contributivo', 'Subsidiado', 'Excepción y especiales', 'Afiliados', 'Población DANE', 'Afiliados por 100 hab.'], D.af[S.dep].map(r => [r[0], r[1], r[2], r[3], r[4], r[5], r[5] ? r[4] / r[5] * 100 : null])),
+  vaHeat: () => descargarCSV('vacunacion_' + slug(nom(S.dep)), ['Vacuna', 'Periodo', 'Cobertura (%)', 'Fuente', 'Nota de la fuente'], g('vaHeat')),
+  vaMapa: () => descargarCSV('vacunacion_municipios_' + D.bios[S.bio][0] + '_' + S.vy, ['Municipio', 'Código DIVIPOLA', 'Año', 'Vacuna', 'Cobertura (%)'], g('vaMapa')),
+  vaDots: () => descargarCSV('vacunacion_caribe_' + D.bios[S.bio][0] + '_' + S.vy, ['Departamento', 'Puesto', 'Cobertura (%)', 'Fuente', 'Nota de la fuente'], g('vaDots')),
+  moMapa: () => descargarCSV('mortalidad_' + S.ind + '_municipios_' + S.per, ['Municipio', 'Código DIVIPOLA', 'Periodo', 'Muertes', 'Denominador', 'Tasa (' + MI[S.ind].unidad + ')'], g('moMapa')),
+  moSerie: () => descargarCSV('mortalidad_' + S.ind + '_serie', ['Territorio', 'Año', 'Muertes', 'Denominador', 'Tasa (' + MI[S.ind].unidad + ')', 'Estado de la cifra'], g('moSerie')),
+  moCausas: () => descargarCSV('muertes_menores_5_causas_' + slug(S.mun ? nom(S.mun) : 'Bolivar'), ['Territorio', 'Año', 'Muertes por IRA', 'Muertes por EDA', 'Muertes por desnutrición', 'Estado de la cifra'], g('moCausas')),
+  caMapa: () => descargarCSV('capacidad_' + slug(NGRP[S.grp]) + '_municipios', ['Municipio', 'Código DIVIPOLA', 'Grupo', 'Naturaleza', 'Cantidad', 'Población DANE ' + D.anio_pob, 'Por 1.000 habitantes', 'Pública', 'Privada', 'Mixta'], g('caMapa')),
+  caTipo: () => descargarCSV('capacidad_' + slug(NGRP[S.grp]) + '_tipo', ['Grupo', 'Tipo', 'Territorio', 'Pública', 'Privada', 'Mixta', 'Total'], g('caTipo')),
+  serv: () => {
+    const rows = [];
+    for (const cod of D.mun.filter(c => !S.smun || c === S.smun)) {
+      for (const [servicio, [grupo, naturalezas]] of Object.entries(D.serv[cod] || {})) {
+        if (S.serv && servicio !== S.serv) continue;
+        for (const [naturaleza, valores] of Object.entries(naturalezas)) {
+          if (S.naju && naturaleza !== S.naju) continue;
+          rows.push([nom(cod), cod, nomS(servicio), grupo, naturaleza, valores[0], valores[1], D.corte_serv]);
+        }
+      }
+    }
+    descargarCSV('servicios_' + slug(nom(S.smun)) + '_' + slug(nomS(S.serv)), ['Municipio', 'CÃ³digo DIVIPOLA', 'Servicio', 'Grupo', 'Naturaleza', 'Sedes con atenciÃ³n presencial', 'Sedes en otra modalidad', 'Corte'], rows);
+  },
+  reEstado: () => descargarCSV('estado_red_'  + (S.rmun ? slug(nom(S.rmun)) : 'municipios'), [S.rmun ? 'Sede · edificio' : 'Municipio', 'Edificios', 'Área construida (m²)', '% buen estado', '% regular', '% mal estado'], g('reEstado'))
+};
+
+/* ---------- cabecera, pie y render ---------- */
+function pintarCabecera() {
+  const af = D.af[BOL].map(r => r[0]), mort = MANIOS;
+  const txt = {
+    afil: 'Afiliados al sistema de salud por régimen, ' + af[0] + '–' + af[af.length - 1] + ', departamentos del Caribe. Fuentes: Ministerio de Salud (BDUA) y DANE (proyecciones de población; informalidad de la GEIH).',
+    vac: 'Cobertura de 12 vacunas del PAI, ' + VANUAL[0] + '–' + VANUAL[VANUAL.length - 1] + ', departamentos del Caribe y municipios de Bolívar. Fuente: Ministerio de Salud (SISPRO y repositorio de coberturas).',
+    mort: '7 indicadores de mortalidad, ' + mort[0] + '–' + mort[mort.length - 1] + ' (' + D.prelim.join(', ') + ' preliminar), 46 municipios de Bolívar, el Caribe y Colombia. Fuente: DANE.',
+    serv: 'Servicios de salud habilitados en los 46 municipios de Bolívar, corte ' + D.corte_serv + '. Fuente: Ministerio de Salud (REPS).',
+    cap: 'Camas, consultorios, salas, ambulancias y más, por municipio de Bolívar, corte ' + D.corte_reps + '. Fuente: Ministerio de Salud (REPS).',
+    red: 'Estado físico de ' + D.chequeos.red_edificios_sedes_municipios[0] + ' edificios de la red pública en ' + D.chequeos.red_edificios_sedes_municipios[2] + ' municipios de Bolívar. Fuente: Secretaría de Salud de Bolívar.' }[S.tema];
+  $('fuente').innerHTML = '<b>Fuente.</b> ' + esc(txt);
+  const como = {
+    afil: 'Afiliación por régimen: contributivo (quienes cotizan), subsidiado (lo paga el Estado) y excepción y especiales (Fuerzas Militares, Policía, magisterio, Ecopetrol, universidades públicas). Cambios en número de personas frente al año anterior.',
+    vac: 'Cobertura administrativa = dosis aplicadas ÷ población meta (una proyección); por eso puede pasar de 100 %. No se dibuja una meta de referencia porque está por confirmar. Municipios: repositorio de coberturas del Ministerio de Salud.',
+    mort: 'Tasas por municipio de residencia de la persona fallecida. Cada indicador tiene su propia unidad: no se comparan entre sí. En municipios pequeños una sola muerte mueve mucho la tasa; por eso se muestra siempre el número de muertes y se ofrecen periodos agrupados (suma de muertes ÷ suma del denominador).',
+    serv: 'Un servicio habilitado está autorizado para prestarse; eso no garantiza que funcione todos los días ni dice cuántos turnos o profesionales tiene. «Se atiende en una sede» significa que el paciente puede ir allí; las ambulancias cuentan en cualquier modalidad.',
+    cap: 'Es una foto del REPS, no una serie. Cada grupo se cuenta por separado (camas y consultorios no se suman). No se muestran nombres de prestadores ni de sedes: muchos prestadores son profesionales independientes. «Por 1.000 habitantes» usa la población DANE ' + D.anio_pob + ', el mismo año del corte.',
+    red: 'Cada edificio reporta qué parte está en buen, regular y mal estado. Los resúmenes ponderan por área construida. Los años de construcción imposibles de la fuente no se grafican.' }[S.tema];
+  $('pieComo').innerHTML = '<b>Cómo leer las cifras.</b> ' + como;
+  $('pieDatos').innerHTML = '<b>Fuentes.</b> Ministerio de Salud: BDUA (Base de Datos Única de Afiliados), PAI y SISPRO, REPS (Registro Especial de Prestadores de Servicios de Salud). DANE: Estadísticas Vitales (EEVV) y proyecciones de población.';
+}
+function mostrarTema() {
+  TEMAS.forEach(t => { const on = t === S.tema; $('p-' + t).hidden = !on; $('tab-' + t).setAttribute('aria-selected', on); $('tab-' + t).tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.campo[data-en]').forEach(c => c.hidden = !c.dataset.en.split(' ').includes(S.tema));
+}
+function render() {
+  const mapaActivo = ({ vac: 'vaMapa', mort: 'moMapa', cap: 'caMapa', serv: 'svMapa' })[S.tema];
+  ['vaMapa', 'moMapa', 'caMapa', 'svMapa'].forEach(id => { if (CH[id]) { CH[id].dispatchAction({ type: 'hideTip' }); if (id !== mapaActivo) CH[id].setOption({ tooltip: { show: false, alwaysShowContent: false } }); } });
+  // en «Servicios por municipio» no se ofrece Mixta (casi sin oferta); «Todas» sí la cuenta
+  if (S.tema === 'serv' && S.naju === 'Mixta') S.naju = '';
+  const mx = $('fNaju').querySelector('option[value="Mixta"]'); mx.hidden = mx.disabled = S.tema === 'serv';
+  syncFiltros(); mostrarTema();
+  ({ serv: renderServ, afil: renderAfil, vac: renderVac, mort: renderMort, cap: renderCap, red: renderRed })[S.tema]();
+  pintarCabecera(); refrescarTablas(); pintarEstado();
+  Object.values(CH).forEach(c => c.getDom().offsetParent && c.resize());
+  document.querySelectorAll('[role=img]').forEach(el => { const h = el.closest('section') && el.closest('section').querySelector('h2'); if (h) el.setAttribute('aria-label', h.textContent + (el.closest('section').querySelector('details[data-tabla]') ? '. Las cifras están en la tabla de abajo.' : '')); });
+  setTimeout(mostrarFichaSeleccionada, 260);
+}
+initFiltros(); leerHash(); render();
+window.addEventListener('hashchange', () => { leerHash(); render(); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+</script>
+</body>
+</html>

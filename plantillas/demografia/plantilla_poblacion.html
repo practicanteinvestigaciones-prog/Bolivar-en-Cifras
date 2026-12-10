@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Población, nacimientos y defunciones | Bolívar en Cifras</title>
+<script src="../../../../recursos/tableros/echarts-5.5.0.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+__ESTILO_TABLEROS__
+</style>
+<style>
+:root {
+  --teal: #067d86;
+  --plum: #6a54a3;
+  --comparacion-hombres: #389bc4;
+  --comparacion-mujeres: #c45d9b;
+}
+p { margin: 0; }
+.filtros { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; padding-inline: 12px; }
+.filtros-demografia { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+.filtros .campo { min-width: 0; }
+.selector-municipio { position: relative; }
+#buscar-municipio { width: min(225px, 100%); padding-right: 32px; }
+.selector-municipio::before, .selector-municipio::after {
+  content: ""; position: absolute; pointer-events: none; color: var(--muted);
+}
+.selector-municipio::before { top: 14px; right: 15px; width: 8px; height: 8px; border: 1.5px solid; border-radius: 50%; }
+.selector-municipio::after { top: 24px; right: 11px; width: 6px; border-top: 1.5px solid; transform: rotate(45deg); }
+.resultados-municipio {
+  position: absolute; inset: 100% 0 auto; z-index: 3; min-width: min(220px, 100vw - 48px);
+  max-height: 16rem; overflow: auto; list-style: none; margin: 4px 0 0; padding: 4px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow);
+}
+.resultados-municipio li { padding: 7px 9px; font-size: .875rem; cursor: pointer; border-radius: 6px; }
+.resultados-municipio li[aria-selected="true"], .resultados-municipio li:hover { background: var(--soft); }
+.resultados-municipio .sin-coincidencias { cursor: default; color: var(--secondary); }
+#reiniciar {
+  grid-column: 3; align-self: start; justify-self: end; display: grid; place-items: center;
+  min-width: 42px; min-height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 10px;
+  color: var(--brand); background: var(--surface); cursor: pointer;
+}
+#reiniciar:hover { background: var(--soft); }
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.kpis.poblacion { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.con-ayuda { position: relative; }
+.titulo-ayuda { padding: 0; border: 0; background: transparent; color: inherit; font: inherit;
+  letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: help; }
+.titulo-ayuda:hover, .titulo-ayuda:focus-visible { text-decoration: underline dotted; text-underline-offset: 3px; }
+.ayuda {
+  position: absolute; z-index: 4; inset: 100% auto auto 0; width: min(20rem, calc(100vw - 48px));
+  padding: 10px 12px; border-radius: 8px; box-shadow: var(--shadow);
+  background: var(--navy); color: white; font: 400 .875rem/1.45 var(--body);
+  letter-spacing: normal; text-transform: none; visibility: hidden;
+}
+.con-ayuda:not([data-cerrada]):is(:hover, :focus-within) .ayuda { visibility: visible; }
+.kpi:last-child .ayuda { inset-inline: auto 0; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pestanas a { padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+.pestanas a[aria-current] { color: white; background: var(--brand); text-decoration: none; }
+.comparacion-piramide { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-block: 8px; }
+.leyendas-piramide { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 4px; }
+.leyendas-piramide .leyenda { min-height: 0; }
+.cabecera-mapas { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 12px; }
+.contexto-mapa { color: var(--secondary); font-size: .875rem; text-align: right; }
+.cabecera-piramide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 12px; }
+.reproduccion-piramide { display: grid; justify-items: center; gap: 4px; }
+.anio-reproduccion { height: 1.5em; line-height: 1.5; color: var(--secondary); font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.accion-piramide { min-height: 42px; padding: 5px 11px; border: 1px solid #c6cde5; border-radius: 8px;
+  color: var(--brand); background: var(--surface); font: 600 .875rem var(--body); cursor: pointer; }
+.accion-piramide[aria-pressed="true"] { color: white; background: var(--brand); border-color: var(--brand); }
+.botones-mapa { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px; margin: 7px 0; }
+.botones-mapa button { min-height: 32px; padding: 3px 7px; border: 1px solid #c6cde5; border-radius: 8px;
+  color: var(--ink); background: var(--surface); font: 600 .78rem var(--body); cursor: pointer; }
+.botones-mapa button:hover { border-color: var(--brand); }
+.botones-mapa button[aria-pressed="true"] { color: white; background: var(--brand); border-color: var(--brand); }
+.nota-paleta { color: var(--secondary); font-size: .8125rem; text-align: center; }
+.zona-serie { position: relative; }
+.anios-serie { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-inline: 54px 15px; }
+.anios-serie button { min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  color: var(--secondary); font: 600 .75rem var(--body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.anios-serie button:hover, .anios-serie button[aria-expanded="true"] { color: var(--brand); background: var(--soft); }
+.anio-corto { display: none; }
+.ficha-serie { position: absolute; z-index: 3; top: 6px; left: 50%; transform: translateX(-50%);
+  width: min(350px, 100%); padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); box-shadow: var(--shadow); }
+.ficha-serie h3 { margin: 0 34px 0 0; font: 700 1rem/1.25 var(--display); }
+.ficha-serie dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 9px 0; }
+.ficha-serie dt, .ficha-serie .lectura-ficha { color: var(--secondary); font-size: .8125rem; }
+.ficha-serie dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cerrar-ficha-serie { position: absolute; top: 5px; right: 5px; width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--brand); font: 600 1.3rem var(--body); cursor: pointer; }
+.cerrar-ficha-serie:hover { background: var(--soft); }
+.zona-serie:has(#serie[hidden]) .anios-serie { margin-inline: 0; }
+.zona-serie:has(#serie[hidden]) .ficha-serie { position: relative; top: 0; left: 0; transform: none; margin-top: 8px; }
+.zona-mapa { position: relative; }
+#grafico-poblacion { height: 447px; }
+#grafico-vital { height: 410px; }
+.ficha-mapa {
+  position: absolute; z-index: 2; inset: 12px auto auto 0; width: min(46%, 225px);
+  padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.zona-mapa:has(.grafico[hidden]) .ficha-mapa { position: static; width: min(100%, 260px); }
+.ficha-mapa h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.ficha-mapa .valor-ficha { display: block; margin-top: 8px; font-size: 1.35rem; line-height: 1.15; }
+.ficha-mapa .lectura-ficha { margin: 6px 0 8px; font-size: .8125rem; }
+.ficha-mapa dl { margin: 0; }
+.ficha-mapa dl div { border-top: 1px solid var(--line); padding-block: 3px; }
+.ficha-mapa dt, .ficha-mapa dd { font-size: .75rem; }
+.ficha-mapa dd { margin: 0; font-weight: 700; }
+#piramide-mortalidad { height: 370px; }
+.tablar.matriz-causas { max-height: 345px; border: 1px solid var(--line); border-radius: 8px; }
+.matriz-causas table { min-width: 440px; border-collapse: separate; border-spacing: 0; font-size: .73rem; }
+.matriz-causas th, .matriz-causas td { padding: 5px 4px; text-align: center; }
+.matriz-causas th:first-child { position: sticky; left: 0; background: var(--surface); padding-inline: 8px; text-align: left; }
+.matriz-causas thead th { z-index: 2; }
+.matriz-causas thead th:first-child { z-index: 3; }
+.matriz-causas tbody th { z-index: 1; min-width: 135px; width: 33%; white-space: normal; line-height: 1.28; font-weight: 600; }
+.matriz-causas td { border: 1px solid var(--surface); font-weight: 600; }
+.escala-causas { display: flex; align-items: center; gap: 7px; margin-top: 7px; color: var(--secondary); font-size: .75rem; }
+.paleta-causas { display: flex; width: min(122px, 45%); height: 8px; border-radius: 3px; overflow: hidden; }
+.paleta-causas span { flex: 1; }
+.fuentes-tablero { padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; text-align: left; }
+.fuentes-tablero p + p { margin-top: 3px; }
+.ayuda-desplazamiento-causas { display: none; margin-top: 5px; }
+@media (max-width: 520px) {
+  .ayuda-desplazamiento-causas { display: block; }
+  .anio-largo { display: none; }
+  .anio-corto { display: inline; }
+}
+.grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(710px, 1fr); gap: 16px; margin-bottom: 16px; }
+#panel-vitales { grid-auto-rows: minmax(590px, 1fr); }
+.subtitulo { margin: 4px 0 7px; color: var(--secondary); font-size: .875rem; }
+.grafico { width: 100%; height: 365px; }
+#piramide { height: 430px; }
+#serie { height: 305px; }
+.leyenda { display: flex; gap: 5px 13px; flex-wrap: wrap; min-height: 24px; font-size: .875rem; color: var(--secondary); }
+.leyenda span::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--marca-color); border-radius: 50%; margin-right: 5px; }
+.tablar { overflow: auto; margin-top: 7px; scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th { color: var(--secondary); position: sticky; top: 0; background: var(--surface); }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+
+@media (max-width: 800px) {
+  .grilla, #panel-vitales { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  .kpis, .kpis.poblacion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:last-child .ayuda { inset-inline: 0 auto; }
+  .kpi:nth-child(even) .ayuda { inset-inline: auto 0; }
+}
+@media (max-width: 690px) {
+  .filtros-demografia { gap: 8px; }
+  .selector-municipio { flex-basis: 100%; }
+  #buscar-municipio { width: 100%; }
+  #grafico-poblacion { height: 385px; }
+  #grafico-vital, #piramide-mortalidad { height: 350px; }
+  #serie { height: 270px; }
+  .ficha-mapa { padding: 8px; }
+  .kpi h2 { min-height: 2.5em; }
+  .grafico { height: 340px; }
+}
+</style>
+</head>
+<body>
+__CABECERA_SITIO__
+<main class="wrap" id="principal" tabindex="-1">
+  <div class="cabecera">
+    <h1>DEMOGRAFÍA</h1>
+  </div>
+  <nav class="pestanas" aria-label="Secciones de demografía">
+    <a href="#poblacion" id="enlace-poblacion">Población</a>
+    <a href="#nacimientos-defunciones" id="enlace-vitales">Nacimientos y defunciones</a>
+  </nav>
+  <div class="filtros" aria-label="Filtros del tablero" role="group">
+    <div class="filtros-demografia">
+      <div class="campo">
+        <label for="buscar-municipio">Municipio</label>
+        <div class="selector-municipio">
+          <input id="municipio" type="hidden">
+          <input class="busqueda-municipio" id="buscar-municipio" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-municipio" placeholder="Buscar municipio" autocomplete="off">
+          <ul class="resultados-municipio" id="resultados-municipio" role="listbox" aria-label="Municipios de Bolívar" hidden></ul>
+        </div>
+      </div>
+      <div class="campo"><label for="anio">Año</label><select id="anio"></select></div>
+      <div class="campo"><label for="sexo">Sexo</label><select id="sexo"><option value="">Todos</option><option value="0">Hombres</option><option value="1">Mujeres</option></select></div>
+    </div>
+    <button id="reiniciar" type="button" aria-label="Restablecer filtros" title="Restablecer filtros">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11a9 9 0 1 1 2.6 7M3 5v6h6"/>
+      </svg>
+    </button>
+  </div>
+  <p class="corte" id="periodo" role="status"></p>
+  <p class="corte" id="graficos-sin-red" hidden>Los gráficos requieren cargar ECharts. Las cifras y tablas se pueden consultar en esta página.</p>
+  <p class="panel resumen-filtros" id="resumen" aria-live="polite"></p>
+  <section class="kpis" id="tarjetas" aria-label="Indicadores del periodo"></section>
+  <div class="grilla" id="panel-poblacion" aria-label="Gráficos de población">
+    <section class="panel" aria-labelledby="nombre-piramide">
+      <div class="cabecera-piramide">
+        <h2 class="con-ayuda" id="titulo-piramide"><button type="button" class="titulo-ayuda" id="nombre-piramide" aria-describedby="lectura-piramide">Pirámide poblacional</button><span class="ayuda" role="tooltip" id="lectura-piramide"></span></h2>
+        <div class="reproduccion-piramide" id="reproduccion-piramide">
+          <button type="button" id="modo-piramide" class="accion-piramide" aria-controls="piramide" aria-pressed="false" title="Reproducir">Reproducir</button>
+          <output id="anio-evolucion" class="anio-reproduccion"></output>
+        </div>
+      </div>
+      <p class="subtitulo" id="detalle-piramide"></p>
+      <div class="comparacion-piramide">
+        <div class="campo"><label for="base-piramide">Año base</label><select id="base-piramide"></select></div>
+        <div class="campo"><label for="comparar-piramide">Año de comparación</label><select id="comparar-piramide"></select></div>
+      </div>
+      <div class="leyendas-piramide">
+        <div class="leyenda"><strong id="leyenda-anio-base" hidden></strong><span id="leyenda-hombres" style="--marca-color:var(--teal)">Hombres</span><span id="leyenda-mujeres" style="--marca-color:var(--plum)">Mujeres</span></div>
+        <div class="leyenda" id="leyenda-comparacion" hidden><strong id="leyenda-anio-comparacion"></strong><span id="comparacion-hombres" style="--marca-color:var(--comparacion-hombres)">Hombres</span><span id="comparacion-mujeres" style="--marca-color:var(--comparacion-mujeres)">Mujeres</span></div>
+      </div>
+      <div id="piramide" class="grafico" role="img" aria-label="Población proyectada por grupos quinquenales y sexo" aria-describedby="detalle-piramide"></div>
+    </section>
+    <section class="panel" aria-labelledby="titulo-mapas">
+      <div class="cabecera-mapas">
+        <h2 class="con-ayuda" id="titulo-mapas"><button type="button" class="titulo-ayuda" aria-describedby="ayuda-mapas-poblacion">Indicadores por municipio</button><span class="ayuda" role="tooltip" id="ayuda-mapas-poblacion">Distribución territorial de la población proyectada y de los índices demográficos. El mapa muestra el indicador elegido para el año y sexo seleccionados.</span></h2>
+        <p class="contexto-mapa" id="contexto-mapas"></p>
+      </div>
+      <div class="botones-mapa" id="botones-mapa" role="group" aria-label="Indicador del mapa de población"></div>
+      <div class="zona-mapa">
+        <div id="grafico-poblacion" class="grafico" role="img" aria-describedby="nota-paleta-poblacion"></div>
+        <aside id="ficha-mapa-poblacion" class="ficha-mapa" aria-label="Datos del municipio seleccionado" aria-live="polite" hidden></aside>
+      </div>
+      <p class="nota-paleta" id="nota-paleta-poblacion">Los tonos más oscuros indican valores mayores</p>
+    </section>
+  </div>
+  <div class="grilla" id="panel-vitales" aria-label="Gráficos de nacimientos y defunciones" hidden>
+    <section class="panel" aria-labelledby="titulo-serie">
+      <h2 class="con-ayuda" id="titulo-serie"><button type="button" class="titulo-ayuda" aria-describedby="ayuda-serie-vital">Evolución de nacimientos y defunciones</button><span class="ayuda" role="tooltip" id="ayuda-serie-vital">Nacidos vivos según la residencia de la madre y defunciones no fetales según la residencia de la persona fallecida. El corte parcial se identifica en la serie.</span></h2>
+      <p class="subtitulo" id="detalle-serie"></p>
+      <div class="leyenda" aria-hidden="true"><span style="--marca-color:var(--teal)">Nacimientos</span><span style="--marca-color:var(--plum)">Defunciones no fetales</span></div>
+      <p class="subtitulo" id="instruccion-serie">Selecciona un año para ver sus cifras y su interpretación.</p>
+      <div class="zona-serie">
+        <div id="serie" class="grafico" role="img" aria-label="Evolución de los nacimientos y las defunciones según municipio de residencia" aria-describedby="instruccion-serie"></div>
+        <div class="anios-serie" id="anios-serie" role="group" aria-label="Años de la serie"></div>
+        <aside class="ficha-serie" id="ficha-serie" aria-labelledby="titulo-ficha-serie" hidden>
+          <h3 id="titulo-ficha-serie" tabindex="-1" aria-describedby="contexto-ficha-serie cifras-ficha-serie lectura-ficha-serie"></h3>
+          <button type="button" class="cerrar-ficha-serie" id="cerrar-ficha-serie" aria-label="Cerrar cifras del año">×</button>
+          <p class="subtitulo" id="contexto-ficha-serie"></p>
+          <dl id="cifras-ficha-serie">
+            <div><dt>Nacimientos</dt><dd id="nacimientos-ficha-serie"></dd></div>
+            <div><dt>Defunciones no fetales</dt><dd id="defunciones-ficha-serie"></dd></div>
+          </dl>
+          <p class="lectura-ficha" id="lectura-ficha-serie"></p>
+        </aside>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="titulo-mapa-vital">
+      <h2 class="con-ayuda" id="titulo-mapa-vital"><button type="button" class="titulo-ayuda" aria-describedby="ayuda-mapa-vital">Mapa de Bolívar</button><span class="ayuda" role="tooltip" id="ayuda-mapa-vital">Distribución municipal de los nacimientos, las defunciones no fetales y sus tasas por cada 1.000 habitantes.</span></h2>
+      <div class="botones-mapa" id="botones-vitales" role="group" aria-label="Indicador del mapa de Bolívar"></div>
+      <div class="zona-mapa">
+        <div id="grafico-vital" class="grafico" role="img" aria-label="Indicadores de los 46 municipios de Bolívar"></div>
+        <aside id="ficha-mapa-vital" class="ficha-mapa" aria-label="Datos del municipio seleccionado" aria-live="polite" hidden></aside>
+      </div>
+      <p class="subtitulo" id="mapa-vital-sin-datos" hidden></p>
+    </section>
+    <section class="panel" aria-labelledby="titulo-mortalidad">
+      <div class="cabecera-piramide">
+        <div>
+          <h2 class="con-ayuda" id="titulo-mortalidad"><button type="button" class="titulo-ayuda" aria-describedby="ayuda-piramide-mortalidad">Pirámide de mortalidad</button><span class="ayuda" role="tooltip" id="ayuda-piramide-mortalidad">Distribución de las defunciones no fetales por grupo de edad y sexo, según el municipio de residencia.</span></h2>
+          <p class="subtitulo" id="contexto-mortalidad"></p>
+        </div>
+        <div class="reproduccion-piramide" id="reproduccion-mortalidad">
+          <button type="button" id="modo-mortalidad" class="accion-piramide" aria-controls="piramide-mortalidad" aria-pressed="false" title="Reproducir">Reproducir</button>
+          <output id="anio-reproduccion-mortalidad" class="anio-reproduccion"></output>
+        </div>
+      </div>
+      <p class="subtitulo" id="lectura-mortalidad" aria-live="polite"></p>
+      <div id="leyenda-mortalidad" class="leyenda" aria-hidden="true">
+        <span id="mortalidad-hombres" style="--marca-color:var(--teal)">Hombres</span>
+        <span id="mortalidad-mujeres" style="--marca-color:var(--plum)">Mujeres</span>
+      </div>
+      <div id="piramide-mortalidad" class="grafico" role="img" aria-label="Defunciones no fetales por grupos de edad y sexo" aria-describedby="contexto-mortalidad lectura-mortalidad"></div>
+    </section>
+    <section class="panel" aria-labelledby="titulo-causas">
+      <h2 class="con-ayuda" id="titulo-causas"><button type="button" class="titulo-ayuda" aria-describedby="ayuda-causas">Defunciones por causa básica y edad</button><span class="ayuda" role="tooltip" id="ayuda-causas">La causa básica es la enfermedad o lesión que inició la cadena que llevó a la muerte, o la circunstancia del accidente o la violencia que produjo la lesión mortal. Las filas agrupan las causas según la Lista 6/67 de la OPS.</span></h2>
+      <p class="subtitulo" id="contexto-causas"></p>
+      <div class="botones-mapa" id="modo-causas" role="group" aria-label="Unidad del mapa de calor" hidden>
+        <button type="button" data-unidad="conteo" aria-pressed="true">Defunciones</button>
+        <button type="button" data-unidad="porcentaje" aria-pressed="false">% por causa</button>
+      </div>
+      <p class="subtitulo" id="lectura-causas" aria-live="polite"></p>
+      <div class="tablar matriz-causas" id="matriz-causas" tabindex="0" role="region" aria-label="Mapa de calor de defunciones por causa básica y grupo de edad" hidden>
+        <table aria-describedby="lectura-causas">
+          <thead id="encabezado-causas"></thead>
+          <tbody id="celdas-causas"></tbody>
+        </table>
+      </div>
+      <div class="escala-causas" id="escala-causas" hidden>
+        <span id="minimo-causas"></span><span class="paleta-causas" id="paleta-causas" aria-hidden="true"></span><span id="maximo-causas"></span>
+      </div>
+      <p class="subtitulo ayuda-desplazamiento-causas" id="ayuda-desplazamiento-causas" hidden>Desplaza la matriz para ver todas las causas y edades.</p>
+    </section>
+  </div>
+  <footer class="fuentes-tablero" aria-label="Fuentes del tablero">
+    <p><strong>Fuente</strong> · DANE · Proyecciones de población<span id="fuente-vital" hidden> · Estadísticas Vitales</span> · Marco Geoestadístico Nacional 2025.</p>
+    <p id="fuente-causas" hidden>Causas de defunción · Cuadro 5 de defunciones no fetales.</p>
+  </footer>
+</main>
+<script type="application/json" id="datos">__DATOS_POBLACION__</script>
+<script>
+"use strict";
+__CONTROLES_TABLEROS__
+const datos = JSON.parse(document.getElementById("datos").textContent);
+const $ = (id) => document.getElementById(id);
+const municipio = $("municipio");
+const anio = $("anio");
+const sexo = $("sexo");
+const codigos = Object.keys(datos.municipios).sort((a, b) => datos.municipios[a].localeCompare(datos.municipios[b], "es-CO"));
+const numero = new Intl.NumberFormat("es-CO");
+const decimal = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const diaMes = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "long", timeZone: "UTC" });
+const mostrar = (n, formato = numero) => n === null ? "Sin dato" : formato.format(n);
+const texto = (valor) => String(valor).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const sumar = (valores) => valores.reduce((a, b) => a + b, 0);
+const cociente = (a, b, factor) => a === null || !b ? null : a * factor / b;
+const corteVital = (y) => datos.cortesVitales[y];
+const periodoCorte = ({ inicio, fin }) => diaMes.format(new Date(inicio)) + " al " + diaMes.format(new Date(fin));
+const anioVital = (y) => corteVital(y) ? y + " (" + periodoCorte(corteVital(y)) + ")" : String(y);
+const categoriaVital = (y) => corteVital(y) ? y + "*" : String(y);
+const color = { tinta: "#475079", linea: "#e2e6f2", teal: "#067d86", plum: "#6a54a3", gold: "#a96313", muted: "#8791b7" };
+const ultimoVital = datos.anios.filter((a) => codigos.some((c) => datos.series[c][a][1] || datos.series[c][a][2])).at(-1);
+const ultimos = { poblacion: datos.anios.at(-1), vitales: ultimoVital ?? datos.anios.at(-1) };
+const seleccionAnual = { ...ultimos };
+const comparacionPiramide = $("comparar-piramide");
+const basePiramide = $("base-piramide");
+const elegirMunicipio = iniciarBuscadorMunicipal();
+const seccionDeRuta = () => location.hash === "#nacimientos-defunciones" ? "vitales" : "poblacion";
+let seccion;
+let anioFichaSerie = null;
+const base = {
+  animationDurationUpdate: 220,
+  animation: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  textStyle: { fontFamily: "Figtree, Segoe UI, sans-serif", color: color.tinta }
+};
+
+const graficos = {};
+if (window.echarts) {
+  echarts.registerMap("municipios-bolivar", datos.geo);
+} else {
+  $("graficos-sin-red").hidden = false;
+  document.querySelectorAll(".grafico").forEach((elemento) => { elemento.hidden = true; });
+  $("nota-paleta-poblacion").hidden = true;
+  $("reproduccion-piramide").hidden = true;
+}
+
+function prepararGrafico(id, alPulsar) {
+  if (!window.echarts || graficos[id]) return;
+  const grafico = graficos[id] = echarts.init($(id));
+  new ResizeObserver(() => {
+    if ($(id).clientWidth) grafico.resize();
+  }).observe($(id));
+  if (alPulsar) grafico.on("click", alPulsar);
+}
+
+function iniciarBuscadorMunicipal() {
+  const campo = $("buscar-municipio");
+  const lista = $("resultados-municipio");
+  const normalizar = (nombre) => nombre.toLocaleLowerCase("es-CO").normalize("NFD").replace(/\p{M}/gu, "").trim();
+  const opciones = [["", "Bolívar completo"], ...codigos.map((c) => [c, datos.municipios[c]])]
+    .map(([codigo, nombre]) => ({ codigo, nombre, clave: normalizar(nombre) }));
+  let coincidencias = [];
+  let activa = -1;
+
+  function cerrar() {
+    lista.hidden = true;
+    campo.setAttribute("aria-expanded", "false");
+    campo.removeAttribute("aria-activedescendant");
+  }
+
+  function elegir(codigo) {
+    municipio.value = codigo;
+    campo.value = datos.municipios[codigo] ?? "Bolívar completo";
+    cerrar();
+  }
+
+  function confirmar(codigo) {
+    elegir(codigo);
+    renderizar();
+  }
+
+  function mostrarOpciones(consulta) {
+    const filtro = normalizar(consulta);
+    coincidencias = opciones.filter(({ clave }) => clave.includes(filtro));
+    activa = -1;
+    campo.removeAttribute("aria-activedescendant");
+    lista.replaceChildren(...coincidencias.map(({ codigo, nombre }, i) => {
+      const opcion = document.createElement("li");
+      opcion.id = "municipio-opcion-" + i;
+      opcion.setAttribute("role", "option");
+      opcion.setAttribute("aria-selected", "false");
+      opcion.dataset.codigo = codigo;
+      opcion.textContent = nombre;
+      return opcion;
+    }));
+    if (!coincidencias.length) {
+      const nada = document.createElement("li");
+      nada.className = "sin-coincidencias";
+      nada.setAttribute("role", "option");
+      nada.setAttribute("aria-disabled", "true");
+      nada.textContent = "No se encontraron municipios.";
+      lista.append(nada);
+    }
+    lista.hidden = false;
+    campo.setAttribute("aria-expanded", "true");
+  }
+
+  campo.addEventListener("focus", () => {
+    mostrarOpciones("");
+    campo.select();
+  });
+  campo.addEventListener("click", () => {
+    if (lista.hidden) {
+      mostrarOpciones("");
+      campo.select();
+    }
+  });
+  campo.addEventListener("input", () => mostrarOpciones(campo.value));
+  campo.addEventListener("blur", () => elegir(municipio.value));
+  lista.addEventListener("mousedown", (evento) => evento.preventDefault());
+  lista.addEventListener("click", (evento) => {
+    const opcion = evento.target.closest("[data-codigo]");
+    if (opcion) confirmar(opcion.dataset.codigo);
+  });
+  campo.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") {
+      elegir(municipio.value);
+      return;
+    }
+    if (evento.key === "Enter" && !lista.hidden) {
+      evento.preventDefault();
+      const exacta = coincidencias.find(({ clave }) => clave === normalizar(campo.value));
+      const opcion = activa >= 0 ? coincidencias[activa] : exacta ?? (coincidencias.length === 1 ? coincidencias[0] : null);
+      if (opcion) confirmar(opcion.codigo);
+      return;
+    }
+    if (evento.key !== "ArrowDown" && evento.key !== "ArrowUp") return;
+    evento.preventDefault();
+    if (lista.hidden) mostrarOpciones("");
+    if (!coincidencias.length) return;
+    if (activa >= 0) lista.children[activa].setAttribute("aria-selected", "false");
+    activa = evento.key === "ArrowDown" ? Math.min(activa + 1, coincidencias.length - 1) :
+      activa < 0 ? coincidencias.length - 1 : Math.max(activa - 1, 0);
+    const opcion = lista.children[activa];
+    opcion.setAttribute("aria-selected", "true");
+    campo.setAttribute("aria-activedescendant", opcion.id);
+    opcion.scrollIntoView({ block: "nearest" });
+  });
+  elegir("");
+  return elegir;
+}
+
+function resumir(codigosSeleccionados, a, s = "") {
+  if (!datos.anios.includes(a)) return null;
+  const grupos = datos.grupos.map(() => [0, 0]);
+  const vitales = [1, 2].map((indice) => {
+    const valores = codigosSeleccionados.map((c) => datos.series[c][a][indice]);
+    if (valores.some((v) => v === null)) return null;
+    return [0, 1, 2].map((i) => sumar(valores.map((v) => v[i])));
+  });
+  for (const c of codigosSeleccionados) {
+    const proyeccion = datos.series[c][a][0];
+    for (const [i, grupo] of grupos.entries()) {
+      grupo[0] += proyeccion[0][i];
+      grupo[1] += proyeccion[1][i];
+    }
+  }
+  const [nac, def] = vitales.map((tipos) => tipos === null ? null : s === "" ? sumar(tipos) : tipos[Number(s)]);
+  const edades = grupos.map((g) => s === "" ? sumar(g) : g[Number(s)]);
+  return { grupos, edades, nac, def, total: sumar(grupos.map(sumar)), poblacion: sumar(edades) };
+}
+
+const menores = (r) => sumar(r.edades.slice(0, 3));
+const mayores = (r) => sumar(r.edades.slice(13));
+const poblacion = {
+  nombre: "Población proyectada",
+  definicion: "Estimación del número de habitantes para un año y territorio, basada en los cambios esperados en los nacimientos, las defunciones y la migración.",
+  calcular: (r) => r.poblacion
+};
+const indices = {
+  dependencia: {
+    nombre: "Índice de dependencia", unidad: "%",
+    definicion: "Mide la relación entre la población en edades de dependencia demográfica (menores de 15 años y personas de 65 años o más) y la población de 15 a 64 años.",
+    calcular: (r) => cociente(menores(r) + mayores(r), sumar(r.edades.slice(3, 13)), 100),
+    lectura: "menores de 15 años o personas de 65 años o más por cada 100 de 15 a 64 años"
+  },
+  juventud: {
+    nombre: "Índice de juventud", unidad: "%",
+    definicion: "Indica qué proporción de la población tiene entre 15 y 29 años. Permite ver cuánto representan los jóvenes dentro del grupo seleccionado.",
+    calcular: (r) => cociente(sumar(r.edades.slice(3, 6)), r.poblacion, 100),
+    lectura: "personas de 15 a 29 años por cada 100 habitantes"
+  },
+  envejecimiento: {
+    nombre: "Índice de envejecimiento", unidad: "",
+    definicion: "Mide cuántas personas de 65 años o más hay por cada 100 menores de 15 años. Un valor más alto indica mayor presencia de adultos mayores en relación con los menores.",
+    calcular: (r) => cociente(mayores(r), menores(r), 100),
+    lectura: "personas de 65 años o más por cada 100 menores de 15 años"
+  },
+  friz: {
+    nombre: "Índice de Friz", unidad: "",
+    definicion: "Compara a los menores de 20 años con la población de 30 a 49 años. Sirve para distinguir estructuras de población jóvenes, maduras o envejecidas.",
+    calcular: (r) => cociente(sumar(r.edades.slice(0, 4)), sumar(r.edades.slice(6, 10)), 100),
+    lectura: "personas de 0 a 19 años por cada 100 de 30 a 49 años"
+  }
+};
+
+const hechosVitales = [
+  { clave: "nac", nombre: "Nacimientos",
+    definicion: "Total de nacidos vivos. Se considera nacido vivo a quien respira o presenta otra señal de vida tras la expulsión o extracción completa del cuerpo de la madre, cualquiera sea la duración del embarazo. Se contabiliza por residencia de la madre." },
+  { clave: "def", nombre: "Defunciones no fetales",
+    definicion: "Número de muertes ocurridas después de un nacimiento con vida, a cualquier edad, que implican el cese definitivo de las funciones vitales. Se contabilizan por residencia de la persona fallecida." }
+];
+const tasasVitales = [
+  { clave: "natalidad", boton: "Tasa de natalidad", nombre: "Tasa bruta de natalidad", unidad: "‰",
+    definicion: "Número de nacidos vivos durante el año por cada 1.000 habitantes del territorio, con base en la población total estimada al 30 de junio del mismo año.",
+    calcular: (r) => cociente(r.nac, r.total, 1000), lectura: "nacidos vivos por cada 1.000 habitantes" },
+  { clave: "mortalidad", boton: "Tasa de mortalidad", nombre: "Tasa bruta de mortalidad", unidad: "‰",
+    definicion: "Número de defunciones no fetales por cualquier causa durante el año por cada 1.000 habitantes del territorio, con base en la población total estimada a mitad del mismo año.",
+    calcular: (r) => cociente(r.def, r.total, 1000), lectura: "defunciones no fetales por cada 1.000 habitantes" }
+];
+const indicadoresMapaVital = [...hechosVitales, ...tasasVitales];
+const indicadorVitalInicial = tasasVitales[0];
+let indicadorMapaVital = indicadorVitalInicial;
+
+const opcionesMapas = {
+  poblacion,
+  dependencia: indices.dependencia,
+  juventud: indices.juventud,
+  envejecimiento: indices.envejecimiento
+};
+let claveMapaPoblacion = "poblacion";
+
+function limitePiramide(resumenes, s) {
+  const valores = resumenes.flatMap((r) => s === "" ? r.grupos.flat() : r.edades);
+  return Math.max(...valores, 1) * 1.07;
+}
+
+function dibujarPiramide(r, s, y, { previo, comparar, animar = false, limite = limitePiramide(previo ? [r, previo] : [r], s) } = {}) {
+  const estilos = getComputedStyle(document.documentElement);
+  const series = [];
+  for (const [i, nombre, tinta, variable] of [[0, "Hombres", color.teal, "--comparacion-hombres"], [1, "Mujeres", color.plum, "--comparacion-mujeres"]]) {
+    if (s !== "" && Number(s) !== i) continue;
+    const valores = (resumen) => resumen.grupos.map((g) => i === 0 ? -g[i] : g[i]);
+    series.push({ id: "base-" + i, type: "bar", name: nombre + " · " + y, stack: "base", barWidth: previo ? 7 : 14,
+      data: valores(r), itemStyle: { color: tinta }, barGap: "20%" });
+    if (previo) series.push({ id: "comparacion-" + i, type: "bar", name: nombre + " · " + comparar, stack: "comparacion", barWidth: 7,
+      data: valores(previo), itemStyle: { color: estilos.getPropertyValue(variable).trim() }, barGap: "20%" });
+  }
+  graficos.piramide.setOption({
+    ...base, animation: animar && base.animation, animationDuration: 0,
+    grid: { left: 61, right: 17, top: 6, bottom: 28 },
+    tooltip: { trigger: "axis", confine: true, axisPointer: { type: "shadow" }, formatter: (items) => texto(items[0].name) +
+      items.map((item) => "<br>" + item.marker + item.seriesName + " · " + mostrar(Math.abs(item.value))).join("") },
+    xAxis: { type: "value", min: s === "1" ? 0 : -limite, max: s === "0" ? 0 : limite, minInterval: 1,
+      axisLabel: { formatter: (v) => mostrar(Math.abs(v)), hideOverlap: true, showMinLabel: s === "1", showMaxLabel: s === "0" },
+      splitLine: { lineStyle: { color: color.linea } } },
+    yAxis: { type: "category", data: datos.grupos, axisLabel: { interval: 0, fontSize: 10 }, axisTick: { show: false } },
+    series
+  }, animar ? { replaceMerge: ["series"] } : { notMerge: true });
+}
+
+function interpretarPiramide(r, y, previo, comparar, lugar, sexoTexto) {
+  if (!r.poblacion) return "La selección no tiene población proyectada en " + y + ".";
+  const grupoPico = datos.grupos[r.edades.indexOf(Math.max(...r.edades))];
+  const pico = grupoPico === "100 y más" ? "100 años o más" : grupoPico.replace("-", " a ") + " años";
+  const proporcion = (resumen, grupo) => cociente(grupo(resumen), resumen.poblacion, 100);
+  const porcentaje = (n) => mostrar(n, decimal) + " %";
+  const mayoresBase = proporcion(r, mayores), menoresBase = proporcion(r, menores);
+  let lectura = lugar + " · " + sexoTexto + ". En " + y + " el grupo más numeroso es el de " + pico +
+    ". Los menores de 15 años representan el " + porcentaje(menoresBase) +
+    " y el grupo de 65 años o más, el " + porcentaje(mayoresBase) + ".";
+  if (previo?.poblacion) {
+    const variacion = cociente(r.poblacion - previo.poblacion, previo.poblacion, 100);
+    const cambio = Math.abs(variacion) < .05 ? "se mantiene casi igual" :
+      "es " + porcentaje(Math.abs(variacion)) + (variacion > 0 ? " mayor" : " menor");
+    lectura += " En " + y + ", la población " + cambio + " frente a " + comparar +
+      ". En ese año, los menores de 15 representaban el " + porcentaje(proporcion(previo, menores)) +
+      " y los de 65 años o más, el " + porcentaje(proporcion(previo, mayores)) + ".";
+  }
+  return lectura;
+}
+
+function dibujarSerie(observaciones, y) {
+  const anios = observaciones.map(([a]) => a);
+  const nombreSerie = hechosVitales.map(({ nombre }) => nombre);
+  graficos.serie.setOption({
+    ...base, color: [color.teal, color.plum], grid: { left: 54, right: 15, top: 19, bottom: 12 },
+    xAxis: { type: "category", data: anios.map(categoriaVital), axisLabel: { show: false }, axisTick: { alignWithLabel: true } },
+    yAxis: { type: "value", min: 0, splitLine: { lineStyle: { color: color.linea } }, axisLabel: { formatter: (v) => mostrar(v) } },
+    series: ["nac", "def"].flatMap((propiedad, i) => {
+      const tinta = [color.teal, color.plum][i];
+      return [{
+        type: "line", name: nombreSerie[i], itemStyle: { color: tinta },
+        data: observaciones.map(([a, r]) => corteVital(a) ? null : r[propiedad]),
+        showAllSymbol: true, symbolSize: 9, lineStyle: { width: 2 }, areaStyle: { opacity: .10 },
+        markLine: i === 0 && anios.includes(y) ? { symbol: "none", silent: true, label: { show: false },
+          lineStyle: { color: color.muted }, data: [{ xAxis: categoriaVital(y) }] } : undefined
+      }, {
+        type: "scatter", name: nombreSerie[i], itemStyle: { color: tinta, opacity: 1 },
+        data: observaciones.map(([a, r]) => corteVital(a) ? r[propiedad] : null),
+        symbol: "diamond", symbolSize: 10
+      }];
+    })
+  }, true);
+}
+
+function mapaMunicipal(id, valores, elegido, formato, {
+  minObservado = false, logaritmica = false, centro, tamano
+} = {}) {
+  const disponibles = valores.map(({ value }) => value).filter(Number.isFinite);
+  const minimo = minObservado && disponibles.length ? Math.min(...disponibles) : 0;
+  const maximo = Math.max(minimo + 0.1, ...disponibles);
+  const escalar = (n) => logaritmica ? Math.log1p(n) : n;
+  graficos[id].setOption({
+    ...base,
+    tooltip: { show: false },
+    visualMap: { show: disponibles.length > 0, min: escalar(minimo), max: escalar(maximo), itemWidth: 13, itemHeight: 65,
+      orient: "horizontal", left: "center", bottom: 2, text: [formato(maximo), formato(minimo)], calculable: false,
+      inRange: { color: escalaMunicipal }, outOfRange: { color: municipioSinDato } },
+    series: [{ type: "map", map: "municipios-bolivar", nameProperty: "cod_divipola", selectedMode: false,
+      layoutCenter: [centro ?? "50%", minObservado ? "46%" : "45%"], layoutSize: tamano ?? (minObservado ? "90%" : "86%"),
+      itemStyle: { borderColor: "#fff", borderWidth: 1, areaColor: municipioSinDato },
+      emphasis: { label: { show: false }, itemStyle: { borderColor: bordeMunicipio, borderWidth: 2 } },
+      data: valores.map((dato) => ({
+        ...dato,
+        value: dato.value === "-" ? "-" : escalar(dato.value),
+        itemStyle: {
+          ...(dato.value === "-" ? { areaColor: municipioSinDato } : {}),
+          ...(dato.name === elegido ? { borderColor: bordeMunicipio, borderWidth: 2.5 } : {})
+        }
+      })) }]
+  });
+}
+
+function iniciarMapaVital() {
+  for (const indicador of indicadoresMapaVital) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.id = "boton-vital-" + indicador.clave;
+    boton.textContent = indicador.boton ?? indicador.nombre;
+    boton.setAttribute("aria-controls", "grafico-vital ficha-mapa-vital");
+    boton.addEventListener("click", () => {
+      indicadorMapaVital = indicador;
+      renderizarMapaVital(Number(anio.value), sexo.value, municipio.value);
+    });
+    $("botones-vitales").append(boton);
+  }
+}
+
+function datosMapaVital(seleccion, y, s) {
+  const total = resumir(seleccion, y);
+  const registros = s === "" ? total : resumir(seleccion, y, s);
+  return { total, registros };
+}
+
+function valorMapaVital(indicador, fila) {
+  return indicador.calcular ? indicador.calcular(fila.total) : fila.registros[indicador.clave];
+}
+
+function formatoMapaVital(indicador, valor) {
+  return valor === null ? mostrar(valor) : indicador.unidad ? mostrar(valor, decimal) + " " + indicador.unidad : mostrar(valor);
+}
+
+function presentarFichaMunicipal(ficha, codigo, detalle) {
+  ficha.hidden = !detalle;
+  if (!detalle) {
+    ficha.replaceChildren();
+    return;
+  }
+  const { contexto, nombre, cifra, lectura, filas } = detalle;
+  ficha.innerHTML = "<h3>" + texto(datos.municipios[codigo]) + "</h3><p class='subtitulo'>" + texto(contexto) +
+    "</p><p>" + texto(nombre) + "</p><strong class='valor-ficha'>" + texto(cifra) +
+    "</strong><p class='lectura-ficha'>" + texto(lectura) +
+    "</p><dl>" + filas.map(([nombre, cifra]) => "<div><dt>" + texto(nombre) + "</dt><dd>" + texto(cifra) + "</dd></div>").join("") + "</dl>";
+}
+
+function fichaMapaVital(codigo, y, s, fila) {
+  const ficha = $("ficha-mapa-vital");
+  if (!fila) return presentarFichaMunicipal(ficha, codigo);
+  const indicador = indicadorMapaVital;
+  const valor = valorMapaVital(indicador, fila);
+  let lectura = "No hay registros disponibles para este indicador en " + y + ".";
+  if (valor !== null) {
+    const bolivar = valorMapaVital(indicador, datosMapaVital(codigos, y, s));
+    if (indicador.unidad) {
+      lectura = mostrar(valor, decimal) + " " + indicador.lectura + ".";
+      if (bolivar !== null) lectura += " La tasa departamental fue de " + mostrar(bolivar, decimal) + " ‰.";
+    } else {
+      const proporcion = cociente(valor, bolivar, 100);
+      lectura = s === "" ? "Registros asignados por municipio de residencia." : "Registros de " + etiquetaSexo(s).toLowerCase() + " por residencia.";
+      if (proporcion !== null) lectura += " Representan el " + mostrar(proporcion, decimal) + " % del total de Bolívar para la selección.";
+    }
+  }
+  const filas = [["Población proyectada", mostrar(fila.total.total)], ...indicadoresMapaVital
+    .filter((medida) => medida !== indicador)
+    .map((medida) => {
+      const nombre = medida.boton ?? medida.nombre;
+      return [s !== "" && !medida.unidad ? nombre + " · " + etiquetaSexo(s) : nombre, formatoMapaVital(medida, valorMapaVital(medida, fila))];
+    })];
+  presentarFichaMunicipal(ficha, codigo, {
+    contexto: anioVital(y), nombre: indicador.boton ?? indicador.nombre,
+    cifra: formatoMapaVital(indicador, valor), lectura, filas
+  });
+}
+
+function renderizarMapaVital(y, s, elegido) {
+  const indicador = indicadorMapaVital;
+  const filas = codigos.map((codigo) => [codigo, datosMapaVital([codigo], y, s)]);
+  const valores = filas.map(([codigo, fila]) => ({ name: codigo, value: valorMapaVital(indicador, fila) ?? "-" }));
+  for (const medida of indicadoresMapaVital) {
+    $("boton-vital-" + medida.clave).setAttribute("aria-pressed", medida === indicador);
+  }
+  fichaMapaVital(elegido, y, s, filas.find(([codigo]) => codigo === elegido)?.[1]);
+  const sinDatos = $("mapa-vital-sin-datos");
+  sinDatos.hidden = valores.some(({ value }) => value !== "-");
+  sinDatos.textContent = "Sin registros disponibles para " + y + ".";
+  if (!graficos["grafico-vital"]) return;
+  $("grafico-vital").setAttribute("aria-label", (indicador.boton ?? indicador.nombre) + " en los 46 municipios de Bolívar");
+  mapaMunicipal("grafico-vital", valores, elegido, (n) => formatoMapaVital(indicador, n), {
+    centro: elegido ? "74%" : "50%", tamano: elegido ? "82%" : "93%"
+  });
+}
+
+function seleccionarEnMapa({ name }) {
+  if (!Object.hasOwn(datos.municipios, name)) return;
+  const elegido = municipio.value === name ? "" : name;
+  elegirMunicipio(elegido);
+  renderizar();
+}
+
+function iniciarMapasPoblacion() {
+  for (const [clave, indicador] of Object.entries(opcionesMapas)) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.id = "boton-mapa-" + clave;
+    boton.textContent = indicador.nombre;
+    boton.setAttribute("aria-controls", "grafico-poblacion ficha-mapa-poblacion");
+    boton.addEventListener("click", () => {
+      claveMapaPoblacion = clave;
+      renderizarMapas(Number(anio.value), sexo.value, municipio.value);
+    });
+    $("botones-mapa").append(boton);
+  }
+}
+
+function valorIndicador(n, indicador) {
+  const valor = mostrar(n, indicador === poblacion ? numero : decimal);
+  return n !== null && indicador.unidad ? valor + " " + indicador.unidad : valor;
+}
+
+function fichaMapaPoblacion(codigo, y, s, contexto, indicador, resultado) {
+  const ficha = $("ficha-mapa-poblacion");
+  if (!resultado) return presentarFichaMunicipal(ficha, codigo);
+  const { resumen, valor } = resultado;
+  const bolivar = indicador.calcular(resumir(codigos, y, s));
+  let lectura = "Sin datos disponibles para calcular este indicador.";
+  if (valor !== null && indicador === poblacion) {
+    const proporcion = cociente(valor, bolivar, 100);
+    lectura = proporcion === null ? "Población proyectada para la selección." :
+      "Equivale al " + mostrar(proporcion, decimal) + " % de la población proyectada de Bolívar para la misma selección.";
+  } else if (valor !== null) {
+    lectura = mostrar(valor, decimal) + " " + indicador.lectura + ".";
+    if (bolivar !== null) lectura += " En Bolívar, el índice es de " + valorIndicador(bolivar, indicador) + ".";
+  }
+  const filas = Object.values(opcionesMapas).filter((medida) => medida !== indicador)
+    .map((medida) => [medida.nombre, valorIndicador(medida.calcular(resumen), medida)]);
+  presentarFichaMunicipal(ficha, codigo, {
+    contexto, nombre: indicador.nombre, cifra: valorIndicador(valor, indicador), lectura, filas
+  });
+}
+
+function renderizarMapas(y, s, elegido) {
+  const indicador = opcionesMapas[claveMapaPoblacion];
+  const contexto = y + " · " + etiquetaSexo(s);
+  $("contexto-mapas").textContent = contexto;
+  for (const clave of Object.keys(opcionesMapas)) {
+    $("boton-mapa-" + clave).setAttribute("aria-pressed", clave === claveMapaPoblacion);
+  }
+  const resultados = codigos.map((codigo) => {
+    const resumen = resumir([codigo], y, s);
+    return { codigo, resumen, valor: indicador.calcular(resumen) };
+  });
+  fichaMapaPoblacion(elegido, y, s, contexto, indicador, resultados.find(({ codigo }) => codigo === elegido));
+  if (!graficos["grafico-poblacion"]) return;
+  $("grafico-poblacion").setAttribute("aria-label", indicador.nombre + " en los 46 municipios de Bolívar");
+  const valores = resultados.map(({ codigo, valor }) => ({ name: codigo, value: valor ?? "-" }));
+  mapaMunicipal("grafico-poblacion", valores, elegido, (n) => valorIndicador(n, indicador), {
+    minObservado: true, logaritmica: indicador === poblacion, centro: elegido ? "74%" : "50%", tamano: elegido ? "82%" : "90%"
+  });
+}
+
+function tarjeta(titulo, valor, definicion, lectura, cambio = "") {
+  const id = titulo.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll(" ", "-");
+  return '<article class="kpi"><h2 class="con-ayuda"><button class="titulo-ayuda" type="button" aria-describedby="ayuda-' + id + '">' +
+    titulo + '</button><span class="ayuda" role="tooltip" id="ayuda-' + id + '">' + texto(definicion) +
+    '</span></h2><p class="valor">' + valor + '</p><p class="detalle">' + lectura + '</p>' +
+    (cambio ? '<p class="detalle">' + cambio + '</p>' : '') + '</article>';
+}
+
+function cambioAnual(actual, anterior, y, formato = numero, unidad = "") {
+  if (actual === null || anterior == null) return "";
+  const cambio = actual - anterior;
+  return (cambio > 0 ? "+" : "") + mostrar(cambio, formato) + unidad + " frente a " + (y - 1);
+}
+
+function seleccionarAnio(y) {
+  reiniciarReproduccionActiva();
+  anio.value = y;
+  renderizar();
+}
+
+function cambiarSeccion() {
+  seccion = seccionDeRuta();
+  const esPoblacion = seccion === "poblacion";
+  $("panel-poblacion").hidden = !esPoblacion;
+  $("panel-vitales").hidden = esPoblacion;
+  $("tarjetas").classList.toggle("poblacion", esPoblacion);
+  for (const [id, activa] of [["enlace-poblacion", esPoblacion], ["enlace-vitales", !esPoblacion]]) {
+    if (activa) $(id).setAttribute("aria-current", "page");
+    else $(id).removeAttribute("aria-current");
+  }
+  anio.value = seleccionAnual[seccion];
+  if (esPoblacion) {
+    cerrarFichaSerie();
+    reproductorMortalidad.pausar();
+    prepararGrafico("piramide");
+    prepararGrafico("grafico-poblacion", seleccionarEnMapa);
+  } else {
+    reproductorPoblacion.pausar();
+    prepararGrafico("serie", ({ componentType, name }) => {
+      if (componentType === "series") abrirFichaSerie(Number(name.slice(0, 4)));
+    });
+    prepararGrafico("grafico-vital", seleccionarEnMapa);
+    prepararGrafico("piramide-mortalidad");
+  }
+  renderizar();
+}
+
+function etiquetaSexo(s) {
+  return s === "" ? "Ambos sexos" : sexo.options[Number(s) + 1].textContent;
+}
+
+function renderizar() {
+  const c = municipio.value, y = Number(anio.value), s = sexo.value;
+  seleccionAnual[seccion] = y;
+  const seleccion = c ? [c] : codigos;
+  const lugar = c ? datos.municipios[c] : "Bolívar";
+  const sexoTexto = etiquetaSexo(s);
+  const esPoblacion = seccion === "poblacion";
+  const corte = esPoblacion ? null : corteVital(y);
+  const comparable = esPoblacion || (!corte && !corteVital(y - 1));
+  const contexto = corte ? "Del " + periodoCorte(corte) + " de " + y + ", en " + lugar + "," :
+    "En " + y + ", en " + lugar + ",";
+  $("fuente-vital").hidden = esPoblacion;
+  $("fuente-causas").hidden = esPoblacion;
+  const contextoHTML = texto(contexto);
+  const r = resumir(seleccion, y, s);
+  const anterior = resumir(seleccion, y - 1, s);
+  const unidadPoblacion = s === "" ? "personas" : sexoTexto.toLowerCase();
+  const lecturaPoblacion = mostrar(r.poblacion) + " " + unidadPoblacion;
+  const tarjetas = esPoblacion ? [
+    tarjeta(poblacion.nombre, mostrar(r.poblacion), poblacion.definicion,
+      contextoHTML + " se proyectaron " + lecturaPoblacion + ".", cambioAnual(r.poblacion, anterior?.poblacion, y))
+  ] : hechosVitales.map(({ nombre, clave, definicion }) => {
+    const lectura = r[clave] === null ? contextoHTML + " faltan registros para este indicador." :
+      contextoHTML + " se registraron " + mostrar(r[clave]) + " " + nombre.toLowerCase() + " (" + sexoTexto.toLowerCase() + ").";
+    return tarjeta(nombre, mostrar(r[clave]), definicion, lectura, comparable ? cambioAnual(r[clave], anterior?.[clave], y) : "");
+  });
+
+  const totalVital = !esPoblacion && s !== "" ? resumir(seleccion, y) : r;
+  const previoVital = !esPoblacion && s !== "" ? resumir(seleccion, y - 1) : anterior;
+  for (const indicador of esPoblacion ? Object.values(indices) : tasasVitales) {
+    const { nombre, definicion, unidad, calcular, lectura } = indicador;
+    const valor = calcular(totalVital), cifra = mostrar(valor, decimal);
+    const unidadCambio = unidad === "%" ? " puntos porcentuales" : unidad === "‰" ? " ‰" : " puntos";
+    const variacion = comparable ? cambioAnual(valor, previoVital ? calcular(previoVital) : null, y, decimal, unidadCambio) : "";
+    tarjetas.push(tarjeta(nombre, valorIndicador(valor, indicador), definicion,
+      valor === null ? contextoHTML + " faltan datos para calcular el indicador." : contextoHTML + " hubo " + cifra + " " + lectura + ".", variacion));
+  }
+  $("tarjetas").innerHTML = tarjetas.join("");
+  if (esPoblacion) {
+    $("periodo").textContent = lugar + " · " + y + " · " + sexoTexto;
+    $("resumen").textContent = contexto + " el DANE proyectó " + lecturaPoblacion + ".";
+    renderizarPoblacion(seleccion, r, y, s, lugar, sexoTexto);
+    renderizarMapas(y, s, c);
+  } else {
+    const eventos = [["nacimientos", r.nac], ["defunciones no fetales", r.def]].map(([nombre, valor]) =>
+      valor === null ? nombre + " sin dato" : mostrar(valor) + " " + nombre);
+    $("periodo").textContent = lugar + " · " + anioVital(y) + " · " + sexoTexto;
+    $("resumen").textContent = contexto + " los registros por residencia muestran " + eventos.join(" y ") +
+      " para " + sexoTexto.toLowerCase() + ".";
+    renderizarVitales(seleccion, y, s, c, lugar, sexoTexto);
+  }
+}
+
+function renderizarPoblacion(seleccion, r, y, s, lugar, sexoTexto) {
+  const anterior = comparacionPiramide.value;
+  const elegibles = datos.anios.filter((a) => a !== y).reverse();
+  basePiramide.value = y;
+  comparacionPiramide.replaceChildren(new Option("Sin comparación", ""), ...elegibles.map((a) => new Option(a, a)));
+  comparacionPiramide.value = elegibles.includes(Number(anterior)) ? anterior : "";
+  if (reproductorPoblacion.anio !== null) {
+    mostrarEvolucion(reproductorPoblacion.anio);
+    return;
+  }
+  const comparar = Number(comparacionPiramide.value);
+  const previo = comparar ? resumir(seleccion, comparar, s) : null;
+  presentarPiramide(r, y, s, lugar, sexoTexto, previo, comparar);
+}
+
+function presentarPiramide(r, y, s, lugar, sexoTexto, previo, comparar, limite) {
+  $("detalle-piramide").textContent = lugar + " · Año base " + y + " · " + sexoTexto;
+  $("lectura-piramide").textContent = interpretarPiramide(r, y, previo, comparar, lugar, sexoTexto);
+  $("leyenda-hombres").hidden = s === "1";
+  $("leyenda-mujeres").hidden = s === "0";
+  $("leyenda-anio-base").hidden = !previo;
+  $("leyenda-anio-base").textContent = y;
+  $("leyenda-comparacion").hidden = !previo;
+  $("leyenda-anio-comparacion").textContent = comparar;
+  $("comparacion-hombres").hidden = s === "1";
+  $("comparacion-mujeres").hidden = s === "0";
+  if (graficos.piramide) dibujarPiramide(r, s, y, { previo, comparar, limite, animar: reproductorPoblacion.anio !== null });
+}
+
+function crearReproductorAnual(boton, salida, anios, mostrarAnio) {
+  let reloj = null;
+  let paso = null;
+
+  function mostrarPaso() {
+    salida.value = anios[paso];
+    mostrarAnio(anios[paso]);
+  }
+
+  function pausar() {
+    clearInterval(reloj);
+    reloj = null;
+    boton.setAttribute("aria-pressed", "false");
+    boton.title = "Reproducir";
+  }
+
+  boton.addEventListener("click", () => {
+    if (reloj !== null) {
+      pausar();
+      return;
+    }
+    if (anios.length < 2) return;
+    if (paso === null || paso === anios.length - 1) paso = 0;
+    mostrarPaso();
+    boton.setAttribute("aria-pressed", "true");
+    boton.title = "Pausar reproducción";
+    reloj = setInterval(() => {
+      paso += 1;
+      mostrarPaso();
+      if (paso === anios.length - 1) pausar();
+    }, 950);
+  });
+
+  return {
+    get anio() { return paso === null ? null : anios[paso]; },
+    pausar,
+    reiniciar() {
+      pausar();
+      paso = null;
+      salida.value = "";
+    }
+  };
+}
+
+const aniosMortalidad = Object.keys(datos.mortalidad.anios).map(Number).sort((a, b) => a - b);
+const gruposMortalidadReproduccion = Object.values(datos.mortalidad.gruposPorAnio).at(-1) ?? datos.mortalidad.grupos;
+const indicesMortalidadReproduccion = gruposMortalidadReproduccion.map((destino) => {
+  const [inicio, fin] = destino.split("–").map(Number);
+  return datos.mortalidad.grupos.flatMap((grupo, i) => {
+    const [edadMin, edadMax] = grupo.split("–").map(Number);
+    return grupo === destino || (edadMin >= inicio && edadMax <= fin) ? [i] : [];
+  });
+});
+const reproductorPoblacion = crearReproductorAnual($("modo-piramide"), $("anio-evolucion"), datos.anios, mostrarEvolucion);
+const reproductorMortalidad = crearReproductorAnual($("modo-mortalidad"), $("anio-reproduccion-mortalidad"), aniosMortalidad, (y) => {
+  const c = municipio.value;
+  renderizarMortalidad(y, sexo.value, c, c ? datos.municipios[c] : "Bolívar");
+});
+let serieEvolucion;
+
+function mostrarEvolucion(y) {
+  const c = municipio.value, s = sexo.value;
+  const clave = c + "/" + s;
+  if (serieEvolucion?.clave !== clave) {
+    const seleccion = c ? [c] : codigos;
+    const resumenes = datos.anios.map((anio) => resumir(seleccion, anio, s));
+    serieEvolucion = { clave, resumenes, limite: limitePiramide(resumenes, s) };
+  }
+  const comparar = Number(comparacionPiramide.value);
+  const { resumenes, limite } = serieEvolucion;
+  const previo = comparar ? resumenes[datos.anios.indexOf(comparar)] : null;
+  presentarPiramide(resumenes[datos.anios.indexOf(y)], y, s, c ? datos.municipios[c] : "Bolívar", etiquetaSexo(s), previo, comparar, limite);
+}
+
+function reiniciarReproduccionActiva() {
+  (seccion === "poblacion" ? reproductorPoblacion : reproductorMortalidad).reiniciar();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  reproductorPoblacion.pausar();
+  reproductorMortalidad.pausar();
+});
+
+function renderizarVitales(seleccion, y, s, c, lugar, sexoTexto) {
+  const vitales = datos.anios.map((a) => [a, resumir(seleccion, a, s)]).filter(([, obs]) => obs.nac !== null || obs.def !== null);
+  const cortes = vitales.filter(([a]) => corteVital(a)).map(([a]) => anioVital(a));
+  $("detalle-serie").textContent = lugar + " · " + sexoTexto + (cortes.length ? " · *Corte parcial " + cortes.join(", ") + "." : ".");
+  if (anioFichaSerie !== y) cerrarFichaSerie();
+  $("anios-serie").innerHTML = vitales.map(([a]) => {
+    const etiqueta = categoriaVital(a);
+    return '<button type="button" data-anio="' + a + '" aria-label="' + texto(anioVital(a)) +
+      '" aria-controls="ficha-serie" aria-expanded="' + (a === anioFichaSerie) + '"><span class="anio-largo">' +
+      etiqueta + '</span><span class="anio-corto">' + etiqueta.slice(2) + '</span></button>';
+  }).join("");
+  const actual = vitales.find(([a]) => a === anioFichaSerie)?.[1];
+  if (actual) {
+    const anterior = vitales.find(([a]) => a === y - 1)?.[1];
+    $("titulo-ficha-serie").textContent = anioVital(y);
+    $("contexto-ficha-serie").textContent = lugar + " · " + sexoTexto + " · Por residencia";
+    $("nacimientos-ficha-serie").textContent = mostrar(actual.nac);
+    $("defunciones-ficha-serie").textContent = mostrar(actual.def);
+    $("lectura-ficha-serie").textContent = interpretarSerieVital(y, actual, anterior);
+    $("ficha-serie").hidden = false;
+  } else if (anioFichaSerie !== null) {
+    cerrarFichaSerie();
+  }
+  if (graficos.serie) dibujarSerie(vitales, y);
+  renderizarMapaVital(y, s, c);
+  renderizarMortalidad(reproductorMortalidad.anio ?? y, s, c, lugar);
+  renderizarCausas(seleccion, y, s, lugar, sexoTexto);
+}
+
+function abrirFichaSerie(y) {
+  anioFichaSerie = y;
+  seleccionarAnio(y);
+  $("titulo-ficha-serie").focus({ preventScroll: true });
+}
+
+function cerrarFichaSerie(devolverFoco = false) {
+  const boton = $("anios-serie").querySelector('[aria-expanded="true"]');
+  anioFichaSerie = null;
+  $("ficha-serie").hidden = true;
+  boton?.setAttribute("aria-expanded", "false");
+  if (devolverFoco) boton?.focus({ preventScroll: true });
+}
+
+function interpretarSerieVital(y, actual, anterior) {
+  if (corteVital(y)) return "Corte parcial. Para medir un cambio anual hace falta el mismo intervalo del año anterior.";
+  if (!anterior || corteVital(y - 1)) return "La serie no tiene un período anterior equivalente para comparar.";
+  const variaciones = hechosVitales.flatMap(({ clave, nombre }) => {
+    if (actual[clave] === null || anterior[clave] === null) return [];
+    const cambio = actual[clave] - anterior[clave];
+    const indicador = (clave === "nac" ? "los " : "las ") + nombre.toLowerCase();
+    return [indicador + (cambio === 0 ? " se mantuvieron" :
+      (cambio > 0 ? " aumentaron en " : " disminuyeron en ") + mostrar(Math.abs(cambio)))];
+  });
+  return variaciones.length ? "Frente a " + (y - 1) + ", " + new Intl.ListFormat("es-CO").format(variaciones) + "." :
+    "Faltan datos del año anterior para calcular la variación.";
+}
+
+const paletaCausas = ["#eef7f8", "#c5e7eb", "#8fcbd3", "#49a8b5", "#246f89", "#163b54"];
+const botonesCausas = [...$("modo-causas").querySelectorAll("button")];
+for (const boton of botonesCausas) {
+  boton.addEventListener("click", () => {
+    for (const opcion of botonesCausas) opcion.setAttribute("aria-pressed", String(opcion === boton));
+    const codigo = municipio.value;
+    renderizarCausas(codigo ? [codigo] : codigos, Number(anio.value), sexo.value,
+      codigo ? datos.municipios[codigo] : "Bolívar", etiquetaSexo(sexo.value));
+  });
+}
+$("paleta-causas").innerHTML = paletaCausas.map((tinta) => '<span style="background:' + tinta + '"></span>').join("");
+
+function renderizarCausas(seleccion, y, s, lugar, sexoTexto) {
+  const { grupos, anios } = datos.causasMortalidad;
+  const detalle = anios[y];
+  $("contexto-causas").textContent = lugar + " · " + anioVital(y) + " · " + sexoTexto + " · Por residencia";
+  const conteos = new Map();
+  if (detalle) {
+    for (const codigo of seleccion) {
+      for (const [causa, edades] of Object.entries(detalle.municipios[codigo])) {
+        if (!conteos.has(causa)) conteos.set(causa, grupos.map(() => 0));
+        const fila = conteos.get(causa);
+        for (const [edad, porSexo] of Object.entries(edades)) {
+          fila[edad] += s === "" ? sumar(porSexo) : porSexo[Number(s)];
+        }
+      }
+    }
+  }
+  const causas = [...conteos].map(([codigo, valores]) => ({
+    codigo, nombre: detalle.nombres[codigo], valores, total: sumar(valores)
+  })).filter(({ total }) => total > 0).sort((a, b) => b.total - a.total || a.codigo.localeCompare(b.codigo));
+  const total = sumar(causas.map((causa) => causa.total));
+  for (const id of ["modo-causas", "matriz-causas", "escala-causas", "ayuda-desplazamiento-causas"]) $(id).hidden = total === 0;
+  if (!total) {
+    $("lectura-causas").textContent = detalle ? "No se registraron defunciones para esta selección." :
+      "El desglose por edad y causa básica no está disponible para este año.";
+    $("encabezado-causas").replaceChildren();
+    $("celdas-causas").replaceChildren();
+    return;
+  }
+
+  const malDefinida = causas.find(({ codigo }) => codigo === "000");
+  const filas = causas.filter(({ codigo }) => codigo !== "000");
+  if (malDefinida) filas.push(malDefinida);
+
+  const hayEdadDesconocida = filas.some(({ valores }) => valores.at(-1) > 0);
+  const edades = hayEdadDesconocida ? grupos : grupos.slice(0, -1);
+  const porcentaje = botonesCausas[1].getAttribute("aria-pressed") === "true";
+  const maximo = porcentaje ? 100 : Math.max(...filas.flatMap(({ valores }) => valores));
+  const formatoPorcentaje = (n) => mostrar(n, decimal) + " %";
+  $("lectura-causas").textContent = mostrar(total) + " defunciones no fetales en " +
+    mostrar(filas.length) + (filas.length === 1 ? " categoría. " : " categorías. ") +
+    (porcentaje ? "Cada fila distribuye el total de esa causa entre los grupos de edad." :
+      "Las causas definidas se ordenan de mayor a menor según su total.");
+  $("minimo-causas").textContent = porcentaje ? "0 %" : "0";
+  $("maximo-causas").textContent = porcentaje ? "100 %" : mostrar(maximo);
+  const encabezado = '<th scope="col">Causa básica</th>' +
+    edades.map((edad) => edad === "Edad desconocida" ? '<th scope="col" title="Edad desconocida">Sin edad</th>' :
+      '<th scope="col">' + texto(edad) + '</th>').join("");
+  $("encabezado-causas").innerHTML = "<tr>" + encabezado + "</tr>";
+  $("celdas-causas").innerHTML = filas.map(({ nombre, valores, total: totalCausa }) => {
+    const celdas = edades.map((_, i) => {
+      const cantidad = valores[i];
+      const proporcion = 100 * cantidad / totalCausa;
+      const valor = porcentaje ? proporcion : cantidad;
+      const nivel = Math.min(paletaCausas.length - 1, Math.floor(paletaCausas.length * valor / maximo));
+      const tinta = nivel >= 4 ? "#fff" : "var(--ink)";
+      const ayuda = mostrar(cantidad) + " de " + mostrar(totalCausa) + " · " + formatoPorcentaje(proporcion);
+      return '<td title="' + texto(ayuda) + '" style="background:' + paletaCausas[nivel] + ';color:' + tinta + '">' +
+        (porcentaje ? formatoPorcentaje(proporcion) : mostrar(cantidad)) + '</td>';
+    });
+    return '<tr><th scope="row">' + texto(nombre) + '</th>' + celdas.join("") + '</tr>';
+  }).join("");
+}
+
+function resumirMortalidad(anio, seleccion, animar) {
+  const { grupos, gruposPorAnio, anios } = datos.mortalidad;
+  const territorio = anios[anio], gruposAnio = gruposPorAnio[anio];
+  const filas = (gruposAnio ?? grupos).map((_, g) => [0, 1, 2].map((i) =>
+    sumar(seleccion.map((codigo) => territorio[codigo][g][i]))));
+  if (!animar || gruposAnio) return filas;
+  return indicesMortalidadReproduccion.map((indices) => [0, 1, 2].map((i) =>
+    sumar(indices.map((g) => filas[g][i]))));
+}
+
+function renderizarMortalidad(y, s, municipio, lugar) {
+  const { grupos, gruposPorAnio, anios } = datos.mortalidad;
+  const territorio = anios[y];
+  const animar = reproductorMortalidad.anio !== null;
+  const gruposVisibles = animar ? gruposMortalidadReproduccion : gruposPorAnio[y] ?? grupos;
+  const contexto = lugar + " · " + anioVital(y) + " · " + etiquetaSexo(s);
+  const grafico = graficos["piramide-mortalidad"];
+  $("contexto-mortalidad").textContent = contexto + " · Defunciones no fetales por residencia";
+  $("reproduccion-mortalidad").hidden = !grafico || aniosMortalidad.length < 2;
+  $("leyenda-mortalidad").hidden = !territorio || !grafico;
+  $("piramide-mortalidad").hidden = !territorio || !grafico;
+  if (!territorio) {
+    const disponibles = aniosMortalidad;
+    const rango = disponibles.length > 1 && disponibles.at(-1) - disponibles[0] + 1 === disponibles.length
+      ? disponibles[0] + " a " + disponibles.at(-1)
+      : new Intl.ListFormat("es-CO").format(disponibles.map(String));
+    $("lectura-mortalidad").textContent = disponibles.length
+      ? "Desglose por edad disponible para " + rango + "."
+      : "Desglose por edad sin datos disponibles.";
+    return;
+  }
+
+  const codigosSeleccionados = municipio ? [municipio] : codigos;
+  const filas = resumirMortalidad(y, codigosSeleccionados, animar);
+  const columnas = [["Hombres", 0, -1, color.teal], ["Mujeres", 1, 1, color.plum], ["Indeterminado", 2]]
+    .filter(([, i]) => s === "" || Number(s) === i);
+  const total = sumar(columnas.map(([, i]) => sumar(filas.map((f) => f[i]))));
+  const sinEdad = sumar(columnas.map(([, i]) => filas.at(-1)[i]));
+  const sinSexo = s === "" ? sumar(filas.map((f) => f[2])) : 0;
+  $("lectura-mortalidad").textContent = mostrar(total) + " defunciones registradas." +
+    (sinEdad || sinSexo ? " El total incluye " +
+      new Intl.ListFormat("es-CO").format([
+        ...(sinEdad ? [mostrar(sinEdad) + " con edad desconocida"] : []),
+        ...(sinSexo ? [mostrar(sinSexo) + " con sexo indeterminado"] : [])
+      ]) + "." : "") +
+    (animar && gruposVisibles.length < grupos.length ? " La reproducción usa los mismos grupos de edad en todos los años." : "");
+  $("mortalidad-hombres").hidden = s === "1";
+  $("mortalidad-mujeres").hidden = s === "0";
+  if (!grafico) return;
+
+  const visibles = filas.slice(0, -1);
+  const series = columnas.filter(([, i]) => i !== 2).map(([nombre, i, signo, tinta]) => ({
+    id: nombre, type: "bar", name: nombre, stack: "sexo", itemStyle: { color: tinta }, barWidth: "94%",
+    data: visibles.map((fila) => signo * fila[i])
+  }));
+  const edadesDeLaEscala = animar ? aniosMortalidad.flatMap((a) =>
+    resumirMortalidad(a, codigosSeleccionados, true).slice(0, -1)) : visibles;
+  const sexosVisibles = columnas.filter(([, i]) => i !== 2).map(([, i]) => i);
+  const maximo = Math.max(1, ...edadesDeLaEscala.flatMap((fila) => sexosVisibles.map((i) => fila[i]))) * 1.07;
+  grafico.setOption({
+    ...base, animation: animar && base.animation, animationDuration: 0,
+    grid: { left: 71, right: 18, top: 6, bottom: 43 },
+    tooltip: { trigger: "axis", confine: true, axisPointer: { type: "shadow" },
+      formatter: (items) => texto(contexto) + " · " + texto(items[0].name) +
+        items.map((item) => "<br>" + item.marker + item.seriesName + " · " + mostrar(Math.abs(item.value))).join("") },
+    xAxis: { type: "value", min: s === "1" ? 0 : -maximo, max: s === "0" ? 0 : maximo,
+      minInterval: 1, name: "Defunciones",
+      nameLocation: "middle", nameGap: 29,
+      axisLabel: { formatter: (n) => mostrar(Math.abs(n)), showMinLabel: s === "1", showMaxLabel: s === "0", hideOverlap: true },
+      splitLine: { lineStyle: { color: color.linea } } },
+    yAxis: { type: "category", data: gruposVisibles.slice(0, -1), axisLabel: { interval: 0, fontSize: 10 }, axisTick: { show: false } },
+    series
+  }, animar ? { replaceMerge: ["series"] } : { notMerge: true });
+}
+
+for (const control of [anio, basePiramide]) {
+  control.replaceChildren(...[...datos.anios].reverse().map((a) => new Option(a, a)));
+}
+for (const control of [sexo, comparacionPiramide]) control.addEventListener("change", renderizar);
+anio.addEventListener("change", () => {
+  reiniciarReproduccionActiva();
+  renderizar();
+});
+basePiramide.addEventListener("change", () => seleccionarAnio(Number(basePiramide.value)));
+$("reiniciar").addEventListener("click", () => {
+  cerrarFichaSerie();
+  elegirMunicipio("");
+  anio.value = ultimos[seccion];
+  sexo.value = "";
+  if (seccion === "poblacion") {
+    comparacionPiramide.value = "";
+    claveMapaPoblacion = "poblacion";
+  } else {
+    indicadorMapaVital = indicadorVitalInicial;
+  }
+  reiniciarReproduccionActiva();
+  renderizar();
+});
+const principal = $("principal");
+$("anios-serie").addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button[data-anio]");
+  if (boton) abrirFichaSerie(Number(boton.dataset.anio));
+});
+$("cerrar-ficha-serie").addEventListener("click", () => cerrarFichaSerie(true));
+principal.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && !$("ficha-serie").hidden && evento.target.closest(".zona-serie")) {
+    cerrarFichaSerie(true);
+    return;
+  }
+  const ayuda = evento.target.closest(".con-ayuda");
+  if (ayuda && evento.key === "Escape") ayuda.dataset.cerrada = "";
+});
+principal.addEventListener("focusout", (evento) => {
+  const ayuda = evento.target.closest(".con-ayuda");
+  if (ayuda) delete ayuda.dataset.cerrada;
+});
+principal.addEventListener("pointerout", (evento) => {
+  const ayuda = evento.target.closest(".con-ayuda");
+  if (ayuda && !ayuda.contains(evento.relatedTarget)) delete ayuda.dataset.cerrada;
+});
+iniciarMapasPoblacion();
+iniciarMapaVital();
+window.addEventListener("hashchange", cambiarSeccion);
+cambiarSeccion();
+</script>
+</body>
+</html>

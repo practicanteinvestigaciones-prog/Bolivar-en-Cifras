@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzas públicas de Bolívar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../../../recursos/tableros/echarts-5.5.0.min.js"></script>
+<style>
+{{CSS}}
+.fila2.estira { align-items: stretch; }
+.fila2.estira > .panel { display: flex; flex-direction: column; }
+.fila2.estira #treemap { flex: 1 1 auto; min-height: 300px; height: auto; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Bolívar en cifras · CEDEC <a href="#" aria-current="page">Finanzas públicas</a><a href="../../aprobados/economicos/costo_de_vida/costo_de_vida.html">Costo de vida</a></p>
+      <h1>Finanzas públicas</h1>
+    </div>
+    <p class="fuente" id="fuente">Recaudo y pagos de la Gobernación de Bolívar. Fuente: Contaduría General de la Nación (CUIPO y CHIP), pesos corrientes.</p>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap filtros" role="group" aria-label="Filtros de la página">
+    <div class="campo"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo"><label for="fCorte">Acumulado a</label><select id="fCorte"></select></div>
+    <div class="campo"><label for="fSec">Sección de gasto</label><select id="fSec"></select></div>
+    <p class="corte" id="corte" aria-live="polite"></p>
+  </div>
+</div>
+
+<noscript><p class="wrap alerta-carga">Esta página necesita JavaScript para dibujar los gráficos y las tablas.</p></noscript>
+<main class="wrap" id="principal">
+  <section class="kpis" aria-label="Resumen del corte elegido" id="kpis"><p class="nota">Cargando cifras…</p></section>
+
+  <section class="panel" aria-labelledby="tSankey">
+    <h2 id="tSankey">De dónde viene la plata y en qué se paga</h2>
+    <p class="sub">Grosor = monto acumulado al corte. Clic en una sección para filtrar la página.</p>
+    <p class="desliza">Desliza para ver todo el diagrama →</p>
+    <div class="scroll"><div class="sankey-box"><div class="cols" id="cols"></div><div id="sankey" role="img" aria-label="Diagrama de flujo de ingresos a pagos"></div></div></div>
+    <details class="datos"><summary>Ver las cifras en tabla</summary><div class="tabla" id="tabla"></div></details>
+  </section>
+
+  <div class="fila2">
+    <section class="panel" aria-labelledby="tTree">
+      <div class="cab">
+        <div><h2 id="tTree">Composición</h2>
+          <p class="sub">Área = monto acumulado. Clic para bajar de nivel.</p></div>
+        <div class="tabs" role="tablist" aria-label="Ver composición de"><button class="tab" role="tab" data-t="ing" aria-selected="true">Ingresos</button><button class="tab" role="tab" data-t="gas" aria-selected="false">Gastos</button></div>
+      </div>
+      <p class="miga" id="miga"></p>
+      <div id="treemap" role="img" aria-label="Mapa de rectángulos con la composición por cuenta"></div>
+      <details class="datos" data-tabla="tree"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+    </section>
+    <section class="panel" aria-labelledby="tRitmo">
+      <div class="cab">
+        <div><h2 id="tRitmo">El ritmo del año</h2>
+          <p class="sub">Acumulado al cierre de cada trimestre, año por año.</p></div>
+        <div class="tabs" role="tablist" aria-label="Ver ritmo de"><button class="tab" role="tab" data-r="ing" aria-selected="true">Ingresos</button><button class="tab" role="tab" data-r="gas" aria-selected="false">Gastos</button></div>
+      </div>
+      <dl class="stats" id="statsRitmo"></dl>
+      <p class="leyenda" id="leyRitmo"></p>
+      <div id="ritmo" role="img" aria-label="Curvas acumuladas por año"></div>
+      <p class="nota" id="notaRitmo"></p>
+      <details class="datos" data-tabla="ritmo"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="tHeat">
+    <h2 id="tHeat">Trimestre a trimestre</h2>
+    <p class="sub">Lo que entró y se pagó dentro de cada trimestre. Clic en una celda para ir a ese periodo.</p>
+    <p class="leyenda"><span><i class="grad"></i>menor → mayor (por fila)</span><span><i class="neg"></i>negativo</span><span><i class="vac"></i>sin dato</span></p>
+    <p class="desliza">Desliza para ver todos los trimestres →</p>
+    <div class="scroll"><div id="heat" role="img" aria-label="Mapa de calor del flujo trimestral"></div></div>
+    <p class="nota" id="notaHeat"></p>
+    <details class="datos" data-tabla="heat"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+  </section>
+
+  <footer>
+    <p><b>Cómo leer las cifras.</b> Cada cifra es lo acumulado en el año hasta el corte (el T4 es el total del año); se compara con el mismo corte del año anterior. Ingresos = recaudo; gastos = pagos de la vigencia. Pesos corrientes.</p>
+    <p id="pieDatos"></p>
+    <p class="sigue"><span>Sigue con</span> <a href="../../aprobados/economicos/costo_de_vida/costo_de_vida.html">Costo de vida →</a> <span>Bolívar en cifras · Departamento de Investigaciones Económicas, Cámara de Comercio de Cartagena</span></p>
+  </footer>
+</main>
+
+<script>
+const D = /*__DATA__*/null;
+if (typeof echarts === 'undefined') {
+  document.getElementById('principal').insertAdjacentHTML('afterbegin', '<p class="alerta-carga" role="alert">No se pudo cargar la librería de gráficos (se descarga de cdnjs.cloudflare.com; revisa la conexión). Las cifras están en el archivo, pero los gráficos no se pueden dibujar sin ella.</p>');
+  throw new Error('ECharts no disponible');
+}
+/* tipografía: Figtree para texto y cifras, también dentro de los gráficos (como en los prototipos del tablero) */
+const FUENTE = '"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif';
+const FUENTE_NUM = FUENTE;
+echarts.registerTheme('ccc', {
+  textStyle: { fontFamily: FUENTE },
+  valueAxis: { axisLabel: { fontFamily: FUENTE_NUM } },
+  tooltip: { textStyle: { fontFamily: FUENTE } }
+});
+/* texto blanco u oscuro según la luminancia del color de fondo (contraste legible en claro y oscuro) */
+function tinta(c) { const h = String(c).trim().replace('#', ''); if (h.length < 6) return '#fff';
+  const l = [0, 2, 4].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return (.2126 * l[0] + .7152 * l[1] + .0722 * l[2]) > .36 ? '#14233F' : '#fff'; }
+const TR = ['T1', 'T2', 'T3', 'T4'], MESC = ['mar', 'jun', 'sep', 'dic'];
+const NS = D.secciones.length;
+const ci = {}; D.codigos.forEach((c, i) => ci[c] = i);
+const IDX = new Map();
+for (const [c, s, y, q, v] of D.filas) IDX.set(c + '|' + s + '|' + y + '|' + q, v);
+const DISP = new Set(D.disponibles.map(([y, q]) => y + '|' + q));
+const ANIOS = [...new Set(D.disponibles.map(x => x[0]))];
+const [ULT_Y, ULT_Q] = D.disponibles[D.disponibles.length - 1];
+const S = { y: ULT_Y, q: ULT_Q, sec: null, tree: 'ing', ritmo: 'ing', drill: null };
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const mm = v => { const a = Math.abs(v / 1e9); return miles(v / 1e9, a >= 100 ? 0 : 1); };        // miles de millones
+const pesos = v => '$ ' + mm(v) + ' mil M';
+const pct = (v, d = 1) => miles(v, d) + '\u00a0%';
+const per = (y, q) => TR[q - 1] + ' ' + y;
+const parcial = (y, q) => y === ULT_Y && q < 4;
+const etiquetaCorte = (y, q) => (q === 4 ? 'año completo ' + y : 'ene–' + MESC[q - 1] + ' ' + y);
+
+/* valor de una cuenta. Ingresos: sin sección. Gastos: una sección o la suma de las que tengan fila.
+   Devuelve null si la fuente no trae esa cuenta en ese periodo (sin movimiento / sin dato). */
+function V(cod, y, q, sec = S.sec) {
+  const c = ci[cod]; if (c === undefined) return null;
+  if (cod[0] === '1') { const v = IDX.get(c + '|-1|' + y + '|' + q); return v === undefined ? null : v; }
+  if (sec !== null) { const v = IDX.get(c + '|' + sec + '|' + y + '|' + q); return v === undefined ? null : v; }
+  let t = 0, hay = false;
+  for (let s = 0; s < NS; s++) { const v = IDX.get(c + '|' + s + '|' + y + '|' + q); if (v !== undefined) { t += v; hay = true; } }
+  return hay ? t : null;
+}
+/* estado vacío común: el contenedor se encoge (sin cajas grandes vacías) y deja un mensaje centrado */
+function mostrarVacio(ch, mensaje) {
+  const el = ch.getDom(); if (el.dataset.alto === undefined) el.dataset.alto = el.style.height || '';
+  el.style.height = '110px'; ch.clear(); ch.resize();
+  ch.setOption({ graphic: { type: 'text', left: 'center', top: 'middle', style: { text: mensaje, fill: cssv('--muted'), font: '14px ' + FUENTE } } }, true);
+}
+/* devuelve el gráfico a su alto normal después de un estado vacío */
+function listo(ch) { const el = ch.getDom(); if (el.dataset.alto !== undefined) { el.style.height = el.dataset.alto; delete el.dataset.alto; ch.resize(); } }
+/* chip de variación: azul si sube, verde azulado si baja (sin rojo/verde) */
+const chip = (dif, txt) => '<span class="chip ' + (dif > 0 ? 'up' : dif < 0 ? 'dn' : 'eq') + '">' + (dif > 0 ? '▲ ' : dif < 0 ? '▼ ' : '') + txt + '</span>';
+const signo = v => (v > 0 ? '+' : v < 0 ? '−' : '±');
+/* barra de rango mín–máx con el valor elegido marcado (como el rango de 52 semanas de una cotización) */
+function rangoHTML(titulo, vals, actual, fmt) {
+  const xs = vals.filter(v => v !== null && v !== undefined); if (xs.length < 2 || actual === null) return '';
+  const mn = Math.min(...xs), mx = Math.max(...xs), pos = mx > mn ? (actual - mn) / (mx - mn) * 100 : 50;
+  return '<div class="rango-t">' + titulo + '</div><div class="rango"><span>' + fmt(mn) + '</span><span class="pista"><i style="left:' + pos.toFixed(1) + '%"></i></span><span>' + fmt(mx) + '</span></div>';
+}
+
+/* estado en la URL: #y=2026&q=2&sec=1&tree=gas&ritmo=ing  (se valida todo al leer) */
+function leerHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const y = +h.get('y'), q = +h.get('q');
+  if (h.has('y') && h.has('q') && DISP.has(y + '|' + q)) { S.y = y; S.q = q; }
+  const sec = h.get('sec'), i = sec !== null && /^\d+$/.test(sec) ? +sec : -1;
+  S.sec = i >= 0 && i < NS ? i : null;
+  if (['ing', 'gas'].includes(h.get('tree'))) S.tree = h.get('tree');
+  if (['ing', 'gas'].includes(h.get('ritmo'))) S.ritmo = h.get('ritmo');
+}
+function escribirHash() {
+  const h = new URLSearchParams({ y: S.y, q: S.q });
+  if (S.sec !== null) h.set('sec', S.sec);
+  h.set('tree', S.tree); h.set('ritmo', S.ritmo);
+  const nuevo = '#' + h.toString();
+  if (location.hash === nuevo) return;
+  try { history.replaceState(null, '', nuevo); } catch (e) { /* algunos visores de archivos locales no lo permiten: la página sigue funcionando */ }
+}
+
+const hijos = cod => D.codigos.filter(c => c.startsWith(cod + '.') && c.split('.').length === cod.split('.').length + 1);
+const nom = cod => D.nombres[ci[cod]];
+
+/* ---------- filtros ---------- */
+function initFiltros() {
+  const fa = $('fAnio');
+  [...ANIOS].reverse().forEach(y => fa.insertAdjacentHTML('beforeend', '<option value="' + y + '">' + y + (y === ULT_Y && ULT_Q < 4 ? ' (parcial)' : '') + '</option>'));
+  fa.onchange = () => { S.y = +fa.value; const qs = [1, 2, 3, 4].filter(q => DISP.has(S.y + '|' + q)); if (!qs.includes(S.q)) S.q = qs[qs.length - 1]; render(); };
+  $('fCorte').onchange = e => { S.q = +e.target.value; render(); };
+  const fs = $('fSec');
+  fs.insertAdjacentHTML('beforeend', '<option value="">Todas</option>');
+  D.secciones.forEach((s, i) => fs.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + esc(s) + '</option>'));
+  fs.onchange = () => { cambiarSeccion(fs.value === '' ? null : +fs.value); };
+  document.querySelectorAll('[data-t]').forEach(t => t.onclick = () => { S.tree = t.dataset.t; S.drill = null; perdido = null; renderTree(); pintarEstado(); });
+  document.querySelectorAll('[data-r]').forEach(t => t.onclick = () => { S.ritmo = t.dataset.r; renderRitmo(); pintarEstado(); ajustarTree(); });
+}
+/* cambiar de sección reinicia el nodo explorado del treemap (el árbol es otro) */
+function cambiarSeccion(sec) { S.sec = sec; S.drill = null; perdido = null; render(); }
+function syncFiltros() {
+  $('fAnio').value = S.y;
+  $('fCorte').innerHTML = [1, 2, 3, 4].filter(q => DISP.has(S.y + '|' + q))
+    .map(q => '<option value="' + q + '">' + (q === 4 ? 'diciembre (año completo)' : MESC[q - 1] === 'mar' ? 'marzo (T1)' : MESC[q - 1] === 'jun' ? 'junio (T2)' : 'septiembre (T3)') + '</option>').join('');
+  $('fCorte').value = S.q;
+  $('fSec').value = S.sec === null ? '' : S.sec;
+  document.querySelectorAll('[data-t]').forEach(t => t.setAttribute('aria-selected', t.dataset.t === S.tree));
+  document.querySelectorAll('[data-r]').forEach(t => t.setAttribute('aria-selected', t.dataset.r === S.ritmo));
+  escribirHash();
+}
+
+/* ---------- tarjetas ---------- */
+function delta(v, p, base) {
+  if (v === null) return '<span class="d">Sin dato en este corte</span>';
+  if (p === null || p === undefined) return '<span class="d">Sin dato para ' + base + '</span>';
+  const dif = v - p, rel = p ? signo(dif) + pct(Math.abs(dif / p * 100)) : 'n. a.';
+  return '<span class="d">' + chip(dif, rel) + '<span><span class="num">' + signo(dif) + '$ ' + mm(Math.abs(dif)) + '</span> mil M vs ' + base + '</span></span>';
+}
+/* valores del mismo corte (trimestre) en todos los años, para la barra de rango */
+const mismoCorte = (f, q) => ANIOS.map(y => DISP.has(y + '|' + q) ? f(y) : null);
+function renderKpis() {
+  const { y, q } = S, base = per(y - 1, q);
+  const DEF = { 'Ingresos (recaudo)': 'Dinero que recaudó la Gobernación, acumulado en el año hasta el corte elegido. Se compara con el mismo corte del año anterior.', 'Gastos (pagos)': 'Pagos de la vigencia actual (sin reservas ni cuentas por pagar), acumulados en el año hasta el corte.',
+    'Recaudo menos pagos': 'Recaudo acumulado menos pagos acumulados al mismo corte. No es un saldo de caja.', 'Transferencias recibidas': 'Transferencias corrientes recibidas, por ejemplo del Sistema General de Participaciones (cuenta 1.1.02.06).',
+    'Participación en el gasto': 'Pagos de la sección ÷ pagos de todas las secciones.', 'Inversión': 'Pagos de inversión (cuenta 2.3) de la sección.' };
+  const k = (t, color, v, d) => '<article class="card kpi' + (DEF[t] ? '' : ' sin-def') + '" tabindex="0"><h2>' + (color ? '<i class="dot" style="background:' + color + '" aria-hidden="true"></i>' : '') + t + '</h2>' + v + d + (DEF[t] ? '<p class="def" role="tooltip">' + DEF[t] + '</p>' : '') + '</article>';
+  const val = v => v === null ? '<div class="v na">Sin dato</div>' : '<div class="v num">$ ' + mm(v) + '<small>mil M</small></div>';
+  const ing = V('1', y, q), ingP = V('1', y - 1, q), gas = V('2', y, q), gasP = V('2', y - 1, q);
+  const rg = (f, v) => rangoHTML('Rango ' + TR[q - 1] + ' ' + ANIOS[0] + '–' + ULT_Y, mismoCorte(f, q), v, x => mm(x));
+  let h = k('Ingresos (recaudo)', 'var(--ing)', val(ing), (S.sec === null ? delta(ing, ingP, base) : '<span class="d">Departamento completo: los ingresos no se registran por sección</span>') + rg(yy => V('1', yy, q), ing));
+  h += k('Gastos (pagos)', 'var(--gas)', val(gas), delta(gas, gasP, base) + rg(yy => V('2', yy, q), gas));
+  if (S.sec === null) {
+    const dif = (ing === null || gas === null) ? null : ing - gas, difP = (ingP === null || gasP === null) ? null : ingP - gasP;
+    const difY = yy => { const a = V('1', yy, q), b = V('2', yy, q); return a === null || b === null ? null : a - b; };
+    h += k('Recaudo menos pagos', '', dif === null ? '<div class="v na">Sin dato</div>' : '<div class="v num">' + (dif < 0 ? '−' : '+') + '$ ' + mm(Math.abs(dif)) + '<small>mil M</small></div>', delta(dif, difP, base) + rg(difY, dif));
+    const tr = V('1.1.02.06', y, q), trP = V('1.1.02.06', y - 1, q);
+    h += k('Transferencias recibidas', '', val(tr), delta(tr, trP, base) + (tr !== null && ing ? '<span class="d">Son el <b class="num">' + pct(tr / ing * 100, 0) + '</b> del recaudo</span>' : '') + rg(yy => V('1.1.02.06', yy, q), tr));
+  } else {
+    const tot = V('2', y, q, null), totP = V('2', y - 1, q, null);
+    const sh = gas !== null && tot ? gas / tot * 100 : null, shP = gasP !== null && totP ? gasP / totP * 100 : null;
+    h += k('Participación en el gasto', '', sh === null ? '<div class="v na">Sin dato</div>' : '<div class="v num">' + pct(sh) + '</div>',
+      '<span class="d">' + (shP === null ? 'Sin dato para ' + base : '<b>' + (sh - shP >= 0 ? '▲ ' : '▼ ') + miles(Math.abs(sh - shP), 1) + ' pp</b> vs ' + base) + '</span>');
+    const inv = V('2.3', y, q), fun = V('2.1', y, q);
+    let rel = '';
+    if (inv !== null && gas) rel += '<span class="d">El ' + pct(inv / gas * 100, 0) + ' de lo pagado por la sección</span>';
+    if (fun === null) rel += '<span class="d">Funcionamiento: sin movimiento registrado</span>';
+    else if (inv !== null) {
+      const brecha = inv - fun;
+      rel += '<span class="d">Funcionamiento: $ ' + mm(fun) + ' mil M' + (gas ? ' (' + pct(fun / gas * 100, 0) + ')' : '') + ' · ' +
+        (brecha === 0 ? 'igual a la inversión' : 'la inversión va <b>$ ' + mm(Math.abs(brecha)) + ' mil M ' + (brecha > 0 ? 'por encima' : 'por debajo') + '</b>') + '</span>';
+    } else rel += '<span class="d">Funcionamiento: $ ' + mm(fun) + ' mil M' + (gas ? ' (' + pct(fun / gas * 100, 0) + ' de lo pagado)' : '') + '</span>';
+    h += k('Inversión', '', val(inv), delta(inv, V('2.3', y - 1, q), base) + rel);
+  }
+  $('kpis').innerHTML = h;
+  pintarEstado();
+}
+/* cinta de estado: qué se está viendo, si es parcial, si hay filtro, y cómo volver a la vista inicial */
+function pintarEstado() {
+  const { y, q } = S;
+  const inicial = y === ULT_Y && q === ULT_Q && S.sec === null && S.tree === 'ing' && S.ritmo === 'ing' && !S.drill;
+  $('corte').innerHTML = (parcial(y, q) ? '<span class="etq">' + y + ' parcial, hasta ' + TR[q - 1] + '</span>' : '') +
+    (S.sec !== null ? '<span class="etq gris">Sección: ' + esc(D.secciones[S.sec]) + '</span>' : '') +
+    '<button class="reset" id="reset"' + (inicial ? ' hidden' : '') + '>Restablecer filtros</button>';
+  $('reset').onclick = restablecer;
+}
+function restablecer() { Object.assign(S, { y: ULT_Y, q: ULT_Q, sec: null, tree: 'ing', ritmo: 'ing', drill: null }); perdido = null; render(); }
+
+/* ---------- Sankey ---------- */
+let chS;
+function fuentesIngreso(y, q) {
+  const g = c => V(c, y, q) || 0, out = [];
+  const add = (n, v) => { if (v > 0) out.push([n, v]); };
+  const trib = g('1.1.01'), dir = g('1.1.01.01'), ind = g('1.1.01.02');
+  add('Impuestos directos', dir); add('Impuestos indirectos', ind); add('Otros tributarios', trib - dir - ind);
+  const notr = g('1.1.02'), tr = g('1.1.02.06');
+  add('Transferencias recibidas', tr); add('Otros no tributarios', notr - tr);
+  add('Recursos de capital', g('1.2'));
+  add('Sin desagregar', g('1') - g('1.1') - g('1.2'));
+  return out;
+}
+const TIPOS = [['2.1', 'Funcionamiento'], ['2.2', 'Deuda pública'], ['2.3', 'Inversión']];
+function renderSankey() {
+  const { y, q } = S, cI = cssv('--ing'), cG = cssv('--gas'), sc = [0, 1, 2, 3, 4].map(i => cssv('--s' + i)), muted = cssv('--muted');
+  const nodes = [], links = [], info = {}, add = (id, depth, color, extra = {}) => nodes.push({ name: id, depth, itemStyle: { color }, ...extra });
+  const ing = V('1', y, q), gas = V('2', y, q, null);
+  const fuentes = fuentesIngreso(y, q);
+  add('hub', 2, cssv('--brand')); info.hub = ['Gobernación de Bolívar', null];
+  fuentes.forEach(([n, v]) => { const id = 'f:' + n; add(id, 0, n === 'Sin desagregar' ? cssv('--otros') : cI); info[id] = [n, v, ing]; links.push({ source: id, target: 'hub', value: v, lineStyle: { color: cI, opacity: .25 } }); });
+  const porTipo = {};
+  D.secciones.forEach((s, i) => {
+    const v = V('2', y, q, i); if (!v) return;
+    const id = 's:' + i, dim = S.sec !== null && S.sec !== i;
+    add(id, 3, sc[i]); info[id] = [s, v, gas];
+    links.push({ source: 'hub', target: id, value: v, lineStyle: { color: cG, opacity: dim ? .07 : .28 } });
+    let sumT = 0;
+    TIPOS.forEach(([c]) => { const t = V(c, y, q, i); if (!t) return; sumT += t; porTipo[c] = (porTipo[c] || 0) + t;
+      links.push({ source: id, target: 't:' + c, value: t, lineStyle: { color: sc[i], opacity: dim ? .07 : .35 } }); });
+    if (v - sumT > 0) { porTipo.sd = (porTipo.sd || 0) + v - sumT; links.push({ source: id, target: 't:sd', value: v - sumT, lineStyle: { color: sc[i], opacity: .2 } }); }
+  });
+  TIPOS.forEach(([c, n]) => { if (porTipo[c]) { add('t:' + c, 4, cG); info['t:' + c] = [n, porTipo[c], gas]; } });
+  if (porTipo.sd) { add('t:sd', 4, cssv('--otros')); info['t:sd'] = ['Sin desagregar', porTipo.sd, gas]; }
+  if (ing !== null && gas !== null && ing !== gas) {
+    if (ing > gas) { add('dif', 3, cssv('--otros')); info.dif = ['Recaudado y aún no pagado', ing - gas, null]; links.push({ source: 'hub', target: 'dif', value: ing - gas, lineStyle: { color: cssv('--otros'), opacity: .3 } }); }
+    else { add('dif', 0, cssv('--otros')); info.dif = ['Pagos por encima del recaudo', gas - ing, null]; links.push({ source: 'dif', target: 'hub', value: gas - ing, lineStyle: { color: cssv('--otros'), opacity: .3 } }); }
+  }
+  const L = 175, R = 150, NW = 14, W = $('sankey').clientWidth;
+  const cols = [['Ingresos', ing, cI], ['', null], ['Gobernación', null], ['Sección', gas, cG], ['Tipo de gasto', gas, cG]];
+  $('cols').innerHTML = cols.map((c, i) => c[0] ? '<div style="left:' + (L + i * (W - L - R - NW) / 4 + NW / 2) + 'px">' + c[0] + '<span class="num" style="color:' + (c[2] || 'var(--ink)') + '">' + (c[1] === null ? '' : '$ ' + mm(c[1]) + ' mil M') + '</span></div>' : '').join('');
+  if (!chS) {
+    chS = echarts.init($('sankey'), 'ccc', { renderer: 'svg' });
+    chS.on('click', p => { if (p.dataType === 'node' && p.name.startsWith('s:')) { const i = +p.name.slice(2); cambiarSeccion(S.sec === i ? null : i); avisar(S.sec === null ? 'Filtro de sección quitado' : 'Sección filtrada: ' + D.secciones[i]); } });
+  }
+  /* título fijo */
+  if (!links.length) { mostrarVacio(chS, 'Sin movimiento registrado para ' + etiquetaCorte(y, q)); return; }
+  listo(chS);
+  chS.setOption({
+    animationDuration: DUR,
+    tooltip: { trigger: 'item', confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 13 },
+      formatter: p => (() => {
+        if (p.dataType === 'edge') { const a = info[p.data.source], b = info[p.data.target]; return esc(a[0] + ' → ' + b[0]) + '<br><b>' + pesos(p.data.value) + '</b>' + (p.data.source === 'hub' || p.data.target === 'hub' ? '' : ''); }
+        if (p.name === 'hub') return '<b>Gobernación de Bolívar</b><br>Recaudo ' + (ing === null ? 'sin dato' : pesos(ing)) + '<br>Pagos ' + (gas === null ? 'sin dato' : pesos(gas));
+        const [n, v, t] = info[p.name];
+        return '<b>' + esc(n) + '</b><br>' + pesos(v) + (t ? ' · ' + pct(v / t * 100) + ' del total' : '') + (p.name.startsWith('s:') ? '<br><span style="color:' + muted + '">Clic para filtrar</span>' : '') +
+          (p.name === 'dif' ? '<br><span style="color:' + muted + '">Diferencia entre recaudo y pagos acumulados; no es un saldo de caja.</span>' : '');
+      })() + pieFuente(FTE) },
+    series: [{ type: 'sankey', left: L, right: R, top: 4, bottom: 4, nodeWidth: NW, nodeGap: 8, draggable: false, nodeAlign: 'justify', layoutIterations: 32,
+      data: nodes, links, emphasis: { focus: 'adjacency', lineStyle: { opacity: .6 } }, lineStyle: { curveness: .5 }, itemStyle: { borderWidth: 0 },
+      label: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 12, formatter: p => p.name === 'hub' ? '' : info[p.name][0],
+        position: 'right' },
+      levels: [{ depth: 0, label: { position: 'left' } }] }]
+  }, true);
+  chS.resize();
+}
+
+/* ---------- tabla accesible ---------- */
+/* filas de la tabla del flujo: [nombre, valor, total de referencia, ¿grupo?] */
+function filasTabla() {
+  const { y, q } = S, ing = V('1', y, q), gas = V('2', y, q), f = [];
+  f.push(['Ingresos (recaudo)', ing, ing, true]);
+  fuentesIngreso(y, q).forEach(([n, v]) => f.push([n, v, ing, false]));
+  f.push(['Gastos (pagos)' + (S.sec !== null ? ' · ' + D.secciones[S.sec] : ''), gas, gas, true]);
+  if (S.sec === null) D.secciones.forEach((s, i) => { const v = V('2', y, q, i); if (v !== null) f.push([s, v, gas, false]); });
+  TIPOS.forEach(([c, n]) => { const v = V(c, y, q); if (v !== null) f.push([n + ' (todas las secciones' + (S.sec !== null ? ' filtradas' : '') + ')', v, gas, false]); });
+  return f;
+}
+function renderTabla() {
+  const { y, q } = S;
+  const fila = ([n, v, t, g]) => '<tr class="' + (g ? 'grupo' : '') + '"><td>' + esc(n) + '</td>' + (v === null ? '<td class="sd">sin dato</td><td></td>' : '<td class="num">' + mm(v) + '</td><td class="num">' + (t ? pct(v / t * 100) : '') + '</td>') + '</tr>';
+  $('tabla').innerHTML = '<table><thead><tr><th>Cuenta (acumulado ' + etiquetaCorte(y, q) + ')</th><th>Miles de millones $</th><th>% del total</th></tr></thead><tbody>' +
+    filasTabla().map(fila).join('') + '</tbody></table><p class="nota">Las filas de sección y de tipo de gasto son dos formas de repartir el mismo total; no se suman entre sí.</p>';
+}
+
+const contenidoTabla = (encabezado, filas) => [encabezado, filas];
+const tablasPorGrafico = {
+  tree: () => { const out = [], rec = (ns, ruta) => ns.forEach(n => { const [nm, cod] = n.name.split('  ·  '); out.push([cod || '', nm, ruta, n.value]); if (n.children) rec(n.children, ruta ? ruta + ' › ' + nm : nm); });
+    rec(datosTree(), ''); return contenidoTabla(['Código', 'Cuenta', 'Dentro de', 'Acumulado (pesos corrientes)'], out); },
+  ritmo: () => { const cod = S.ritmo === 'ing' ? '1' : '2', sec = S.ritmo === 'ing' ? null : S.sec, pr = proyeccion(cod, S.y, sec), out = [];
+    ANIOS.forEach(y => [1, 2, 3, 4].forEach(q => out.push([y, TR[q - 1], V(cod, y, q, sec), DISP.has(y + '|' + q) ? 'dato' : 'sin dato'])));
+    if (pr) pr.puntos.forEach((v, i) => { if (v !== null && i + 1 > pr.qm) out.push([S.y, TR[i], Math.round(v), 'proyección (no es dato)']); });
+    return contenidoTabla(['Año', 'Trimestre', 'Acumulado (pesos corrientes)', 'Tipo'], out); },
+  heat: () => contenidoTabla(['Fila', 'Año', 'Trimestre', 'Flujo del trimestre (pesos corrientes)', 'Nota'],
+    (chH && chH.__vals) || []),
+};
+
+/* Tablas ordenables con los datos de cada gráfico. */
+const ORDEN = {};                                    // por tabla: [columna, 1 | -1]
+const fmtCelda = v => v === '' ? '<span class="sd" title="no aplica">—</span>' : v === null || v === undefined ? '<span class="sd">sin dato</span>'
+  : typeof v === 'number' ? (Number.isInteger(v) && Math.abs(v) >= 1000 ? miles(v) : Number.isInteger(v) ? String(v) : miles(v, Math.abs(v) >= 100 ? 1 : 2)) : esc(v);
+function pintarTablaDatos(det) {
+  const k = det.dataset.tabla, d = tablasPorGrafico[k]?.(), caja = det.querySelector('.tabla'); if (!d || !caja) return;
+  const [enc, filas0] = d, [col, dir] = ORDEN[k] || [null, 1];
+  const filas = col === null ? filas0 : filas0.slice().sort((a, b) => { const x = a[col], y = b[col];
+    if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1;
+    return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })) * dir; });
+  caja.innerHTML = '<table><caption class="nota" style="caption-side:bottom;text-align:left">' + miles(filas.length) + ' filas · «sin dato» = la fuente no trae el valor (no es cero) · «—» = no aplica</caption><thead><tr>' +
+    enc.map((h, i) => '<th scope="col"' + (i === col ? ' aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-col="' + i + '">' + esc(h) + '</button></th>').join('') + '</tr></thead><tbody>' +
+    filas.map(f => '<tr>' + f.map((v, i) => i === 0 ? '<td>' + fmtCelda(v) + '</td>' : '<td class="num">' + fmtCelda(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  caja.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { const c = +b.dataset.col; ORDEN[k] = [c, ORDEN[k] && ORDEN[k][0] === c ? -ORDEN[k][1] : 1]; pintarTablaDatos(det); });
+}
+document.querySelectorAll('details[data-tabla]').forEach(det => det.addEventListener('toggle', () => { if (det.open) pintarTablaDatos(det); }));
+const refrescarTablas = () => document.querySelectorAll('details[data-tabla][open]').forEach(pintarTablaDatos);
+
+/* aviso breve y perceptible cuando un clic en un gráfico cambia el estado de toda la página */
+let tAviso;
+function avisar(msg) {
+  const c = $('corte'); if (!c) return;
+  c.insertAdjacentHTML('afterbegin', '<span class="cambio">' + esc(msg) + '</span>');
+  c.classList.add('aviso'); clearTimeout(tAviso); tAviso = setTimeout(() => c.classList.remove('aviso'), 900);
+}
+/* pie de tooltip con la fuente (no se depende solo del color ni del hover: cada gráfico tiene tabla) */
+const pieFuente = f => '<br><span style="color:' + cssv('--muted') + ';font-size:12px">Fuente: ' + f + '</span>';
+/* sin animaciones si la persona las desactivó en su sistema */
+const MOVIMIENTO = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const DUR = MOVIMIENTO ? 220 : 0;
+
+/* ---------- Treemap ---------- */
+let chM;
+/* cada nodo lleva un id estable (ruta de códigos) para poder volver a él al cambiar de año o trimestre */
+function nodoTree(cod, y, q, sec, pre = '') {
+  const v = V(cod, y, q, sec); if (!v || v <= 0) return null;
+  const id = pre + '/' + cod;
+  const n = { id, name: nom(cod) + '  ·  ' + cod, value: v, cod };
+  const hs = hijos(cod).map(h => nodoTree(h, y, q, sec, id)).filter(Boolean);
+  if (hs.length) {
+    const s = hs.reduce((a, b) => a + b.value, 0);
+    if (v - s > 0) hs.push({ id: id + '/sd', name: 'Sin desagregar', value: v - s, itemStyle: { color: cssv('--otros') } });
+    n.children = hs;
+  }
+  return n;
+}
+function datosTree() {
+  const { y, q } = S;
+  if (S.tree === 'ing') { const r = nodoTree('1', y, q, null); return r ? r.children || [r] : []; }
+  const secs = S.sec === null ? D.secciones.map((_, i) => i) : [S.sec], out = [];
+  secs.forEach(i => { const v = V('2', y, q, i); if (!v) return;
+    const pre = S.sec === null ? '/s' + i : '';
+    const ch = TIPOS.map(([c]) => nodoTree(c, y, q, i, pre)).filter(Boolean);
+    const s = ch.reduce((a, b) => a + b.value, 0); if (v - s > 0) ch.push({ id: pre + '/sd', name: 'Sin desagregar', value: v - s, itemStyle: { color: cssv('--otros') } });
+    out.push({ id: '/s' + i, name: D.secciones[i], value: v, children: ch, itemStyle: { color: cssv('--s' + i) } }); });
+  return S.sec === null ? out : (out[0] ? out[0].children : []);
+}
+const RAMPA = ['--t0', '--t1', '--t2', '--t3', '--t4'];
+function pintar(nodos) {
+  nodos.forEach((n, i) => {
+    const k = RAMPA[i % RAMPA.length];
+    n.itemStyle = { color: cssv(n.name === 'Sin desagregar' ? '--otros' : (S.tree === 'ing' || S.sec !== null) ? k : '--s' + D.secciones.indexOf(n.name)) };
+    const t = tinta(n.itemStyle.color), marcar = m => { m.label = { color: t }; (m.children || []).forEach(marcar); };
+    marcar(n);
+  });
+  return nodos;
+}
+/* nombre legible de un nodo a partir de su id (/s2/2.3/2.3.1 → «2.3.1 Nombre»; /s2 → sección) */
+function nombreNodo(id) {
+  const k = id.split('/').pop();
+  if (/^s\d+$/.test(k)) return D.secciones[+k.slice(1)];
+  return k === 'sd' ? 'Sin desagregar' : nom(k) + ' (' + k + ')';
+}
+function buscarId(nodos, id) { for (const n of nodos) { if (n.id === id) return n; if (n.children) { const r = buscarId(n.children, id); if (r) return r; } } return null; }
+/* ancestro más cercano del nodo perdido que sí existe en el corte actual */
+function ancestroVivo(nodos, id) { const p = id.split('/'); while (p.length > 2) { p.pop(); const a = p.join('/'); if (buscarId(nodos, a)) return a; } return null; }
+let perdido = null;   // nodo explorado que no existe en el corte actual: se avisa en la miga
+function irANodo(id) { S.drill = id; perdido = null; chM.dispatchAction({ type: 'treemapZoomToNode', seriesIndex: 0, targetNodeId: id }); pintarMiga(); }
+function pintarMiga() {
+  let h = '';   /* el total y la ruta ya se ven en el gráfico */
+  if (S.drill) {
+    const p = S.drill.split('/'); p.pop();
+    const cand = p.join('/'), padre = cand && buscarId(chM.__data || [], cand) ? cand : null;   // si el padre es la raíz, se vuelve a la raíz
+    h += '<button type="button" data-miga="' + esc(padre || '') + '">↑ Nivel superior</button>';
+  } else if (perdido) {
+    const anc = ancestroVivo(chM.__data || [], perdido);
+    h += '«' + esc(nombreNodo(perdido)) + '» no tiene movimiento en ' + per(S.y, S.q) + '; se muestra desde la raíz.' +
+      (anc ? ' <button type="button" data-miga="' + esc(anc) + '">Ir a «' + esc(nombreNodo(anc)) + '»</button>' : '');
+  }
+  $('miga').innerHTML = h;
+  $('miga').querySelectorAll('[data-miga]').forEach(b => b.onclick = () => {
+    const id = b.dataset.miga;
+    if (id) irANodo(id);
+    else { S.drill = null; perdido = null; chM.dispatchAction({ type: 'treemapRootToNode', seriesIndex: 0 }); pintarMiga(); }
+  });
+}
+function renderTree() {
+  syncFiltros();
+  const data = pintar(datosTree()), tot = data.reduce((a, b) => a + b.value, 0);
+  if (!chM) {
+    chM = echarts.init($('treemap'), 'ccc', { renderer: 'svg' });
+    /* el nodo que el usuario explora con clic o con la ruta superior queda guardado en S.drill */
+    /* clic del usuario: llega el nodo (targetNode); acción desde el código: llega targetNodeId */
+    const seguir = e => { const n = e.targetNode;
+      const id = typeof e.targetNodeId === 'string' ? e.targetNodeId : (n && typeof n.getId === 'function' && n.depth > 0 ? n.getId() : null);
+      S.drill = id && id.startsWith('/') ? id : null; perdido = null; pintarMiga(); };
+    chM.on('treemapzoomtonode', seguir); chM.on('treemaproottonode', seguir);
+  }
+  chM.__tot = tot; chM.__data = data;
+  /* título fijo */
+  if (!data.length) { mostrarVacio(chM, 'Sin movimiento registrado para ' + etiquetaCorte(S.y, S.q)); perdido = S.drill || perdido; S.drill = null; pintarMiga(); return; }
+  const objetivo = S.drill || perdido;
+  listo(chM);
+  chM.setOption({
+    animationDuration: DUR,
+    tooltip: { confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 13 },
+      formatter: p => { const path = (p.treePathInfo || []).slice(1).map(x => x.name.split('  ·  ')[0]); const padre = (p.treePathInfo || []).length > 2 ? p.treePathInfo[p.treePathInfo.length - 2].value : tot;
+        return esc(path.join(' › ')) + '<br><b>' + pesos(p.value) + '</b> · ' + pct(p.value / padre * 100) + ' del nivel superior<br>Acumulado ' + etiquetaCorte(S.y, S.q) + pieFuente(FTE); } },
+    series: [{ type: 'treemap', name: S.tree === 'ing' ? 'Ingresos' : 'Gastos', roam: false, nodeClick: 'zoomToNode', leafDepth: 2, top: 28, left: 0, right: 0, bottom: 0, data,
+      breadcrumb: { show: true, top: 0, left: 0, height: 22, itemStyle: { color: cssv('--soft'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: FUENTE } }, emphasis: { itemStyle: { color: cssv('--line') } } },
+      itemStyle: { borderColor: cssv('--surface'), borderWidth: 2, gapWidth: 2 },
+      label: { fontFamily: FUENTE, fontSize: 12, overflow: 'truncate',
+        formatter: p => { const [n, cod] = p.name.split('  ·  '); return n + '\n{v|$ ' + mm(p.value) + ' mil M}' + (cod ? '{c|  ' + cod + '}' : ''); },
+        rich: { v: { fontFamily: FUENTE_NUM, fontSize: 12 }, c: { fontFamily: FUENTE_NUM, fontSize: 12, opacity: .75 } } },
+      upperLabel: { show: true, height: 20, color: cssv('--ink'), fontFamily: FUENTE, fontSize: 12, fontWeight: 600, formatter: p => { const [n, cod] = p.name.split('  ·  '); return (cod ? cod + ' ' : '') + n + ' · $ ' + mm(p.value) + ' mil M'; } },
+      levels: [{ itemStyle: { borderWidth: 0, gapWidth: 3 } }, { itemStyle: { gapWidth: 1 } }, { itemStyle: { gapWidth: 1 } }] }]
+  }, true);
+  /* conservar el nodo explorado al cambiar de corte; si ya no existe, volver a la raíz y avisarlo */
+  if (objetivo && buscarId(data, objetivo)) irANodo(objetivo);
+  else { if (objetivo) perdido = objetivo; S.drill = null; pintarMiga(); }
+}
+
+/* ---------- Ritmo del año ---------- */
+let chR;
+const qMax = y => Math.max(0, ...[1, 2, 3, 4].filter(q => DISP.has(y + '|' + q)));
+/* Proyección estacional (método transparente):
+   para cada año completo anterior se calcula la fracción del total anual que ya estaba acumulada al último trimestre
+   publicado del año en curso; el cierre proyectado = acumulado observado ÷ promedio de esas fracciones. Los trimestres
+   intermedios usan el promedio de sus propias fracciones. El rango sale de la fracción más alta y la más baja.
+   Solo se proyecta un año incompleto; un año ya cerrado nunca se proyecta. */
+function proyeccion(cod, y, sec) {
+  const qm = qMax(y); if (qm < 1 || qm >= 4) return null;
+  const obs = V(cod, y, qm, sec); if (obs === null || obs <= 0) return null;
+  const base = ANIOS.filter(a => a < y && qMax(a) === 4).map(a => {
+    const t = V(cod, a, 4, sec); if (t === null || t <= 0) return null;
+    const f = [1, 2, 3, 4].map(q => { const v = V(cod, a, q, sec); return v === null ? null : v / t; });
+    return f[qm - 1] === null || f[qm - 1] <= 0 ? null : { a, f };
+  }).filter(Boolean);
+  if (!base.length) return null;
+  const prom = q => { const xs = base.map(b => b.f[q - 1]).filter(v => v !== null); return xs.length ? xs.reduce((u, v) => u + v, 0) / xs.length : null; };
+  const fq = base.map(b => b.f[qm - 1]), cierre = obs / prom(qm);
+  const puntos = [1, 2, 3, 4].map(q => q < qm ? null : q === qm ? obs : q === 4 ? cierre : (prom(q) === null ? null : cierre * prom(q)));
+  return { qm, obs, cierre, bajo: obs / Math.max(...fq), alto: obs / Math.min(...fq), anios: base.map(b => b.a), puntos, simple: obs * 4 / qm };
+}
+function renderRitmo() {
+  syncFiltros();
+  const cod = S.ritmo === 'ing' ? '1' : '2', color = S.ritmo === 'ing' ? cssv('--ing') : cssv('--gas'), gris = cssv('--otros'), muted = cssv('--muted'), line = cssv('--line'), cProy = cssv('--proy');
+  if (!chR) chR = echarts.init($('ritmo'), 'ccc', { renderer: 'svg' });
+  const secR = S.ritmo === 'ing' ? null : S.sec, etiqueta = (S.ritmo === 'ing' ? 'Recaudo' : 'Pagos') + (secR !== null ? ' · ' + D.secciones[secR] : '');
+  const series = ANIOS.map(y => {
+    const sel = y === S.y, data = [1, 2, 3, 4].map(q => V(cod, y, q, secR));
+    while (data.length && data[data.length - 1] === null) data.pop();
+    return { name: String(y), type: 'line', data, connectNulls: false, symbol: 'circle', symbolSize: sel ? 7 : 4, z: sel ? 5 : 2,
+      lineStyle: { width: sel ? 2.5 : 1.2, color: sel ? color : gris }, itemStyle: { color: sel ? color : gris },
+      endLabel: { show: true, formatter: String(y) + (y === ULT_Y && ULT_Q < 4 ? ' (parcial)' : ''), color: sel ? color : muted, fontFamily: FUENTE_NUM, fontSize: 12, fontWeight: sel ? 600 : 400 },
+      emphasis: { focus: 'series' }, animation: data[0] !== null };   // la etiqueta final no se anima si la serie empieza vacía (2021 no tiene T1)
+  });
+  if (!series.some(se => se.data.some(v => v !== null))) { mostrarVacio(chR, 'Sin movimiento registrado' + (secR !== null ? ' para ' + D.secciones[secR] : '')); $('statsRitmo').innerHTML = ''; $('notaRitmo').textContent = ''; return; }
+  listo(chR);
+  const pr = proyeccion(cod, S.y, secR);
+  if (pr) {
+    /* banda transparente: de la fracción más alta a la más baja de los años de referencia */
+    const lo = pr.puntos.map((v, i) => v === null || i + 1 < pr.qm ? null : i + 1 === pr.qm ? v : v * pr.bajo / pr.cierre);
+    const hi = pr.puntos.map((v, i) => v === null || i + 1 < pr.qm ? null : i + 1 === pr.qm ? 0 : v * (pr.alto - pr.bajo) / pr.cierre);
+    series.push({ name: 'banda-base', type: 'line', data: lo, stack: 'bp', symbol: 'none', lineStyle: { opacity: 0 }, silent: true, z: 1 },
+      { name: 'banda', type: 'line', data: hi, stack: 'bp', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: cProy, opacity: .10 }, silent: true, z: 1 });
+  }
+  if (pr) series.push({ name: 'proy', type: 'line', data: pr.puntos, symbol: 'emptyCircle', symbolSize: 6, z: 6, silent: false,
+    lineStyle: { color: cProy, width: 1.6, type: [4, 4] }, itemStyle: { color: cProy, borderColor: cProy },
+    endLabel: { show: true, formatter: S.y + ' proy.', color: cProy, fontFamily: FUENTE_NUM, fontSize: 12 }, animation: false });
+  const varAnual = (y, i, v) => { const p = V(cod, y - 1, i + 1, secR); if (v == null || p === null || !p) return '';
+    const d = (v / p - 1) * 100; return ' <span style="color:' + muted + '">(' + signo(d) + pct(Math.abs(d)) + ' vs ' + (y - 1) + ')</span>'; };
+  chR.setOption({
+    animationDuration: DUR, grid: { left: 46, right: 92, top: 10, bottom: 22 },
+    tooltip: { trigger: 'axis', confine: true, backgroundColor: cssv('--surface'), borderColor: line, textStyle: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 12.5 },
+      formatter: ps => { const i = ps[0].dataIndex;
+        const obs = ps.filter(p => /^\d{4}$/.test(p.seriesName)).sort((a, b) => b.seriesName - a.seriesName)
+          .map(p => '<br><span style="font-family:' + FUENTE_NUM + '">' + p.seriesName + '</span>: ' + (p.value == null ? 'sin dato' : '<b>' + pesos(p.value) + '</b>' + varAnual(+p.seriesName, i, p.value))).join('');
+        const pp_ = pr && pr.puntos[i] !== null && i + 1 > pr.qm ? '<br><span style="color:' + cProy + '">' + S.y + ' proyección (no es dato): ' + pesos(pr.puntos[i]) + (i === 3 ? ' · rango ' + mm(pr.bajo) + '–' + mm(pr.alto) + ' mil M' : '') + '</span>' : '';
+        return '<b>' + etiqueta + ', acumulado a ' + ['marzo', 'junio', 'septiembre', 'diciembre'][i] + '</b>' + obs + pp_ + pieFuente(FTE); } },
+    xAxis: { type: 'category', data: ['A mar. (T1)', 'A jun. (T2)', 'A sep. (T3)', 'A dic. (T4)'], boundaryGap: false, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: muted, fontSize: 12 } },
+    yAxis: { type: 'value', axisLabel: { color: muted, fontSize: 12, formatter: v => miles(v / 1e9) }, splitLine: { lineStyle: { color: line } } },
+    series
+  }, true);
+  /* tira de estadísticas: último corte, comparación con el mismo corte del año anterior, máximo/mínimo histórico al mismo corte */
+  const q = S.q, v = V(cod, S.y, q, secR), vp = V(cod, S.y - 1, q, secR);
+  const cierreAnt = V(cod, S.y - 1, 4, secR);
+  const st = [['vs ' + per(S.y - 1, q), v === null || vp === null || !vp ? '<span class="sd">sin dato</span>' : chip(v - vp, signo(v - vp) + pct(Math.abs(v / vp - 1) * 100))],
+    ['Cierre ' + (S.y - 1) + ' (mil M)', cierreAnt === null ? '<span class="sd">sin dato</span>' : mm(cierreAnt)]];
+  if (pr) st.push(['Proy. cierre ' + S.y + ' (mil M)', mm(pr.cierre) + ' <small>(' + mm(pr.bajo) + '–' + mm(pr.alto) + ')</small>']);
+  $('statsRitmo').innerHTML = st.map(([t, x]) => '<div><dt>' + t + '</dt><dd' + (t.startsWith('Proy') ? ' class="proy"' : '') + '>' + x + '</dd></div>').join('');
+  /* título fijo */
+  const sw = (st, t) => '<span><i aria-hidden="true" style="' + st + '"></i>' + t + '</span>';
+  $('leyRitmo').innerHTML = sw('height:0;border:0;border-top:2px solid ' + gris + ';vertical-align:4px', 'años cerrados') + sw('height:0;border:0;border-top:3px solid ' + color + ';vertical-align:4px', S.y + (S.y === ULT_Y && ULT_Q < 4 ? ' (parcial)' : '') + ', año elegido') +
+    (pr ? '<span><i class="pr" aria-hidden="true"></i>proyección ' + S.y + '</span><span><i class="bd" aria-hidden="true"></i>rango de la proyección</span>' : '');
+  $('notaRitmo').innerHTML = pr ? 'Proyección: cálculo propio con la estacionalidad de ' + pr.anios[0] + '–' + pr.anios[pr.anios.length - 1] + '; no es un dato ni un pronóstico oficial.' : '';
+  $('notaRitmo').className = pr ? 'nota proy' : 'nota';
+  chR.__pr = pr;
+}
+
+/* ---------- Mapa de calor trimestral ---------- */
+let chH;
+const FILAS_HEAT = [['Recaudo (ingresos)', '1', null]].concat(D.secciones.map((s, i) => ['Pagos · ' + s, '2', i]));
+function renderHeat() {
+  const per_ = D.disponibles, filas = FILAS_HEAT;
+  const data = [], dataNeg = [], vals = {}, negativos = [], csvH = [];
+  const sel = per_.findIndex(([y, q]) => y === S.y && q === S.q), rSel = S.sec === null ? -1 : S.sec + 1;
+  const cAcento = cssv('--acento'), cIng = cssv('--ing'), cInk = cssv('--ink');
+  filas.forEach(([n, cod, sec], r) => {
+    const flujo = per_.map(([y, q]) => {
+      const a = V(cod, y, q, sec); if (a === null) return null;
+      if (q === 1) return a;                                         // T1: el acumulado del año es el flujo del trimestre
+      if (!DISP.has(y + '|' + (q - 1))) return undefined;            // falta el trimestre anterior (p. ej. T2 2021): no se puede restar
+      const b = V(cod, y, q - 1, sec); return b === null ? a : a - b; // sin fila en el trimestre anterior = sin movimiento acumulado hasta ahí
+    });
+    const mx = Math.max(...flujo.filter(v => typeof v === 'number').map(Math.abs), 1);
+    flujo.forEach((v, c) => {
+      vals[r + '|' + c] = v;
+      csvH.push([n, per_[c][0], TR[per_[c][1] - 1], typeof v === 'number' ? v : null, v === undefined ? 'sin dato: falta el trimestre anterior' : v === null ? 'sin movimiento registrado' : v < 0 ? 'negativo: el acumulado bajó (corrección de la fuente)' : '']);
+      if (typeof v === 'number' && v < 0) negativos.push(n + ' ' + per(...per_[c]));
+      /* énfasis: borde naranja en la fila de la sección filtrada; borde azul en la columna del periodo elegido */
+      const enFila = r === rSel, enCol = c === sel;
+      const borde = enFila || enCol ? { borderColor: enFila && enCol ? cInk : enFila ? cAcento : cIng, borderWidth: enFila ? 2.5 : 2 } : undefined;
+      /* un flujo negativo (el acumulado bajó) no se pinta como cero: va en su propia serie, en verde azulado */
+      if (typeof v === 'number' && v < 0) { data.push({ value: [c, r, '-'] }); dataNeg.push({ value: [c, r, 1], itemStyle: borde }); }
+      else data.push({ value: [c, r, typeof v === 'number' ? v / mx : '-'], itemStyle: borde });
+    });
+  });
+  if (!chH) {
+    chH = echarts.init($('heat'), 'ccc', { renderer: 'svg' });
+    chH.on('click', p => {
+      /* celda: solo cambia el periodo (la sección filtrada se mantiene) */
+      if (p.componentType === 'series') { const [y, q] = D.disponibles[p.value[0]]; S.y = y; S.q = q; render(); avisar('Periodo cambiado a ' + per(y, q)); return; }
+      /* nombre de fila de pagos: filtra esa sección; otro clic sobre la misma la quita */
+      if (p.componentType === 'yAxis') { const f = FILAS_HEAT.find(x => x[0] === p.value); if (f && f[2] !== null) { cambiarSeccion(S.sec === f[2] ? null : f[2]); avisar(S.sec === null ? 'Filtro de sección quitado' : 'Sección filtrada: ' + D.secciones[f[2]]); } }
+    });
+  }
+  if (!data.some(d => d.value[2] !== '-')) { mostrarVacio(chH, 'Sin movimiento registrado'); $('notaHeat').textContent = 'Sin dato para graficar.'; return; }
+  const muted = cssv('--muted'), filaSel = rSel < 0 ? null : filas[rSel][0];
+  listo(chH);
+  const alto = filas.length * 30 + 40 + 'px'; if ($('heat').style.height !== alto) { $('heat').style.height = alto; chH.resize(); }
+  chH.setOption({
+    animationDuration: DUR, grid: { left: 200, right: 8, top: 4, bottom: 34 },
+    tooltip: { confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 12.5 },
+      formatter: p => { if (p.componentType !== 'series') return ''; const v = vals[p.value[1] + '|' + p.value[0]], [y, q] = per_[p.value[0]];
+        return '<b>' + esc(filas[p.value[1]][0]) + '</b><br>' + per(y, q) + (parcial(y, 4) ? ' (año parcial)' : '') + ': ' +
+          (v === undefined ? 'sin dato (falta el trimestre anterior para restar)' : v === null ? 'sin movimiento registrado' : '<b>' + pesos(v) + '</b>' + (v < 0 ? '<br>Negativo: el acumulado bajó frente al trimestre anterior (corrección en la fuente).' : '')) +
+          '<br><span style="color:' + muted + '">Clic: ir a ' + per(y, q) + '</span>' + pieFuente('cálculo propio con ' + FTE); } },
+    xAxis: { type: 'category', data: per_.map(([y, q]) => q === 1 || (y === per_[0][0] && q === per_[0][1]) ? TR[q - 1] + '\n' + y : TR[q - 1]), splitArea: { show: false },
+      axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: muted, fontSize: 12, interval: 0, fontFamily: FUENTE_NUM } },
+    yAxis: { type: 'category', data: filas.map(f => f[0]), inverse: true, triggerEvent: true, axisLine: { show: false }, axisTick: { show: false },
+      axisLabel: { color: cssv('--ink'), fontSize: 12, formatter: v => v === filaSel ? '{sel|' + v + '}' : v.startsWith('Pagos') ? '{clic|' + v + '}' : v,
+        rich: { sel: { color: cssv('--brand'), fontWeight: 700, fontSize: 12 }, clic: { color: cssv('--ink'), fontSize: 12 } } } },
+    visualMap: { show: false, seriesIndex: 0, min: 0, max: 1, inRange: { color: [cssv('--heat0'), cssv('--heat1')] } },
+    series: [{ type: 'heatmap', data, itemStyle: { borderColor: cssv('--surface'), borderWidth: 2, borderRadius: 2 },
+      emphasis: { itemStyle: { borderColor: cssv('--ink'), borderWidth: 2 } } },
+      { type: 'heatmap', name: 'negativo', data: dataNeg, itemStyle: { color: cssv('--neg'), borderColor: cssv('--surface'), borderWidth: 2, borderRadius: 2 },
+        emphasis: { itemStyle: { borderColor: cssv('--ink'), borderWidth: 2 } } }]
+  }, true);
+  chH.__vals = csvH;
+  /* título fijo */
+  $('notaHeat').textContent = negativos.length ? 'Negativo: el acumulado de la fuente bajó frente al trimestre anterior; se muestra sin corregir.' : '';
+}
+
+
+/* el treemap toma el alto que deja el panel vecino (ritmo): se reajusta cuando ya está todo pintado */
+function ajustarTree() { if (chM && Math.abs(chM.getHeight() - $('treemap').clientHeight) > 2) chM.resize(); }
+const FTE = 'CGN, CUIPO (2023 en adelante) y CHIP (2021–2022), pesos corrientes';
+/* cabecera y pie: cobertura y fuente reales (de los datos y del cotejo) */
+function pintarCabecera() {
+  const [y0, q0] = D.disponibles[0], cu = D.meta && D.meta.cuipo;
+  $('fuente').innerHTML = 'Recaudo y pagos de la Gobernación de Bolívar, ' + per(y0, q0) + ' a <b>' + per(ULT_Y, ULT_Q) + '</b>. Fuente: Contaduría General de la Nación (CUIPO y CHIP), pesos corrientes.';
+  $('pieDatos').innerHTML = '<b>Fuente.</b> Contaduría General de la Nación: CUIPO (2023 en adelante, datos.gov.co) y CHIP (2021–2022). Entidad: Departamento de Bolívar.' +
+    (cu ? ' Cifras de CUIPO cotejadas con datos.gov.co el ' + cu.fecha.split('-').reverse().join('-') + '.' : '') + ' La proyección del ritmo es un cálculo propio.';
+  [['sankey', 'tSankey'], ['treemap', 'tTree'], ['ritmo', 'tRitmo'], ['heat', 'tHeat']].forEach(([g, t]) => $(g).setAttribute('aria-label', $(t).textContent + '. Las cifras están en la tabla de abajo.'));
+}
+function render() { syncFiltros(); renderKpis(); renderSankey(); renderTabla(); renderTree(); renderRitmo(); renderHeat(); ajustarTree(); pintarCabecera(); refrescarTablas(); }
+initFiltros(); leerHash(); render();
+/* si alguien pega o edita el enlace con otro estado, la página se pone en ese estado */
+window.addEventListener('hashchange', () => { const antes = JSON.stringify([S.y, S.q, S.sec, S.tree, S.ritmo]); leerHash();
+  if (JSON.stringify([S.y, S.q, S.sec, S.tree, S.ritmo]) !== antes) { S.drill = null; perdido = null; render(); } });
+/* si se activa el tema oscuro a mano (data-theme="dark" en <html>), se vuelve a pintar con los colores del tema */
+new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { [chS, chM, chR, chH].forEach(c => c && c.resize()); renderSankey(); }, 150); });
+</script>
+</body>
+</html>

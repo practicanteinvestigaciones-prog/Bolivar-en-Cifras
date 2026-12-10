@@ -1,0 +1,36 @@
+﻿{
+    "downloaded":  "2026-12-09",
+    "drive_folder":  "https://drive.google.com/drive/folders/1jVweVffUJgqxSUYxDZIoxULXh6wR5Bbu",
+    "files":  [
+                  {
+                      "path":  "catalogo_icc.csv",
+                      "bytes":  19141,
+                      "sha256":  "1D3F92084A0D637E6BC1756204DE813113C986FFCFA9D2B07CD16F0EB3A77528"
+                  },
+                  {
+                      "path":  "catalogo_idc.csv",
+                      "bytes":  26247,
+                      "sha256":  "E2F5B2D423A896F551D95D8C168F5AE1BFB2C96A7F136524AF94C5544F76F2B7"
+                  },
+                  {
+                      "path":  "ciudades_icc.csv",
+                      "bytes":  1977,
+                      "sha256":  "26765623147B25418927E37FB382EF962518B174064FB1ECA35B0571936953EC"
+                  },
+                  {
+                      "path":  "datos_basicos_idc.csv",
+                      "bytes":  4982,
+                      "sha256":  "D3EDC5FC5CF4E772F88707809D0D85ADA9CA1E04F5E70A509969D5A90E4211FF"
+                  },
+                  {
+                      "path":  "fact_icc.csv",
+                      "bytes":  1887925,
+                      "sha256":  "1EB2A886F21EF80F513D48CA3F932A22F31FAC9438E48DBBEC11BF6EF059590F"
+                  },
+                  {
+                      "path":  "fact_idc.csv",
+                      "bytes":  1628891,
+                      "sha256":  "F25A6BBF6378B353D1B1527F65A7A087AB4505373DA6E490566584DFE2DEFD8B"
+                  }
+              ]
+}

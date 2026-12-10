@@ -1,0 +1,101 @@
+{
+  "json_identico": true,
+  "vistas": [
+    {
+      "tema": "ipc",
+      "ancho": 1440,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "ipc",
+      "ancho": 1024,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "ipc",
+      "ancho": 768,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "ipc",
+      "ancho": 390,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "ipc",
+      "ancho": 320,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "baz",
+      "ancho": 1440,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "baz",
+      "ancho": 1024,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "baz",
+      "ancho": 768,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "baz",
+      "ancho": 390,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "baz",
+      "ancho": 320,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "agro",
+      "ancho": 1440,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "agro",
+      "ancho": 1024,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "agro",
+      "ancho": 768,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "agro",
+      "ancho": 390,
+      "sin_desbordamiento": true
+    },
+    {
+      "tema": "agro",
+      "ancho": 320,
+      "sin_desbordamiento": true
+    }
+  ],
+  "csv": [
+    {
+      "vista": "ipc",
+      "filas": 2542,
+      "cotejo_completo": true
+    },
+    {
+      "vista": "baz",
+      "filas": 333,
+      "cotejo_completo": true
+    },
+    {
+      "vista": "agro",
+      "filas": 4035,
+      "cotejo_completo": true
+    }
+  ],
+  "selecciones_renderizadas": 234,
+  "errores_navegador": [],
+  "original_preservado": true,
+  "resultado": "correcto"
+}

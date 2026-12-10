@@ -1,0 +1,9 @@
+{
+  "origen": "tableros/para_revision/comercio_exterior/comercio_exterior_revision.html",
+  "sha256_html_origen": "db7e5d6e2b83ed725d58f0190683d9a57d5a2473bab6de2a56ea017b7a76c3d0",
+  "sha256_datos": "24976d362188d18d60241cad47cb957622962a7ff87f6f97941c4eca078b4f96",
+  "kit": "kit_diseno_bolivar_en_cifras v1.4",
+  "estado": "Copia para revision; el HTML aprobado permanece intacto.",
+  "sha256_html_aprobado_preservado": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+  "origen_actual": "archivo_versiones/comercio_exterior/2026-12-08-aprobacion-kit/fuentes_originales/comercio_exterior_revision.html"
+}

@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios y alimentos · Bolívar en cifras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+{{CSS}}
+/* propios de esta página (alturas de cascada, calor, ranking y abastecimiento se ajustan en JS al número de filas) */
+#evo { height: 420px; width: 100%; }
+#rank { height: 470px; width: 100%; }
+#heat { height: 330px; width: 100%; min-width: 1000px; }
+@media (max-width: 700px) { #heat { min-width: 0; } #evo { height: 300px; } }
+#cascada { height: 360px; width: 100%; }
+#precio { height: 300px; width: 100%; }
+#abast { height: 300px; width: 100%; }
+#agro { height: 380px; width: 100%; }
+#agroEvo { height: 360px; width: 100%; }
+.pec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pec-grid .mini { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 4px; background: var(--surface); }
+.pec-grid .mini h3 { font: 600 11.5px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.pec-grid .mini p { font: 700 17px var(--f-display); color: var(--ink); margin: 2px 0 0; }
+.pec-grid .mini p small { font: 500 12.5px var(--f-body); color: var(--ink2); margin-left: 4px; }
+.pec-grid .mini div { height: 104px; }
+@media (max-width: 1000px) { .pec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Bolívar en cifras · CEDEC <a href="../finanzas_publicas/finanzas_publicas_5.html">Finanzas públicas</a><a href="#" aria-current="page">Precios y alimentos</a></p>
+      <h1>Precios y alimentos</h1>
+    </div>
+    <p class="fuente" id="fuente"></p>
+  </div>
+  <div class="wrap">
+    <div class="temas" role="tablist" aria-label="Tema">
+      <button role="tab" id="tab-ipc" aria-controls="p-ipc" data-tema="ipc" aria-selected="true">Inflación</button>
+      <button role="tab" id="tab-baz" aria-controls="p-baz" data-tema="baz" aria-selected="false">Bazurto</button>
+      <button role="tab" id="tab-agro" aria-controls="p-agro" data-tema="agro" aria-selected="false">Cultivos y ganado</button>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap filtros" role="group" aria-label="Filtros">
+    <div class="campo" data-en="ipc"><label for="fCiudad">Ciudad</label><select id="fCiudad"></select></div>
+    <div class="campo" data-en="baz"><label for="fProd">Producto</label><select id="fProd"></select></div>
+    <div class="campo" data-en="ipc baz"><label for="fAnio">Año</label><select id="fAnio"></select></div>
+    <div class="campo" data-en="ipc baz"><label for="fMes">Mes</label><select id="fMes"></select></div>
+    <div class="campo" data-en="agro"><label for="fDep">Departamento</label><select id="fDep"></select></div>
+    <div class="campo" data-en="agro"><label for="fAnioB">Año</label><select id="fAnioB"></select></div>
+    <p class="corte" id="corte" aria-live="polite"></p>
+  </div>
+</div>
+
+<noscript><p class="wrap alerta-carga">Esta página necesita JavaScript para dibujar los gráficos y las tablas.</p></noscript>
+<main class="wrap" id="principal">
+  <div role="tabpanel" id="p-ipc" aria-labelledby="tab-ipc">
+    <section class="kpis k3" aria-label="Resumen del mes elegido" id="kpis"><p class="nota">Cargando cifras…</p></section>
+    <div class="fila2">
+      <section class="panel" aria-labelledby="tEvo">
+        <h2 id="tEvo">Inflación anual, mes a mes</h2>
+        <p class="sub">La ciudad elegida frente al rango de las 22 ciudades. Clic en la línea para cambiar de mes.</p>
+        <p class="leyenda" id="leyEvo"></p>
+        <div id="evo" role="img" aria-label="Serie de inflación anual"></div>
+        <p class="nota proy" id="notaEvo"></p>
+        <details class="datos" data-tabla="evo"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="tRank">
+        <h2 id="tRank">Las 22 ciudades</h2>
+        <p class="sub" id="subRank"></p>
+        <div id="rank" role="img" aria-label="Inflación anual de las 22 ciudades"></div>
+        <details class="datos" data-tabla="ranking"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="tDiv">
+      <div class="cab">
+        <div><h2 id="tDiv">Qué grupos de gasto mueven la inflación</h2>
+          <p class="sub" id="subDiv"></p></div>
+        <div class="tabs" role="tablist" aria-label="Vista"><button class="tab" role="tab" data-dv="casc" aria-selected="true">Aporte del mes</button><button class="tab" role="tab" data-dv="heat" aria-selected="false">Mes a mes</button></div>
+      </div>
+      <div id="cascada" role="img" aria-label="Aporte de cada división a la inflación anual del mes"></div>
+      <div id="heatBox" hidden><p class="desliza">Desliza para ver todos los meses →</p><div class="scroll"><div id="heat" role="img" aria-label="Variación anual por división y mes"></div></div></div>
+      <p class="nota" id="notaDiv"></p>
+      <details class="datos" data-tabla="cascada" id="dCasc"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      <details class="datos" data-tabla="heat" id="dHeat" hidden><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+    </section>
+  </div>
+
+  <div role="tabpanel" id="p-baz" aria-labelledby="tab-baz" hidden>
+    <section class="kpis k3" aria-label="Resumen de Bazurto" id="kpisBaz"></section>
+    <div class="fila2">
+      <section class="panel" aria-labelledby="tPrecio">
+        <h2 id="tPrecio">Precio mayorista por kilo</h2>
+        <p class="sub" id="subPrecio"></p>
+        <p class="leyenda" id="leyPrecio"></p>
+        <div id="precio" role="img" aria-label="Serie de precio promedio con su rango mensual"></div>
+        <p class="nota" id="notaPrecio"></p>
+        <details class="datos" data-tabla="precio"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="tAbast">
+        <h2 id="tAbast">Toneladas que llegan a la plaza</h2>
+        <p class="sub">Miles de toneladas por mes, todos los productos. Clic en un mes para elegirlo.</p>
+        <div id="abast" role="img" aria-label="Calendario de toneladas abastecidas"></div>
+        <details class="datos" data-tabla="abast"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      </section>
+    </div>
+  </div>
+
+  <div role="tabpanel" id="p-agro" aria-labelledby="tab-agro" hidden>
+    <section class="kpis" aria-label="Resumen agropecuario" id="kpisAgro"></section>
+    <div class="fila2">
+      <section class="panel" aria-labelledby="tAgro">
+        <h2 id="tAgro">Qué se siembra</h2>
+        <p class="sub" id="subAgro"></p>
+        <div id="agro" role="img" aria-label="Área sembrada por grupo y cultivo"></div>
+        <p class="leyenda" id="leyAgro"></p>
+        <details class="datos" data-tabla="agro"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="tAgroEvo">
+        <h2 id="tAgroEvo">Área sembrada, año a año</h2>
+        <p class="sub">Hectáreas por grupo de cultivo. Clic en un año para elegirlo.</p>
+        <div id="agroEvo" role="img" aria-label="Área sembrada por año y grupo de cultivo"></div>
+        <details class="datos" data-tabla="agroEvo"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="tPec">
+      <h2 id="tPec">Ganado por especie</h2>
+      <p class="sub">Cabezas por año. Cada recuadro tiene su propia escala: compara tendencias, no tamaños.</p>
+      <div id="pec"></div>
+      <details class="datos" data-tabla="pec"><summary>Ver las cifras en tabla</summary><div class="tabla"></div></details>
+    </section>
+  </div>
+
+  <footer>
+    <p id="pieComo"></p>
+    <p id="pieDatos"></p>
+    <p class="sigue"><span>Sigue con</span> <a href="../finanzas_publicas/finanzas_publicas_5.html">Finanzas públicas →</a> <span>Bolívar en cifras · Departamento de Investigaciones Económicas, Cámara de Comercio de Cartagena</span></p>
+  </footer>
+</main>
+
+<script>
+const D = /*__DATA__*/null;
+if (typeof echarts === 'undefined') {
+  document.getElementById('principal').insertAdjacentHTML('afterbegin', '<p class="alerta-carga" role="alert">No se pudo cargar la librería de gráficos (se descarga de cdnjs.cloudflare.com; revisa la conexión). Las cifras están en el archivo, pero los gráficos no se pueden dibujar sin ella.</p>');
+  throw new Error('ECharts no disponible');
+}
+/* tipografía: Figtree para texto y cifras, también dentro de los gráficos (como en los prototipos del tablero) */
+const FUENTE = '"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif';
+const FUENTE_NUM = FUENTE;
+echarts.registerTheme('ccc', {
+  textStyle: { fontFamily: FUENTE },
+  valueAxis: { axisLabel: { fontFamily: FUENTE_NUM } },
+  tooltip: { textStyle: { fontFamily: FUENTE } }
+});
+/* texto blanco u oscuro, el que dé más contraste (WCAG) con el color de fondo */
+function tinta(c) { const h = String(c).trim().replace('#', ''); if (h.length < 6) return '#fff';
+  const l = [0, 2, 4].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  const L = .2126 * l[0] + .7152 * l[1] + .0722 * l[2], oscuro = '#151A3B', Lo = .0118;
+  return (1.05 / (L + .05)) >= ((L + .05) / (Lo + .05)) ? '#fff' : oscuro; }
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const A0 = D.a0, [UY, UM] = D.ultimo, NM = (UY - A0) * 12 + UM;
+const ix = (y, m) => (y - A0) * 12 + m - 1;
+const CI = D.ciudades.findIndex(c => c[0] === '13001');
+const S = { tema: 'ipc', c: CI, y: UY, m: UM, prod: null, dep: '13', yb: null, dv: 'casc' };
+const $ = id => document.getElementById(id);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const miles = (n, dec = 0) => { const [e, d] = Math.abs(n).toFixed(dec).split('.'); return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
+const pct = (v, d = 2) => v == null ? 'sin dato' : miles(v, d) + '\u00a0%';
+const pp = (v, d = 2) => v == null ? 'sin dato' : miles(v, d) + ' pp';
+const tip = () => ({ confine: true, backgroundColor: cssv('--surface'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 12.5 } });
+const num = t => '<span style="font-family:' + FUENTE_NUM + '">' + t + '</span>';
+/* chip de variación: azul si sube, verde azulado si baja (sin rojo/verde) */
+const chip = (dif, txt) => '<span class="chip ' + (dif > 0 ? 'up' : dif < 0 ? 'dn' : 'eq') + '">' + (dif > 0 ? '▲ ' : dif < 0 ? '▼ ' : '') + txt + '</span>';
+const signo = v => (v > 0 ? '+' : v < 0 ? '−' : '±');
+/* barra de rango mín–máx del periodo con el valor elegido marcado */
+function rangoHTML(titulo, vals, actual, fmt) {
+  const xs = vals.filter(v => v !== null && v !== undefined); if (xs.length < 2 || actual === null || actual === undefined) return '';
+  const mn = Math.min(...xs), mx = Math.max(...xs), pos = mx > mn ? (actual - mn) / (mx - mn) * 100 : 50;
+  return '<div class="rango-t">' + titulo + '</div><div class="rango"><span>' + fmt(mn) + '</span><span class="pista"><i style="left:' + pos.toFixed(1) + '%"></i></span><span>' + fmt(mx) + '</span></div>';
+}
+/* estado vacío: el contenedor se encoge y deja un mensaje; listo() lo devuelve a su alto */
+function mostrarVacio(ch, mensaje) {
+  const el = ch.getDom(); if (el.dataset.alto === undefined) el.dataset.alto = el.style.height || '';
+  el.style.height = '110px'; ch.clear(); ch.resize();
+  ch.setOption({ graphic: { type: 'text', left: 'center', top: 'middle', style: { text: mensaje, fill: cssv('--muted'), font: '14px ' + FUENTE } } }, true);
+}
+function listo(ch) { const el = ch.getDom(); if (el.dataset.alto !== undefined) { el.style.height = el.dataset.alto; delete el.dataset.alto; ch.resize(); } }
+function alto(ch, px) { const el = ch.getDom(); if (el.style.height !== px + 'px') { el.style.height = px + 'px'; ch.resize(); } }
+/* Tendencia de corto plazo (método transparente): recta de mínimos cuadrados sobre los últimos VENT meses observados
+   hasta «fin» (se exigen al menos 4 con dato) y extendida H meses. No es un pronóstico: no recoge estacionalidad ni choques. */
+const VENT = 6, H = 3;
+function tendencia(serie, fin) {
+  const pts = []; for (let i = Math.max(0, fin - VENT + 1); i <= fin; i++) if (serie[i] !== null && serie[i] !== undefined) pts.push([i, serie[i]]);
+  if (pts.length < 4 || serie[fin] === null || serie[fin] === undefined) return null;
+  const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+  const b = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), a = my - b * mx;
+  return { pendiente: b, n, puntos: Array.from({ length: H }, (_, h) => a + b * (fin + h + 1)) };
+}
+const ultimoIdx = arr => { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null && arr[i] !== undefined) return i; return -1; };
+const nomC = i => D.ciudades[i][1], esAgregado = i => D.ciudades[i][0] === '99999';
+/* divisiones del IPC: nombre completo (DANE), código COICOP de dos dígitos y una etiqueta corta para ejes */
+const DIVN = D.divisiones.map(d => d[1]), DIVC = D.divisiones.map(d => d[2] || '');
+const CORTO = { '01': 'Alimentos y bebidas no alcohólicas', '02': 'Bebidas alcohólicas y tabaco', '03': 'Prendas de vestir y calzado',
+  '04': 'Alojamiento, agua, electricidad y gas', '05': 'Muebles y artículos del hogar', '06': 'Salud', '07': 'Transporte',
+  '08': 'Información y comunicación', '09': 'Recreación y cultura', '10': 'Educación', '11': 'Restaurantes y hoteles', '12': 'Bienes y servicios diversos' };
+const ETQ = DIVN.map((n, d) => (DIVC[d] ? DIVC[d] + ' · ' : '') + (CORTO[DIVC[d]] || n));
+
+/* ---------- filtros ---------- */
+function initFiltros() {
+  D.ciudades.forEach((c, i) => $('fCiudad').insertAdjacentHTML('beforeend', '<option value="' + i + '">' + esc(c[1]) + '</option>'));
+  for (let y = UY; y >= A0; y--) $('fAnio').insertAdjacentHTML('beforeend', '<option value="' + y + '">' + y + (y === UY ? ' (ene–' + MC[UM - 1] + ')' : '') + '</option>');
+  $('fCiudad').onchange = e => { S.c = +e.target.value; render(); };
+  $('fAnio').onchange = e => { S.y = +e.target.value; if (S.y === UY && S.m > UM) S.m = UM; render(); };
+  $('fMes').onchange = e => { S.m = +e.target.value; render(); };
+  D.articulos.forEach(([id, n]) => $('fProd').insertAdjacentHTML('beforeend', '<option value="' + id + '">' + esc(n) + '</option>'));
+  const pref = D.articulos.find(a => /^arroz de primera/i.test(a[1])) || D.articulos[0];
+  S.prod = pref[0]; $('fProd').onchange = e => { S.prod = +e.target.value; render(); };
+  const deps = Object.keys(D.deptos).sort((a, b) => (a !== '13') - (b !== '13') || D.deptos[a].localeCompare(D.deptos[b], 'es'));
+  deps.forEach(d => $('fDep').insertAdjacentHTML('beforeend', '<option value="' + d + '">' + esc(D.deptos[d]) + '</option>'));
+  $('fDep').onchange = e => { S.dep = e.target.value; render(); };
+  $('fAnioB').onchange = e => { S.yb = +e.target.value; render(); };
+  document.querySelectorAll('[data-tema]').forEach(t => t.onclick = () => { S.tema = t.dataset.tema; render(); });
+  document.querySelector('.temas').addEventListener('keydown', e => { const k = ['ipc', 'baz', 'agro'], i = k.indexOf(S.tema);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S.tema = k[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3]; render(); $('tab-' + S.tema).focus(); } });
+  document.querySelectorAll('[data-dv]').forEach(t => t.onclick = () => { S.dv = t.dataset.dv; render(); });
+}
+function syncFiltros() {
+  $('fCiudad').value = S.c; $('fAnio').value = S.y;
+  const meses = S.y === UY ? UM : 12;
+  $('fMes').innerHTML = Array.from({ length: meses }, (_, i) => '<option value="' + (i + 1) + '">' + MES[i] + '</option>').join('');
+  $('fMes').value = S.m;
+  pintarEstado();
+}
+/* cinta de estado: avisos que cambian la lectura (año en curso, cobertura) y cómo volver a la vista inicial */
+const INICIAL = { c: CI, y: UY, m: UM, dep: '13', dv: 'casc' };
+const prodInicial = () => (D.articulos.find(a => /^arroz de primera/i.test(a[1])) || D.articulos[0])[0];
+function pintarEstado() {
+  const M = D.meta || {}, ultPec = (M.pec_anios || [])[1], ultAgro = (M.agro_anios || [])[1];
+  const inicial = S.c === INICIAL.c && S.y === INICIAL.y && S.m === INICIAL.m && S.dep === INICIAL.dep && S.dv === INICIAL.dv && S.prod === prodInicial() && (S.yb === null || S.yb === (anioInicialB() ?? aniosB()[0]));
+  let h = '';
+  if (S.tema !== 'agro' && S.y === UY) h += '<span class="etq">' + UY + ': datos hasta ' + MES[UM - 1] + '</span>';
+  if (S.tema === 'agro') { if (S.yb > ultAgro) h += '<span class="etq">Cultivos: la fuente llega a ' + ultAgro + '</span>';
+    if (S.yb === ultPec) h += '<span class="etq">Ganado ' + ultPec + ': censo incompleto</span>'; }
+  $('corte').innerHTML = h + '<button class="reset" id="reset"' + (inicial ? ' hidden' : '') + '>Restablecer filtros</button>';
+  $('reset').onclick = restablecer;
+  escribirHash();
+}
+function restablecer() { Object.assign(S, INICIAL, { prod: prodInicial(), yb: null }); render(); }
+/* estado en la URL: #t=ipc&c=13001&y=2026&m=8&p=<producto>&d=13&dv=casc&yb=2025 (todo se valida al leer) */
+function leerHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const c = D.ciudades.findIndex(x => x[0] === h.get('c')); if (c >= 0) S.c = c;
+  const y = +h.get('y'), m = +h.get('m');
+  if (y >= A0 && y <= UY && m >= 1 && m <= 12 && (y < UY || m <= UM)) { S.y = y; S.m = m; }
+  const p = +h.get('p'); if (D.precios[String(p)]) S.prod = p;
+  if (h.get('d') && D.deptos[h.get('d')]) S.dep = h.get('d');
+  if (['ipc', 'baz', 'agro'].includes(h.get('t'))) S.tema = h.get('t');
+  if (['casc', 'heat'].includes(h.get('dv'))) S.dv = h.get('dv');
+  if (h.get('yb')) S.yb = +h.get('yb');               // renderB comprueba que el año exista para el departamento
+}
+function escribirHash() {
+  const h = new URLSearchParams({ t: S.tema, c: D.ciudades[S.c][0], y: S.y, m: S.m, p: S.prod, d: S.dep, dv: S.dv });
+  if (S.yb) h.set('yb', S.yb);
+  const nuevo = '#' + h.toString(); if (location.hash === nuevo) return;
+  try { history.replaceState(null, '', nuevo); } catch (e) { /* visores locales que no lo permiten */ }
+}
+
+/* ---------- datos derivados ---------- */
+const ipc = (c, y, m) => (y < A0 || ix(y, m) >= NM) ? null : D.ipc[c][ix(y, m)];
+function ranking(y, m) {
+  const v = D.ciudades.map((_, i) => [i, ipc(i, y, m)]).filter(([i, x]) => x !== null && !esAgregado(i)).sort((a, b) => b[1] - a[1]);
+  const r = {}; v.forEach(([i], k) => r[i] = k + 1); return { r, n: v.length, orden: v };
+}
+function topDivision(c, y, m) {
+  if (y < A0) return null;
+  let best = null; D.con[c].forEach((s, d) => { const v = s[ix(y, m)]; if (v !== null && v !== undefined && (best === null || v > best[1])) best = [d, v]; });
+  return best;
+}
+const abast = (y, m) => { const i = (y - D.b0) * 12 + m - 1; return i < 0 || i >= D.abast.length ? null : D.abast[i]; };
+
+/* ---------- tarjetas ---------- */
+const ult12 = (f, y, m) => Array.from({ length: 12 }, (_, k) => { const t = y * 12 + m - 1 - k; return f(Math.floor(t / 12), t % 12 + 1); });
+const tarjeta = (t, def, v, d) => '<article class="card kpi" tabindex="0"><h2>' + t + '</h2>' + v + d + '<p class="def" role="tooltip">' + def + '</p></article>';
+const sinDato = '<div class="v na">Sin dato</div>';
+function renderKpis() {
+  const { c, y, m } = S, base = MC[m - 1] + ' ' + (y - 1), actual = MC[m - 1] + ' ' + y;
+  const falta = v => '<span class="d">' + (v === null ? 'No hay dato en ' + actual : 'Sin dato para ' + base) + '</span>';
+  const v = ipc(c, y, m), vp = ipc(c, y - 1, m);
+  let h = tarjeta('Inflación anual', 'Cuánto cambiaron los precios al consumidor en ' + esc(nomC(c)) + ' frente al mismo mes del año anterior (DANE, IPC). Es el dato de la ciudad, no del departamento.',
+    v === null ? sinDato : '<div class="v num">' + miles(v, 2) + '<small>%</small></div>',
+    (v === null || vp === null ? falta(v) : '<span class="d">' + chip(v - vp, signo(v - vp) + miles(Math.abs(v - vp), 2) + ' pp') + '<span>vs ' + base + ' (' + pct(vp) + ')</span></span>') +
+    rangoHTML('Últimos 12 meses', ult12((a, b) => ipc(c, a, b), y, m), v, x => miles(x, 2) + ' %'));
+  if (esAgregado(c)) h += tarjeta('Puesto entre ciudades', '«Otras áreas urbanas» agrupa municipios: no entra al ranking de ciudades.', '<div class="v na">No aplica</div>', '');
+  else {
+    const R = ranking(y, m), p = R.r[c], pp_ = ranking(y - 1, m).r[c];
+    h += tarjeta('Puesto entre ' + R.n + ' ciudades', 'Lugar de la ciudad cuando las ' + R.n + ' se ordenan de mayor a menor inflación anual: 1.º es la de inflación más alta.',
+      p ? '<div class="v num">' + p + '.º</div>' : sinDato,
+      '<span class="d">' + (p && pp_ ? (pp_ === p ? chip(0, 'igual') : chip(pp_ - p, (pp_ > p ? 'sube ' : 'baja ') + Math.abs(pp_ - p))) + '<span>vs ' + base + ' (' + pp_ + '.º)</span>' : 'Sin dato para ' + base) + '</span>');
+  }
+  const t = topDivision(c, y, m);
+  const defDiv = 'Grupo de gasto (clasificación COICOP del DANE) que más puntos sumó a la inflación anual del mes. El aporte depende de cuánto subieron sus precios y de su peso en la canasta.';
+  if (!t) h += tarjeta('División que más aportó', defDiv, sinDato, '<span class="d">La fuente no trae divisiones para este mes</span>');
+  else {
+    const prev = y - 1 >= A0 ? D.con[c][t[0]][ix(y - 1, m)] : null;
+    h += tarjeta('División que más aportó', defDiv, '<div class="v num">' + miles(t[1], 2) + '<small>pp</small></div>',
+      '<span class="d"><b>' + esc(CORTO[DIVC[t[0]]] || DIVN[t[0]]) + '</b></span>' +
+      (prev === null || prev === undefined ? '' : '<span class="d">' + chip(t[1] - prev, signo(t[1] - prev) + miles(Math.abs(t[1] - prev), 2) + ' pp') + '<span>vs ' + base + '</span></span>'));
+  }
+  $('kpis').innerHTML = h;
+}
+function renderKpisBaz() {
+  const { y, m } = S, base = MC[m - 1] + ' ' + (y - 1), lab = MC[m - 1] + ' ' + y;
+  const [pr, mn, mxs] = D.precios[S.prod], i = (y - D.p0) * 12 + m - 1, nombre = (D.articulos.find(a => a[0] === S.prod) || [0, ''])[1];
+  const at = (arr, k) => k < 0 || k >= arr.length ? null : arr[k] ?? null;
+  const v = at(pr, i), va = at(pr, i - 12), vm = at(pr, i - 1);
+  const varp = (a, b) => a === null || b === null || !b ? null : (a / b - 1) * 100;
+  let h = tarjeta('Precio · ' + esc(nombre), 'Precio mayorista promedio del mes en Bazurto (Cartagena), en pesos corrientes por kilo. Fuente: DANE, SIPSA.',
+    v === null ? sinDato : '<div class="v num">$ ' + miles(v) + '<small>/kg</small></div>',
+    '<span class="d">' + lab + '</span>' + (v !== null && at(mn, i) && at(mxs, i) ? '<span class="d">Rango del mes: <b>$ ' + miles(at(mn, i)) + ' – ' + miles(at(mxs, i)) + '</b></span>' : ''));
+  const r = varp(v, va), rm = varp(v, vm);
+  h += tarjeta('Variación anual del precio', 'Cambio del precio promedio frente al mismo mes del año anterior, en pesos corrientes (no descuenta la inflación).',
+    r === null ? sinDato : '<div class="v num">' + signo(r) + miles(Math.abs(r), 1) + '<small>%</small></div>',
+    '<span class="d">vs ' + base + (va !== null ? ' ($ ' + miles(va) + ')' : '') + '</span>' + (rm === null ? '' : '<span class="d">' + chip(rm, signo(rm) + miles(Math.abs(rm), 1) + ' %') + '<span>vs mes anterior</span></span>'));
+  const a = abast(y, m), ap = abast(y - 1, m);
+  h += tarjeta('Llegada a Bazurto', 'Toneladas de alimentos que entraron a la plaza en el mes, todos los productos. Fuente: DANE, SIPSA abastecimiento.',
+    a === null ? sinDato : '<div class="v num">' + miles(a / 1000, 1) + '<small>mil t</small></div>',
+    (a === null || ap === null ? '<span class="d">' + (a === null ? 'No hay dato en ' + lab : 'Sin dato para ' + base) + '</span>' : '<span class="d">' + chip(a - ap, ap ? signo(a - ap) + miles(Math.abs(a / ap - 1) * 100, 1) + ' %' : 'n. a.') + '<span>vs ' + base + '</span></span>') +
+    rangoHTML('Últimos 12 meses (mil t)', ult12(abast, y, m), a, x => miles(x / 1000, 1)));
+  $('kpisBaz').innerHTML = h;
+}
+
+/* ---------- evolución de la inflación anual con banda de ciudades y tendencia ---------- */
+let chE;
+function renderEvo() {
+  const c = S.c, col = cssv('--gas'), cProy = cssv('--proy'), muted = cssv('--muted'), line = cssv('--line');
+  if (!chE) { chE = echarts.init($('evo'), 'ccc', { renderer: 'svg' }); chE.on('click', p => { if (p.componentType === 'series' && p.dataIndex < NM) { S.y = A0 + Math.floor(p.dataIndex / 12); S.m = p.dataIndex % 12 + 1; render(); avisar('Mes cambiado a ' + MES[S.m - 1] + ' de ' + S.y); } }); }
+  const serie = Array.from({ length: NM }, (_, i) => D.ipc[c][i] ?? null);
+  const ciudades = D.ciudades.map((_, i) => i).filter(i => !esAgregado(i));
+  const lo = [], hi = [];
+  for (let i = 0; i < NM; i++) { const xs = ciudades.map(k => D.ipc[k][i]).filter(v => v !== null && v !== undefined); lo.push(xs.length ? Math.min(...xs) : null); hi.push(xs.length ? Math.max(...xs) - Math.min(...xs) : null); }
+  const fin = ultimoIdx(serie), tr = fin >= 0 ? tendencia(serie, fin) : null;
+  const n = NM + (tr ? H : 0), cats = Array.from({ length: n }, (_, i) => MC[i % 12] + ' ' + (A0 + Math.floor(i / 12)));
+  if (fin < 0) { mostrarVacio(chE, 'Sin IPC publicado para ' + nomC(c)); $('notaEvo').textContent = ''; return; }
+  listo(chE);
+  const proy = Array(n).fill(null); if (tr) { proy[fin] = serie[fin]; tr.puntos.forEach((v, h) => proy[fin + h + 1] = v); }
+  const sel = ix(S.y, S.m);
+  chE.setOption({
+    animationDuration: DUR, grid: { left: 40, right: 12, top: 8, bottom: 22 },
+    tooltip: { ...tip(), trigger: 'axis', formatter: ps => { const i = ps[0].dataIndex; if (i >= NM) return '<b>' + cats[i] + '</b><br><span style="color:' + cProy + '">Tendencia (no es dato): ' + num(pct(proy[i])) + '</span>' + pieFuente('cálculo propio con DANE, IPC');
+      return '<b>' + cats[i] + '</b><br>' + esc(nomC(c)) + ': ' + (serie[i] === null ? 'sin dato' : '<b>' + num(pct(serie[i])) + '</b>') +
+        (lo[i] !== null ? '<br><span style="color:' + muted + '">22 ciudades: ' + num(miles(lo[i], 2) + ' – ' + miles(lo[i] + hi[i], 2) + '\u00a0%') + '</span>' : '') + pieFuente('DANE, IPC, variación anual'); } },
+    xAxis: { type: 'category', data: cats, boundaryGap: false, axisLine: { lineStyle: { color: line } }, axisTick: { show: false },
+      axisLabel: { color: muted, fontSize: 12, fontFamily: FUENTE_NUM, interval: 0, formatter: (v, i) => i % 12 === 0 ? v.slice(4) : '' } },
+    yAxis: { type: 'value', axisLabel: { color: muted, fontSize: 12, formatter: v => miles(v) + '\u00a0%' }, splitLine: { lineStyle: { color: line } } },
+    series: [
+      { name: 'mín', type: 'line', data: lo, stack: 'banda', symbol: 'none', lineStyle: { opacity: 0 }, silent: true },
+      { name: 'banda', type: 'line', data: hi, stack: 'banda', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: cssv('--otros'), opacity: .25 }, silent: true },
+      { name: 'ciudad', type: 'line', data: serie, symbol: 'none', connectNulls: false, lineStyle: { color: col, width: 2 }, itemStyle: { color: col }, z: 4,
+        markLine: sel >= 0 && sel < NM ? { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: cssv('--ink'), type: 'solid', width: 1 }, data: [{ xAxis: sel }] } : undefined },
+      { name: 'tendencia', type: 'line', data: proy, symbol: 'emptyCircle', symbolSize: 5, lineStyle: { color: cProy, width: 2, type: [5, 4] }, itemStyle: { color: cProy }, z: 5 }]
+  }, true);
+  $('notaEvo').textContent = tr ? 'Tendencia: recta de los últimos ' + tr.n + ' meses extendida ' + H + ' meses; no es un dato ni un pronóstico.' : '';
+  chE.__csv = Array.from({ length: n }, (_, i) => [cats[i], i < NM ? serie[i] : null, i < NM ? lo[i] : null, i < NM && lo[i] !== null ? lo[i] + hi[i] : null, proy[i] !== null && i > fin ? Math.round(proy[i] * 100) / 100 : '']);
+}
+
+/* ---------- mapa de calor división × mes ---------- */
+let chH;
+function renderHeat() {
+  const c = S.c, data = [];
+  let mx = 0, vacias = 0;
+  D.var[c].forEach((s, d) => s.forEach((v, i) => { if (v === null || v === undefined) { vacias++; return; } mx = Math.max(mx, Math.abs(v)); data.push([i, d, v]); }));
+  const cats = Array.from({ length: NM }, (_, i) => (A0 + Math.floor(i / 12)) + '-' + (i % 12 + 1));
+  if (!chH) { chH = echarts.init($('heat'), 'ccc', { renderer: 'svg' }); chH.on('click', p => { if (p.componentType === 'series') { S.y = A0 + Math.floor(p.value[0] / 12); S.m = p.value[0] % 12 + 1; render(); avisar('Mes cambiado a ' + MES[S.m - 1] + ' de ' + S.y); } }); }
+  const sel = ix(S.y, S.m), lim = Math.ceil(Math.min(mx, 30));
+  const angosto = window.innerWidth <= 700, L = angosto ? 132 : 262;
+  if (!data.length) { mostrarVacio(chH, 'Sin variaciones por división para ' + nomC(c)); return; }
+  listo(chH); alto(chH, DIVN.length * 23 + 58);
+  const x1 = angosto ? Math.min(NM - 1, Math.max(sel + 6, 23)) : NM - 1, x0 = angosto ? x1 - 23 : 0;
+  chH.setOption({
+    animation: false, grid: { left: L, right: 8, top: 4, bottom: 50 },
+    tooltip: { ...tip(), formatter: p => { const [i, d, v] = p.value; return '<b>' + DIVC[d] + ' · ' + esc(DIVN[d]) + '</b><br>' + MES[i % 12] + ' ' + (A0 + Math.floor(i / 12)) + ': <b>' + num(pct(v)) + '</b><br>Aporte: ' + num(pp(D.con[c][d][i])) + pieFuente('DANE, IPC, ' + nomC(c)); } },
+    xAxis: { type: 'category', data: cats, min: x0, max: x1, axisLine: { show: false }, axisTick: { show: false },
+      axisLabel: { color: cssv('--muted'), fontSize: 12, fontFamily: FUENTE_NUM, interval: 0, formatter: v => v.endsWith('-1') ? v.slice(0, 4) : (angosto && v.endsWith('-7') ? 'jul' : '') } },
+    yAxis: { type: 'category', data: ETQ, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: cssv('--ink'), fontSize: angosto ? 10.5 : 11.5, width: L - 10, overflow: 'truncate' } },
+    visualMap: { type: 'continuous', min: -lim, max: lim, show: true, orient: 'horizontal', left: L, bottom: 0, itemHeight: angosto ? 110 : 160, itemWidth: 8, text: ['+' + lim + '\u00a0%', '−' + lim + '\u00a0%'], textStyle: { color: cssv('--muted'), fontSize: 12 }, calculable: false,
+      inRange: { color: [cssv('--neg'), cssv('--heat0'), cssv('--heat1')] } },
+    series: [{ type: 'heatmap', data, itemStyle: { borderColor: cssv('--surface'), borderWidth: 1 }, emphasis: { itemStyle: { borderColor: cssv('--ink'), borderWidth: 1.5 } },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: cssv('--ink'), width: 1.5, type: 'solid' }, label: { show: false }, data: [{ xAxis: sel }] } }]
+  }, true);
+  $('notaDiv').textContent = 'Variación anual de cada grupo, ' + esc(nomC(c)) + '. ' + (vacias ? 'Celda vacía = sin dato. ' : '') + (angosto ? 'Se ven 24 meses alrededor del mes elegido. ' : '') + 'Clic en una celda para ir a ese mes.';
+}
+
+/* ---------- cascada de contribuciones ---------- */
+let chW;
+function renderCascada() {
+  const { c, y, m } = S, i = ix(y, m), tot = ipc(c, y, m);
+  if (!chW) chW = echarts.init($('cascada'), 'ccc', { renderer: 'svg' });
+  const items = y < A0 ? [] : D.con[c].map((s, d) => [d, s[i]]).filter(x => x[1] !== null && x[1] !== undefined).sort((a, b) => b[1] - a[1]);
+  if (!items.length) { mostrarVacio(chW, 'Sin aportes por división para este mes'); return; }
+  listo(chW); alto(chW, (items.length + 1) * 25 + 30);
+  let acc = 0; const base = [], val = [], cats = [];
+  items.forEach(([d, v]) => { cats.push(ETQ[d]); base.push(v >= 0 ? acc : acc + v); val.push({ value: Math.abs(v), real: v, itemStyle: { color: v >= 0 ? cssv('--gas') : cssv('--neg') } }); acc += v; });
+  cats.push('Inflación anual'); base.push(0); val.push({ value: tot === null ? 0 : Math.abs(tot), real: tot, itemStyle: { color: cssv('--ink') } });
+  const angosto = window.innerWidth <= 700, L = angosto ? 128 : 236;
+  const dm = D.meta && D.meta.contrib_dif_max !== undefined ? D.meta.contrib_dif_max : null;
+  $('notaDiv').textContent = 'Puntos porcentuales que aporta cada grupo; sumados dan la inflación anual (' + (tot === null ? 'sin dato' : pct(tot)) + '). Diferencias de hasta ' + miles(dm === null ? 0 : dm, 2) + ' pp son redondeo del DANE.';
+  chW.__csv = items.map(([d, v]) => [DIVC[d], DIVN[d], v]).concat([['', 'Suma de aportes', Math.round(acc * 100) / 100], ['', 'Inflación anual', tot]]);
+  chW.setOption({
+    animationDuration: DUR, grid: { left: L, right: 52, top: 2, bottom: 20 },
+    tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => { const p = ps.find(x => x.seriesName === 'v'); const d = items[p.dataIndex];
+      return '<b>' + (d ? DIVC[d[0]] + ' · ' + esc(DIVN[d[0]]) : 'Inflación anual') + '</b><br>' + (p.dataIndex === cats.length - 1 ? num(pct(p.data.real)) + '<br>Suma de aportes: ' + num(pp(acc)) : num(pp(p.data.real))); } },
+    xAxis: { type: 'value', splitNumber: angosto ? 3 : 5, axisLabel: { color: cssv('--muted'), fontSize: 12, hideOverlap: true, formatter: v => miles(v, 1) }, splitLine: { lineStyle: { color: cssv('--line') } } },
+    yAxis: { type: 'category', data: cats, inverse: true, axisLine: { lineStyle: { color: cssv('--line') } }, axisTick: { show: false }, axisLabel: { color: cssv('--ink'), fontSize: angosto ? 10.5 : 11.5, width: L - 10, overflow: 'truncate' } },
+    series: [{ name: 'b', type: 'bar', stack: 't', data: base, itemStyle: { color: 'transparent' }, emphasis: { disabled: true }, silent: true },
+      { name: 'v', type: 'bar', stack: 't', data: val, barWidth: '64%', label: { show: true, position: 'right', color: cssv('--ink2'), fontSize: 12, fontFamily: FUENTE_NUM, formatter: p => (p.dataIndex === cats.length - 1 ? pct(p.data.real) : miles(p.data.real, 2)) } }]
+  }, true);
+}
+
+/* ---------- las 22 ciudades: barras ordenadas (magnitud y puesto a la vez) ---------- */
+let chB;
+function renderRank() {
+  const R = ranking(S.y, S.m), col = cssv('--gas'), gris = cssv('--otros');
+  if (!chB) { chB = echarts.init($('rank'), 'ccc', { renderer: 'svg' }); chB.on('click', p => { if (p.componentType === 'series' && chB.__orden[p.dataIndex]) { S.c = chB.__orden[p.dataIndex][0]; render(); avisar('Ciudad: ' + nomC(S.c)); } }); }
+  chB.__orden = R.orden; chB.__csv = R.orden.map(([i, v], k) => [k + 1, nomC(i), v]);
+  $('subRank').textContent = 'Inflación anual en ' + MES[S.m - 1] + ' de ' + S.y + ', de mayor a menor. Clic en una barra para elegir la ciudad.';
+  if (!R.orden.length) { mostrarVacio(chB, 'Sin IPC publicado para ' + MES[S.m - 1] + ' de ' + S.y); return; }
+  listo(chB); alto(chB, R.orden.length * 20 + 40);
+  const med = R.orden[Math.floor((R.orden.length - 1) / 2)][1];
+  const nombre = i => nomC(i).replace('Cartagena de Indias', 'Cartagena').replace('San José de Cúcuta', 'Cúcuta').replace('Santiago de Cali', 'Cali');
+  chB.setOption({
+    animationDuration: DUR, grid: { left: 112, right: 56, top: 20, bottom: 18 },
+    tooltip: { ...tip(), trigger: 'item', formatter: p => { const [i, v] = R.orden[p.dataIndex]; return '<b>' + esc(nomC(i)) + '</b><br>Puesto ' + (p.dataIndex + 1) + ' de ' + R.n + ' · ' + pct(v) + pieFuente('DANE, IPC'); } },
+    xAxis: { type: 'value', axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => miles(v) + ' %' }, splitLine: { lineStyle: { color: cssv('--line') } } },
+    yAxis: { type: 'category', inverse: true, data: R.orden.map(([i]) => nombre(i)), axisTick: { show: false }, axisLine: { lineStyle: { color: cssv('--line') } },
+      axisLabel: { fontSize: 12, color: cssv('--ink2'), formatter: (v, k) => R.orden[k] && R.orden[k][0] === S.c ? '{s|' + v + '}' : v, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: 12 } } } },
+    series: [{ type: 'bar', barWidth: '62%', data: R.orden.map(([i, v]) => ({ value: v, itemStyle: { color: i === S.c ? col : gris, borderRadius: [0, 4, 4, 0] } })),
+      label: { show: true, position: 'right', fontSize: 12, color: cssv('--ink2'), formatter: p => miles(p.value, 2) },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: cssv('--ink2'), type: [4, 3], width: 1 }, label: { formatter: 'mediana ' + miles(med, 2) + ' %', position: 'start', color: cssv('--ink2'), fontSize: 11 }, data: [{ xAxis: med }] } }]
+  }, true);
+}
+
+/* ---------- Bazurto: precio con franja y tendencia ---------- */
+let chP, chA;
+function renderPrecio() {
+  $('fProd').value = S.prod;
+  const [pr, mn, mxs] = D.precios[S.prod], n0 = pr.length, nombre = (D.articulos.find(a => a[0] === S.prod) || [0, ''])[1];
+  if (!chP) chP = echarts.init($('precio'), 'ccc', { renderer: 'svg' });
+  const ult = ultimoIdx(pr);
+  $('subPrecio').textContent = nombre + ', pesos por kilo. La barra clara va del mínimo al máximo del mes.';
+  if (ult < 0) { mostrarVacio(chP, 'Sin precios publicados para este producto'); $('notaPrecio').textContent = ''; return; }
+  listo(chP);
+  const tr = tendencia(pr, ult), n = Math.max(n0, tr ? ult + H + 1 : 0);
+  const cats = Array.from({ length: n }, (_, i) => MC[i % 12] + ' ' + (D.p0 + Math.floor(i / 12)));
+  const proy = Array(n).fill(null); if (tr) { proy[ult] = pr[ult]; tr.puntos.forEach((v, h) => proy[ult + h + 1] = Math.max(0, v)); }
+  const col = cssv('--gas'), cProy = cssv('--proy'), sel = (S.y - D.p0) * 12 + S.m - 1;
+  chP.setOption({
+    animationDuration: DUR, grid: { left: 58, right: 10, top: 8, bottom: 22 },
+    tooltip: { ...tip(), trigger: 'axis', formatter: ps => { const i = ps[0].dataIndex;
+      if (i > ult && proy[i] !== null) return '<b>' + cats[i] + '</b><br><span style="color:' + cProy + '">Tendencia (no es dato): ' + num('$ ' + miles(proy[i])) + '/kg</span>' + pieFuente('cálculo propio con DANE, SIPSA');
+      return '<b>' + cats[i] + '</b><br>' + (pr[i] === null || pr[i] === undefined ? 'sin dato' : 'Promedio <b>' + num('$ ' + miles(pr[i])) + '</b>/kg<br>Mínimo ' + (mn[i] === 0 ? 'sin dato (0 en la fuente)' : num('$ ' + miles(mn[i]))) + ' · Máximo ' + num('$ ' + miles(mxs[i]))) + pieFuente('DANE, SIPSA, Bazurto'); } },
+    xAxis: { type: 'category', data: cats, boundaryGap: false, axisLine: { lineStyle: { color: cssv('--line') } }, axisTick: { show: false }, axisLabel: { color: cssv('--muted'), fontSize: 12, fontFamily: FUENTE_NUM, interval: 0, formatter: (v, i) => i % 12 === 0 ? v.slice(4) : '' } },
+    yAxis: { type: 'value', scale: true, axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => '$ ' + miles(v) }, splitLine: { lineStyle: { color: cssv('--line') } } },
+    series: [
+      // rango del mes: trazo vertical del precio mínimo al máximo; mes sin dato o con mínimo 0 (2021) = sin rango
+      { name: 'Rango', type: 'custom', silent: true, z: 2, data: mn.map((v, i) => v === null || v === 0 ? [i, null, null] : [i, v, mxs[i]]), encode: { x: 0, y: [1, 2] },
+        renderItem: (params, api) => { if (api.value(1) == null || isNaN(api.value(1))) return; const a = api.coord([api.value(0), api.value(1)]), b = api.coord([api.value(0), api.value(2)]), w = Math.max(2, api.size([1, 0])[0] * .5);
+          return { type: 'rect', shape: { x: a[0] - w / 2, y: b[1], width: w, height: Math.max(1, a[1] - b[1]) }, style: { fill: col, opacity: .22 } }; } },
+      { name: 'Promedio', type: 'line', data: pr, symbol: 'none', z: 3, lineStyle: { color: col, width: 2 },
+        markLine: sel >= 0 && sel < n0 ? { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: cssv('--muted'), type: 'dashed' }, data: [{ xAxis: sel }] } : undefined },
+      { name: 'Tendencia', type: 'line', data: proy, symbol: 'emptyCircle', symbolSize: 5, z: 4, lineStyle: { color: cProy, width: 2, type: [5, 4] }, itemStyle: { color: cProy } }]
+  }, true);
+  const ceros = mn.filter(v => v === 0).length;
+  chP.__csv = Array.from({ length: n }, (_, i) => [cats[i], i < n0 ? pr[i] : null, i < n0 ? (mn[i] === 0 ? null : mn[i]) : null, i < n0 ? mxs[i] : null, i > ult && proy[i] !== null ? Math.round(proy[i]) : '']);
+  $('notaPrecio').textContent = ceros ? 'Meses de 2021 sin rango: la fuente trae mínimo 0.' : '';
+}
+function renderAbast() {
+  if (!chA) { chA = echarts.init($('abast'), 'ccc', { renderer: 'svg' }); chA.on('click', p => { if (p.componentType === 'series') { const y = D.b0 + p.value[1], m = p.value[0] + 1; if (y >= A0 && ix(y, m) < NM) { S.y = y; S.m = m; render(); avisar('Mes cambiado a ' + MES[m - 1] + ' de ' + y); } } }); }
+  const anos = [], data = []; let mn = Infinity, mx = 0;
+  for (let i = 0; i < D.abast.length; i++) { const y = Math.floor(i / 12), v = D.abast[i]; if (!anos.includes(D.b0 + y)) anos.push(D.b0 + y); if (v === null) continue; data.push({ value: [i % 12, y, v] }); mn = Math.min(mn, v); mx = Math.max(mx, v); }
+  if (!data.length) { mostrarVacio(chA, 'Sin abastecimiento publicado'); return; }
+  listo(chA); alto(chA, anos.length * 22 + 54);
+  chA.setOption({
+    animation: false, grid: { left: 40, right: 4, top: 18, bottom: 34 },
+    tooltip: { ...tip(), formatter: p => '<b>' + MES[p.value[0]] + ' ' + (D.b0 + p.value[1]) + '</b><br>' + num(miles(p.value[2], 0)) + ' toneladas' + pieFuente('DANE, SIPSA abastecimiento, Bazurto') },
+    xAxis: { type: 'category', data: MC, position: 'top', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: cssv('--muted'), fontSize: 12 } },
+    yAxis: { type: 'category', data: anos.map(String), inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: cssv('--ink'), fontSize: 12, fontFamily: FUENTE_NUM } },
+    visualMap: { min: Math.floor(mn / 1000) * 1000, max: Math.ceil(mx / 1000) * 1000, orient: 'horizontal', left: 40, bottom: 0, itemHeight: 130, itemWidth: 8, calculable: false,
+      text: [miles(Math.ceil(mx / 1000)) + ' mil t', miles(Math.floor(mn / 1000)) + ' mil t'], textStyle: { color: cssv('--muted'), fontSize: 12 }, inRange: { color: [cssv('--heat0'), cssv('--heat1')] } },
+    series: [{ type: 'heatmap', data: data.map(d => ({ ...d, label: { color: (d.value[2] - mn) / (mx - mn) > .55 ? '#fff' : cssv('--ink2') } })), itemStyle: { borderColor: cssv('--surface'), borderWidth: 2, borderRadius: 2 },
+      label: { show: true, fontSize: 12, fontFamily: FUENTE_NUM, formatter: p => miles(p.value[2] / 1000, 1) } }]
+  }, true);
+  chA.__csv = D.abast.map((x, i) => [D.b0 + Math.floor(i / 12), MES[i % 12], x === null ? null : Math.round(x * 10) / 10]);
+
+}
+
+/* ---------- Bloque B ---------- */
+let chG, chV, pecCSV = []; const pecCharts = [];
+const COLG = ['--t1', '--gas', '--t3', '--brand', '--s3', '--otros'];
+/* nombres cortos solo para etiquetas de gráficos (tabla y tooltip usan el nombre completo de la fuente) */
+const GCORTO = { 'Cultivos para condimentos, bebidas medicinales y aromáticas': 'Condimentos y aromáticas', 'Cultivos tropicales tradicionales': 'Tropicales tradicionales' };
+const gCorto = n => GCORTO[n] || n;
+/* años con datos en el departamento: unión de cultivos (UPRA) y ganado (ICA) */
+function aniosB() { const s = new Set([...D.agro, ...D.pecuario].filter(r => r[1].slice(0, 2) === S.dep).map(r => r[0])); return [...s].sort((a, b) => b - a); }
+function anioInicialB() { const a = D.agro.filter(r => r[1].slice(0, 2) === S.dep).map(r => r[0]); return a.length ? Math.max(...a) : null; }
+function agroResumen(dep, y) {
+  const g = new Map(); let sem = 0, cos = 0, prod = 0, filas = 0;
+  for (const [yy, mun, cu, s1, c1, p1] of D.agro) {
+    if (yy !== y || mun.slice(0, 2) !== dep) continue; filas++;
+    const [cn, gr] = D.cultivos[cu] || ['Cultivo ' + cu, 'Sin grupo'], k = gr || 'Sin grupo';
+    if (!g.has(k)) g.set(k, new Map());
+    const r = g.get(k).get(cn) || { sem: 0, cos: 0, prod: 0 }; r.sem += s1 || 0; r.cos += c1 || 0; r.prod += p1 || 0; g.get(k).set(cn, r);
+    sem += s1 || 0; cos += c1 || 0; prod += p1 || 0;
+  }
+  return { g, sem, cos, prod, filas };
+}
+function pecSeries(dep) { const ser = {}; for (const [y, mun, e, v] of D.pecuario) { if (mun.slice(0, 2) !== dep) continue; (ser[e] ||= {}); ser[e][y] = (ser[e][y] || 0) + v; } return ser; }
+function renderB() {
+  $('fDep').value = S.dep;
+  /* año inicial: el último con cultivos (el censo pecuario del año más reciente viene incompleto) */
+  const A = aniosB(); if (!A.includes(S.yb)) S.yb = anioInicialB() ?? A[0];
+  $('fAnioB').innerHTML = A.map(y => '<option value="' + y + '">' + y + '</option>').join(''); $('fAnioB').value = S.yb;
+  const dn = D.deptos[S.dep], R = agroResumen(S.dep, S.yb), Rp = agroResumen(S.dep, S.yb - 1);
+  const ser = pecSeries(S.dep), bov = Object.keys(D.especies).find(k => /bovino/i.test(D.especies[k]));
+  /* tarjetas */
+  const dlt = (a, b) => a && b ? '<span class="d">' + chip(a - b, signo(a - b) + miles(Math.abs(a / b - 1) * 100, 1) + ' %') + '<span>vs ' + (S.yb - 1) + '</span></span>' : '<span class="d">' + (a ? 'Sin dato para ' + (S.yb - 1) : 'Sin dato en ' + S.yb) + '</span>';
+  const top = [...R.g.values()].flatMap(cs => [...cs]).sort((a, b) => b[1].sem - a[1].sem)[0];
+  const bv = bov && ser[bov] ? ser[bov][S.yb] : undefined, bvp = bov && ser[bov] ? ser[bov][S.yb - 1] : undefined;
+  $('kpisAgro').innerHTML =
+    tarjeta('Área sembrada', 'Hectáreas sembradas en el año, todos los cultivos de ' + esc(dn) + '. Fuente: UPRA, Evaluaciones Agropecuarias Municipales (EVA).', R.sem ? '<div class="v num">' + miles(R.sem / 1000, 1) + '<small>mil ha</small></div>' : sinDato, dlt(R.sem, Rp.sem)) +
+    tarjeta('Producción', 'Toneladas producidas en el año, sumando todos los cultivos. Sirve para ver la tendencia; no compara un cultivo con otro.', R.prod ? '<div class="v num">' + miles(R.prod / 1000, 1) + '<small>mil t</small></div>' : sinDato, dlt(R.prod, Rp.prod)) +
+    tarjeta('Cultivo con más área', 'El cultivo con más hectáreas sembradas en el año y su parte del área total del departamento.', top ? '<div class="v" style="font-size:22px">' + esc(top[0]) + '</div>' : sinDato, top ? '<span class="d"><b>' + miles(top[1].sem) + ' ha</b> · ' + miles(top[1].sem / R.sem * 100, 0) + ' % del área</span>' : '') +
+    tarjeta('Ganado bovino', 'Cabezas de ganado bovino según el censo pecuario del ICA.', bv !== undefined ? '<div class="v num">' + miles(bv / 1000, 0) + '<small>mil cabezas</small></div>' : sinDato, dlt(bv, bvp));
+  /* grupos principales del periodo: dan el color de cada grupo en los dos gráficos */
+  const anios = [...new Set(D.agro.filter(r => r[1].slice(0, 2) === S.dep).map(r => r[0]))].sort();
+  const porAnio = anios.map(y => agroResumen(S.dep, y)), totG = new Map();
+  porAnio.forEach(r => r.g.forEach((cs, gr) => totG.set(gr, (totG.get(gr) || 0) + [...cs.values()].reduce((a, b) => a + b.sem, 0))));
+  const tops = [...totG].sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]), hayOtros = totG.size > tops.length;
+  const gsum = (r, gr) => r.g.has(gr) ? [...r.g.get(gr).values()].reduce((a, b) => a + b.sem, 0) : 0;
+  const colorG = gr => cssv(COLG[tops.includes(gr) ? tops.indexOf(gr) : COLG.length - 1]);
+  /* qué se siembra (año elegido): rectángulos por grupo; clic para ver sus cultivos */
+  if (!chG) chG = echarts.init($('agro'), 'ccc', { renderer: 'svg' });
+  const ultAgro = ((D.meta || {}).agro_anios || [])[1];
+  $('subAgro').textContent = 'Hectáreas sembradas en ' + S.yb + '. Clic en un grupo para ver sus cultivos.';
+  chG.__csv = [...R.g].flatMap(([gr, cs]) => [...cs].map(([cn, r]) => [gr, cn, r.sem, r.cos, r.prod, r.cos ? Math.round(r.prod / r.cos * 100) / 100 : null]));
+  chG.__csvH = ['Grupo', 'Cultivo', 'Área sembrada (ha)', 'Área cosechada (ha)', 'Producción (t)', 'Rendimiento (t/ha)'];
+  if (!R.sem) { mostrarVacio(chG, 'Sin cultivos registrados en ' + S.yb + (S.yb > ultAgro ? ' (la fuente llega a ' + ultAgro + ')' : '')); $('leyAgro').innerHTML = ''; }
+  else {
+    listo(chG);
+    const grupos = [...R.g].map(([gr, cs]) => [gr, cs, [...cs.values()].reduce((a, b) => a + b.sem, 0)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]);
+    const data = grupos.map(([gr, cs, v]) => { const c = colorG(gr), t = tinta(c); return { name: gCorto(gr), full: gr, value: v, itemStyle: { color: c }, label: { color: t }, upperLabel: { color: t },
+      children: [...cs].map(([cn, r]) => ({ name: cn, value: r.sem, r, label: { color: t } })) }; });
+    chG.setOption({
+      tooltip: { ...tip(), formatter: p => { const r = p.data && p.data.r; return '<b>' + esc(p.data && p.data.full || p.name) + '</b><br>' + miles(p.value) + ' ha sembradas (' + miles(p.value / R.sem * 100, 1) + ' % del departamento)' +
+        (r ? '<br>' + miles(r.cos) + ' ha cosechadas · ' + miles(r.prod) + ' t<br>Rendimiento: ' + (r.cos ? miles(r.prod / r.cos, 2) + ' t/ha' : 'sin dato') : '') + pieFuente('UPRA, EVA'); } },
+      series: [{ type: 'treemap', name: dn, roam: false, nodeClick: 'zoomToNode', leafDepth: 1, drillDownIcon: '', top: 30, left: 0, right: 0, bottom: 0, data, visibleMin: 1,
+        breadcrumb: { top: 0, left: 0, height: 24, itemStyle: { color: cssv('--soft'), borderColor: cssv('--line'), textStyle: { color: cssv('--ink'), fontFamily: FUENTE, fontSize: 13 } } },
+        itemStyle: { borderColor: cssv('--surface'), borderWidth: 2, gapWidth: 2 }, levels: [{}, { itemStyle: { gapWidth: 2 } }],
+        label: { fontFamily: FUENTE, padding: [6, 8], overflow: 'truncate', lineOverflow: 'truncate',
+          /* sin texto en rectángulos donde no cabe: esos grupos se leen en la lista de abajo */
+          formatter: p => { const tp = p.treePathInfo || [], padre = tp.length > 1 ? tp[tp.length - 2].value : p.value, area = p.value / (padre || 1) * chG.getWidth() * (chG.getHeight() - 30);
+            return area < 9000 ? '' : '{n|' + p.name + '}\n{v|' + miles(p.value) + ' ha · ' + miles(p.value / R.sem * 100, 0) + '\u00a0%}'; },
+          rich: { n: { fontFamily: FUENTE, fontSize: 14, fontWeight: 700, lineHeight: 19 }, v: { fontFamily: FUENTE_NUM, fontSize: 13, lineHeight: 18 } } } }]
+    }, true);
+    /* lista legible de todos los grupos (los rectángulos pequeños no alcanzan a mostrar su nombre) */
+    $('leyAgro').innerHTML = grupos.map(([gr, , v]) => '<span title="' + esc(gr) + '"><i aria-hidden="true" style="background:' + colorG(gr) + '"></i>' + esc(gCorto(gr)) + ' <b class="num">' + miles(v) + ' ha</b> <span class="sd">(' + miles(v / R.sem * 100, 0) + ' %)</span></span>').join('');
+  }
+  /* área sembrada año a año, por grupo (los 5 grupos con más área en todo el periodo; el resto, «Otros») */
+  if (!chV) { chV = echarts.init($('agroEvo'), 'ccc', { renderer: 'svg' }); chV.on('click', p => { if (p.componentType === 'series') { S.yb = +p.name; render(); avisar('Año: ' + S.yb); } }); }
+  const filasV = []; anios.forEach((y, k) => { tops.forEach(gr => filasV.push([y, gr, gsum(porAnio[k], gr)])); if (hayOtros) filasV.push([y, 'Otros grupos', porAnio[k].sem - tops.reduce((a, gr) => a + gsum(porAnio[k], gr), 0)]); });
+  chV.__csv = filasV;
+  if (!anios.length) mostrarVacio(chV, 'Sin cultivos registrados para ' + dn);
+  else {
+    listo(chV);
+    const nombresG = hayOtros ? [...tops, 'Otros grupos'] : tops;
+    chV.setOption({
+      animationDuration: DUR, grid: { left: 52, right: 8, top: 58, bottom: 22 },
+      legend: { top: 0, left: 0, right: 0, itemWidth: 10, itemHeight: 10, icon: 'roundRect', textStyle: { color: cssv('--ink2'), fontSize: 12, fontFamily: FUENTE } },
+      tooltip: { ...tip(), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => '<b>' + ps[0].axisValue + '</b><br>' + ps.slice().reverse().map(p => p.marker + esc(p.seriesName) + ': ' + miles(p.value) + ' ha').join('<br>') + '<br>Total: <b>' + miles(ps.reduce((a, p) => a + p.value, 0)) + ' ha</b>' + pieFuente('UPRA, EVA') },
+      xAxis: { type: 'category', data: anios.map(String), axisTick: { show: false }, axisLine: { lineStyle: { color: cssv('--line') } }, axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => +v === S.yb ? '{s|' + v + '}' : v, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: 12 } } } },
+      yAxis: { type: 'value', axisLabel: { color: cssv('--muted'), fontSize: 12, formatter: v => miles(v / 1000) + ' mil' }, splitLine: { lineStyle: { color: cssv('--line') } } },
+      series: nombresG.map((gr, k) => ({ name: gCorto(gr), type: 'bar', stack: 'a', barWidth: '58%', data: anios.map(y => ({ value: filasV.find(f => f[0] === y && f[1] === gr)[2], itemStyle: { opacity: y === S.yb ? 1 : .55 } })),
+        itemStyle: { color: cssv(COLG[k % COLG.length]) }, emphasis: { focus: 'series' } }))
+    }, true);
+  }
+  /* ganado: un recuadro por especie */
+  const aniosP = [...new Set(D.pecuario.map(r => r[0]))].sort();
+  const esp = Object.keys(ser).sort((a, b) => (ser[b][S.yb] || 0) - (ser[a][S.yb] || 0));
+  pecCSV = esp.flatMap(e => aniosP.map(y => [D.especies[e], y, ser[e][y] === undefined ? null : ser[e][y]]));
+  pecCharts.forEach(c => c.dispose()); pecCharts.length = 0;
+  $('pec').innerHTML = esp.length ? '<div class="pec-grid">' + esp.map(e => { const v = ser[e][S.yb];
+    return '<div class="mini"><h3>' + esc(D.especies[e]) + '</h3><p class="num">' + (v === undefined ? '<small>sin dato en ' + S.yb + '</small>' : miles(v) + '<small>' + S.yb + '</small>') + '</p><div id="pe' + e + '"></div></div>'; }).join('') + '</div>' : '<p class="nota">Sin inventario pecuario para ' + esc(dn) + '.</p>';
+  esp.forEach(e => { const ch = echarts.init($('pe' + e), 'ccc', { renderer: 'svg' }); pecCharts.push(ch);
+    ch.setOption({ animation: false, grid: { left: 18, right: 18, top: 8, bottom: 26 }, tooltip: { ...tip(), trigger: 'axis', formatter: ps => ps[0].axisValue + ': ' + (ps[0].value == null ? 'sin dato' : miles(ps[0].value) + ' cabezas') + pieFuente('ICA') },
+      xAxis: { type: 'category', data: aniosP.map(String), boundaryGap: false, axisLine: { lineStyle: { color: cssv('--line') } }, axisTick: { show: false }, axisLabel: { color: cssv('--muted'), fontSize: 12, interval: 'auto', hideOverlap: true, formatter: v => +v === S.yb ? '{s|' + v + '}' : v, rich: { s: { fontWeight: 700, color: cssv('--ink'), fontSize: 12 } } } },
+      yAxis: { type: 'value', scale: true, show: false },
+      series: [{ type: 'line', data: aniosP.map(y => ser[e][y] ?? null), symbol: 'circle', symbolSize: 4, lineStyle: { color: cssv('--ing'), width: 2 }, itemStyle: { color: cssv('--ing') }, areaStyle: { color: cssv('--ing'), opacity: .08 },
+        markPoint: { symbol: 'circle', symbolSize: 8, itemStyle: { color: cssv('--gas') }, label: { show: false }, data: ser[e][S.yb] !== undefined ? [{ coord: [String(S.yb), ser[e][S.yb]] }] : [] } }] }); });
+}
+
+const contenidoTabla = (encabezado, filas) => [encabezado, filas];
+const tablasPorGrafico = {
+  evo: () => contenidoTabla(['Mes', 'Inflación anual ' + nomC(S.c) + ' (%)', 'Mínimo 22 ciudades (%)', 'Máximo 22 ciudades (%)', 'Tendencia (no es dato, %)'], chE.__csv || []),
+  heat: () => { const c = S.c, out = []; D.var[c].forEach((s, d) => s.forEach((v, i) => out.push([A0 + Math.floor(i / 12), MES[i % 12], DIVC[d], DIVN[d], v ?? null, D.con[c][d][i] ?? null])));
+    return contenidoTabla(['Año', 'Mes', 'Código COICOP', 'División', 'Variación anual (%)', 'Contribución (pp)'], out); },
+  cascada: () => contenidoTabla(['Código COICOP', 'División', 'Aporte (pp)'], chW.__csv || []),
+  ranking: () => contenidoTabla(['Puesto', 'Ciudad', 'Inflación anual (%)'], (chB.__csv || []).concat(D.ciudades.map((_, i) => i).filter(esAgregado).map(i => [null, nomC(i) + ' (no entra al ranking)', ipc(i, S.y, S.m)]))),
+  precio: () => contenidoTabla(['Mes', 'Promedio ($/kg)', 'Mínimo ($/kg)', 'Máximo ($/kg)', 'Tendencia (no es dato, $/kg)'], chP.__csv || []),
+  abast: () => contenidoTabla(['Año', 'Mes', 'Toneladas'], chA.__csv || []),
+  agro: () => contenidoTabla(chG.__csvH, chG.__csv || []),
+  agroEvo: () => contenidoTabla(['Año', 'Grupo de cultivo', 'Área sembrada (ha)'], chV.__csv || []),
+  pec: () => contenidoTabla(['Especie', 'Año', 'Cabezas'], pecCSV),
+};
+
+/* Tablas ordenables con los datos de cada gráfico. */
+const ORDEN = {};                                    // por tabla: [columna, 1 | -1]
+const fmtCelda = v => v === '' ? '<span class="sd" title="no aplica">—</span>' : v === null || v === undefined ? '<span class="sd">sin dato</span>'
+  : typeof v === 'number' ? (Number.isInteger(v) && Math.abs(v) >= 1000 ? miles(v) : Number.isInteger(v) ? String(v) : miles(v, Math.abs(v) >= 100 ? 1 : 2)) : esc(v);
+function pintarTablaDatos(det) {
+  const k = det.dataset.tabla, d = tablasPorGrafico[k]?.(), caja = det.querySelector('.tabla'); if (!d || !caja) return;
+  const [enc, filas0] = d, [col, dir] = ORDEN[k] || [null, 1];
+  const filas = col === null ? filas0 : filas0.slice().sort((a, b) => { const x = a[col], y = b[col];
+    if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1;
+    return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })) * dir; });
+  caja.innerHTML = '<table><caption class="nota" style="caption-side:bottom;text-align:left">' + miles(filas.length) + ' filas · «sin dato» = la fuente no trae el valor (no es cero) · «—» = no aplica</caption><thead><tr>' +
+    enc.map((h, i) => '<th scope="col"' + (i === col ? ' aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-col="' + i + '">' + esc(h) + '</button></th>').join('') + '</tr></thead><tbody>' +
+    filas.map(f => '<tr>' + f.map((v, i) => i === 0 ? '<td>' + fmtCelda(v) + '</td>' : '<td class="num">' + fmtCelda(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  caja.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { const c = +b.dataset.col; ORDEN[k] = [c, ORDEN[k] && ORDEN[k][0] === c ? -ORDEN[k][1] : 1]; pintarTablaDatos(det); });
+}
+document.querySelectorAll('details[data-tabla]').forEach(det => det.addEventListener('toggle', () => { if (det.open) pintarTablaDatos(det); }));
+const refrescarTablas = () => document.querySelectorAll('details[data-tabla][open]').forEach(pintarTablaDatos);
+
+/* aviso breve y perceptible cuando un clic en un gráfico cambia el estado de toda la página */
+let tAviso;
+function avisar(msg) {
+  const c = $('corte'); if (!c) return;
+  c.insertAdjacentHTML('afterbegin', '<span class="cambio">' + esc(msg) + '</span>');
+  c.classList.add('aviso'); clearTimeout(tAviso); tAviso = setTimeout(() => c.classList.remove('aviso'), 900);
+}
+/* pie de tooltip con la fuente (no se depende solo del color ni del hover: cada gráfico tiene tabla) */
+const pieFuente = f => '<br><span style="color:' + cssv('--muted') + ';font-size:12px">Fuente: ' + f + '</span>';
+/* sin animaciones si la persona las desactivó en su sistema */
+const MOVIMIENTO = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const DUR = MOVIMIENTO ? 220 : 0;
+
+
+/* cabecera y pie: cobertura y fuentes reales (de los datos y del cotejo) */
+function pintarCabecera() {
+  const M = D.meta || {}, dn = M.dane, nA = D.abast.length - 1, ab = MES[nA % 12] + ' de ' + (D.b0 + Math.floor(nA / 12));
+  $('fuente').innerHTML = S.tema === 'ipc' ? 'Inflación anual de 22 ciudades de Colombia, ' + A0 + ' a <b>' + MES[UM - 1] + ' de ' + UY + '</b>. Fuente: DANE, IPC.'
+    : S.tema === 'baz' ? 'Precios mayoristas (desde ' + D.p0 + ') y abastecimiento (desde ' + D.b0 + ') de Bazurto, Cartagena, hasta <b>' + (D.b0 + Math.floor(nA / 12) > UY || (D.b0 + Math.floor(nA / 12) === UY && nA % 12 + 1 > UM) ? ab : MES[UM - 1] + ' de ' + UY) + '</b>. Fuente: DANE, SIPSA.'
+    : 'Cultivos (' + (M.agro_anios || []).join('–') + ') e inventario de ganado (' + (M.pec_anios || []).join('–') + ') de los departamentos del Caribe. Fuentes: UPRA e ICA.';
+  $('pieComo').innerHTML = '<b>Cómo leer las cifras.</b> ' + (S.tema === 'ipc' ? 'La inflación anual compara los precios al consumidor con los del mismo mes del año anterior. Es el dato de cada ciudad, no del departamento. La línea punteada es una tendencia calculada, no un dato ni un pronóstico.'
+    : S.tema === 'baz' ? 'Precios en pesos corrientes por kilo; toneladas del total de la plaza. Son dos mediciones distintas: verlas juntas no significa que una explique la otra. La línea punteada es una tendencia calculada, no un dato.'
+    : 'Datos anuales. Cultivos: área sembrada y producción por municipio (UPRA). Ganado: cabezas por especie (ICA); el último censo puede venir incompleto y lo que falta aparece como «sin dato».');
+  $('pieDatos').innerHTML = '<b>Fuentes.</b> DANE: IPC (hasta ' + MES[UM - 1] + ' de ' + UY + ') y SIPSA, precios mayoristas y abastecimiento de Bazurto (hasta ' + ab + '). UPRA: Evaluaciones Agropecuarias Municipales. ICA: censo pecuario.' +
+    (dn ? ' Cifras del IPC y del abastecimiento cotejadas con publicaciones del DANE el ' + dn.fecha.split('-').reverse().join('-') + '.' : '');
+  const sw = (st, t) => '<span><i aria-hidden="true" style="' + st + '"></i>' + t + '</span>';
+  $('leyEvo').innerHTML = sw('height:0;border-radius:0;border-top:3px solid ' + cssv('--gas') + ';vertical-align:3px', esc(nomC(S.c))) + '<span><i class="bd" aria-hidden="true"></i>rango de las 22 ciudades</span><span><i class="pr" aria-hidden="true"></i>tendencia (no es dato)</span>';
+  $('leyPrecio').innerHTML = sw('height:0;border-radius:0;border-top:3px solid ' + cssv('--gas') + ';vertical-align:3px', 'promedio del mes') + sw('width:6px;background:' + cssv('--gas') + ';opacity:.3', 'mínimo–máximo') + '<span><i class="pr" aria-hidden="true"></i>tendencia (no es dato)</span>';
+  $('subDiv').textContent = esc(nomC(S.c)) + ', ' + MES[S.m - 1] + ' de ' + S.y + '. Grupos de gasto del DANE (COICOP).';
+  [['evo', 'tEvo'], ['rank', 'tRank'], ['cascada', 'tDiv'], ['heat', 'tDiv'], ['precio', 'tPrecio'], ['abast', 'tAbast'], ['agro', 'tAgro'], ['agroEvo', 'tAgroEvo']].forEach(([g, t]) => $(g).setAttribute('aria-label', $(t).textContent + '. Las cifras están en la tabla de abajo.'));
+}
+/* muestra solo el tema elegido y sus filtros; los gráficos de pestañas ocultas no se dibujan (no tienen ancho) */
+function mostrarTema() {
+  ['ipc', 'baz', 'agro'].forEach(t => { const on = t === S.tema; $('p-' + t).hidden = !on; $('tab-' + t).setAttribute('aria-selected', on); $('tab-' + t).tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.campo[data-en]').forEach(c => c.hidden = !c.dataset.en.split(' ').includes(S.tema));
+  document.querySelectorAll('[data-dv]').forEach(t => t.setAttribute('aria-selected', t.dataset.dv === S.dv));
+  $('cascada').hidden = S.dv !== 'casc'; $('dCasc').hidden = S.dv !== 'casc'; $('heatBox').hidden = S.dv !== 'heat'; $('dHeat').hidden = S.dv !== 'heat';
+}
+function render() {
+  syncFiltros(); mostrarTema();
+  if (S.tema === 'ipc') { renderKpis(); renderEvo(); renderRank(); if (S.dv === 'casc') renderCascada(); else renderHeat(); }
+  else if (S.tema === 'baz') { renderKpisBaz(); renderPrecio(); renderAbast(); }
+  else renderB();
+  pintarCabecera(); refrescarTablas(); pintarEstado();
+  [chE, chB, chW, chH, chP, chA, chG, chV, ...pecCharts].forEach(c => c && c.getDom().offsetParent && c.resize());
+}
+initFiltros(); leerHash(); render();
+window.addEventListener('hashchange', () => { leerHash(); render(); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+/* la página se ve en modo claro; si alguien activa el tema oscuro a mano (data-theme="dark" en <html>), se vuelve a pintar */
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>
+</body>
+</html>

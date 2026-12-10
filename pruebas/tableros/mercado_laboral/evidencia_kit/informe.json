@@ -1,0 +1,421 @@
+{
+  "errores": [],
+  "pantallas": [
+    {
+      "ancho": 1440,
+      "pagina": 1440,
+      "graficos": [
+        {
+          "id": "g-mapa",
+          "ancho": 370,
+          "contenedor": 370
+        },
+        {
+          "id": "g-rank",
+          "ancho": 370,
+          "contenedor": 370
+        },
+        {
+          "id": "g-sankey",
+          "ancho": 1142,
+          "contenedor": 1142
+        },
+        {
+          "id": "g-evol",
+          "ancho": 370,
+          "contenedor": 370
+        },
+        {
+          "id": "rt-sexo",
+          "ancho": 1126,
+          "contenedor": 1126
+        },
+        {
+          "id": "rt-dominio",
+          "ancho": 1126,
+          "contenedor": 1126
+        },
+        {
+          "id": "rt-edad",
+          "ancho": 738,
+          "contenedor": 738
+        },
+        {
+          "id": "rt-educacion",
+          "ancho": 738,
+          "contenedor": 738
+        },
+        {
+          "id": "rt-posicion",
+          "ancho": 738,
+          "contenedor": 738
+        },
+        {
+          "id": "g-ramas",
+          "ancho": 601,
+          "contenedor": 601
+        },
+        {
+          "id": "g-tur",
+          "ancho": 495,
+          "contenedor": 495
+        },
+        {
+          "id": "g-ingreso",
+          "ancho": 601,
+          "contenedor": 601
+        }
+      ]
+    },
+    {
+      "ancho": 1024,
+      "pagina": 1024,
+      "graficos": [
+        {
+          "id": "g-mapa",
+          "ancho": 308,
+          "contenedor": 308
+        },
+        {
+          "id": "g-rank",
+          "ancho": 308,
+          "contenedor": 308
+        },
+        {
+          "id": "g-sankey",
+          "ancho": 956,
+          "contenedor": 956
+        },
+        {
+          "id": "g-evol",
+          "ancho": 308,
+          "contenedor": 308
+        },
+        {
+          "id": "rt-sexo",
+          "ancho": 940,
+          "contenedor": 940
+        },
+        {
+          "id": "rt-dominio",
+          "ancho": 940,
+          "contenedor": 940
+        },
+        {
+          "id": "rt-edad",
+          "ancho": 614,
+          "contenedor": 614
+        },
+        {
+          "id": "rt-educacion",
+          "ancho": 614,
+          "contenedor": 614
+        },
+        {
+          "id": "rt-posicion",
+          "ancho": 614,
+          "contenedor": 614
+        },
+        {
+          "id": "g-ramas",
+          "ancho": 502,
+          "contenedor": 502
+        },
+        {
+          "id": "g-tur",
+          "ancho": 408,
+          "contenedor": 408
+        },
+        {
+          "id": "g-ingreso",
+          "ancho": 502,
+          "contenedor": 502
+        }
+      ]
+    },
+    {
+      "ancho": 768,
+      "pagina": 768,
+      "graficos": [
+        {
+          "id": "g-mapa",
+          "ancho": 700,
+          "contenedor": 700
+        },
+        {
+          "id": "g-rank",
+          "ancho": 700,
+          "contenedor": 700
+        },
+        {
+          "id": "g-sankey",
+          "ancho": 700,
+          "contenedor": 700
+        },
+        {
+          "id": "g-evol",
+          "ancho": 700,
+          "contenedor": 700
+        },
+        {
+          "id": "rt-sexo",
+          "ancho": 203,
+          "contenedor": 203
+        },
+        {
+          "id": "rt-dominio",
+          "ancho": 203,
+          "contenedor": 203
+        },
+        {
+          "id": "rt-edad",
+          "ancho": 203,
+          "contenedor": 203
+        },
+        {
+          "id": "rt-educacion",
+          "ancho": 203,
+          "contenedor": 203
+        },
+        {
+          "id": "rt-posicion",
+          "ancho": 203,
+          "contenedor": 203
+        },
+        {
+          "id": "g-ramas",
+          "ancho": 700,
+          "contenedor": 700
+        },
+        {
+          "id": "g-tur",
+          "ancho": 672,
+          "contenedor": 672
+        },
+        {
+          "id": "g-ingreso",
+          "ancho": 700,
+          "contenedor": 700
+        }
+      ]
+    },
+    {
+      "ancho": 390,
+      "pagina": 390,
+      "graficos": [
+        {
+          "id": "g-mapa",
+          "ancho": 322,
+          "contenedor": 322
+        },
+        {
+          "id": "g-rank",
+          "ancho": 322,
+          "contenedor": 322
+        },
+        {
+          "id": "g-sankey",
+          "ancho": 322,
+          "contenedor": 322
+        },
+        {
+          "id": "g-evol",
+          "ancho": 322,
+          "contenedor": 322
+        },
+        {
+          "id": "rt-sexo",
+          "ancho": 306,
+          "contenedor": 306
+        },
+        {
+          "id": "rt-dominio",
+          "ancho": 306,
+          "contenedor": 306
+        },
+        {
+          "id": "rt-edad",
+          "ancho": 306,
+          "contenedor": 306
+        },
+        {
+          "id": "rt-educacion",
+          "ancho": 306,
+          "contenedor": 306
+        },
+        {
+          "id": "rt-posicion",
+          "ancho": 306,
+          "contenedor": 306
+        },
+        {
+          "id": "g-ramas",
+          "ancho": 322,
+          "contenedor": 322
+        },
+        {
+          "id": "g-tur",
+          "ancho": 294,
+          "contenedor": 294
+        },
+        {
+          "id": "g-ingreso",
+          "ancho": 322,
+          "contenedor": 322
+        }
+      ]
+    },
+    {
+      "ancho": 320,
+      "pagina": 320,
+      "graficos": [
+        {
+          "id": "g-mapa",
+          "ancho": 252,
+          "contenedor": 252
+        },
+        {
+          "id": "g-rank",
+          "ancho": 252,
+          "contenedor": 252
+        },
+        {
+          "id": "g-sankey",
+          "ancho": 252,
+          "contenedor": 252
+        },
+        {
+          "id": "g-evol",
+          "ancho": 252,
+          "contenedor": 252
+        },
+        {
+          "id": "rt-sexo",
+          "ancho": 236,
+          "contenedor": 236
+        },
+        {
+          "id": "rt-dominio",
+          "ancho": 236,
+          "contenedor": 236
+        },
+        {
+          "id": "rt-edad",
+          "ancho": 236,
+          "contenedor": 236
+        },
+        {
+          "id": "rt-educacion",
+          "ancho": 236,
+          "contenedor": 236
+        },
+        {
+          "id": "rt-posicion",
+          "ancho": 236,
+          "contenedor": 236
+        },
+        {
+          "id": "g-ramas",
+          "ancho": 252,
+          "contenedor": 252
+        },
+        {
+          "id": "g-tur",
+          "ancho": 224,
+          "contenedor": 224
+        },
+        {
+          "id": "g-ingreso",
+          "ancho": 252,
+          "contenedor": 252
+        }
+      ]
+    },
+    {
+      "ancho": 1440,
+      "pagina": 1440,
+      "graficos": [
+        {
+          "id": "g-mapa",
+          "ancho": 370,
+          "contenedor": 370
+        },
+        {
+          "id": "g-rank",
+          "ancho": 370,
+          "contenedor": 370
+        },
+        {
+          "id": "g-sankey",
+          "ancho": 1142,
+          "contenedor": 1142
+        },
+        {
+          "id": "g-evol",
+          "ancho": 370,
+          "contenedor": 370
+        },
+        {
+          "id": "rt-sexo",
+          "ancho": 1126,
+          "contenedor": 1126
+        },
+        {
+          "id": "rt-dominio",
+          "ancho": 1126,
+          "contenedor": 1126
+        },
+        {
+          "id": "rt-edad",
+          "ancho": 738,
+          "contenedor": 738
+        },
+        {
+          "id": "rt-educacion",
+          "ancho": 738,
+          "contenedor": 738
+        },
+        {
+          "id": "rt-posicion",
+          "ancho": 738,
+          "contenedor": 738
+        },
+        {
+          "id": "g-ramas",
+          "ancho": 601,
+          "contenedor": 601
+        },
+        {
+          "id": "g-tur",
+          "ancho": 495,
+          "contenedor": 495
+        },
+        {
+          "id": "g-ingreso",
+          "ancho": 601,
+          "contenedor": 601
+        }
+      ]
+    }
+  ],
+  "csv": [
+    {
+      "departamento": "13",
+      "año": "2025",
+      "sexo": "total",
+      "filas": 536,
+      "indicadores_cotejados": 40
+    },
+    {
+      "departamento": "05",
+      "año": "2022",
+      "sexo": "mujer",
+      "filas": 524,
+      "indicadores_cotejados": 40
+    }
+  ],
+  "filtros": {
+    "combinaciones": 276,
+    "hallazgos": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "indicadores": {
+    "serie-demostracion": {
+      "nombre": "Indicador de ejemplo",
+      "tema": "Datos sociales",
+      "unidad": "%",
+      "definicion": "Serie ficticia para probar cómo se presenta un indicador anual en Bolívar."
+    }
+  },
+  "territorios": {
+    "bolivar": {
+      "nombre": "Bolívar"
+    }
+  },
+  "fuentes": {
+    "ejemplo-interno": {
+      "nombre": "Serie de demostración",
+      "fecha_corte": "2024-12-31",
+      "metodologia": "Valores inventados para comprobar la compilación. El año sin dato se incluye para probar su manejo."
+    }
+  }
+}

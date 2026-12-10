@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} | Bolívar en Cifras{% endblock %}
+{% block contenido %}
+  <article class="wrap detail">
+    <p class="crumb"><a href="{{ raiz }}index.html#indicadores">Volver a los indicadores</a></p>
+    <p class="eyebrow">{{ indicador.tema }}</p>
+    <h1>{{ indicador.nombre }}</h1>
+    <p class="definition">{{ indicador.definicion }}</p>
+    <p class="status">{{ territorio }} · Datos ficticios</p>
+    <section class="chartpanel" aria-labelledby="titulo-serie">
+      <h2 id="titulo-serie">Evolución del indicador</h2>
+{% if reciente %}
+      <p>Último dato disponible ({{ reciente.periodo }}): <strong>{{ reciente.valor|valor_es }} {{ indicador.unidad }}</strong></p>
+{% else %}
+      <p>Sin dato disponible.</p>
+{% endif %}
+      <svg class="bigchart" viewBox="0 0 640 216" aria-hidden="true" focusable="false">
+        <path class="eje" d="M110 174H596"></path>
+{% for valor, y in escala %}
+        <path class="guia" d="M110 {{ y }}H596"></path>
+        <text x="98" y="{{ y + 5 }}" text-anchor="end">{{ valor|valor_es }}</text>
+{% endfor %}
+{% for tramo in tramos %}
+        <polyline points="{% for x, y in tramo %}{{ x }},{{ y }} {% endfor %}"></polyline>
+{% for x, y in tramo %}<circle cx="{{ x }}" cy="{{ y }}" r="5"></circle>{% endfor %}
+{% endfor %}
+{% for periodo, x in etiquetas %}<text x="{{ x }}" y="200" text-anchor="middle">{{ periodo }}</text>{% endfor %}
+      </svg>
+      <table>
+        <caption>Observaciones en {{ indicador.unidad }}</caption>
+        <thead><tr><th scope="col">Año</th><th scope="col">Valor</th><th scope="col">Fuente</th></tr></thead>
+        <tbody>
+{% for item in serie %}
+          <tr><th scope="row">{{ item.periodo }}</th><td>{{ item.valor|valor_es }}</td><td>{{ item.fuente.nombre }}</td></tr>
+{% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <section class="reading" aria-labelledby="titulo-fuentes">
+      <h2 id="titulo-fuentes">Fuentes y metodología</h2>
+{% for fuente in fuentes %}
+      <p><strong>{{ fuente.nombre }}</strong> · Corte al <time datetime="{{ fuente.fecha_corte }}">{{ fuente.fecha_corte }}</time></p>
+      <p>{{ fuente.metodologia }}</p>
+{% endfor %}
+    </section>
+  </article>
+{% endblock %}

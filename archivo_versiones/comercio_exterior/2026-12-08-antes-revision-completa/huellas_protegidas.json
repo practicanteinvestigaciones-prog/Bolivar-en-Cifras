@@ -1,0 +1,7 @@
+{
+  "codigo/comercio_exterior/kit/datos.json": "24976d362188d18d60241cad47cb957622962a7ff87f6f97941c4eca078b4f96",
+  "codigo/comercio_exterior/kit/datos_detalle.json.gz": "538f9d0d697c7949443939caa3d36e8ccc12595618a164e5163744820b2af3a7",
+  "tableros/aprobados/comercio_exterior/comercio_exterior/comercio_exterior.html": "c3de328e5e637f4000abb3d1f6e1e34f38402110f72b3aa732a58e72b8558d15",
+  "datos/datos_procesados/comercio_exterior/Fact_exp.csv": "a4cde7caebf3f4c63a2b48c3adb0a933cdd99ced8fe8fad12f93deee7c48eed6",
+  "datos/datos_crudos/comercio_exterior/Fact_imp.csv": "1e2a1cf9d003de997f581278e088ea30113d968dc1eff33589230a94ca788ac9"
+}

@@ -1,0 +1,14 @@
+id_pilar;código;pilar;factor
+1;INS;Instituciones;Condiciones habilitantes
+2;INF;Infraestructura;Condiciones habilitantes
+3;TIC;Adopción de TIC;Condiciones habilitantes
+4;AMB;Sostenibilidad ambiental;Condiciones habilitantes
+5;SAL;Salud;Capital humano
+6;EDU;Educación básica y media;Capital humano
+7;EDS;Educación superior y formación para el trabajo;Capital humano
+8;NEG;Entorno para los negocios;Eficiencia de los mercados
+9;LAB;Mercado laboral;Eficiencia de los mercados
+10;FIN;Sistema financiero;Eficiencia de los mercados
+11;TAM;Tamaño del mercado;Eficiencia de los mercados
+12;SOF;Sofisticación y diversificación;Ecosistema innovador
+13;INN;Innovación;Ecosistema innovador
