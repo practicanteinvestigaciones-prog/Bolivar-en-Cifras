@@ -57,9 +57,9 @@ Se adaptaron los 24 módulos de descarga y transformación que dependían de aux
 | Comercio exterior | `uv run --locked python -X utf8 codigo/comercio_exterior/comercio_exterior.py` | Ejecutado: 104.383 filas de exportaciones y 305.307 de importaciones; conciliación completa pendiente. |
 | Seguridad, parser histórico | `uv run --locked python -X utf8 codigo/seguridad/seguridad.py` | Ejecutado con las tres instantáneas locales de 2025; no reproduce toda la cobertura del tablero. |
 
-Las **16 tablas de los primeros cinco procesos** se verifican automáticamente contra las referencias con tolerancia `1e-10`, desde salidas temporales y comprobando las huellas de sus insumos antes y después. La evidencia está en [procesamiento_etapa3.json](procesamiento_etapa3.json). La ejecución de Comercio exterior y Seguridad se documenta aparte y no se presenta como equivalencia con los aprobados.
+En la primera revisión, las **16 tablas de los primeros cinco procesos** se verifican automáticamente contra las referencias con tolerancia `1e-10`, desde salidas temporales y comprobando las huellas de sus insumos antes y después. La evidencia está en [procesamiento_etapa3.json](procesamiento_etapa3.json). La ejecución de Comercio exterior y Seguridad se documenta aparte y no se presenta como equivalencia con los aprobados.
 
-La suite completa terminó con **33 pruebas aprobadas**. Se observaron dos avisos de pandas sobre la futura selección del motor Excel; no son fallos de las pruebas. El entorno permanece fijado por `uv.lock`.
+La suite de esa revisión terminó con **33 pruebas aprobadas**; la recuperación posterior amplía el resultado a **36 pruebas y 35 tablas de siete procesos**, según el [informe actualizado](datos/localizacion_fuentes_2026-12-10.md). Se observaron dos avisos de pandas sobre la futura selección del motor Excel; no son fallos de las pruebas. El entorno permanece fijado por `uv.lock`.
 
 El procesamiento histórico de importaciones conserva la valoración CIF. La versión aprobada de Comercio exterior utiliza FOB−FOB mediante el detalle y la conversión preservados. La conexión entre ambas capas necesita conciliación antes de actualizar el tablero.
 
@@ -85,11 +85,18 @@ Se preserva el histórico de nacimientos y defunciones al inicializar un libro d
 
 | Proceso | Pendiente comprobado | Configuración prevista |
 |---|---|---|
-| Educación completa | Falta `sineb/D1.xlsx`; también deben completarse D1–D4, F1–F7, C1, B1 y E1–E3. Los CSV MEN sí están locales. | `BEC_ENTRADA_EDUCACION` con los CSV MEN y `sineb/`. |
-| Inflación y agro | Falta `eva_upra_caribe.csv`. Se deben completar o conciliar abastecimiento SIPSA, ICA y las consultas manuales con los nombres y esquemas que espera `inflacion.py`. | `BEC_ENTRADA_INFLACION` con el conjunto completo y el corte documentado. |
-| GEIH, Bloque 2 y cubos | Faltan los módulos anuales completos. Los ZIP parciales y cubos preservados no acreditan su disponibilidad. | `RUTA_GEIH` con las carpetas `MODULOS GEIH_<año>` y los archivos exigidos por cada proceso. |
-| DIAN, extracción desde DTA | Las bases nacionales completas no están en la carpeta local `dta/`. El procesamiento desde los CSV extraídos sí se ejecutó. | `BEC_ENTRADA_COMERCIO_EXTERIOR` con la subcarpeta `dta/` cuando se necesite repetir la extracción. |
+| Educación completa | Resuelto: 16 libros SINEB recuperados; nueve tablas reproducidas junto con los CSV MEN locales. | Entrada local predeterminada. |
+| Inflación y agro | Resuelto: ICA, EVA, abastecimiento y consultas manuales recuperados; diez tablas reproducidas. | Entrada local predeterminada de Inflación. |
+| GEIH, Bloque 2 y cubos | 16 módulos anuales localizados (8,43 GB), sin descargar; factores 2022–2024 no localizados en las carpetas revisadas. Factor 2025 y complemento noviembre 2022 locales. | `RUTA_GEIH` con carpetas `MODULOS GEIH_<año>` y factores completos. |
+| Comercio exterior | Extractos mensuales localizados hasta julio 2026 en importaciones y agosto en exportaciones, según nombres. Pendientes recuperación y conciliación FOB–FOB; DTA acumulados localizados insuficientes para julio. | Conservar el corte aprobado julio 2026 durante la conciliación. |
 
-Los faltantes detienen la ejecución y se documentan; no se reemplazan con datos supuestos. No se modificaron las fuentes originales, las referencias procesadas ni los HTML aprobados. La etapa 3 tiene resuelta la adaptación de módulos y rutas y la reproducción local de cinco procesos; su cierre integral depende de completar y conciliar los insumos anteriores.
+La evidencia de esta ampliación está en [localización de fuentes](datos/localizacion_fuentes_2026-12-10.md) y [verificación de las tablas](datos/verificacion_fuentes_recuperadas.json). `procesamiento_etapa3.json` conserva la instantánea histórica de las primeras 16 tablas. Para repetir las incorporaciones:
+
+```powershell
+uv run --locked python -X utf8 codigo/educacion/educacion.py
+uv run --locked python -X utf8 codigo/costo_de_vida/inflacion.py
+```
+
+La etapa 3 tiene resuelta la adaptación de módulos y rutas y la reproducción de siete procesos. Continúan la conciliación de Comercio exterior, la cobertura completa de Seguridad y la reconstrucción GEIH desde sus fuentes. No se modificaron las referencias procesadas ni los HTML aprobados.
 
 La unificación de constructores HTML y la adaptación de los constructores archivados de Salud y Competitividad siguen en la etapa 4.

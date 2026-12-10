@@ -1,6 +1,7 @@
 """Verificación del procesamiento aislado y de las llaves territoriales."""
 
 import hashlib
+import json
 import os
 from runpy import run_path
 import subprocess
@@ -12,6 +13,20 @@ import pytest
 from bolivar_en_cifras.procesamiento.config import archivo_entrada, salida
 from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, id_mes, validar_llaves
 from bolivar_en_cifras.rutas import RAIZ_REPOSITORIO
+
+
+FUENTES_RECUPERADAS = json.loads(
+    (RAIZ_REPOSITORIO / "docs/datos/recuperacion_fuentes_2026-12-10.json").read_text(encoding="utf-8")
+)["archivos"]
+
+
+def test_fuentes_recuperadas_conservan_bytes_de_drive():
+    for fuente in FUENTES_RECUPERADAS:
+        ruta = RAIZ_REPOSITORIO / fuente["ruta_local"]
+        contenido = ruta.read_bytes()
+        assert len(contenido) == fuente["bytes"], ruta
+        assert hashlib.md5(contenido).hexdigest() == fuente["md5_drive"], ruta
+        assert hashlib.sha256(contenido).hexdigest() == fuente["sha256_local"], ruta
 
 
 def test_salida_no_puede_sustituir_datos_originales(monkeypatch):
@@ -52,6 +67,8 @@ def test_llaves_desconocidas_se_rechazan():
     ("pobreza", ["Matriz_Pobreza.xlsx"], 2),
     ("mercado_laboral", ["2025_dane_geih-departamentos.xls", "dane_geih-sexo-ciudades.xlsx"], 3),
     ("demografia", ["Poblacion.xlsx", "Nacimientos_defunciones.xlsx"], 4),
+    ("educacion", ["men_departamento.csv", "men_etc.csv", "men_matricula_agregada.csv", "men_matricula_municipal.csv", "men_sedes_agregadas.csv", "men_sedes_municipal.csv"] + ["sineb/" + f["nombre_drive"] for f in FUENTES_RECUPERADAS if f["grupo"] == "sineb"], 9),
+    ("inflacion", [f["ruta_local"].split("datos/datos_crudos/inflacion/", 1)[1] for f in FUENTES_RECUPERADAS if f["grupo"] in {"ica", "agro", "manual_inflacion"}], 10),
 ])
 def test_procesos_reproducen_tablas_sin_modificar_fuentes(tmp_path, tema, insumos, numero_tablas):
     carpeta_fuentes = RAIZ_REPOSITORIO / "datos/datos_crudos" / tema
@@ -61,15 +78,16 @@ def test_procesos_reproducen_tablas_sin_modificar_fuentes(tmp_path, tema, insumo
     entorno["BEC_TRABAJO_DATOS"] = str(tmp_path)
     entorno[f"BEC_ENTRADA_{tema.upper()}"] = str(carpeta_fuentes)
     entorno["BEC_DIMENSIONES"] = str(RAIZ_REPOSITORIO / "datos/datos_procesados/dimensiones")
+    script = "codigo/costo_de_vida/inflacion.py" if tema == "inflacion" else f"codigo/{tema}/{tema}.py"
     resultado = subprocess.run(
-        [sys.executable, "-X", "utf8", str(RAIZ_REPOSITORIO / "codigo" / tema / (tema + ".py"))],
+        [sys.executable, "-X", "utf8", str(RAIZ_REPOSITORIO / script)],
         cwd=tmp_path, env=entorno, capture_output=True, text=True, encoding="utf-8",
     )
     assert resultado.returncode == 0, resultado.stdout + resultado.stderr
     generados = sorted((tmp_path / "procesados" / tema).glob("*.csv"))
     assert len(generados) == numero_tablas
     for nuevo in generados:
-        referencia = RAIZ_REPOSITORIO / "datos/datos_procesados" / tema / nuevo.name
+        referencia = RAIZ_REPOSITORIO / "datos/datos_procesados" / ("costo_de_vida" if tema == "inflacion" else tema) / nuevo.name
         separador = ";" if ";" in nuevo.read_text(encoding="utf-8-sig").splitlines()[0] else ","
         opciones = dict(sep=separador, decimal="," if separador == ";" else ".", dtype={"cod_divipola": str})
         pd.testing.assert_frame_equal(

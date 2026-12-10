@@ -1,0 +1,263 @@
+{
+  "fecha": "2026-12-10",
+  "archivos_verificados": 80,
+  "bytes_verificados": 149079448,
+  "integridad": "Tamaño y MD5 contra metadatos Drive; SHA256 local registrado por archivo",
+  "educacion": [
+    {
+      "tabla": "cobertura_Edu.csv",
+      "filas": 99,
+      "anios": [
+        2015,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "fact_educacion_sineb_departamento.csv",
+      "filas": 12888,
+      "anios": [
+        2015,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "fact_educacion_sineb_municipio.csv",
+      "filas": 63072,
+      "anios": [
+        2015,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "fact_saber11_departamento.csv",
+      "filas": 2997,
+      "anios": [
+        2016,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "fact_saber11_planteles_departamento.csv",
+      "filas": 1620,
+      "anios": [
+        2016,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "matricula_Edu.csv",
+      "filas": 1386,
+      "anios": [
+        2014,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "matricula_municipal_Edu.csv",
+      "filas": 6458,
+      "anios": [
+        2014,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "sedes_Edu.csv",
+      "filas": 391,
+      "anios": [
+        2014,
+        2025
+      ],
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "sedes_municipal_Edu.csv",
+      "filas": 1230,
+      "anios": [
+        2014,
+        2025
+      ],
+      "comparacion": "igual"
+    }
+  ],
+  "inflacion": [
+    {
+      "tabla": "fact_asem.csv",
+      "filas": 26402,
+      "columnas": 8,
+      "comparacion": "igual",
+      "anios": [
+        2019,
+        2025
+      ]
+    },
+    {
+      "tabla": "fact_cent_abast.csv",
+      "filas": 117,
+      "columnas": 3,
+      "comparacion": "igual",
+      "anios": [
+        2017,
+        2026
+      ],
+      "mes_final_en_ultimo_anio": 9
+    },
+    {
+      "tabla": "fact_IPC_anual.csv",
+      "filas": 2116,
+      "columnas": 4,
+      "comparacion": "igual",
+      "anios": [
+        2019,
+        2026
+      ],
+      "mes_final_en_ultimo_anio": 8
+    },
+    {
+      "tabla": "fact_ipcgrupo.csv",
+      "filas": 25392,
+      "columnas": 7,
+      "comparacion": "igual",
+      "anios": [
+        2019,
+        2026
+      ],
+      "mes_final_en_ultimo_anio": 8
+    },
+    {
+      "tabla": "fact_pecuario.csv",
+      "filas": 10831,
+      "columnas": 4,
+      "comparacion": "igual",
+      "anios": [
+        2019,
+        2026
+      ]
+    },
+    {
+      "tabla": "fact_pprom.csv",
+      "filas": 7038,
+      "columnas": 6,
+      "comparacion": "igual",
+      "anios": [
+        2021,
+        2026
+      ],
+      "mes_final_en_ultimo_anio": 8
+    },
+    {
+      "tabla": "tabla_articulo_pprom.csv",
+      "filas": 123,
+      "columnas": 2,
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "tabla_culti_asem.csv",
+      "filas": 82,
+      "columnas": 2,
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "tabla_division_ipcgrupo.csv",
+      "filas": 12,
+      "columnas": 2,
+      "comparacion": "igual"
+    },
+    {
+      "tabla": "tabla_especie.csv",
+      "filas": 7,
+      "columnas": 2,
+      "comparacion": "igual"
+    }
+  ],
+  "fuentes": {
+    "eva": {
+      "filas": 26402,
+      "columnas": [
+        "c_digo_dane_departamento",
+        "departamento",
+        "c_digo_dane_municipio",
+        "municipio",
+        "grupo_cultivo",
+        "subgrupo",
+        "cultivo",
+        "desagregaci_n_cultivo",
+        "a_o",
+        "periodo",
+        "rea_sembrada",
+        "rea_cosechada",
+        "producci_n",
+        "rendimiento",
+        "ciclo_del_cultivo",
+        "estado_f_sico_del_cultivo",
+        "c_digo_del_cultivo",
+        "nombre_cient_fico_del_cultivo"
+      ],
+      "anios": [
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    },
+    "ica": {
+      "registros_indice": 49,
+      "archivos": 49,
+      "anios": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "especies": [
+        "Aves",
+        "Bovino",
+        "Búfalo",
+        "Caprinos",
+        "Caprinos|Equinos|Ovinos",
+        "Caprinos|Ovinos",
+        "Equinos",
+        "Ovinos",
+        "Porcino"
+      ]
+    },
+    "factor_2025": {
+      "zip": "datos/datos_crudos/mercado_laboral/fuentes_drive/manuales/Factor expansion departamental 2025.zip",
+      "miembro": "DTA/TOTAL_25.DTA",
+      "variables": [
+        "DIRECTORIO",
+        "SECUENCIA_P",
+        "ORDEN",
+        "MES",
+        "DPTO",
+        "FEX_DPTO"
+      ]
+    }
+  },
+  "comparacion": {
+    "rtol": 1e-10,
+    "atol": 1e-10,
+    "tablas_nuevas": 19,
+    "total_con_etapa3_anterior": 35
+  },
+  "pytest": {
+    "aprobadas": 36,
+    "avisos": 2,
+    "segundos": 186.14,
+    "plataforma": "Windows"
+  },
+  "limite": "Reproducción de referencias locales; no constituye nueva aprobación estadística. No se modifican tablas de referencia ni HTML aprobados."
+}

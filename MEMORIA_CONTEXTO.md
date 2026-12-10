@@ -2,6 +2,12 @@
 
 Actualizado: 10 de diciembre de 2026
 
+## Recuperación de fuentes: 10 de diciembre de 2026
+
+Actualización que sustituye los faltantes SINEB/EVA de las notas anteriores: 80 archivos verificados por tamaño, MD5 de Drive y SHA256 local; Educación y Costo de vida reproducen 19 tablas adicionales, para 35 de siete procesos. Suite Windows: 36 passed, dos avisos pandas. Originales existentes, referencias y aprobados intactos. Informe: `docs/datos/localizacion_fuentes_2026-12-10.md`.
+
+Se localizaron 16 módulos GEIH 2022–2025 (8,43 GB), aún sin descargar. Factor departamental 2025 local y verificado; factores 2022–2024 no localizados en las carpetas inspeccionadas. Comercio aprobado corta en julio de 2026: extractos mensuales localizados permiten plantear recuperación y conciliación FOB–FOB; no afirmar equivalencia desde los DTA acumulados incompletos. Continúan Seguridad, etapa 4 de constructores, etapa 5 publicable y etapa 6 automatización. Catálogo: `docs/datos/fuentes_pendientes_2026-12-10.json`.
+
 ## Estado vigente del repositorio: 10 de diciembre de 2026
 
 Etapa 3 autorizada en la continuación del plan: commit base `f8b672c` subido a `YB`, con módulos de procesamiento activos y PIB aislado. Se extendió la adaptación a los 24 módulos de descarga/transformación y se retiraron las rutas personales del validador GEIH y el prototipo histórico de Comercio exterior. Las salidas van a `.trabajo_datos/` o una carpeta externa configurada; los originales y aprobados se conservan. Se reprodujeron 16 tablas de cinco indicadores. Educación/SINEB, Inflación/agro y los módulos GEIH completos siguen con faltantes; no afirmar que se cerró toda la reproducción desde fuentes. Alcance y evidencia: `docs/procesamiento.md` y `docs/procesamiento_etapa3.json`. Salud y Competitividad siguen pendientes de adaptación de constructores en la etapa 4.

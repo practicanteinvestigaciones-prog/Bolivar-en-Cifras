@@ -2,6 +2,12 @@
 
 Inventario actualizado el 2 de diciembre de 2026 desde la carpeta compartida [Bolívar en cifras](https://drive.google.com/drive/folders/1cG7xg6m8xl88aJFD4U90o11YfA2kJDNo). Drive se consultó en modo de lectura; no se movió ni eliminó ningún archivo remoto.
 
+## Ampliación verificada: 10 de diciembre de 2026
+
+Se verificaron 80 insumos de SINEB, ICA, EVA, abastecimiento y consultas manuales, por tamaño y MD5 contra Drive y SHA256 local. Educación y Costo de vida reproducen sus 19 tablas. El [informe de recuperación](localizacion_fuentes_2026-12-10.md) y el [manifiesto](recuperacion_fuentes_2026-12-10.json) sustituyen los faltantes de estos conjuntos en el inventario anterior. No se afirma copia completa de Drive.
+
+Los módulos GEIH anuales y extractos mensuales de comercio están localizados, sin materializar; factores departamentales GEIH 2022–2024 no localizados en las carpetas inspeccionadas. Consulte el [catálogo pendiente](fuentes_pendientes_2026-12-10.json).
+
 ## Organización local
 
 - `datos/datos_crudos/<indicador>/`: archivos originales e intermedios.

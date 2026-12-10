@@ -91,7 +91,7 @@ Sus coberturas y límites están en [`tableros/para_revision/construccion/README
 
 ## Procesamiento de datos
 
-La [guía de procesamiento](docs/procesamiento.md) documenta la etapa 3 y las variables de configuración. Los resultados se escriben en `.trabajo_datos/`, excluida de Git. Se reprodujeron 16 tablas de PIB, Finanzas públicas, Pobreza, Mercado laboral y Demografía contra las referencias locales, conservando los originales. Comercio exterior y el parser histórico de Seguridad también se ejecutaron, con los límites documentados. Educación, Inflación y los microdatos GEIH requieren completar insumos para cerrar toda la reproducción.
+La [guía de procesamiento](docs/procesamiento.md) documenta la etapa 3 y las variables de configuración. Los resultados se escriben en `.trabajo_datos/`, excluida de Git. Se reprodujeron 35 tablas de PIB, Finanzas públicas, Pobreza, Mercado laboral, Demografía, Educación y Costo de vida contra las referencias locales, conservando los originales. Comercio exterior y el parser histórico de Seguridad también se ejecutaron, con los límites documentados. Se recuperaron y verificaron 80 insumos de Educación e Inflación/agro. Los módulos GEIH anuales y los extractos mensuales de comercio están localizados; faltan materializarlos y conciliarlos, y ubicar los factores departamentales GEIH 2022–2024. Consulte el [informe de fuentes y cortes](docs/datos/localizacion_fuentes_2026-12-10.md).
 
 ## Demostración de la infraestructura
 
@@ -114,7 +114,7 @@ uv run --locked pytest -q
 uv pip check
 ```
 
-Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves, la conservación de históricos y la reproducción aislada de 16 tablas de cinco indicadores.
+Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves, la conservación de históricos y la reproducción aislada de 35 tablas de siete procesos. La suite completa pasa 36 pruebas.
 
 Durante el traslado de la portada se ejecutaron el generador del kit y los diez generadores de tableros listados arriba en una copia temporal con otro nombre y sin portada externa. Las auditorías estadísticas y funcionales de cada indicador están en `pruebas/tableros/`; la suite general no reemplaza el cotejo con las fuentes oficiales.
 
@@ -145,7 +145,7 @@ La opción `--con-dependencias` instala las bibliotecas del sistema para Chromiu
 | `archivo_versiones/` | Fuentes preservadas y entregas anteriores. |
 | `dist/` | Demostración generada, excluida de Git. |
 
-El [inventario de Drive](docs/datos/indice_drive.md) detalla las copias disponibles y los faltantes. El repositorio no representa una copia completa de todo Drive. El libro de proyecciones poblacionales se versiona con Git LFS; `.python/` y `.venv/` son locales y están excluidos de Git.
+El [inventario de Drive](docs/datos/indice_drive.md) detalla las copias disponibles y los faltantes. El repositorio no representa una copia completa de todo Drive. El libro de proyecciones poblacionales y los libros recuperados de SINEB e ICA se versionan con Git LFS (ejecute `git lfs pull` después de clonar); `.python/` y `.venv/` son locales y están excluidos de Git.
 
 ## Trabajo en equipo
 
