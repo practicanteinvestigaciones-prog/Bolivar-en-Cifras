@@ -36,12 +36,13 @@ Resultado: CSV_Indicadores/Educación/  sedes_Edu.csv, cobertura_Edu.csv, matric
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import validar_llaves
 from educacion_sineb import hechos_sineb, saber11
 
-RUTA_ENTRADA = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "educacion_men"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Educación"
+from bolivar_en_cifras.procesamiento.config import entrada, salida
+
+RUTA_ENTRADA = entrada("educacion")
+RUTA_SALIDA = salida("educacion")
 CARIBE = ["08", "13", "20", "23", "44", "47", "70", "88"]
 
 GRADOS = {-2: "Prejardín", -1: "Jardín", 0: "Transición", 1: "Primero", 2: "Segundo", 3: "Tercero",

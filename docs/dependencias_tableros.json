@@ -12,7 +12,11 @@
     "kit_diseno_bolivar_en_cifras/tokens.json",
     "kit_diseno_bolivar_en_cifras/plantilla.html",
     "kit_diseno_bolivar_en_cifras/plantilla_fuente.html",
-    "kit_diseno_bolivar_en_cifras/vendor"
+    "kit_diseno_bolivar_en_cifras/vendor",
+    "src/bolivar_en_cifras/procesamiento/__init__.py",
+    "src/bolivar_en_cifras/procesamiento/config.py",
+    "src/bolivar_en_cifras/procesamiento/dimensiones.py",
+    "src/bolivar_en_cifras/procesamiento/dim_municipios.py"
   ],
   "tableros": [
     {
@@ -489,5 +493,6 @@
       "comando": "uv run --locked python codigo/construccion/build_construccion.py",
       "depende_de": []
     }
-  ]
+  ],
+  "actualizacion_etapa3": "Módulos activos de procesamiento y rutas de trabajo. Consultar docs/procesamiento.md para resultados reproducidos y faltantes de fuentes."
 }

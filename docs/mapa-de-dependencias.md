@@ -6,8 +6,10 @@ El [catálogo estructurado](dependencias_tableros.json) registra las rutas, los 
 
 ## Resultado de la etapa 2
 
+Actualización de la etapa 3: los auxiliares activos están en `src/bolivar_en_cifras/procesamiento/`. El inventario actual comprueba 172 rutas, incluidos esos cuatro archivos. Los 24 módulos de descarga y transformación, el validador GEIH y el prototipo histórico de Comercio exterior importan el paquete activo; ya no quedan imports de los auxiliares antiguos ni literales de rutas personales en `codigo/`. La [guía de procesamiento](procesamiento.md) documenta la reproducción de 16 tablas de cinco indicadores y las fuentes que faltan. Los apartados siguientes conservan el mapa de construcción HTML, cuyo alcance es distinto del procesamiento estadístico.
+
 - Los 12 tableros tienen un generador identificado y sus dependencias locales registradas.
-- El verificador comprueba **168 rutas únicas**, incluidas carpetas de recursos y fuentes. Todas existen dentro del repositorio.
+- La etapa 2 comprobó **168 rutas únicas**, incluidas carpetas de recursos y fuentes. La actualización de la etapa 3 suma cuatro archivos del paquete activo y llega a 172 rutas.
 - Nueve tableros aprobados y Construcción tienen constructores ejecutados en una copia temporal el 10 de diciembre, durante el traslado de la portada. Esa comprobación acredita ejecución; queda pendiente conciliar íntegramente las salidas reconstruidas con los aprobados.
 - Salud y Competitividad conservan sus constructores, plantillas e insumos, pero requieren adaptar imports, configuración y rutas antes de reconstruir la versión vigente.
 - Los CSV procesados y las fuentes originales de referencia están separados de los insumos realmente leídos por cada constructor. Tener un CSV local no implica que el constructor actual lo utilice.
@@ -653,13 +655,13 @@ Observaciones:
 
 | Prioridad | Hallazgo | Acción siguiente |
 |---|---|---|
-| 1 | `config`, `dimensiones` y `dim_municipios` siguen como auxiliares archivados. | Establecer módulos activos con rutas del repositorio y probar un indicador antes de extender el patrón. |
+| 1 | Módulos activos y rutas de procesamiento adaptados en la etapa 3. | Completar las fuentes pendientes y extender la conciliación documentada; cinco indicadores ya reproducen 16 tablas locales. |
 | 1 | Salud y Competitividad importan un integrador desde una ubicación que ya no coincide con su archivo histórico. | Fijar constructores y plantillas activos; configurar insumos y salidas de revisión sin alterar el histórico. |
-| 1 | Algunos procesos conservan unidades personales `G:\\...`. | Sustituirlas por configuración explícita e identificar los insumos locales equivalentes. |
+| 1 | Las rutas personales se retiraron de los literales activos en la etapa 3. | Proveer los insumos externos restantes mediante las variables de configuración documentadas. |
 | 2 | Seguridad usa su HTML aprobado como fuente; Educación depende de Mercado laboral. | Separar los datos y componentes requeridos, conservando huellas y comportamiento. |
 | 2 | Las opciones de salida y las escrituras auxiliares varían entre constructores. | Unificar la interfaz y aislar HTML, recursos y metadatos en una salida de revisión. |
 | 2 | La ejecución de constructores no certifica igualdad con el aprobado. | Conciliar datos, cálculos, navegación y comportamiento antes de promover resultados. |
 
-Los módulos históricos de referencia están en [archivo_versiones/fuentes_drive/codigo/config.py](../archivo_versiones/fuentes_drive/codigo/config.py), [archivo_versiones/fuentes_drive/codigo/dimensiones.py](../archivo_versiones/fuentes_drive/codigo/dimensiones.py) y [archivo_versiones/fuentes_drive/codigo/dim_municipios.py](../archivo_versiones/fuentes_drive/codigo/dim_municipios.py). No se han activado como parte de esta etapa.
+Los módulos históricos de referencia están en [archivo_versiones/fuentes_drive/codigo/config.py](../archivo_versiones/fuentes_drive/codigo/config.py), [archivo_versiones/fuentes_drive/codigo/dimensiones.py](../archivo_versiones/fuentes_drive/codigo/dimensiones.py) y [archivo_versiones/fuentes_drive/codigo/dim_municipios.py](../archivo_versiones/fuentes_drive/codigo/dim_municipios.py). Los originales permanecen intactos; la etapa 3 activó sus adaptaciones en `src/bolivar_en_cifras/procesamiento/`.
 
 La auditoría estadística completa, la aprobación de Construcción, la carpeta publicable y el despliegue siguen siendo trabajos posteriores.

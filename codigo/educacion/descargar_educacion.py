@@ -27,9 +27,10 @@ from datetime import date
 import pandas as pd
 import requests
 
-from config import RUTA_DATA_ORIGINAL
 
-RUTA = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "educacion_men"
+from bolivar_en_cifras.procesamiento.config import descargas
+
+RUTA = descargas("educacion")
 URL_MATRICULA = "https://www.datos.gov.co/resource/ngw5-c5nw.csv"
 AÑO_INICIAL = 2014  # igual que el tablero original
 

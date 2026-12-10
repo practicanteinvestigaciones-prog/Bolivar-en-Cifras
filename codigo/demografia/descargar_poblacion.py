@@ -20,14 +20,15 @@ import requests
 
 import pandas as pd
 
-from config import RUTA_DATA_ORIGINAL
+
+from bolivar_en_cifras.procesamiento.config import descargas, intermedio
 
 URL_DANE = (
     "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/"
     "Municipal/PPED-AreaSexoEdadMun-2018-2042_VP.xlsx"
 )
-RUTA_CRUDO = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "PPED-AreaSexoEdadMun-2018-2042_VP.xlsx"
-RUTA_SALIDA = RUTA_DATA_ORIGINAL / "Población_1.xlsx"
+RUTA_CRUDO = descargas("demografia", "PPED-AreaSexoEdadMun-2018-2042_VP.xlsx")
+RUTA_SALIDA = intermedio("demografia", "Poblacion.xlsx")
 
 HOJA = "PobMunicipalxÁreaSexoEdad"
 FILA_GRUPO = 7  # fila con encabezados generales (DP, DPNOM, ..., TOTAL, HOMBRES, MUJERES)
@@ -90,6 +91,7 @@ def main():
     print(f"Filas Bolívar (municipio x año): {len(resultado)}, municipios distintos: {municipios_bolivar} "
           "(se esperan 46)")
 
+    RUTA_SALIDA.parent.mkdir(parents=True, exist_ok=True)
     resultado.to_excel(RUTA_SALIDA, index=False)
     print(f"Guardado en: {RUTA_SALIDA} — demografia.py puede correr normal a partir de aquí.")
 

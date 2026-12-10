@@ -14,6 +14,9 @@ def test_inventario_cubre_aprobados_y_archivos_locales():
     informe = auditar(RAIZ_REPOSITORIO, catalogo)
     assert not informe["errores"], informe["errores"]
     assert {t["id"] for t in informe["reconstruccion_por_adaptar"]} == {"salud", "competitividad"}
+    procesamiento = informe["procesamiento_heredado"]
+    assert not any(procesamiento["scripts_que_importan_modulos_compartidos"].values())
+    assert not procesamiento["rutas_personales_en_literales"]
 
 
 def test_detecta_insumo_ausente(tmp_path):

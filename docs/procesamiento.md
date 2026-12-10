@@ -45,4 +45,51 @@ Esto verifica la reproducción de las tablas locales. No constituye una nueva ap
 
 ## Extensión a los demás indicadores
 
-La adaptación continúa por indicador, manteniendo separados los procesos de descarga, transformación y presentación. Los insumos incompletos y las diferencias respecto de las tablas de referencia deben quedar registrados; no se completan mediante datos supuestos ni sustituyendo los aprobados.
+Se adaptaron los 24 módulos de descarga y transformación que dependían de auxiliares antiguos, más el validador GEIH y el prototipo histórico de Comercio exterior. El verificador del inventario registra 26 scripts con imports del paquete activo, cero imports de los auxiliares antiguos y cero literales de rutas personales. Los cálculos existentes se conservan.
+
+| Proceso | Comando desde la raíz | Resultado de la revisión |
+|---|---|---|
+| PIB | `uv run --locked python -X utf8 codigo/pib/pib.py` | Seis tablas iguales a las referencias. |
+| Finanzas públicas | `uv run --locked python -X utf8 codigo/finanzas_publicas/finanzas_publicas.py` | Una tabla, 1.254 filas, igual a la referencia. |
+| Pobreza | `uv run --locked python -X utf8 codigo/pobreza/pobreza.py` | Dos tablas, 830 y 20 filas, iguales a las referencias. |
+| Mercado laboral, tasas | `uv run --locked python -X utf8 codigo/mercado_laboral/mercado_laboral.py` | Tres tablas de 96 filas, iguales a las referencias. |
+| Demografía, proceso base | `uv run --locked python -X utf8 codigo/demografia/demografia.py` | Cuatro tablas de 414, 8.280, 322 y 322 filas, iguales a las referencias. |
+| Comercio exterior | `uv run --locked python -X utf8 codigo/comercio_exterior/comercio_exterior.py` | Ejecutado: 104.383 filas de exportaciones y 305.307 de importaciones; conciliación completa pendiente. |
+| Seguridad, parser histórico | `uv run --locked python -X utf8 codigo/seguridad/seguridad.py` | Ejecutado con las tres instantáneas locales de 2025; no reproduce toda la cobertura del tablero. |
+
+Las **16 tablas de los primeros cinco procesos** se verifican automáticamente contra las referencias con tolerancia `1e-10`, desde salidas temporales y comprobando las huellas de sus insumos antes y después. La evidencia está en [procesamiento_etapa3.json](procesamiento_etapa3.json). La ejecución de Comercio exterior y Seguridad se documenta aparte y no se presenta como equivalencia con los aprobados.
+
+La suite completa terminó con **33 pruebas aprobadas**. Se observaron dos avisos de pandas sobre la futura selección del motor Excel; no son fallos de las pruebas. El entorno permanece fijado por `uv.lock`.
+
+El procesamiento histórico de importaciones conserva la valoración CIF. La versión aprobada de Comercio exterior utiliza FOB−FOB mediante el detalle y la conversión preservados. La conexión entre ambas capas necesita conciliación antes de actualizar el tablero.
+
+El proceso base de Demografía no reemplaza los importadores adicionales de mortalidad, causas ni cortes vitales posteriores. Las coincidencias de sus cuatro tablas no certifican la reconstrucción completa del contenido del HTML vigente.
+
+## Descargas y nueva configuración
+
+Los scripts `descargar_*.py` escriben en `.trabajo_datos/descargas/<tema>/` y los libros derivados, en `.trabajo_datos/intermedios/<tema>/`. No se ejecutaron descargas de nuevas publicaciones como parte de la reproducción local.
+
+Una descarga reciente no sustituye automáticamente la fuente preservada. Para procesarla, configure `BEC_ENTRADA_<TEMA>` con una carpeta completa de insumos de ese proceso y documente su corte. Por ejemplo, para Educación, la carpeta debe contener los CSV MEN y una subcarpeta `sineb/` con los libros que corresponden a la misma entrega. El descargador MEN y el de SINEB utilizan respectivamente la raíz de descargas de Educación y su subcarpeta `sineb/`.
+
+Para volver al procesamiento de las fuentes preservadas, retire la variable de entorno correspondiente. El directorio de trabajo puede configurarse así:
+
+```powershell
+$env:BEC_TRABAJO_DATOS = Join-Path $env:TEMP 'bec-procesamiento-revision'
+uv run --locked python -X utf8 codigo/pib/pib.py
+Remove-Item Env:BEC_TRABAJO_DATOS
+```
+
+Se preserva el histórico de nacimientos y defunciones al inicializar un libro de trabajo nuevo. La actualización de la hoja de pobreza conserva la hoja de servicios públicos; ambas condiciones tienen pruebas sin llamadas a la red.
+
+## Insumos que impiden cerrar toda la reproducción
+
+| Proceso | Pendiente comprobado | Configuración prevista |
+|---|---|---|
+| Educación completa | Falta `sineb/D1.xlsx`; también deben completarse D1–D4, F1–F7, C1, B1 y E1–E3. Los CSV MEN sí están locales. | `BEC_ENTRADA_EDUCACION` con los CSV MEN y `sineb/`. |
+| Inflación y agro | Falta `eva_upra_caribe.csv`. Se deben completar o conciliar abastecimiento SIPSA, ICA y las consultas manuales con los nombres y esquemas que espera `inflacion.py`. | `BEC_ENTRADA_INFLACION` con el conjunto completo y el corte documentado. |
+| GEIH, Bloque 2 y cubos | Faltan los módulos anuales completos. Los ZIP parciales y cubos preservados no acreditan su disponibilidad. | `RUTA_GEIH` con las carpetas `MODULOS GEIH_<año>` y los archivos exigidos por cada proceso. |
+| DIAN, extracción desde DTA | Las bases nacionales completas no están en la carpeta local `dta/`. El procesamiento desde los CSV extraídos sí se ejecutó. | `BEC_ENTRADA_COMERCIO_EXTERIOR` con la subcarpeta `dta/` cuando se necesite repetir la extracción. |
+
+Los faltantes detienen la ejecución y se documentan; no se reemplazan con datos supuestos. No se modificaron las fuentes originales, las referencias procesadas ni los HTML aprobados. La etapa 3 tiene resuelta la adaptación de módulos y rutas y la reproducción local de cinco procesos; su cierre integral depende de completar y conciliar los insumos anteriores.
+
+La unificación de constructores HTML y la adaptación de los constructores archivados de Salud y Competitividad siguen en la etapa 4.

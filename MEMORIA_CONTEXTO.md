@@ -4,6 +4,8 @@ Actualizado: 10 de diciembre de 2026
 
 ## Estado vigente del repositorio: 10 de diciembre de 2026
 
+Etapa 3 autorizada en la continuación del plan: commit base `f8b672c` subido a `YB`, con módulos de procesamiento activos y PIB aislado. Se extendió la adaptación a los 24 módulos de descarga/transformación y se retiraron las rutas personales del validador GEIH y el prototipo histórico de Comercio exterior. Las salidas van a `.trabajo_datos/` o una carpeta externa configurada; los originales y aprobados se conservan. Se reprodujeron 16 tablas de cinco indicadores. Educación/SINEB, Inflación/agro y los módulos GEIH completos siguen con faltantes; no afirmar que se cerró toda la reproducción desde fuentes. Alcance y evidencia: `docs/procesamiento.md` y `docs/procesamiento_etapa3.json`. Salud y Competitividad siguen pendientes de adaptación de constructores en la etapa 4.
+
 Etapas 1 y 2 autorizadas por el usuario, con commits en la rama `YB`: la base quedó en `7788804` y se subió a `origin/YB`. El mapa de la etapa 2 está en `docs/mapa-de-dependencias.md`, con catálogo y verificación JSON. Registra 11 aprobados y Construcción, 168 rutas locales disponibles, los bloqueos de los constructores archivados de Salud y Competitividad, las dependencias entre tableros y los módulos del procesamiento heredado. El verificador no ejecuta constructores ni valida cifras. La suite incorpora tres pruebas de inventario y pasa a 22 casos.
 
 Esta actualización sustituye los estados pendientes descritos en las notas anteriores. Hay 11 tableros aprobados: Demografía, Mercado laboral, Seguridad, Salud, Educación, Pobreza y condiciones de vida, PIB, Costo de vida, Finanzas públicas, Competitividad y Comercio exterior. Solo Construcción permanece en revisión.

@@ -42,11 +42,12 @@ import requests
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import cod_territorio, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, validar_llaves
 
 # URLs verificadas el 24 sep 2026 en policia.gov.co/estadistica-delictiva —
 # revisar el sufijo de versión (ej. "_3", "_2") cuando se actualicen.
+from bolivar_en_cifras.procesamiento.config import salida, descargas
+
 URLS_POR_ANO = {
     2020: "https://www.policia.gov.co/sites/default/files/INFORMACI%C3%93N_DE_DELITOS_A_NIVEL_DE_REGISTRO_A%C3%91O_2020_3.xlsx",
     2021: "https://www.policia.gov.co/sites/default/files/INFORMACI%C3%93N_DE_DELITOS_A_NIVEL_DE_REGISTRO_A%C3%91O_2021_3.xlsx",
@@ -95,9 +96,9 @@ def _normalizar_nombre_columna(nombre):
     texto = "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
     return re.sub(r"[\s_*]+", "", texto)
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "seguridad"
+RUTA_CRUDOS = descargas("seguridad")
 RUTA_CACHE = RUTA_CRUDOS / "_bolivar_por_delito"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Seguridad"
+RUTA_SALIDA = salida("seguridad")
 
 COLUMNAS_FINALES = ["CODIGO DANE", "ARMAS MEDIOS", "MUNICIPIO", "FECHA HECHO", "GENERO", "*AGRUPA EDAD PERSONA", "CANTIDAD", "AÑO"]
 # Esquema de salida (modelo común): cod_divipola e id_año reemplazan a CODIGO DANE,

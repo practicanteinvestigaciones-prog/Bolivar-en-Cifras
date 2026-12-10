@@ -46,11 +46,12 @@ import unicodedata
 import pandas as pd
 
 import dimensiones_inflacion as dim
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import cod_territorio, id_mes, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, id_mes, validar_llaves
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Inflación"
+from bolivar_en_cifras.procesamiento.config import entrada, salida
+
+RUTA_CRUDOS = entrada("inflacion")
+RUTA_SALIDA = salida("inflacion")
 MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto",
          "Septiembre", "Octubre", "Noviembre", "Diciembre"]
 
@@ -126,7 +127,7 @@ def construir_abastecimiento():
     return {"fact_cent_abast.csv": fact}
 
 
-RUTA_MANUALES = RUTA_DATA_ORIGINAL / "_descargas_manuales" / "Inflación"
+RUTA_MANUALES = entrada("inflacion")
 
 
 def ultimo_manual(detalle):
@@ -354,9 +355,8 @@ def revisar_herramientas():
         except ImportError:
             faltan.append(paquete)
     if faltan:
-        raise SystemExit("Faltan herramientas para leer los Excel antiguos. En la terminal escribe una sola vez:\n"
-                         f"    & \"$env:USERPROFILE\\anaconda3\\python.exe\" -m pip install {' '.join(faltan)}\n"
-                         "y vuelve a correr este programa.")
+        raise SystemExit("Faltan herramientas para leer los Excel antiguos: " + ", ".join(faltan)
+                         + ". Prepare el entorno del repositorio con uv sync --locked.")
 
 
 def main():

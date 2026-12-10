@@ -35,9 +35,10 @@ import importlib.util
 import numpy as np
 import pandas as pd
 
-from config import RUTA_DATA_ORIGINAL
 
-RUTA_SINEB = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "educacion_sineb"
+from bolivar_en_cifras.procesamiento.config import entrada
+
+RUTA_SINEB = entrada("educacion", "sineb")
 CARIBE = ["08", "13", "20", "23", "44", "47", "70", "88"]
 MOTOR = "calamine" if importlib.util.find_spec("python_calamine") else "openpyxl"  # calamine es mucho más rápido
 

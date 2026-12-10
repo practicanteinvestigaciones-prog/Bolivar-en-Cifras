@@ -87,11 +87,13 @@ Para reconstruir el tablero de revisión de Construcción:
 uv run --locked python codigo/construccion/build_construccion.py
 ```
 
-Sus coberturas y límites están en [`tableros/para_revision/construccion/README.md`](tableros/para_revision/construccion/README.md). Los scripts heredados de extracción y procesamiento conservan supuestos del flujo original de Drive, incluidos módulos auxiliares como `config` y `dimensiones`; su adaptación integral a las carpetas actuales es un trabajo distinto de la reconstrucción de los tableros con datos locales. No se ejecutan automáticamente al instalar el entorno.
+Sus coberturas y límites están en [`tableros/para_revision/construccion/README.md`](tableros/para_revision/construccion/README.md). Los 24 módulos heredados de descarga y transformación ya utilizan las rutas y dimensiones del paquete activo. El validador GEIH y el prototipo histórico de Comercio exterior también dejaron las rutas personales. La [guía de procesamiento](docs/procesamiento.md) registra los resultados y los insumos todavía incompletos. Estos procesos no se ejecutan automáticamente al instalar el entorno.
+
+## Procesamiento de datos
+
+La [guía de procesamiento](docs/procesamiento.md) documenta la etapa 3 y las variables de configuración. Los resultados se escriben en `.trabajo_datos/`, excluida de Git. Se reprodujeron 16 tablas de PIB, Finanzas públicas, Pobreza, Mercado laboral y Demografía contra las referencias locales, conservando los originales. Comercio exterior y el parser histórico de Seguridad también se ejecutaron, con los límites documentados. Educación, Inflación y los microdatos GEIH requieren completar insumos para cerrar toda la reproducción.
 
 ## Demostración de la infraestructura
-
-La [guía de procesamiento](docs/procesamiento.md) documenta la etapa 3 y los módulos activos de rutas y dimensiones. El primer caso adaptado es `codigo/pib/pib.py`: escribe en `.trabajo_datos/procesados/pib/` y reproduce las seis tablas locales de referencia sin modificar los anexos originales.
 
 El comando `bolivar` valida y compila una demostración con datos ficticios. Esta salida es independiente de la portada y los tableros reales.
 
@@ -112,7 +114,7 @@ uv run --locked pytest -q
 uv pip check
 ```
 
-Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves y la reproducción aislada de las seis tablas PIB.
+Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves, la conservación de históricos y la reproducción aislada de 16 tablas de cinco indicadores.
 
 Durante el traslado de la portada se ejecutaron el generador del kit y los diez generadores de tableros listados arriba en una copia temporal con otro nombre y sin portada externa. Las auditorías estadísticas y funcionales de cada indicador están en `pruebas/tableros/`; la suite general no reemplaza el cotejo con las fuentes oficiales.
 

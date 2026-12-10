@@ -43,11 +43,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import validar_llaves
 
-RUTA_GEIH = Path(os.environ.get("RUTA_GEIH", r"G:\Unidades compartidas\Modulos GEIH"))
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Desempleo"
+from bolivar_en_cifras.procesamiento.config import entrada, salida, intermedio
+
+RUTA_GEIH = Path(os.environ.get("RUTA_GEIH", entrada("mercado_laboral", "modulos_geih")))
+RUTA_SALIDA = salida("mercado_laboral")
 ANIO_INICIO = 2022
 LLAVE_PERSONA = ["DIRECTORIO", "SECUENCIA_P", "ORDEN", "MES"]
 # Para unir los módulos basta la persona (hogar + orden): cada persona aparece una sola vez en el año.
@@ -245,7 +246,7 @@ def leer_modulo(ruta, columnas):
 
 MESES_NOMBRE = {1: "Enero", 2: "Febrero", 3: "Marzo", 4: "Abril", 5: "Mayo", 6: "Junio", 7: "Julio",
                 8: "Agosto", 9: "Septiembre", 10: "Octubre", 11: "Noviembre", 12: "Diciembre"}
-RUTA_MANUAL = RUTA_DATA_ORIGINAL / "_descargas_manuales" / "Mercado laboral"
+RUTA_MANUAL = entrada("mercado_laboral", "fuentes_drive", "manuales")
 
 
 def _caracteristicas_de_zip_mensual(año, mes, columnas):
@@ -293,7 +294,8 @@ def completar_meses(car, año, columnas):
         return car
     print(f"[{año}] al archivo de características le faltan los meses {faltan}")
     partes, pendientes, vacios = [car], [], []
-    crudas = RUTA_DATA_ORIGINAL / "_descargas_crudas"
+    crudas = intermedio("mercado_laboral", "caracteristicas")
+    crudas.mkdir(parents=True, exist_ok=True)
     for mes in faltan:
         extra = _caracteristicas_de_zip_mensual(año, mes, columnas)
         copias = [crudas / f"geih_{año}_caracteristicas_mes_{mes}.csv", crudas / f"geih_{año}_caracteristicas_meses_{mes}.csv"]
@@ -423,7 +425,7 @@ def procesar_año(año):
 def main():
     if not RUTA_GEIH.exists():
         raise SystemExit(f"No encuentro la carpeta de microdatos: {RUTA_GEIH}\n"
-                         "Abre Google Drive para escritorio (unidad G:) o define la variable RUTA_GEIH.")
+                         "Defina RUTA_GEIH con la carpeta local que contiene los módulos anuales.")
     años = sorted(int(p.name[-4:]) for p in RUTA_GEIH.glob("MODULOS GEIH_*") if p.name[-4:].isdigit())
     resultados = [r for año in años if año >= ANIO_INICIO and (r := procesar_año(año)) is not None]
     if not resultados:

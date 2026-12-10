@@ -2,7 +2,7 @@
   "fecha_inventario": "2026-12-10",
   "tableros_aprobados": 11,
   "tableros_revision": 1,
-  "rutas_unicas_comprobadas": 168,
+  "rutas_unicas_comprobadas": 172,
   "errores": [],
   "reconstruccion_por_adaptar": [
     {
@@ -25,73 +25,45 @@
     }
   ],
   "procesamiento_heredado": {
+    "modulos_activos": [
+      "src/bolivar_en_cifras/procesamiento/config.py",
+      "src/bolivar_en_cifras/procesamiento/dimensiones.py",
+      "src/bolivar_en_cifras/procesamiento/dim_municipios.py"
+    ],
+    "scripts_con_imports_activos": [
+      "codigo/comercio_exterior/build_comercio_exterior.py",
+      "codigo/comercio_exterior/comercio_exterior.py",
+      "codigo/comercio_exterior/comercio_exterior_consolidar.py",
+      "codigo/comercio_exterior/comercio_exterior_extraer.py",
+      "codigo/costo_de_vida/descargar_inflacion.py",
+      "codigo/costo_de_vida/inflacion.py",
+      "codigo/demografia/demografia.py",
+      "codigo/demografia/descargar_nacimientos_defunciones.py",
+      "codigo/demografia/descargar_poblacion.py",
+      "codigo/educacion/descargar_educacion.py",
+      "codigo/educacion/descargar_educacion_sineb.py",
+      "codigo/educacion/educacion.py",
+      "codigo/educacion/educacion_sineb.py",
+      "codigo/finanzas_publicas/descargar_finanzas_publicas.py",
+      "codigo/finanzas_publicas/finanzas_publicas.py",
+      "codigo/mercado_laboral/descargar_mercado_laboral.py",
+      "codigo/mercado_laboral/mercado_laboral.py",
+      "codigo/mercado_laboral/mercado_laboral_bloque2.py",
+      "codigo/mercado_laboral/mercado_laboral_cubos.py",
+      "codigo/mercado_laboral/validar_mercado_laboral_dane.py",
+      "codigo/pib/descargar_pib.py",
+      "codigo/pib/pib.py",
+      "codigo/pobreza/descargar_pobreza.py",
+      "codigo/pobreza/pobreza.py",
+      "codigo/seguridad/descargar_seguridad.py",
+      "codigo/seguridad/seguridad.py"
+    ],
     "scripts_que_importan_modulos_compartidos": {
-      "config": [
-        "codigo/comercio_exterior/comercio_exterior.py",
-        "codigo/comercio_exterior/comercio_exterior_consolidar.py",
-        "codigo/comercio_exterior/comercio_exterior_extraer.py",
-        "codigo/costo_de_vida/descargar_inflacion.py",
-        "codigo/costo_de_vida/inflacion.py",
-        "codigo/demografia/demografia.py",
-        "codigo/demografia/descargar_nacimientos_defunciones.py",
-        "codigo/demografia/descargar_poblacion.py",
-        "codigo/educacion/descargar_educacion.py",
-        "codigo/educacion/descargar_educacion_sineb.py",
-        "codigo/educacion/educacion.py",
-        "codigo/educacion/educacion_sineb.py",
-        "codigo/finanzas_publicas/descargar_finanzas_publicas.py",
-        "codigo/finanzas_publicas/finanzas_publicas.py",
-        "codigo/mercado_laboral/descargar_mercado_laboral.py",
-        "codigo/mercado_laboral/mercado_laboral.py",
-        "codigo/mercado_laboral/mercado_laboral_bloque2.py",
-        "codigo/mercado_laboral/mercado_laboral_cubos.py",
-        "codigo/pib/descargar_pib.py",
-        "codigo/pib/pib.py",
-        "codigo/pobreza/descargar_pobreza.py",
-        "codigo/pobreza/pobreza.py",
-        "codigo/seguridad/descargar_seguridad.py",
-        "codigo/seguridad/seguridad.py"
-      ],
-      "dimensiones": [
-        "codigo/comercio_exterior/comercio_exterior.py",
-        "codigo/costo_de_vida/inflacion.py",
-        "codigo/demografia/demografia.py",
-        "codigo/educacion/educacion.py",
-        "codigo/finanzas_publicas/finanzas_publicas.py",
-        "codigo/mercado_laboral/mercado_laboral.py",
-        "codigo/mercado_laboral/mercado_laboral_bloque2.py",
-        "codigo/mercado_laboral/mercado_laboral_cubos.py",
-        "codigo/pib/pib.py",
-        "codigo/pobreza/pobreza.py",
-        "codigo/seguridad/descargar_seguridad.py"
-      ],
-      "dim_municipios": [
-        "codigo/demografia/descargar_nacimientos_defunciones.py",
-        "codigo/seguridad/seguridad.py"
-      ]
+      "config": [],
+      "dimensiones": [],
+      "dim_municipios": []
     },
-    "rutas_personales_en_literales": [
-      {
-        "script": "codigo/comercio_exterior/build_comercio_exterior.py",
-        "linea": 11,
-        "ruta": "G:\\Mi unidad\\Sistema Marcela\\Proyectos\\Bolivar en cifras"
-      },
-      {
-        "script": "codigo/comercio_exterior/comercio_exterior_extraer.py",
-        "linea": 24,
-        "ruta": "G:\\Unidades compartidas\\Comercio Exterior"
-      },
-      {
-        "script": "codigo/mercado_laboral/mercado_laboral_bloque2.py",
-        "linea": 49,
-        "ruta": "G:\\Unidades compartidas\\Modulos GEIH"
-      },
-      {
-        "script": "codigo/mercado_laboral/validar_mercado_laboral_dane.py",
-        "linea": 11,
-        "ruta": "G:\\Mi unidad\\Sistema Marcela\\Proyectos\\Bolivar en cifras"
-      }
-    ]
+    "rutas_personales_en_literales": []
   },
   "limite": "Comprueba existencia y cobertura del inventario. No ejecuta generadores, no valida cifras ni certifica equivalencia de salidas."
 }

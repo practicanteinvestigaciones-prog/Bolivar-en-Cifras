@@ -47,6 +47,7 @@ def auditar(raiz: Path, catalogo: dict) -> dict:
 
     # Las referencias archivadas no convierten un import heredado en ejecutable.
     modulos = {nombre: [] for nombre in ("config", "dimensiones", "dim_municipios")}
+    activos = []
     rutas_personales = []
     for script in sorted((raiz / "codigo").rglob("*.py")):
         tree = ast.parse(script.read_text(encoding="utf-8-sig"))
@@ -54,6 +55,8 @@ def auditar(raiz: Path, catalogo: dict) -> dict:
         for nodo in ast.walk(tree):
             if isinstance(nodo, ast.ImportFrom) and nodo.module in modulos:
                 modulos[nodo.module].append(relativo)
+            if isinstance(nodo, ast.ImportFrom) and (nodo.module or "").startswith("bolivar_en_cifras.procesamiento"):
+                activos.append(relativo)
             if isinstance(nodo, ast.Constant) and isinstance(nodo.value, str):
                 # Solo literales que empiezan con una unidad Windows; omite docstrings.
                 valor = nodo.value
@@ -70,6 +73,12 @@ def auditar(raiz: Path, catalogo: dict) -> dict:
             for t in tableros if t.get("estado_reconstruccion") == "requiere_adaptacion"
         ],
         "procesamiento_heredado": {
+            "modulos_activos": [
+                "src/bolivar_en_cifras/procesamiento/config.py",
+                "src/bolivar_en_cifras/procesamiento/dimensiones.py",
+                "src/bolivar_en_cifras/procesamiento/dim_municipios.py",
+            ],
+            "scripts_con_imports_activos": sorted(set(activos)),
             "scripts_que_importan_modulos_compartidos": {k: sorted(set(v)) for k, v in modulos.items()},
             "rutas_personales_en_literales": rutas_personales,
         },

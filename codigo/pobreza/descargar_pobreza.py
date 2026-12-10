@@ -28,15 +28,18 @@ from datetime import date
 
 import requests
 
+import shutil
+
 import pandas as pd
 
-from config import RUTA_DATA_ORIGINAL
+
+from bolivar_en_cifras.procesamiento.config import archivo_entrada, descargas, intermedio
 
 ANO_ANEXO = 2025  # año de cifras definitivas más reciente publicado por DANE
 URL_ANEXO = f"https://www.dane.gov.co/files/operaciones/PM/anex-PMDepartamental-{ANO_ANEXO}.xlsx"
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
-RUTA_SALIDA = RUTA_DATA_ORIGINAL / "Matriz_Pobreza.xlsx"
+RUTA_CRUDOS = descargas("pobreza")
+RUTA_SALIDA = intermedio("pobreza", "Matriz_Pobreza.xlsx")
 
 DEPARTAMENTOS_OBJETIVO = [
     "Atlántico", "Bolívar", "Cesar", "Córdoba", "La Guajira", "Magdalena", "Sucre", "Total Nacional",
@@ -182,6 +185,10 @@ def main():
     print(f"Años: {sorted(pobreza_departamentos['Año'].unique())}")
     print(f"Variables: {pobreza_departamentos[COL_VARIABLE].nunique()} (se esperan 12)")
 
+    RUTA_SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    previo = archivo_entrada("pobreza", "Matriz_Pobreza.xlsx")
+    if not RUTA_SALIDA.exists() and previo.is_file():
+        shutil.copy2(previo, RUTA_SALIDA)
     modo = "a" if RUTA_SALIDA.exists() else "w"
     kwargs = {"if_sheet_exists": "replace"} if modo == "a" else {}
     with pd.ExcelWriter(RUTA_SALIDA, engine="openpyxl", mode=modo, **kwargs) as writer:

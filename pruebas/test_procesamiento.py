@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+from runpy import run_path
 import subprocess
 import sys
 
@@ -45,28 +46,76 @@ def test_llaves_desconocidas_se_rechazan():
         validar_llaves(pd.DataFrame({"cod_divipola": ["99997"], "id_año": [2025]}))
 
 
-def test_pib_reproduce_las_seis_tablas_sin_modificar_fuentes(tmp_path):
-    fuentes = sorted((RAIZ_REPOSITORIO / "datos/datos_crudos/pib").glob("2025_dane_*.xlsx"))
+@pytest.mark.parametrize(("tema", "insumos", "numero_tablas"), [
+    ("pib", ["2025_dane_pib-departamental-totaldep.xlsx", "2025_dane_pib-departamental-activecono.xlsx"], 6),
+    ("finanzas_publicas", ["cuipo_ingresos_bolivar.csv", "cuipo_gastos_bolivar.csv", "historico_2021-2022_chip.csv"], 1),
+    ("pobreza", ["Matriz_Pobreza.xlsx"], 2),
+    ("mercado_laboral", ["2025_dane_geih-departamentos.xls", "dane_geih-sexo-ciudades.xlsx"], 3),
+    ("demografia", ["Poblacion.xlsx", "Nacimientos_defunciones.xlsx"], 4),
+])
+def test_procesos_reproducen_tablas_sin_modificar_fuentes(tmp_path, tema, insumos, numero_tablas):
+    carpeta_fuentes = RAIZ_REPOSITORIO / "datos/datos_crudos" / tema
+    fuentes = [carpeta_fuentes / nombre for nombre in insumos]
     huellas = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in fuentes}
     entorno = os.environ.copy()
     entorno["BEC_TRABAJO_DATOS"] = str(tmp_path)
-    entorno["BEC_ENTRADA_PIB"] = str(RAIZ_REPOSITORIO / "datos/datos_crudos/pib")
+    entorno[f"BEC_ENTRADA_{tema.upper()}"] = str(carpeta_fuentes)
     entorno["BEC_DIMENSIONES"] = str(RAIZ_REPOSITORIO / "datos/datos_procesados/dimensiones")
     resultado = subprocess.run(
-        [sys.executable, "-X", "utf8", str(RAIZ_REPOSITORIO / "codigo/pib/pib.py")],
+        [sys.executable, "-X", "utf8", str(RAIZ_REPOSITORIO / "codigo" / tema / (tema + ".py"))],
         cwd=tmp_path, env=entorno, capture_output=True, text=True, encoding="utf-8",
     )
     assert resultado.returncode == 0, resultado.stdout + resultado.stderr
-    generados = sorted((tmp_path / "procesados/pib").glob("*.csv"))
-    assert {p.name for p in generados} == {
-        "act_economica.csv", "per_capita.csv", "pib_bolivar.csv",
-        "tabla_actividades.csv", "tasa_act_economica.csv", "tasa_crecimiento.csv",
-    }
+    generados = sorted((tmp_path / "procesados" / tema).glob("*.csv"))
+    assert len(generados) == numero_tablas
     for nuevo in generados:
-        referencia = RAIZ_REPOSITORIO / "datos/datos_procesados/pib" / nuevo.name
-        opciones = dict(sep=";", decimal=",", dtype={"cod_divipola": str})
+        referencia = RAIZ_REPOSITORIO / "datos/datos_procesados" / tema / nuevo.name
+        separador = ";" if ";" in nuevo.read_text(encoding="utf-8-sig").splitlines()[0] else ","
+        opciones = dict(sep=separador, decimal="," if separador == ";" else ".", dtype={"cod_divipola": str})
         pd.testing.assert_frame_equal(
             pd.read_csv(nuevo, **opciones), pd.read_csv(referencia, **opciones),
             check_dtype=False, check_exact=False, rtol=1e-10, atol=1e-10,
         )
     assert {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in fuentes} == huellas
+
+
+def test_descarga_pobreza_conserva_hoja_servicios(tmp_path, monkeypatch):
+    fuentes = tmp_path / "fuentes"
+    fuentes.mkdir()
+    original = fuentes / "Matriz_Pobreza.xlsx"
+    servicios = pd.DataFrame({"servicio": ["prueba"], "valor": [7]})
+    with pd.ExcelWriter(original, engine="openpyxl") as writer:
+        pd.DataFrame({"anterior": [1]}).to_excel(writer, sheet_name="Pobreza_departamentos", index=False)
+        servicios.to_excel(writer, sheet_name="Servicios_públicos", index=False)
+    huella = hashlib.sha256(original.read_bytes()).hexdigest()
+    monkeypatch.setenv("BEC_ENTRADA_POBREZA", str(fuentes))
+    monkeypatch.setenv("BEC_TRABAJO_DATOS", str(tmp_path / "trabajo"))
+    funcion = run_path(str(RAIZ_REPOSITORIO / "codigo/pobreza/descargar_pobreza.py"))["main"]
+    contexto = funcion.__globals__
+    nuevos = pd.DataFrame({"Departamentos": ["Bolívar"], "Año": [2025],
+                           contexto["COL_VARIABLE"]: ["Prueba"], "Valor": [9]})
+    contexto["descargar_anexo"] = lambda: original
+    contexto["construir_pobreza_departamentos"] = lambda ruta: nuevos
+    funcion()
+    destino = tmp_path / "trabajo/intermedios/pobreza/Matriz_Pobreza.xlsx"
+    pd.testing.assert_frame_equal(pd.read_excel(destino, sheet_name="Servicios_públicos"), servicios)
+    assert hashlib.sha256(original.read_bytes()).hexdigest() == huella
+
+
+def test_descarga_vitales_acumula_historico_original(tmp_path, monkeypatch):
+    fuentes = tmp_path / "fuentes"
+    fuentes.mkdir()
+    original = fuentes / "Nacimientos_defunciones.xlsx"
+    with pd.ExcelWriter(original, engine="openpyxl") as writer:
+        pd.DataFrame({"AÑO": [2020, 2025], "CÓDIGO": [13001, 13001], "TOTAL": [4, 5]}).to_excel(
+            writer, sheet_name="Nacimientos", index=False
+        )
+    huella = hashlib.sha256(original.read_bytes()).hexdigest()
+    monkeypatch.setenv("BEC_ENTRADA_DEMOGRAFIA", str(fuentes))
+    monkeypatch.setenv("BEC_TRABAJO_DATOS", str(tmp_path / "trabajo"))
+    funcion = run_path(str(RAIZ_REPOSITORIO / "codigo/demografia/descargar_nacimientos_defunciones.py"))["acumular_historico"]
+    funcion.__globals__["ANO"] = 2025
+    nuevos = pd.DataFrame({"AÑO": [2025], "CÓDIGO": [13001], "TOTAL": [8]})
+    acumulado = funcion("Nacimientos", nuevos)
+    assert acumulado["TOTAL"].tolist() == [4, 8]
+    assert hashlib.sha256(original.read_bytes()).hexdigest() == huella
