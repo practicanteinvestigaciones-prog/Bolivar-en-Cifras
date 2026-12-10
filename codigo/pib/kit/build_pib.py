@@ -8,7 +8,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 SITIO = RAIZ.parents[2]
-PROYECTO = next((p for p in SITIO.parents if (p / "Bolivar-en-Cifras.html.html").is_file()), None)
+from bolivar_en_cifras.rutas import PORTADA
 RECURSOS = SITIO / "recursos/tableros/pib_kit"
 PLANTILLA = SITIO / "plantillas/pib/kit"
 DESTINO = SITIO / "tableros/aprobados/economicos/pib/pib.html"
@@ -25,11 +25,11 @@ def main():
     css = re.sub(r"(?<![-\w])(?::root|html|body)(?![-\w])", ":scope", css)
     (RECURSOS / "estilos_bec.css").write_text("@scope (.tablero-bec) {\n" + css + "\n}\n", encoding="utf-8")
 
-    if PROYECTO is not None:
+    if PORTADA.is_file():
         sys.path.insert(0, str(SITIO / "codigo/demografia"))
         from marco_tableros import extraer_componente, enlace_desde_tablero
 
-        portada_sitio = (PROYECTO / "Bolivar-en-Cifras.html.html").read_text(encoding="utf-8")
+        portada_sitio = PORTADA.read_text(encoding="utf-8")
         cabecera = extraer_componente(portada_sitio, "header", "cabecera-sitio")[0]
         def ajustar_enlace(match):
             ruta = enlace_desde_tablero(unescape(match[1]), DESTINO.parent)

@@ -31,12 +31,13 @@ Salida:  CSV_Indicadores/Finanzas Públicas/FinanzasPublicas1.csv
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import COD_BOLIVAR, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import COD_BOLIVAR, validar_llaves
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
-RUTA_HISTORICO = RUTA_DATA_ORIGINAL / "Finanzas Públicas" / "historico_2021-2022_chip.csv"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Finanzas Públicas"
+from bolivar_en_cifras.procesamiento.config import entrada, archivo_entrada, salida
+
+RUTA_CRUDOS = entrada("finanzas_publicas")
+RUTA_HISTORICO = archivo_entrada("finanzas_publicas", "historico_2021-2022_chip.csv")
+RUTA_SALIDA = salida("finanzas_publicas")
 TRIMESTRES = {"03": "Q1", "06": "Q2", "09": "Q3", "12": "Q4"}
 MEDIDA_GASTOS = "pagos"  # decisión de Marcela, 7-oct-2026 (antes: "compromisos"; opciones: "compromisos", "obligaciones", "pagos") (columnas del CUIPO de gastos)
 COLUMNAS = ["Entidad territorial", "Vigencia", "Código", "Nombre", "Año", "TRIMESTRE", "Monto - corrientes"]

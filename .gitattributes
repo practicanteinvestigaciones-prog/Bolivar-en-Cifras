@@ -1,3 +1,11 @@
 * text=auto eol=lf
 *.webp -text
+datos/datos_crudos/inflacion/2026-10-06_dane-ipc-consulta-dinamica_ciudad-division.md -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+datos/datos_crudos/inflacion/2026-10-06_dane-ipc-consulta-dinamica_ciudad-variacion-anual.md -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+datos/datos_crudos/inflacion/2026-10-07_dane-sipsa-consulta-precios_bazurto-mensual.md -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+datos/datos_crudos/inflacion/eva_upra_caribe.csv -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+datos/datos_crudos/inflacion/ica_censo/indice.csv -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 datos/datos_crudos/demografia/PPED-AreaSexoEdadMun-2018-2042_VP.xlsx filter=lfs diff=lfs merge=lfs -text
+datos/datos_crudos/educacion/sineb/*.xlsx filter=lfs diff=lfs merge=lfs -text
+datos/datos_crudos/inflacion/ica_censo/*.xls filter=lfs diff=lfs merge=lfs -text
+datos/datos_crudos/inflacion/ica_censo/*.xlsx filter=lfs diff=lfs merge=lfs -text

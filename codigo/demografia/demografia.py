@@ -23,12 +23,13 @@ from datetime import date
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import cod_territorio, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, validar_llaves
 
-RUTA_POBLACION = RUTA_DATA_ORIGINAL / "Población_1.xlsx"
-RUTA_NAC_DEF = RUTA_DATA_ORIGINAL / "Nacimientos_defunciones.xlsx"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Demografia"
+from bolivar_en_cifras.procesamiento.config import archivo_entrada, salida
+
+RUTA_POBLACION = archivo_entrada("demografia", "Poblacion.xlsx")
+RUTA_NAC_DEF = archivo_entrada("demografia", "Nacimientos_defunciones.xlsx")
+RUTA_SALIDA = salida("demografia")
 
 TAMANO_RANGO_EDAD = 5
 

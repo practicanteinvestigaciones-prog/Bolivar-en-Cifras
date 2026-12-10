@@ -37,8 +37,9 @@ import requests
 
 import pandas as pd
 
-from config import RUTA_DATA_ORIGINAL
-from dim_municipios import cargar_dim_municipios
+from bolivar_en_cifras.procesamiento.dim_municipios import cargar_dim_municipios
+
+from bolivar_en_cifras.procesamiento.config import archivo_entrada, descargas, intermedio
 
 ANO = 2025  # último año con cifras definitivas al momento de escribir esto
 
@@ -51,8 +52,8 @@ URL_DEFUNCIONES = (
     f"anex-EEVV-DefuncionesNoFetalesCuadroUnificado-{ANO}.xlsx"
 )
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
-RUTA_SALIDA = RUTA_DATA_ORIGINAL / "Nacimientos_defunciones.xlsx"
+RUTA_CRUDOS = descargas("demografia")
+RUTA_SALIDA = intermedio("demografia", "Nacimientos_defunciones.xlsx")
 
 
 def descargar(url, nombre_archivo):
@@ -118,11 +119,12 @@ def acumular_historico(hoja, filas_nuevas):
     """Si Data_original/Nacimientos_defunciones.xlsx ya existe, le quita las
     filas del año que se está descargando (por si se repite la corrida) y le
     agrega las nuevas — nunca reemplaza años anteriores."""
-    if not RUTA_SALIDA.exists():
+    previo = RUTA_SALIDA if RUTA_SALIDA.exists() else archivo_entrada("demografia", "Nacimientos_defunciones.xlsx")
+    if not previo.exists():
         print(f"No existe histórico previo en {RUTA_SALIDA} — se crea uno nuevo empezando en {ANO}.")
         return filas_nuevas.sort_values(["AÑO", "CÓDIGO"]).reset_index(drop=True)
 
-    historico = pd.read_excel(RUTA_SALIDA, sheet_name=hoja)
+    historico = pd.read_excel(previo, sheet_name=hoja)
     anios_previos = sorted(historico["AÑO"].unique().tolist())
     historico_sin_ano_actual = historico[historico["AÑO"] != ANO]
     combinado = pd.concat([historico_sin_ano_actual, filas_nuevas], ignore_index=True)
@@ -150,6 +152,7 @@ def main():
     nacimientos_final = acumular_historico("Nacimientos", nacimientos)
     defunciones_final = acumular_historico("Defunciones", defunciones)
 
+    RUTA_SALIDA.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(RUTA_SALIDA, engine="openpyxl") as writer:
         nacimientos_final.to_excel(writer, sheet_name="Nacimientos", index=False)
         defunciones_final.to_excel(writer, sheet_name="Defunciones", index=False)

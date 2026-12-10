@@ -1,0 +1,655 @@
+{
+  "fecha": "2026-12-10",
+  "geih": {
+    "estado": "Módulos localizados, no descargados; cobertura por contenido pendiente",
+    "modulos": [
+      {
+        "id": "1IjImfTZyLOB0TkgLdu5_V-YK1b_6Ss1O",
+        "nombre": "Ocupados_2022.dta",
+        "bytes": 1081726983,
+        "url": "https://drive.google.com/file/d/1IjImfTZyLOB0TkgLdu5_V-YK1b_6Ss1O/view"
+      },
+      {
+        "id": "16mp0l3gD43YDBTvRfvGDjZyw_rhjxZnW",
+        "nombre": "Caracteristicas_generales_seguridad_social_en_salud_y_educacion_2022.dta",
+        "bytes": 587064345,
+        "url": "https://drive.google.com/file/d/16mp0l3gD43YDBTvRfvGDjZyw_rhjxZnW/view"
+      },
+      {
+        "id": "1PI1Rz1sQ5r7zmFSLmK3BcF1TFoSlankg",
+        "nombre": "Fuerza_de_trabajo_2022.dta",
+        "bytes": 634534934,
+        "url": "https://drive.google.com/file/d/1PI1Rz1sQ5r7zmFSLmK3BcF1TFoSlankg/view"
+      },
+      {
+        "id": "1S5d1ipPI-kK2NlLmLpKUQgYa6ZprcCXU",
+        "nombre": "No_ocupados_2022.dta",
+        "bytes": 413118565,
+        "url": "https://drive.google.com/file/d/1S5d1ipPI-kK2NlLmLpKUQgYa6ZprcCXU/view"
+      },
+      {
+        "id": "157jabHyO3yirOKDF0YgCKq0lJzN6CEWi",
+        "nombre": "Ocupados_2023.dta",
+        "bytes": 1008325719,
+        "url": "https://drive.google.com/file/d/157jabHyO3yirOKDF0YgCKq0lJzN6CEWi/view"
+      },
+      {
+        "id": "1-_GbvYDJ2Kkf7UaZGgy6nznY5BxSasCy",
+        "nombre": "Fuerza_de_trabajo_2023.dta",
+        "bytes": 563319075,
+        "url": "https://drive.google.com/file/d/1-_GbvYDJ2Kkf7UaZGgy6nznY5BxSasCy/view"
+      },
+      {
+        "id": "109Uf9MyEuFOiOzwxXcrTnalL9_nf5_im",
+        "nombre": "No_ocupados_2023.dta",
+        "bytes": 76293142,
+        "url": "https://drive.google.com/file/d/109Uf9MyEuFOiOzwxXcrTnalL9_nf5_im/view"
+      },
+      {
+        "id": "1aFGJPmN_h039o7vmQxWrSXFyt29qYhgb",
+        "nombre": "Caracteristicas_generales_seguridad_social_en_salud_y_educacion_2023.dta",
+        "bytes": 569894359,
+        "url": "https://drive.google.com/file/d/1aFGJPmN_h039o7vmQxWrSXFyt29qYhgb/view"
+      },
+      {
+        "id": "1DJW0C2MprDp5IwIHFPY90-e3a5XAe3Cx",
+        "nombre": "Ocupados_2024.dta",
+        "bytes": 910833955,
+        "url": "https://drive.google.com/file/d/1DJW0C2MprDp5IwIHFPY90-e3a5XAe3Cx/view"
+      },
+      {
+        "id": "1kGr5BuFaRXmu6I5xhCk-qEaIZ9rhSisb",
+        "nombre": "Caracteristicas_generales_seguridad_social_en_salud_y_educacion_2024.dta",
+        "bytes": 604882342,
+        "url": "https://drive.google.com/file/d/1kGr5BuFaRXmu6I5xhCk-qEaIZ9rhSisb/view"
+      },
+      {
+        "id": "1Q6gpv0Ljo6WT55RRdKamStOcjDbehyli",
+        "nombre": "Fuerza_de_trabajo_2024.dta",
+        "bytes": 535479717,
+        "url": "https://drive.google.com/file/d/1Q6gpv0Ljo6WT55RRdKamStOcjDbehyli/view"
+      },
+      {
+        "id": "1jXzY1HliPFyY-sSUNZFq3EqApb9y3YLJ",
+        "nombre": "No_ocupados_2024.dta",
+        "bytes": 77881771,
+        "url": "https://drive.google.com/file/d/1jXzY1HliPFyY-sSUNZFq3EqApb9y3YLJ/view"
+      },
+      {
+        "id": "16M4d6RfbykUHJI63ku4-n6hppBXTgxJH",
+        "nombre": "Fuerza_de_trabajo_2025_01-12.dta",
+        "bytes": 401485861,
+        "url": "https://drive.google.com/file/d/16M4d6RfbykUHJI63ku4-n6hppBXTgxJH/view"
+      },
+      {
+        "id": "1lFYorHiqaVuImsEaNNqBlqjRc3NJTFmi",
+        "nombre": "No_ocupados_2025_01-12.dta",
+        "bytes": 32564615,
+        "url": "https://drive.google.com/file/d/1lFYorHiqaVuImsEaNNqBlqjRc3NJTFmi/view"
+      },
+      {
+        "id": "1C2txHgqq0pW254KjHMW8oAzVWMDOYR8Z",
+        "nombre": "Caracteristicas_generales_seguridad_social_en_salud_y_educacion_2025_01-12.dta",
+        "bytes": 103865885,
+        "url": "https://drive.google.com/file/d/1C2txHgqq0pW254KjHMW8oAzVWMDOYR8Z/view"
+      },
+      {
+        "id": "1D2HX7_T67vLcI6Lc4PbcL-0QRFutnY6L",
+        "nombre": "Ocupados_2025_01-12.dta",
+        "bytes": 826820076,
+        "url": "https://drive.google.com/file/d/1D2HX7_T67vLcI6Lc4PbcL-0QRFutnY6L/view"
+      }
+    ],
+    "bytes": 8428091344,
+    "factores": {
+      "2025": "Local: ZIP con DTA/TOTAL_25.DTA; variables DIRECTORIO, SECUENCIA_P, ORDEN, MES, DPTO, FEX_DPTO",
+      "pendientes": [
+        2022,
+        2023,
+        2024
+      ],
+      "alcance": "No localizados en las carpetas inspeccionadas; no se afirma ausencia global en Drive"
+    },
+    "duplicados_2024": "MD5 coincidentes en las dos copias para Ocupados, Caracteristicas, Fuerza y No_ocupados",
+    "complemento_2022": "ZIP local de noviembre; no equivale a la base anual completa"
+  },
+  "comercio": {
+    "corte_aprobado": {
+      "anio": 2026,
+      "mes": 7,
+      "inicio": 2018
+    },
+    "extractos_raiz": [
+      {
+        "id": "1tJCAejwD-vuETAl7KXtU2JsjTsRrCz8G",
+        "nombre": "imp_202607.csv",
+        "bytes": 8475566,
+        "url": "https://drive.google.com/file/d/1tJCAejwD-vuETAl7KXtU2JsjTsRrCz8G/view"
+      },
+      {
+        "id": "1Er2HExWLZPihhyLsvBDv6Z-G2PVHy-4H",
+        "nombre": "manifiesto.json",
+        "bytes": 3842,
+        "url": "https://drive.google.com/file/d/1Er2HExWLZPihhyLsvBDv6Z-G2PVHy-4H/view"
+      },
+      {
+        "id": "1oHrx3pzM1rqJsyYFo29RPi7vz3TQ1CTv",
+        "nombre": "imp_202606.csv",
+        "bytes": 8143521,
+        "url": "https://drive.google.com/file/d/1oHrx3pzM1rqJsyYFo29RPi7vz3TQ1CTv/view"
+      },
+      {
+        "id": "1LUzRvgw70HXE9ozujYxVlRrX0RnHeQWD",
+        "nombre": "imp_202605.csv",
+        "bytes": 8305321,
+        "url": "https://drive.google.com/file/d/1LUzRvgw70HXE9ozujYxVlRrX0RnHeQWD/view"
+      },
+      {
+        "id": "19lJJCtUyOvQlsi9oNHDkUML6Gd2KXZHq",
+        "nombre": "imp_202604.csv",
+        "bytes": 7153520,
+        "url": "https://drive.google.com/file/d/19lJJCtUyOvQlsi9oNHDkUML6Gd2KXZHq/view"
+      },
+      {
+        "id": "1eGJOaEHdQmoTuplDCw4XGNRs916v9Djr",
+        "nombre": "imp_202603.csv",
+        "bytes": 6462716,
+        "url": "https://drive.google.com/file/d/1eGJOaEHdQmoTuplDCw4XGNRs916v9Djr/view"
+      },
+      {
+        "id": "12EGRulnpZEtixQ6RsJI-xIl9ms4tsU4R",
+        "nombre": "imp_202602.csv",
+        "bytes": 7553139,
+        "url": "https://drive.google.com/file/d/12EGRulnpZEtixQ6RsJI-xIl9ms4tsU4R/view"
+      },
+      {
+        "id": "1x6sey7xm6Km6DasQFEmaHfqmy2K4GxrT",
+        "nombre": "imp_202601.csv",
+        "bytes": 7347385,
+        "url": "https://drive.google.com/file/d/1x6sey7xm6Km6DasQFEmaHfqmy2K4GxrT/view"
+      },
+      {
+        "id": "1FlopzdLWHthL5hquMYbtPMjqJ7tGd-K3",
+        "nombre": "imp_202512.csv",
+        "bytes": 7004735,
+        "url": "https://drive.google.com/file/d/1FlopzdLWHthL5hquMYbtPMjqJ7tGd-K3/view"
+      },
+      {
+        "id": "1cJx5DeAyuvcLV4gfzlkoyJClhl4mTRp2",
+        "nombre": "imp_202511.csv",
+        "bytes": 6955928,
+        "url": "https://drive.google.com/file/d/1cJx5DeAyuvcLV4gfzlkoyJClhl4mTRp2/view"
+      },
+      {
+        "id": "1AfgUAXlVEvlPGNn0LQtUyzOgCFNZWqKy",
+        "nombre": "imp_202510.csv",
+        "bytes": 6913803,
+        "url": "https://drive.google.com/file/d/1AfgUAXlVEvlPGNn0LQtUyzOgCFNZWqKy/view"
+      },
+      {
+        "id": "13WUqn0ec6V2wpmPwAmOiu9_oyN_KvJNr",
+        "nombre": "imp_202509.csv",
+        "bytes": 6843626,
+        "url": "https://drive.google.com/file/d/13WUqn0ec6V2wpmPwAmOiu9_oyN_KvJNr/view"
+      },
+      {
+        "id": "1N3ojWqRq0lGI53_FlVPMNZVt-HJBL0Zi",
+        "nombre": "imp_202508.csv",
+        "bytes": 6146541,
+        "url": "https://drive.google.com/file/d/1N3ojWqRq0lGI53_FlVPMNZVt-HJBL0Zi/view"
+      },
+      {
+        "id": "1RGZsXb5z5Q0XmpzQmqEX-K-o_-ggpkjx",
+        "nombre": "imp_202507.csv",
+        "bytes": 7071565,
+        "url": "https://drive.google.com/file/d/1RGZsXb5z5Q0XmpzQmqEX-K-o_-ggpkjx/view"
+      },
+      {
+        "id": "1vNjMquc4aDDwK6i_6EPAR2PD05nxHTph",
+        "nombre": "imp_202506.csv",
+        "bytes": 6568098,
+        "url": "https://drive.google.com/file/d/1vNjMquc4aDDwK6i_6EPAR2PD05nxHTph/view"
+      },
+      {
+        "id": "1Fadjio8WpCv4z_mZbf70-huOkamqRft7",
+        "nombre": "imp_202505.csv",
+        "bytes": 8195451,
+        "url": "https://drive.google.com/file/d/1Fadjio8WpCv4z_mZbf70-huOkamqRft7/view"
+      },
+      {
+        "id": "1uoaolAS9Twtbmgj19b1uWXrxDEl2vcF4",
+        "nombre": "imp_202504.csv",
+        "bytes": 5507425,
+        "url": "https://drive.google.com/file/d/1uoaolAS9Twtbmgj19b1uWXrxDEl2vcF4/view"
+      },
+      {
+        "id": "1wnQwlZzHuuKL2JcxqP8_d81yvRjRhBFw",
+        "nombre": "imp_202503.csv",
+        "bytes": 7489400,
+        "url": "https://drive.google.com/file/d/1wnQwlZzHuuKL2JcxqP8_d81yvRjRhBFw/view"
+      },
+      {
+        "id": "1AeXhShXdE0exe2fZc8wzPUM5Y0l76znn",
+        "nombre": "imp_202502.csv",
+        "bytes": 6074188,
+        "url": "https://drive.google.com/file/d/1AeXhShXdE0exe2fZc8wzPUM5Y0l76znn/view"
+      },
+      {
+        "id": "1C0uwZBZI15slPdYPpw4IPwuNUY1OzEoj",
+        "nombre": "imp_202501.csv",
+        "bytes": 6358409,
+        "url": "https://drive.google.com/file/d/1C0uwZBZI15slPdYPpw4IPwuNUY1OzEoj/view"
+      },
+      {
+        "id": "1aEmsXo-zla_A6lJAM6sdVBrOJjg5FDz7",
+        "nombre": "imp_202412.csv",
+        "bytes": 6496838,
+        "url": "https://drive.google.com/file/d/1aEmsXo-zla_A6lJAM6sdVBrOJjg5FDz7/view"
+      },
+      {
+        "id": "1Bs_YTPc_ec_zAXCILZ7oyXTZaQrOIqOo",
+        "nombre": "imp_202408.csv",
+        "bytes": 8785233,
+        "url": "https://drive.google.com/file/d/1Bs_YTPc_ec_zAXCILZ7oyXTZaQrOIqOo/view"
+      },
+      {
+        "id": "1rElYadrxl5G1ui7aZOYatOEUjwJFpM2x",
+        "nombre": "imp_202410.csv",
+        "bytes": 7709712,
+        "url": "https://drive.google.com/file/d/1rElYadrxl5G1ui7aZOYatOEUjwJFpM2x/view"
+      },
+      {
+        "id": "1diHqMEY_7ZXpGQgIncHLgVcYN5uJzHbE",
+        "nombre": "imp_202409.csv",
+        "bytes": 7669415,
+        "url": "https://drive.google.com/file/d/1diHqMEY_7ZXpGQgIncHLgVcYN5uJzHbE/view"
+      },
+      {
+        "id": "1HMwnPqXailyv1CQ0Ss4JWhunuZ9wIndT",
+        "nombre": "imp_202406.csv",
+        "bytes": 6395701,
+        "url": "https://drive.google.com/file/d/1HMwnPqXailyv1CQ0Ss4JWhunuZ9wIndT/view"
+      },
+      {
+        "id": "13lo7vyoVsc4fTa7KX2Xr77V5z3o0Ukxu",
+        "nombre": "imp_202407.csv",
+        "bytes": 6892315,
+        "url": "https://drive.google.com/file/d/13lo7vyoVsc4fTa7KX2Xr77V5z3o0Ukxu/view"
+      },
+      {
+        "id": "1cQdedrkfP0RmK4QuH0WAf1Xh9tg7dgK2",
+        "nombre": "imp_202405.csv",
+        "bytes": 7144964,
+        "url": "https://drive.google.com/file/d/1cQdedrkfP0RmK4QuH0WAf1Xh9tg7dgK2/view"
+      },
+      {
+        "id": "17GjJC5atoGqpNAY75xynPbtuK__pVyCD",
+        "nombre": "imp_202404.csv",
+        "bytes": 7526330,
+        "url": "https://drive.google.com/file/d/17GjJC5atoGqpNAY75xynPbtuK__pVyCD/view"
+      },
+      {
+        "id": "1zP2BN3Ebh5qRfBA8YM85QXTaeaQBeGtA",
+        "nombre": "imp_202411.csv",
+        "bytes": 7955988,
+        "url": "https://drive.google.com/file/d/1zP2BN3Ebh5qRfBA8YM85QXTaeaQBeGtA/view"
+      },
+      {
+        "id": "1zETdeDUXJwKIwEsycxoi89I75EN-EvKn",
+        "nombre": "imp_202403.csv",
+        "bytes": 7023077,
+        "url": "https://drive.google.com/file/d/1zETdeDUXJwKIwEsycxoi89I75EN-EvKn/view"
+      },
+      {
+        "id": "1NhYe91zW9Uuky13wOUGO_qsB5uGl9dB7",
+        "nombre": "imp_202402.csv",
+        "bytes": 6436098,
+        "url": "https://drive.google.com/file/d/1NhYe91zW9Uuky13wOUGO_qsB5uGl9dB7/view"
+      },
+      {
+        "id": "17J6GFaQmODiCeoLmg_XtNEpigFdOe65R",
+        "nombre": "imp_202401.csv",
+        "bytes": 5588643,
+        "url": "https://drive.google.com/file/d/17J6GFaQmODiCeoLmg_XtNEpigFdOe65R/view"
+      },
+      {
+        "id": "1EWqk2d2T-1cxIKQNQY4bYWuk3MCxcVg0",
+        "nombre": "imp_Import_2025_01-12.csv",
+        "bytes": 3815085,
+        "url": "https://drive.google.com/file/d/1EWqk2d2T-1cxIKQNQY4bYWuk3MCxcVg0/view"
+      },
+      {
+        "id": "1sVOQC03_mU3SmvETMV8TE__VX4ANxv0x",
+        "nombre": "imp_Import_2024.csv",
+        "bytes": 6909636,
+        "url": "https://drive.google.com/file/d/1sVOQC03_mU3SmvETMV8TE__VX4ANxv0x/view"
+      },
+      {
+        "id": "1HIsz1wG7hqlPf9Hf4FVxLWPfAVW4lrHi",
+        "nombre": "exp_export_2026_01-08.csv",
+        "bytes": 6383738,
+        "url": "https://drive.google.com/file/d/1HIsz1wG7hqlPf9Hf4FVxLWPfAVW4lrHi/view"
+      },
+      {
+        "id": "1gYBwfVGn7Lk_Dsl8KfXtgDzMa69F2CzD",
+        "nombre": "exp_Export_2025.csv",
+        "bytes": 10056266,
+        "url": "https://drive.google.com/file/d/1gYBwfVGn7Lk_Dsl8KfXtgDzMa69F2CzD/view"
+      },
+      {
+        "id": "1q_QuiegXDcmejmVAe23eaptdOdUeomS4",
+        "nombre": "exp_Export_2024.csv",
+        "bytes": 9206160,
+        "url": "https://drive.google.com/file/d/1q_QuiegXDcmejmVAe23eaptdOdUeomS4/view"
+      }
+    ],
+    "extractos_mensuales": [
+      {
+        "id": "1EXsv6J6N1vcAGZ3nhpZi7n4qEyFErlim",
+        "nombre": "imp_202407.csv",
+        "bytes": 6892315,
+        "url": "https://drive.google.com/file/d/1EXsv6J6N1vcAGZ3nhpZi7n4qEyFErlim/view"
+      },
+      {
+        "id": "1g_5ph-9nTxgrLTe2dRq_TKSQc76QNlP2",
+        "nombre": "manifiesto.json",
+        "bytes": 4830,
+        "url": "https://drive.google.com/file/d/1g_5ph-9nTxgrLTe2dRq_TKSQc76QNlP2/view"
+      },
+      {
+        "id": "13kDJGC304Nyu5BUptHTJkrQ5GJhjaRfp",
+        "nombre": "imp_202406.csv",
+        "bytes": 6395701,
+        "url": "https://drive.google.com/file/d/13kDJGC304Nyu5BUptHTJkrQ5GJhjaRfp/view"
+      },
+      {
+        "id": "1f7ycIJR2s7ZkuA8yFl6gK9ojiLamPmpY",
+        "nombre": "imp_202405.csv",
+        "bytes": 7144964,
+        "url": "https://drive.google.com/file/d/1f7ycIJR2s7ZkuA8yFl6gK9ojiLamPmpY/view"
+      },
+      {
+        "id": "1d8V8DMEk1yVpEvdJMYJIHfGHSf4F7ohQ",
+        "nombre": "imp_202404.csv",
+        "bytes": 7526330,
+        "url": "https://drive.google.com/file/d/1d8V8DMEk1yVpEvdJMYJIHfGHSf4F7ohQ/view"
+      },
+      {
+        "id": "1jxcePDpegrSiv_7nrxucHItg8yhNEcO6",
+        "nombre": "imp_202403.csv",
+        "bytes": 7023077,
+        "url": "https://drive.google.com/file/d/1jxcePDpegrSiv_7nrxucHItg8yhNEcO6/view"
+      },
+      {
+        "id": "1DVpT3kaQEBMH4zU-jD_U2LKRZHf66YGz",
+        "nombre": "imp_202402.csv",
+        "bytes": 6436098,
+        "url": "https://drive.google.com/file/d/1DVpT3kaQEBMH4zU-jD_U2LKRZHf66YGz/view"
+      },
+      {
+        "id": "171pcgwOQSDqUSHjo04mjAmk7zjYAV3Fj",
+        "nombre": "imp_202401.csv",
+        "bytes": 5588643,
+        "url": "https://drive.google.com/file/d/171pcgwOQSDqUSHjo04mjAmk7zjYAV3Fj/view"
+      },
+      {
+        "id": "1lbIdMm-kqXknn1MYdeZ-3ybXHEeqsjrY",
+        "nombre": "exp_202608.csv",
+        "bytes": 3492671,
+        "url": "https://drive.google.com/file/d/1lbIdMm-kqXknn1MYdeZ-3ybXHEeqsjrY/view"
+      },
+      {
+        "id": "1ns10yS1Am7zheOKUhqFgQZ971jrMB2fN",
+        "nombre": "exp_202607.csv",
+        "bytes": 3466041,
+        "url": "https://drive.google.com/file/d/1ns10yS1Am7zheOKUhqFgQZ971jrMB2fN/view"
+      },
+      {
+        "id": "1l9o-Pp0znJyzgPssYWYV_05pWhNt9rYD",
+        "nombre": "exp_202606.csv",
+        "bytes": 3327971,
+        "url": "https://drive.google.com/file/d/1l9o-Pp0znJyzgPssYWYV_05pWhNt9rYD/view"
+      },
+      {
+        "id": "1ttT-uU6TYKvW-Qrbmglg82joxNc_ixFX",
+        "nombre": "exp_202605.csv",
+        "bytes": 3468821,
+        "url": "https://drive.google.com/file/d/1ttT-uU6TYKvW-Qrbmglg82joxNc_ixFX/view"
+      },
+      {
+        "id": "1PDIbLhSc4rmiO20J3XBpyzpd5RmxgiHM",
+        "nombre": "exp_202604.csv",
+        "bytes": 3150736,
+        "url": "https://drive.google.com/file/d/1PDIbLhSc4rmiO20J3XBpyzpd5RmxgiHM/view"
+      },
+      {
+        "id": "1ijcSrWbsBXh3bWY1zNHFgsBS-CUf7xU6",
+        "nombre": "exp_202603.csv",
+        "bytes": 3812226,
+        "url": "https://drive.google.com/file/d/1ijcSrWbsBXh3bWY1zNHFgsBS-CUf7xU6/view"
+      },
+      {
+        "id": "1yLXUxuKdIhr6vo6qlviEhzlUb3qvMseD",
+        "nombre": "exp_202602.csv",
+        "bytes": 3291036,
+        "url": "https://drive.google.com/file/d/1yLXUxuKdIhr6vo6qlviEhzlUb3qvMseD/view"
+      },
+      {
+        "id": "1MrHEarZ9v4YaIvqZMV9wTieJlmzT7a31",
+        "nombre": "exp_202601.csv",
+        "bytes": 3115042,
+        "url": "https://drive.google.com/file/d/1MrHEarZ9v4YaIvqZMV9wTieJlmzT7a31/view"
+      },
+      {
+        "id": "1x3cumc8mnZUCBeWLzbvsj8HWTHDoq4ET",
+        "nombre": "exp_202512.csv",
+        "bytes": 3706486,
+        "url": "https://drive.google.com/file/d/1x3cumc8mnZUCBeWLzbvsj8HWTHDoq4ET/view"
+      },
+      {
+        "id": "1VKuPVzvzx1djkiIrmAHrfC0lKTmZv6Fv",
+        "nombre": "exp_202511.csv",
+        "bytes": 3467160,
+        "url": "https://drive.google.com/file/d/1VKuPVzvzx1djkiIrmAHrfC0lKTmZv6Fv/view"
+      },
+      {
+        "id": "1sku-ea6OelDWjakyUa4qZKgcuaTAz4r5",
+        "nombre": "exp_202510.csv",
+        "bytes": 4057936,
+        "url": "https://drive.google.com/file/d/1sku-ea6OelDWjakyUa4qZKgcuaTAz4r5/view"
+      },
+      {
+        "id": "1I3H1GJ0XkYzWLNtlGC-l6Cnz3r1ofZJQ",
+        "nombre": "exp_202509.csv",
+        "bytes": 3701391,
+        "url": "https://drive.google.com/file/d/1I3H1GJ0XkYzWLNtlGC-l6Cnz3r1ofZJQ/view"
+      },
+      {
+        "id": "1MhDmwiyzI9e_QcRozgoOCmf53werkhvI",
+        "nombre": "exp_202508.csv",
+        "bytes": 3343266,
+        "url": "https://drive.google.com/file/d/1MhDmwiyzI9e_QcRozgoOCmf53werkhvI/view"
+      },
+      {
+        "id": "1NGbk8XLhWsGGMPaPbbzd61htBNgP-yea",
+        "nombre": "exp_202507.csv",
+        "bytes": 4109090,
+        "url": "https://drive.google.com/file/d/1NGbk8XLhWsGGMPaPbbzd61htBNgP-yea/view"
+      },
+      {
+        "id": "1XEczNhJQekfg7nlV6lW3_4Cs5qBkAYmi",
+        "nombre": "exp_202506.csv",
+        "bytes": 3446134,
+        "url": "https://drive.google.com/file/d/1XEczNhJQekfg7nlV6lW3_4Cs5qBkAYmi/view"
+      },
+      {
+        "id": "1g3nMPKY1G566uXzqncKjvJOHDU7xewqV",
+        "nombre": "exp_202505.csv",
+        "bytes": 3742333,
+        "url": "https://drive.google.com/file/d/1g3nMPKY1G566uXzqncKjvJOHDU7xewqV/view"
+      },
+      {
+        "id": "1tmsdE0X1Z8jLzNTnvKbUQ6TPkNAvuWFw",
+        "nombre": "exp_202504.csv",
+        "bytes": 3673164,
+        "url": "https://drive.google.com/file/d/1tmsdE0X1Z8jLzNTnvKbUQ6TPkNAvuWFw/view"
+      },
+      {
+        "id": "1kguct2TIdMlngm9loJD_IS2XcxJldaT5",
+        "nombre": "exp_202503.csv",
+        "bytes": 3812207,
+        "url": "https://drive.google.com/file/d/1kguct2TIdMlngm9loJD_IS2XcxJldaT5/view"
+      },
+      {
+        "id": "1KF1bgyZLNrTc0EUdutcv2S_0D0Lw813e",
+        "nombre": "exp_202502.csv",
+        "bytes": 2933141,
+        "url": "https://drive.google.com/file/d/1KF1bgyZLNrTc0EUdutcv2S_0D0Lw813e/view"
+      },
+      {
+        "id": "1chYK5Z_PTZpx9hIm_MYRKqp5DptnvTxD",
+        "nombre": "exp_202501.csv",
+        "bytes": 2623973,
+        "url": "https://drive.google.com/file/d/1chYK5Z_PTZpx9hIm_MYRKqp5DptnvTxD/view"
+      },
+      {
+        "id": "166QtRqOFSUZAC3WH1dH0ZBe8_chOXfjN",
+        "nombre": "exp_202412.csv",
+        "bytes": 3666391,
+        "url": "https://drive.google.com/file/d/166QtRqOFSUZAC3WH1dH0ZBe8_chOXfjN/view"
+      },
+      {
+        "id": "1hPNAY-9UnKJPVwVVC6N5dNmiMqsNuP0s",
+        "nombre": "exp_202411.csv",
+        "bytes": 3055677,
+        "url": "https://drive.google.com/file/d/1hPNAY-9UnKJPVwVVC6N5dNmiMqsNuP0s/view"
+      },
+      {
+        "id": "1WNyws6y6LqouXutexO8YvKBG5w5gF1rI",
+        "nombre": "exp_202410.csv",
+        "bytes": 3708109,
+        "url": "https://drive.google.com/file/d/1WNyws6y6LqouXutexO8YvKBG5w5gF1rI/view"
+      },
+      {
+        "id": "1w6M1Fd11xOVtqBkxHx6JNec8udypHz5l",
+        "nombre": "exp_202409.csv",
+        "bytes": 3317292,
+        "url": "https://drive.google.com/file/d/1w6M1Fd11xOVtqBkxHx6JNec8udypHz5l/view"
+      },
+      {
+        "id": "1tE2irMUnKrujQ1KDfbGb7PlZKPalPD84",
+        "nombre": "exp_202408.csv",
+        "bytes": 3941122,
+        "url": "https://drive.google.com/file/d/1tE2irMUnKrujQ1KDfbGb7PlZKPalPD84/view"
+      },
+      {
+        "id": "1ow8YSo-Je7inBRtroQY-S0djoFNZhwwq",
+        "nombre": "exp_202407.csv",
+        "bytes": 4512942,
+        "url": "https://drive.google.com/file/d/1ow8YSo-Je7inBRtroQY-S0djoFNZhwwq/view"
+      },
+      {
+        "id": "1fp3DjobPtnIQX72HJD17dVlMG4OHvWvG",
+        "nombre": "exp_202406.csv",
+        "bytes": 3257020,
+        "url": "https://drive.google.com/file/d/1fp3DjobPtnIQX72HJD17dVlMG4OHvWvG/view"
+      },
+      {
+        "id": "1bxVanMe_RvY034McJzbc33NmpEZFRTGo",
+        "nombre": "exp_202405.csv",
+        "bytes": 3205368,
+        "url": "https://drive.google.com/file/d/1bxVanMe_RvY034McJzbc33NmpEZFRTGo/view"
+      },
+      {
+        "id": "1OFlUzVPLBddp_RlJ0rAMV8KmH13qH9C-",
+        "nombre": "exp_202404.csv",
+        "bytes": 3063902,
+        "url": "https://drive.google.com/file/d/1OFlUzVPLBddp_RlJ0rAMV8KmH13qH9C-/view"
+      },
+      {
+        "id": "1dfP6xBf-oxozOuReqTkERILkQoeApMNV",
+        "nombre": "exp_202403.csv",
+        "bytes": 3134073,
+        "url": "https://drive.google.com/file/d/1dfP6xBf-oxozOuReqTkERILkQoeApMNV/view"
+      },
+      {
+        "id": "1GSQAYQVjo0sSrwFRx1MvlUrbYEHKCi6Q",
+        "nombre": "exp_202402.csv",
+        "bytes": 2813089,
+        "url": "https://drive.google.com/file/d/1GSQAYQVjo0sSrwFRx1MvlUrbYEHKCi6Q/view"
+      },
+      {
+        "id": "1RYdlki9Mn4y4XY_rQGEnPVHzZJa93LIk",
+        "nombre": "exp_202401.csv",
+        "bytes": 2098573,
+        "url": "https://drive.google.com/file/d/1RYdlki9Mn4y4XY_rQGEnPVHzZJa93LIk/view"
+      }
+    ],
+    "cobertura": "Nombres de CSV de importaciones hasta julio 2026 y exportaciones hasta agosto 2026; falta verificar contenido y conciliar FOB–FOB",
+    "dta_exportaciones": [
+      {
+        "id": "1SHIJVM-9_XR3CsOlQXvXdgx2Pg7wVUpK",
+        "nombre": "Export2026_01_06",
+        "bytes": 987256635,
+        "url": "https://drive.google.com/file/d/1SHIJVM-9_XR3CsOlQXvXdgx2Pg7wVUpK/view"
+      },
+      {
+        "id": "1mEPR8tc3mMUe7inCoT99KeqvPb88Kh_6",
+        "nombre": "Export_2026_01-05.dta",
+        "bytes": 815565543,
+        "url": "https://drive.google.com/file/d/1mEPR8tc3mMUe7inCoT99KeqvPb88Kh_6/view"
+      },
+      {
+        "id": "1DPlWbmFYiT7sezj5TELiTq0QPsRyeQoK",
+        "nombre": "06_Exportaciones_2026_Junio.xlsx",
+        "bytes": 37332713,
+        "url": "https://drive.google.com/file/d/1DPlWbmFYiT7sezj5TELiTq0QPsRyeQoK/view"
+      }
+    ],
+    "dta_importaciones": [
+      {
+        "id": "1x1ABDeN1xDAaF8NNFijgis638sceLTry",
+        "nombre": "unir bases.ipynb",
+        "bytes": 58096,
+        "url": "https://drive.google.com/file/d/1x1ABDeN1xDAaF8NNFijgis638sceLTry/view"
+      },
+      {
+        "id": "1ZY5CyVgP4KAMCSUWBAHVLJ50RJcGJX3p",
+        "nombre": "import_2026_01-05.dta",
+        "bytes": 4219247920,
+        "url": "https://drive.google.com/file/d/1ZY5CyVgP4KAMCSUWBAHVLJ50RJcGJX3p/view"
+      },
+      {
+        "id": "101NXLjzpbBtvYE02efnC1Ls43tZpKtAz",
+        "nombre": "06_Importaciones_2026_Junio.xlsx",
+        "bytes": 272715157,
+        "url": "https://drive.google.com/file/d/101NXLjzpbBtvYE02efnC1Ls43tZpKtAz/view"
+      },
+      {
+        "id": "1fw0VPfEc8vF2GBij7a19cNvl2gZTaJdh",
+        "nombre": "05_Importaciones_2026_Mayo.xlsx",
+        "bytes": 276568649,
+        "url": "https://drive.google.com/file/d/1fw0VPfEc8vF2GBij7a19cNvl2gZTaJdh/view"
+      },
+      {
+        "id": "1XSd66NJ2H828BbgU9MNWBy8MEqnXAYTc",
+        "nombre": "import_2026_01-04.dta",
+        "bytes": 2826161625,
+        "url": "https://drive.google.com/file/d/1XSd66NJ2H828BbgU9MNWBy8MEqnXAYTc/view"
+      },
+      {
+        "id": "1kiLJhMACmoUBLOMoDdIFZ8XCO3C3_7rl",
+        "nombre": "Import_2026_01-03.dta",
+        "bytes": 2146993219,
+        "url": "https://drive.google.com/file/d/1kiLJhMACmoUBLOMoDdIFZ8XCO3C3_7rl/view"
+      },
+      {
+        "id": "1EZWC7Oa9dSlQDNJhzRpR9i56w1i8qhzy",
+        "nombre": "04_Importaciones_2026_Abril.xlsx",
+        "bytes": 292605979,
+        "url": "https://drive.google.com/file/d/1EZWC7Oa9dSlQDNJhzRpR9i56w1i8qhzy/view"
+      }
+    ],
+    "limite": "DTA acumulados localizados: exportaciones enero–junio 2026 e importaciones enero–mayo 2026; insuficientes por sí solos para julio"
+  }
+}

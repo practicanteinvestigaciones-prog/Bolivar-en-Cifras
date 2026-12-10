@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / "sitio/datos/datos_procesados/csv_indicadores_drive"
-OUT = ROOT / "sitio/tableros/para_revision/construccion/construccion.html"
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "datos/datos_procesados/csv_indicadores_drive"
+OUT = ROOT / "tableros/para_revision/construccion/construccion.html"
 TEMPLATE = Path(__file__).with_name("construccion.template.html")
 
 
@@ -32,7 +33,7 @@ def make_map(path: Path) -> dict[str, str]:
 
 def build_data() -> dict[str, list[dict[str, object]]]:
     folder = next(DATA.glob("Constru*"))
-    dimensions = ROOT / "sitio/datos/datos_procesados/dimensiones/dim_territorio.csv"
+    dimensions = ROOT / "datos/datos_procesados/dimensiones/dim_territorio.csv"
     territory = pd.read_csv(dimensions, sep=";", encoding="utf-8-sig", dtype=str).fillna("")
     territory_names = {str(r.iloc[0]).zfill(5): str(r.iloc[1]) for _, r in territory.iterrows()}
 
@@ -96,11 +97,10 @@ def build_data() -> dict[str, list[dict[str, object]]]:
 
 
 def header() -> str:
-    source = (ROOT / "sitio/kit_diseno_bolivar_en_cifras/cabecera.html").read_text(encoding="utf-8")
-    # The kit header is relative to sitio/kit_diseno_bolivar_en_cifras.
-    source = source.replace("../../Bolivar-en-Cifras.html.html", "../../../../Bolivar-en-Cifras.html.html")
-    source = source.replace("../tableros/", "../../../tableros/")
-    return source
+    sys.path.insert(0, str(ROOT / "codigo/demografia"))
+    from marco_tableros import cabecera_desde_portada
+
+    return cabecera_desde_portada(OUT.parent)
 
 
 def main() -> None:

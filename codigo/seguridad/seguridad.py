@@ -35,11 +35,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dim_municipios import ALIAS_MUNICIPIOS, cargar_dim_municipios
+from bolivar_en_cifras.procesamiento.dim_municipios import ALIAS_MUNICIPIOS, cargar_dim_municipios
 
-RUTA_SEGURIDAD = RUTA_DATA_ORIGINAL / "seguridad"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Seguridad"
+from bolivar_en_cifras.procesamiento.config import entrada, salida
+
+RUTA_SEGURIDAD = entrada("seguridad")
+RUTA_SALIDA = salida("seguridad")
 
 DEPARTAMENTO_OBJETIVO = "BOLÍVAR"
 
@@ -131,9 +132,9 @@ def main():
     RUTA_SALIDA.mkdir(parents=True, exist_ok=True)
 
     for etiqueta, carpeta, archivo_salida in [
-        ("Homicidios", "Homicidios", "homicidios.csv"),
-        ("Hurto", "Hurto", "hurtos.csv"),
-        ("Extorsión", "Extorsión", "extorsiones.csv"),
+        ("Homicidios", "homicidios", "homicidios.csv"),
+        ("Hurto", "hurtos", "hurtos.csv"),
+        ("Extorsión", "extorsiones", "extorsiones.csv"),
     ]:
         print(f"{etiqueta}:")
         tabla = estandarizar_municipio_y_fecha(cargar_dominio(RUTA_SEGURIDAD / carpeta))

@@ -24,9 +24,10 @@ from urllib.parse import urljoin
 
 import requests
 
-from config import RUTA_DATA_ORIGINAL
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
+from bolivar_en_cifras.procesamiento.config import descargas
+
+RUTA_CRUDOS = descargas("mercado_laboral")
 ENCABEZADOS = {"User-Agent": "Mozilla/5.0 (Camara de Comercio de Cartagena - Bolivar en Cifras)"}
 PAGINAS = [
     "https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/mercado-laboral-por-departamentos",

@@ -1,0 +1,69 @@
+{
+  "fecha_inventario": "2026-12-10",
+  "tableros_aprobados": 11,
+  "tableros_revision": 1,
+  "rutas_unicas_comprobadas": 172,
+  "errores": [],
+  "reconstruccion_por_adaptar": [
+    {
+      "id": "salud",
+      "bloqueos": [
+        "El import kit_tableros_revision busca en la carpeta padre del constructor archivado; el módulo está en tableros/para_revision/.",
+        "BEC_PROCESADO debe apuntar a la instantánea CSV_Indicadores de revision_aprobada; el valor por defecto apunta a otra carpeta.",
+        "BEC_GEO debe señalar la geometría preservada y BEC_SALIDA una carpeta de revisión.",
+        "El integrador contiene rutas de recursos relativas a una salida antigua; deben adaptarse antes de considerar reproducible el resultado vigente."
+      ]
+    },
+    {
+      "id": "competitividad",
+      "bloqueos": [
+        "El import kit_tableros_revision busca en la carpeta padre del constructor archivado; el módulo está en tableros/para_revision/.",
+        "BEC_PROCESADO debe señalar CSV_Indicadores dentro de competitividad_kit; el valor por defecto apunta a otra carpeta.",
+        "BEC_SALIDA debe señalar una carpeta de revisión y el integrador necesita adaptar las rutas relativas de recursos.",
+        "Los archivos de trabajo siguen bajo archivo_versiones; falta fijar un constructor y una plantilla activos."
+      ]
+    }
+  ],
+  "procesamiento_heredado": {
+    "modulos_activos": [
+      "src/bolivar_en_cifras/procesamiento/config.py",
+      "src/bolivar_en_cifras/procesamiento/dimensiones.py",
+      "src/bolivar_en_cifras/procesamiento/dim_municipios.py"
+    ],
+    "scripts_con_imports_activos": [
+      "codigo/comercio_exterior/build_comercio_exterior.py",
+      "codigo/comercio_exterior/comercio_exterior.py",
+      "codigo/comercio_exterior/comercio_exterior_consolidar.py",
+      "codigo/comercio_exterior/comercio_exterior_extraer.py",
+      "codigo/costo_de_vida/descargar_inflacion.py",
+      "codigo/costo_de_vida/inflacion.py",
+      "codigo/demografia/demografia.py",
+      "codigo/demografia/descargar_nacimientos_defunciones.py",
+      "codigo/demografia/descargar_poblacion.py",
+      "codigo/educacion/descargar_educacion.py",
+      "codigo/educacion/descargar_educacion_sineb.py",
+      "codigo/educacion/educacion.py",
+      "codigo/educacion/educacion_sineb.py",
+      "codigo/finanzas_publicas/descargar_finanzas_publicas.py",
+      "codigo/finanzas_publicas/finanzas_publicas.py",
+      "codigo/mercado_laboral/descargar_mercado_laboral.py",
+      "codigo/mercado_laboral/mercado_laboral.py",
+      "codigo/mercado_laboral/mercado_laboral_bloque2.py",
+      "codigo/mercado_laboral/mercado_laboral_cubos.py",
+      "codigo/mercado_laboral/validar_mercado_laboral_dane.py",
+      "codigo/pib/descargar_pib.py",
+      "codigo/pib/pib.py",
+      "codigo/pobreza/descargar_pobreza.py",
+      "codigo/pobreza/pobreza.py",
+      "codigo/seguridad/descargar_seguridad.py",
+      "codigo/seguridad/seguridad.py"
+    ],
+    "scripts_que_importan_modulos_compartidos": {
+      "config": [],
+      "dimensiones": [],
+      "dim_municipios": []
+    },
+    "rutas_personales_en_literales": []
+  },
+  "limite": "Comprueba existencia y cobertura del inventario. No ejecuta generadores, no valida cifras ni certifica equivalencia de salidas."
+}

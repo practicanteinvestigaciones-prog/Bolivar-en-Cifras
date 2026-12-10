@@ -17,10 +17,11 @@ import re
 from pathlib import Path
 import pandas as pd
 
-from config import RUTA_DATA_ORIGINAL
 from comercio_exterior_extraer import CACHE, NIT_REFICAR
 
-CARPETA = RUTA_DATA_ORIGINAL / 'Comercio Exterior'
+from bolivar_en_cifras.procesamiento.config import archivo_entrada, intermedio
+
+CARPETA = intermedio("comercio_exterior")
 HIST_HASTA = 2023          # último año que se toma del consolidado viejo
 
 COLS_EXP = ['FECHA_PROCESO', 'NIT_EXPORTADOR', 'RAZON_SOCIAL_EXPORTADOR', 'PAIS_DESTINO_FINAL', 'REGION_DE_ORIGEN',
@@ -64,7 +65,7 @@ def subpartida_10(s):
 
 def historico(tipo):
     t = TIPOS[tipo]
-    x = pd.read_csv(CARPETA / f"{t['archivo']}2018-2025.csv", dtype=str)
+    x = pd.read_csv(archivo_entrada("comercio_exterior", f"{t['archivo']}2018-2025.csv"), dtype=str)
     x['_anio'] = x[t['fecha']].str[:4].astype(int)
     # 2021 cargado dos veces: dejar una sola mitad, comprobando que son idénticas
     y = x[x._anio == 2021]
@@ -117,7 +118,7 @@ def recientes(tipo):
 def aplicar_correcciones(out, tipo):
     """Correcciones puntuales documentadas en `correcciones.csv` (valor del .dta que la DIAN corrigió en su web).
     Solo se aplican si la fila todavía trae el valor_en_dta (si la DIAN ya lo corrigió en el .dta, no se toca)."""
-    ruta = CARPETA / 'correcciones.csv'
+    ruta = archivo_entrada("comercio_exterior", "correcciones.csv")
     if not ruta.exists():
         return out
     t = TIPOS[tipo]
@@ -163,6 +164,7 @@ if __name__ == '__main__':
             continue
         out = consolidar(tipo)
         destino = CARPETA / f"{TIPOS[tipo]['archivo']}2018-2026.csv"
+        destino.parent.mkdir(parents=True, exist_ok=True)
         out.to_csv(destino, index=False, encoding='utf-8')
         v = pd.to_numeric(out[TIPOS[tipo]['valor']], errors='coerce')
         por_anio = v.groupby(out[TIPOS[tipo]['fecha']].astype(str).str[:4]).agg(['size', 'sum'])

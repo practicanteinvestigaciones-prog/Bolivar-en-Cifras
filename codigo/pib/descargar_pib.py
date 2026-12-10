@@ -26,11 +26,12 @@ from urllib.parse import urljoin
 
 import requests
 
-from config import RUTA_DATA_ORIGINAL
+
+from bolivar_en_cifras.procesamiento.config import descargas
 
 PAGINA_DANE = "https://www.dane.gov.co/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales"
 ANEXOS = {"TotalDep": "totaldep", "Activecono": "activecono"}   # nombre en el DANE -> nombre corto del archivo guardado
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
+RUTA_CRUDOS = descargas("pib")
 ENCABEZADOS = {"User-Agent": "Mozilla/5.0 (Camara de Comercio de Cartagena - Bolivar en Cifras)"}
 
 # Ejemplo de enlace: /files/operaciones/PIB/anex-PIBDep-TotalDep-2025pr.xlsx

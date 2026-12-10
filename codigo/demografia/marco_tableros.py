@@ -7,10 +7,11 @@ from os.path import relpath
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
+from bolivar_en_cifras.rutas import PORTADA
+
 
 CARPETA = Path(__file__).resolve().parent
 RAIZ_SITIO = CARPETA.parents[1]
-PORTADA = RAIZ_SITIO.parent / "Bolivar-en-Cifras.html.html"
 
 
 def cargar_geo(carpeta, municipios):
@@ -55,6 +56,19 @@ def enlace_desde_tablero(enlace, carpeta_salida):
         uri = urlsplit(destino.as_uri())
         return urlunsplit(uri._replace(query=url.query, fragment=url.fragment))
     return urlunsplit(("", "", ruta, url.query, url.fragment))
+
+
+def cabecera_desde_portada(carpeta_salida: Path) -> str:
+    """Adapta la navegación vigente a la ubicación del HTML que la recibe."""
+    portada = PORTADA.read_text(encoding="utf-8")
+    cabecera = extraer_componente(portada, "header", "cabecera-sitio")[0]
+    return re.sub(
+        r'href="([^"]+)"',
+        lambda enlace: 'href="' + escape(
+            enlace_desde_tablero(unescape(enlace[1]), carpeta_salida), quote=True
+        ) + '"',
+        cabecera,
+    )
 
 
 def incrustar_marco(plantilla: str, salida: Path) -> str:

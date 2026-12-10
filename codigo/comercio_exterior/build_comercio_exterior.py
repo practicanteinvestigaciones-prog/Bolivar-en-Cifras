@@ -8,9 +8,11 @@ Dos cubos por flujo (exp / imp):
 import json, pathlib, re, unicodedata
 import pandas as pd
 
-BASE = pathlib.Path(r'G:\Mi unidad\Sistema Marcela\Proyectos\Bolivar en cifras')
-CE = BASE / 'CSV_Indicadores' / 'Comercio Exterior'
-OUT = BASE / 'Prototipo_web'
+from bolivar_en_cifras.procesamiento.config import salida, intermedio
+from bolivar_en_cifras.rutas import RAIZ_REPOSITORIO
+
+CE = salida("comercio_exterior")
+OUT = intermedio("comercio_exterior", "prototipo_historico")
 PARTICULAS = {'de', 'del', 'la', 'las', 'los', 'y', 'e', 'el', 'rep'}
 
 
@@ -128,7 +130,8 @@ for v, (f, dim) in flujos.items():
     print(v, 'cubo A', len(a), 'cubo B', len(b), 'total', int(f.val.sum()))
 
 payload = dict(anio0=2018, ultimo=int(ult), corte=int(corte), productos=productos, paises=paises, **datos)
-html = (pathlib.Path(__file__).parent / 'plantilla_comercio_exterior.html').read_text(encoding='utf-8')
+html = (RAIZ_REPOSITORIO / 'plantillas/comercio_exterior/plantilla_comercio_exterior.html').read_text(encoding='utf-8')
 html = html.replace('/*__DATA__*/null', json.dumps(payload, ensure_ascii=False, separators=(',', ':')))
+OUT.mkdir(parents=True, exist_ok=True)
 (OUT / 'comercio_exterior.html').write_text(html, encoding='utf-8')
 print('ok', len(html) // 1024, 'KB', len(productos), 'productos', len(paises), 'países', 'corte', ult, corte)

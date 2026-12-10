@@ -9,6 +9,8 @@ import sys
 from html import escape, unescape
 from pathlib import Path
 
+from bolivar_en_cifras.rutas import PORTADA
+
 SITIO = Path(__file__).resolve().parents[3]
 KIT = SITIO / "kit_diseno_bolivar_en_cifras"
 FUENTE = SITIO / "archivo_versiones/pobreza_servicios/2026-12-09-aprobacion-kit/fuentes_originales/pobreza_servicios.html"
@@ -40,7 +42,7 @@ def preparar_recursos(destino: Path) -> tuple[str, str, str]:
     sys.path.insert(0, str(SITIO / "codigo/demografia"))
     from marco_tableros import extraer_componente, enlace_desde_tablero
 
-    portada = (SITIO.parent / "Bolivar-en-Cifras.html.html").read_text(encoding="utf-8")
+    portada = PORTADA.read_text(encoding="utf-8")
     cabecera = extraer_componente(portada, "header", "cabecera-sitio")[0]
     cabecera = re.sub(
         r'href="([^"]+)"',

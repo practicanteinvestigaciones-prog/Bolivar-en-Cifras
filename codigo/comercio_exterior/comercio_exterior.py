@@ -27,12 +27,13 @@ Uso:     python comercio_exterior.py            (después de comercio_exterior_c
 import sys
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL, RUTA_PROYECTO
-from dimensiones import COD_BOLIVAR, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import COD_BOLIVAR, validar_llaves
 
-ENTRADA = RUTA_DATA_ORIGINAL / 'Comercio Exterior'
-SALIDA = RUTA_CSV_INDICADORES / 'Comercio Exterior'
-ORIGINAL = RUTA_PROYECTO / 'CSV_Indicadores_ORIGINAL' / 'Comercio Exterior'
+from bolivar_en_cifras.procesamiento.config import entrada, archivo_entrada, salida
+
+ENTRADA = entrada("comercio_exterior")
+SALIDA = salida("comercio_exterior")
+ORIGINAL = entrada("comercio_exterior", "csv_indicadores_original")
 
 T = {
     'exp': dict(carpeta='Exportaciones', crudo='ExpBol2018-2026.csv', fecha='FECHA_PROCESO', empresa='RAZON_SOCIAL_EXPORTADOR',
@@ -52,7 +53,7 @@ def leer_viejo(carpeta, spec):
     archivo, ncol, icol = spec
     ruta = ORIGINAL / carpeta / archivo
     if not ruta.exists():
-        return {}
+        raise FileNotFoundError(f"Falta la dimensión de IDs preservados: {ruta}")
     d = pd.read_excel(ruta) if archivo.endswith('xlsx') else pd.read_csv(ruta)
     return dict(zip(d[ncol], d[icol].astype(int)))
 
@@ -79,7 +80,7 @@ def capitulos():
 
 def construir(tipo):
     t = T[tipo]
-    x = pd.read_csv(ENTRADA / t['crudo'], dtype=str)
+    x = pd.read_csv(archivo_entrada("comercio_exterior", t["crudo"]), dtype=str)
     x['id_año'] = x[t['fecha']].str[:4].astype(int)
     x['id_mes'] = x[t['fecha']].str[4:6].astype(int)
     x['SUBPARTIDA'] = x['SUBPARTIDA'].str.zfill(10)
@@ -147,7 +148,7 @@ def validar(tipo):
 if __name__ == '__main__':
     tipos = [a for a in sys.argv[1:] if a in T] or ['exp', 'imp']
     for tipo in tipos:
-        if not (ENTRADA / T[tipo]['crudo']).exists():
+        if not (archivo_entrada("comercio_exterior", T[tipo]["crudo"])).exists():
             print(f'{tipo}: falta {T[tipo]["crudo"]} (corre comercio_exterior_consolidar.py)')
             continue
         construir(tipo)

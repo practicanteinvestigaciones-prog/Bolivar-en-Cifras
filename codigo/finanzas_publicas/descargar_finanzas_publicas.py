@@ -18,9 +18,10 @@ Resultado: Data_original/_descargas_crudas/cuipo_ingresos_bolivar.csv y cuipo_ga
 import pandas as pd
 import requests
 
-from config import RUTA_DATA_ORIGINAL
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
+from bolivar_en_cifras.procesamiento.config import descargas
+
+RUTA_CRUDOS = descargas("finanzas_publicas")
 ENCABEZADOS = {"User-Agent": "Mozilla/5.0 (Camara de Comercio de Cartagena - Bolivar en Cifras)"}
 CODIGO_ENTIDAD = "111313000"  # DEPARTAMENTO DE BOLIVAR en el CHIP
 CONJUNTOS = {"ingresos": "9axr-9gnb", "gastos": "4f7r-epif"}

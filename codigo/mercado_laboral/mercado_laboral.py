@@ -42,8 +42,9 @@ import unicodedata
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import cod_territorio, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, validar_llaves
+
+from bolivar_en_cifras.procesamiento.config import entrada, salida
 
 ARCHIVO_SEXO = "dane_geih-sexo-ciudades.xlsx"   # lo baja descargar_mercado_laboral.py
 HOJAS_SEXO = {"H": "Hombres - 23 Ciud", "M": "Mujeres - 23 Ciud"}
@@ -55,8 +56,8 @@ CONCEPTOS_SEXO = {  # filas del bloque de Bogotá (en miles)
     "poblacion desocupada": "D",
 }
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Desempleo"
+RUTA_CRUDOS = entrada("mercado_laboral")
+RUTA_SALIDA = salida("mercado_laboral")
 ANIO_INICIO = 2022  # el tablero arranca en 2022
 
 HOJAS = {"total": "Departamentos anual",

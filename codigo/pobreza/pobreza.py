@@ -16,12 +16,13 @@ Uso: python pobreza.py
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import cod_territorio, validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, validar_llaves
 
 # IDs de variable FIJOS: son los del tablero original (1 a 20). Antes se asignaban
 # por orden de aparición y se corrieron al cambiar la fuente (2 y 3 se
 # intercambiaron). Una variable nueva va al FINAL de esta lista.
+from bolivar_en_cifras.procesamiento.config import archivo_entrada, salida
+
 VARIABLES_EN_ORDEN = [
     'Incidencia de la Pobreza Monetaria',
     'Incidencia de la Pobreza Monetaria Extrema',
@@ -46,8 +47,8 @@ VARIABLES_EN_ORDEN = [
 ]
 ID_VARIABLE = {nombre: i for i, nombre in enumerate(VARIABLES_EN_ORDEN, start=1)}
 
-RUTA_MATRIZ = RUTA_DATA_ORIGINAL / "Matriz_Pobreza.xlsx"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Pobreza"
+RUTA_MATRIZ = archivo_entrada("pobreza", "Matriz_Pobreza.xlsx")
+RUTA_SALIDA = salida("pobreza")
 
 RENOMBRE_SERVICIOS = {
     "Energía": "Servicio de Energía Eléctrica",

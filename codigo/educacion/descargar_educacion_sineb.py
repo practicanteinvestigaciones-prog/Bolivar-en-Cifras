@@ -39,9 +39,10 @@ from urllib.parse import quote, unquote
 
 import requests
 
-from config import RUTA_DATA_ORIGINAL
 
-RUTA = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "educacion_sineb"
+from bolivar_en_cifras.procesamiento.config import descargas
+
+RUTA = descargas("educacion", "sineb")
 PORTAL = "http://bi.mineducacion.gov.co:8380/eportal/web/sineb/"
 SECCIONES = ["b.-recursos", "c.-acceso", "d.-cobertura", "e.-aprendizaje", "f.-trayectoria"]
 INDICADORES = ["B1", "C1", "D1", "D2", "D3", "D4", "E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5", "F6", "F7"]

@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from bolivar_en_cifras.rutas import PORTADA
+
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parents[3]
@@ -185,7 +187,7 @@ def main():
             cabecera = pagina.locator("#cabecera-sitio")
             origen_cabecera = contexto.new_page()
             origen_cabecera.set_viewport_size({"width":ancho,"height":1000})
-            origen_cabecera.goto((RAIZ.parent / "Bolivar-en-Cifras.html.html").as_uri())
+            origen_cabecera.goto(PORTADA.as_uri())
             origen_cabecera.evaluate("document.fonts.ready")
             assert cabecera.bounding_box()["height"] == origen_cabecera.locator("#cabecera-sitio").bounding_box()["height"]
             origen_cabecera.close()

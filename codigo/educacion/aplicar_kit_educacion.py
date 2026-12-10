@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,19 +62,10 @@ def main() -> None:
     header = re.search(r'<header[^>]*>.*?</header>', html, flags=re.S)
     if not header:
         raise RuntimeError("No se encontr\u00f3 la portada original de Educaci\u00f3n")
-    common = (KIT / "cabecera.html").read_text(encoding="utf-8")
-    common = common.replace('../../Bolivar-en-Cifras.html.html', '../../../../../Bolivar-en-Cifras.html.html')
-    common = common.replace('../tableros/aprobados/', '../../../tableros/aprobados/')
-    for old, new in {
-        '../../../tableros/aprobados/sociales/demografia/poblacion.html': '../demografia/poblacion.html',
-        '../../../tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html': '../mercado_laboral/mercado_laboral_v3.html',
-        '../../../tableros/aprobados/sociales/seguridad/seguridad.html': '../seguridad/seguridad.html',
-        '../../../tableros/aprobados/economicos/pib/pib.html': '../../economicos/pib/pib.html',
-        '../../../tableros/aprobados/economicos/costo_de_vida/costo_de_vida.html': '../../economicos/costo_de_vida/costo_de_vida.html',
-        '../../../tableros/aprobados/comercio_exterior/comercio_exterior/comercio_exterior.html': '../../comercio_exterior/comercio_exterior/comercio_exterior.html',
-    }.items():
-        common = common.replace(old, new)
-    common = common.replace('<a href="../mercado_laboral/mercado_laboral_v3.html">Mercado laboral</a>', '<a href="../mercado_laboral/mercado_laboral_v3.html">Mercado laboral</a><a href="educacion.html">EducaciÃ³n</a>')
+    sys.path.insert(0, str(ROOT / "codigo/demografia"))
+    from marco_tableros import cabecera_desde_portada
+
+    common = cabecera_desde_portada(OUT.parent)
     market_html = MARKET_HTML.read_text(encoding="utf-8")
     hero_match = re.search(r'<div class="tablero-bec">\s*(<header>.*?</header>)', market_html, flags=re.S)
     if not hero_match:

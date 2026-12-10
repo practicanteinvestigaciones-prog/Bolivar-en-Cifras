@@ -42,13 +42,14 @@ import sys
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import validar_llaves
+from bolivar_en_cifras.procesamiento.dimensiones import validar_llaves
 from mercado_laboral_bloque2 import (DIVISIONES, EDU_ID, EDUCACION, LLAVE_PERSONA, LLAVE_UNION, RUTA_GEIH,
                                      _factor_de_zip, buscar_archivo, completar_meses, leer_modulo)
 
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "Desempleo"
-RUTA_CACHE = RUTA_DATA_ORIGINAL / "_descargas_crudas" / "mercado_laboral_cubos"
+from bolivar_en_cifras.procesamiento.config import salida, intermedio
+
+RUTA_SALIDA = salida("mercado_laboral")
+RUTA_CACHE = intermedio("mercado_laboral", "cubos")
 SEXO = {1: "H", 2: "M"}
 EDU_SIN_DATO = EDU_ID["No sabe / No informa"]
 CLAVES_A = ["cod_divipola", "id_año", "sexo", "edu_id"]

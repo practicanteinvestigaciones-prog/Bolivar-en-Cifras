@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[2]
-PROJECT = SITE.parent
+from bolivar_en_cifras.rutas import PORTADA
 KIT = SITE / "kit_diseno_bolivar_en_cifras"
 SOURCE = SITE / "archivo_versiones/demografia/2026-12-08-aprobacion-kit/fuentes_originales/poblacion_aprobada_antes_kit.html"
 DEST = SITE / "tableros/aprobados/sociales/demografia/poblacion.html"
@@ -425,7 +425,7 @@ def build():
 
     sys.path.insert(0, str(SITE / "codigo/demografia"))
     from marco_tableros import enlace_desde_tablero
-    portada = (PROJECT / "Bolivar-en-Cifras.html.html").read_text(encoding="utf-8")
+    portada = PORTADA.read_text(encoding="utf-8")
     header = component(portada, "header", "cabecera-sitio")
     header = re.sub(r'href="([^"]+)"', lambda m: 'href="' + escape(enlace_desde_tablero(unescape(m[1]), DEST.parent), quote=True) + '"', header)
     header_js = component(portada, "script", "controles-cabecera")

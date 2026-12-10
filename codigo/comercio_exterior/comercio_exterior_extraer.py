@@ -1,4 +1,4 @@
-﻿"""
+"""
 Comercio exterior — paso 1: extraer lo de Bolívar de los .dta de la DIAN.
 
 Las bases completas del país (una por año o acumulada del año en curso) viven en la unidad compartida
@@ -19,10 +19,11 @@ import sys, time
 from pathlib import Path
 import pandas as pd
 
-from config import RUTA_DATA_ORIGINAL
 
-ORIGEN = Path(r'G:\Unidades compartidas\Comercio Exterior')
-CACHE = RUTA_DATA_ORIGINAL / '_descargas_crudas' / 'comercio_exterior'
+from bolivar_en_cifras.procesamiento.config import entrada, intermedio
+
+ORIGEN = entrada("comercio_exterior", "dta")
+CACHE = intermedio("comercio_exterior", "extracciones")
 NIT_REFICAR = '900112515'
 
 # columnas que se conservan (si un año no trae alguna, se ignora)

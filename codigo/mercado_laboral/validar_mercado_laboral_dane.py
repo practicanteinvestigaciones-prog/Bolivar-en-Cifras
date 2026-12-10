@@ -7,14 +7,18 @@ El anexo trae cifras en miles con 3 decimales: una diferencia de hasta 0,5 perso
 No validable con este anexo: ocupados por rama × sexo, nivel educativo e ingreso (el DANE no los publica a nivel departamental).
 """
 import pandas as pd, numpy as np, sys, io, unicodedata
+import os
+from pathlib import Path
+from bolivar_en_cifras.procesamiento.config import archivo_entrada, procesado_referencia, RUTA_DIMENSIONES
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-BASE = r"G:\Mi unidad\Sistema Marcela\Proyectos\Bolivar en cifras"
-ANX = BASE + r"\Data_original\_descargas_crudas\2025_dane_geih-departamentos.xls"
-CSV = BASE + r"\CSV_Indicadores"
+ANX = archivo_entrada("mercado_laboral", "2025_dane_geih-departamentos.xls")
+CSV = Path(os.environ.get("BEC_VALIDAR_MERCADO_LABORAL", procesado_referencia("mercado_laboral")))
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 norm = lambda s: "".join(c for c in unicodedata.normalize("NFD", str(s).lower().strip()) if unicodedata.category(c) != "Mn")
 
-rd = lambda f: pd.read_csv(CSV + "\\" + f, sep=";", decimal=",", dtype={"cod_divipola": str}, encoding="utf-8-sig")
+def rd(f):
+    ruta = RUTA_DIMENSIONES / f.split("/", 1)[1] if f.startswith("_dimensiones/") else CSV / f.split("/", 1)[1]
+    return pd.read_csv(ruta, sep=";", decimal=",", dtype={"cod_divipola": str}, encoding="utf-8-sig")
 CA, CB = rd("Desempleo/fact_mercado_edu.csv"), rd("Desempleo/fact_mercado_act.csv")
 terr = rd("_dimensiones/dim_territorio.csv")
 cod = {norm(r.nombre): r.cod_divipola for r in terr[terr.nivel == "Departamento"].itertuples()}

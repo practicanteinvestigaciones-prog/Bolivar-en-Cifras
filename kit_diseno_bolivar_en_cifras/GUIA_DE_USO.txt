@@ -40,7 +40,7 @@ Las barras de esta marca en cabecera entran en 1200 ms, con retardos de
 El fondo azul del bloque mantiene el contraste del texto blanco y dorado sobre
 la cabecera blanca. Los menús Inicio, Sociales, Económicos y Comercio exterior
 conservan su estructura, enlaces, interacción y comportamiento con teclado.
-La cabecera vigente se toma de Bolivar-en-Cifras.html.html. El CSS del cuerpo
+La cabecera vigente se toma de pagina principal/Bolivar-en-Cifras.html.html. El CSS del cuerpo
 se limita a .tablero-bec para evitar que las reglas globales header la alteren.
 No dupliques la marca ni añadas DIE u otras siglas a la nueva cabecera.
 
@@ -206,7 +206,7 @@ tipografía aislados en cada nuevo tablero.
 
 
 ACTUALIZACIÓN DE ESTANDARIZACIÓN · DICIEMBRE DE 2026
-La cabecera compartida vigente es la de Bolivar-en-Cifras.html.html y contiene
+La cabecera compartida vigente es la de pagina principal/Bolivar-en-Cifras.html.html y contiene
 Inicio, Sociales, Económicos y Comercio exterior. Usa marca_cabecera.html y
 marca_cabecera.css; la marca completa aparece una sola vez en esa cabecera.
 No repitas el nombre institucional sobre el título ni dentro de la portada.

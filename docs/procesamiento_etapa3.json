@@ -1,0 +1,166 @@
+{
+  "fecha": "2026-12-10",
+  "base_modulos": "f8b672c",
+  "alcance": "Reproduccion de referencias locales; no se sustituyen datos ni HTML aprobados.",
+  "tolerancias": {
+    "rtol": 1e-10,
+    "atol": 1e-10
+  },
+  "comparaciones": [
+    {
+      "tema": "pib",
+      "tabla": "act_economica.csv",
+      "filas": 315,
+      "columnas": 4,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pib",
+      "tabla": "per_capita.csv",
+      "filas": 693,
+      "columnas": 3,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pib",
+      "tabla": "pib_bolivar.csv",
+      "filas": 189,
+      "columnas": 3,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pib",
+      "tabla": "tabla_actividades.csv",
+      "filas": 15,
+      "columnas": 2,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pib",
+      "tabla": "tasa_act_economica.csv",
+      "filas": 2400,
+      "columnas": 4,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pib",
+      "tabla": "tasa_crecimiento.csv",
+      "filas": 180,
+      "columnas": 3,
+      "resultado": "igual"
+    },
+    {
+      "tema": "finanzas_publicas",
+      "tabla": "FinanzasPublicas1.csv",
+      "filas": 1254,
+      "columnas": 8,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pobreza",
+      "tabla": "Fact_ind_pobreza.csv",
+      "filas": 830,
+      "columnas": 4,
+      "resultado": "igual"
+    },
+    {
+      "tema": "pobreza",
+      "tabla": "Variable_ind_pobreza.csv",
+      "filas": 20,
+      "columnas": 2,
+      "resultado": "igual"
+    },
+    {
+      "tema": "mercado_laboral",
+      "tabla": "fact_td.csv",
+      "filas": 96,
+      "columnas": 14,
+      "resultado": "igual"
+    },
+    {
+      "tema": "mercado_laboral",
+      "tabla": "fact_tgp.csv",
+      "filas": 96,
+      "columnas": 11,
+      "resultado": "igual"
+    },
+    {
+      "tema": "mercado_laboral",
+      "tabla": "fact_to.csv",
+      "filas": 96,
+      "columnas": 11,
+      "resultado": "igual"
+    },
+    {
+      "tema": "demografia",
+      "tabla": "defunciones.csv",
+      "filas": 322,
+      "columnas": 6,
+      "resultado": "igual"
+    },
+    {
+      "tema": "demografia",
+      "tabla": "demografia.csv",
+      "filas": 414,
+      "columnas": 206,
+      "resultado": "igual"
+    },
+    {
+      "tema": "demografia",
+      "tabla": "nacimientos.csv",
+      "filas": 322,
+      "columnas": 6,
+      "resultado": "igual"
+    },
+    {
+      "tema": "demografia",
+      "tabla": "piramide_poblacional.csv",
+      "filas": 8280,
+      "columnas": 5,
+      "resultado": "igual"
+    }
+  ],
+  "otras_ejecuciones": [
+    {
+      "tema": "comercio_exterior",
+      "resultado": "ejecutado_sin_conciliacion_completa",
+      "filas_exportaciones": 104383,
+      "filas_importaciones": 305307,
+      "limite": "El proceso historico conserva CIF en importaciones. El tablero vigente usa FOB-FOB mediante el detalle y la conversion preservados."
+    },
+    {
+      "tema": "seguridad",
+      "resultado": "ejecutado_solo_instantaneas_2025",
+      "filas_homicidios": 530,
+      "filas_hurtos": 5936,
+      "filas_extorsiones": 352,
+      "limite": "Filas de registros, no suma de CANTIDAD. No equivale a la cobertura 2020-2026 del tablero vigente."
+    }
+  ],
+  "insumos_pendientes": [
+    {
+      "tema": "educacion",
+      "faltantes": "Carpeta sineb con anexos D1-D4, F1-F7, C1, B1 y E1-E3; el primer error observado es D1.xlsx."
+    },
+    {
+      "tema": "inflacion",
+      "faltantes": "eva_upra_caribe.csv; revisar tambien abastecimiento SIPSA, ICA y los nombres/esquemas de las consultas manuales que exige el proceso."
+    },
+    {
+      "tema": "mercado_laboral_microdatos",
+      "faltantes": "Modulos GEIH anuales completos para Bloque 2 y cubos. Existen ZIP y cubos preservados; no equivalen a disponer de todos los modulos anuales."
+    }
+  ],
+  "huellas_fuentes": {
+    "datos/datos_crudos/pib/2025_dane_pib-departamental-totaldep.xlsx": "4c77d0bcc287355d50686c8133f2da1d4fdea3a39e5f20f28d0f22fece1f5ec9",
+    "datos/datos_crudos/pib/2025_dane_pib-departamental-activecono.xlsx": "9b625ba709ae8516a3849706251799978aa52182dfd91f8983ab72b23253333a",
+    "datos/datos_crudos/finanzas_publicas/cuipo_ingresos_bolivar.csv": "055afa01009ce21f66fd676af27c278cc5ae0f94c075d413e9843c86f55a08b3",
+    "datos/datos_crudos/finanzas_publicas/cuipo_gastos_bolivar.csv": "ab8f79b5340a8d3242614386318eb4c34aa741c342c6ca870be401b34dbe4d32",
+    "datos/datos_crudos/finanzas_publicas/historico_2021-2022_chip.csv": "c3dd4120e255abcc1a76dabc819010f5ee8fb0a8a261a717f03b90edbbe27f07",
+    "datos/datos_crudos/pobreza/Matriz_Pobreza.xlsx": "166b747eb2a7c304a7068c21b3b25ac5e7fe8696ad8088bf933ae5da1d4b32f5",
+    "datos/datos_crudos/mercado_laboral/2025_dane_geih-departamentos.xls": "9d091d595122f5115b0748bf837d32b7d699d9f7297ed3647a5a61c0fd71c1ae",
+    "datos/datos_crudos/mercado_laboral/dane_geih-sexo-ciudades.xlsx": "1998008648a2b3adfc8e439f4eaee7219aac01328fbd9b0d246414f0a9aa9a26",
+    "datos/datos_crudos/demografia/Poblacion.xlsx": "911fe2b0e89e3b4b81abd35e96068086bdc5c2762f81162579039fb20a372120",
+    "datos/datos_crudos/demografia/Nacimientos_defunciones.xlsx": "7b2575fcafd7239e0a0e39c7847d3bee4133b4032c2d1b8db31dbc56f4747184"
+  }
+}

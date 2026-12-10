@@ -28,11 +28,11 @@ import re
 
 import pandas as pd
 
-from config import RUTA_CSV_INDICADORES, RUTA_DATA_ORIGINAL
-from dimensiones import cod_territorio, validar_llaves
+from bolivar_en_cifras.procesamiento.config import entrada, salida
+from bolivar_en_cifras.procesamiento.dimensiones import cod_territorio, validar_llaves
 
-RUTA_CRUDOS = RUTA_DATA_ORIGINAL / "_descargas_crudas"
-RUTA_SALIDA = RUTA_CSV_INDICADORES / "PIB"
+RUTA_CRUDOS = entrada("pib")
+RUTA_SALIDA = salida("pib")
 
 ENCABEZADO = "Código Departamento (DIVIPOLA)"
 COL_CODIGO, COL_DEPTO = "Código Departamento (DIVIPOLA)", "DEPARTAMENTOS"
