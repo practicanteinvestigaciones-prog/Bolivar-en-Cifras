@@ -25,6 +25,8 @@ La [guía de datos](../datos/README.md), el [inventario de Drive](datos/indice_d
 
 La portada real y los 11 tableros aprobados están integrados mediante enlaces y recursos locales dentro del repositorio. La ubicación de la portada se define en `src/bolivar_en_cifras/rutas.py`; la navegación se adapta mediante `codigo/demografia/marco_tableros.py`. Construcción permanece en revisión.
 
+El [mapa de dependencias](mapa-de-dependencias.md) y su [catálogo estructurado](dependencias_tableros.json) relacionan cada HTML con su constructor, insumos, plantillas y recursos. El verificador de `codigo/general/verificar_dependencias.py` comprueba las rutas sin ejecutar constructores; registra por separado los bloqueos de Salud y Competitividad y las dependencias del procesamiento heredado.
+
 El comando `bolivar` conserva, por separado, la demostración de la primera etapa con datos ficticios. Esta etapa implementa el flujo local. El sitio público previsto consume archivos estáticos. Python y sus dependencias se usan durante la validación, la compilación y las pruebas.
 
 ```mermaid
@@ -45,4 +47,4 @@ flowchart LR
 
 ## Pendientes para producción
 
-Migrar las demás fichas y conectar sus fuentes. Definir quién puede cargar, revisar y aprobar cada versión. Elegir el alojamiento y configurar sus permisos, HTTPS, cabeceras de seguridad y despliegue. Conservar un historial de publicaciones y ensayar su restauración.
+Adaptar el procesamiento heredado y los constructores de Salud y Competitividad, unificar salidas de revisión y conciliar los resultados con los aprobados. Preparar una carpeta publicable independiente de la demo. Definir quién puede cargar, revisar y aprobar cada versión. Elegir el alojamiento y configurar sus permisos, HTTPS, cabeceras de seguridad y despliegue. Conservar un historial de publicaciones y ensayar su restauración.

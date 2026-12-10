@@ -2,6 +2,8 @@
 
 Los scripts están agrupados por indicador. Los datos que consumen se encuentran en `../datos/datos_crudos/` y `../datos/datos_procesados/`; las plantillas, en `../plantillas/`; y los recursos comunes, en `../recursos/tableros/`.
 
+El [mapa de dependencias](../docs/mapa-de-dependencias.md), revisado el 10 de diciembre de 2026, diferencia los insumos directos de cada constructor de los datos de referencia. Registra los constructores archivados de Salud y Competitividad y sus bloqueos. Para comprobar los archivos y las rutas sin ejecutar generadores: `uv run --locked python -X utf8 codigo/general/verificar_dependencias.py`, desde la raíz del repositorio.
+
 - `demografia/`: compilador de Demografía, importadores y marco común.
 - `seguridad/`: compilador de Seguridad.
 - `pib/`: compilador y lógica del tablero PIB.

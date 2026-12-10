@@ -55,6 +55,14 @@ La ruta común de la portada se define en `src/bolivar_en_cifras/rutas.py`. Los 
 
 Los generadores se ejecutan desde esta raíz mediante `uv run --locked python ruta/al/script.py`. Los insumos y las instrucciones de cada indicador están en `docs/indicadores/`, `codigo/README.md` y los README específicos.
 
+El [mapa de dependencias](docs/mapa-de-dependencias.md) identifica los insumos directos, plantillas, recursos, comandos y bloqueos de los 11 tableros aprobados y Construcción. Su [catálogo JSON](docs/dependencias_tableros.json) se comprueba sin ejecutar los constructores:
+
+```powershell
+uv run --locked python -X utf8 codigo/general/verificar_dependencias.py
+```
+
+La revisión de la etapa 2 comprobó 168 rutas locales sin faltantes. Salud y Competitividad conservan sus insumos, pero sus constructores archivados requieren adaptar imports, configuración y rutas. El informe distingue estos bloqueos de los archivos faltantes.
+
 | Tablero o componente | Generador vigente |
 |---|---|
 | Kit visual común | `kit_diseno_bolivar_en_cifras/construir_kit.py` |
@@ -102,7 +110,7 @@ uv run --locked pytest -q
 uv pip check
 ```
 
-Las **19 pruebas** verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga.
+Las **22 pruebas** verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas.
 
 Durante el traslado de la portada se ejecutaron el generador del kit y los diez generadores de tableros listados arriba en una copia temporal con otro nombre y sin portada externa. Las auditorías estadísticas y funcionales de cada indicador están en `pruebas/tableros/`; la suite general no reemplaza el cotejo con las fuentes oficiales.
 

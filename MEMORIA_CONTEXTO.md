@@ -4,6 +4,8 @@ Actualizado: 10 de diciembre de 2026
 
 ## Estado vigente del repositorio: 10 de diciembre de 2026
 
+Etapas 1 y 2 autorizadas por el usuario, con commits en la rama `YB`: la base quedó en `7788804` y se subió a `origin/YB`. El mapa de la etapa 2 está en `docs/mapa-de-dependencias.md`, con catálogo y verificación JSON. Registra 11 aprobados y Construcción, 168 rutas locales disponibles, los bloqueos de los constructores archivados de Salud y Competitividad, las dependencias entre tableros y los módulos del procesamiento heredado. El verificador no ejecuta constructores ni valida cifras. La suite incorpora tres pruebas de inventario y pasa a 22 casos.
+
 Esta actualización sustituye los estados pendientes descritos en las notas anteriores. Hay 11 tableros aprobados: Demografía, Mercado laboral, Seguridad, Salud, Educación, Pobreza y condiciones de vida, PIB, Costo de vida, Finanzas públicas, Competitividad y Comercio exterior. Solo Construcción permanece en revisión.
 
 Por instrucción del usuario, la portada se trasladó a `pagina principal/Bolivar-en-Cifras.html.html`, dentro del repositorio. Los enlaces activos y los generadores utilizan esa ubicación, definida en `src/bolivar_en_cifras/rutas.py`. Los históricos y las fuentes originales se conservaron. Se declararon e instalaron las dependencias de procesamiento y Excel con `uv`; los pasos están en el README.

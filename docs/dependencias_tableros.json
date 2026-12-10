@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "fecha_revision": "2026-12-10",
+  "alcance": "11 tableros aprobados y Construcción en revisión. Inventario de dependencias locales; no certifica cifras ni equivalencia completa entre salida reconstruida y aprobada.",
+  "compartidas": [
+    "pagina principal/Bolivar-en-Cifras.html.html",
+    "src/bolivar_en_cifras/rutas.py",
+    "codigo/demografia/marco_tableros.py",
+    "kit_diseno_bolivar_en_cifras/bec.css",
+    "kit_diseno_bolivar_en_cifras/bec.js",
+    "kit_diseno_bolivar_en_cifras/estilos_bec.css",
+    "kit_diseno_bolivar_en_cifras/tokens.json",
+    "kit_diseno_bolivar_en_cifras/plantilla.html",
+    "kit_diseno_bolivar_en_cifras/plantilla_fuente.html",
+    "kit_diseno_bolivar_en_cifras/vendor"
+  ],
+  "tableros": [
+    {
+      "id": "demografia",
+      "nombre": "Demografía",
+      "html": "tableros/aprobados/sociales/demografia/poblacion.html",
+      "generador": "codigo/demografia/kit/build_demografia_kit.py",
+      "modo": "html_embebido",
+      "entradas": [
+        "archivo_versiones/demografia/2026-12-08-aprobacion-kit/fuentes_originales/poblacion_aprobada_antes_kit.html",
+        "codigo/demografia/kit/presentacion.css",
+        "codigo/demografia/kit/presentacion.js",
+        "codigo/demografia/kit/composicion.css",
+        "codigo/demografia/kit/tarjetas.js",
+        "recursos/tableros/estilo_tableros.css"
+      ],
+      "plantillas": [
+        "plantillas/demografia/plantilla_poblacion.html"
+      ],
+      "recursos": [
+        "recursos/tableros/demografia_kit"
+      ],
+      "referencias": [
+        "datos/datos_crudos/demografia",
+        "datos/datos_procesados/demografia",
+        "docs/indicadores/demografia"
+      ],
+      "fuentes": "Proyecciones de población y Estadísticas Vitales del DANE; las causas siguen OPS 6/67 según la bitácora.",
+      "notas": [
+        "El constructor extrae el JSON del HTML histórico y vuelve a escribir datos.json y procedencia.json en codigo/demografia/kit/.",
+        "La reconstrucción visual no actualiza por sí sola las fuentes DANE."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/sociales/demografia/poblacion.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/demografia/kit/build_demografia_kit.py",
+      "depende_de": []
+    },
+    {
+      "id": "mercado_laboral",
+      "nombre": "Mercado laboral",
+      "html": "tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html",
+      "generador": "codigo/mercado_laboral/kit/build_mercado_laboral_kit.py",
+      "modo": "html_embebido",
+      "entradas": [
+        "archivo_versiones/mercado_laboral/2026-12-08-aprobacion-kit/fuentes_originales/mercado_laboral_v3c.html",
+        "archivo_versiones/mercado_laboral/2026-12-08-aprobacion-kit/fuentes_originales/plantilla_mercado_laboral_v3c.html",
+        "archivo_versiones/mercado_laboral/2026-12-08-aprobacion-kit/mercado_laboral_v3_anterior.html",
+        "codigo/mercado_laboral/kit/procedencia_fuente.json",
+        "codigo/mercado_laboral/kit/ajustes.css",
+        "codigo/mercado_laboral/kit/interacciones.js"
+      ],
+      "plantillas": [
+        "archivo_versiones/mercado_laboral/2026-12-08-aprobacion-kit/fuentes_originales/plantilla_mercado_laboral_v3c.html"
+      ],
+      "recursos": [
+        "recursos/tableros/mercado_laboral_kit"
+      ],
+      "referencias": [
+        "datos/datos_crudos/mercado_laboral",
+        "datos/datos_procesados/mercado_laboral",
+        "docs/indicadores/mercado_laboral"
+      ],
+      "fuentes": "GEIH del DANE; fuentes, coberturas y límites en la bitácora.",
+      "salida_argumento": true,
+      "notas": [
+        "Comprueba las huellas de los tres HTML protegidos antes de reconstruir.",
+        "Reconstruye con los datos de v3c; no vuelve a procesar los microdatos GEIH."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/mercado_laboral/kit/build_mercado_laboral_kit.py",
+      "depende_de": []
+    },
+    {
+      "id": "seguridad",
+      "nombre": "Seguridad",
+      "html": "tableros/aprobados/sociales/seguridad/seguridad.html",
+      "generador": "codigo/seguridad/kit/build_seguridad_kit.py",
+      "modo": "html_aprobado_embebido",
+      "entradas": [
+        "tableros/aprobados/sociales/seguridad/seguridad.html",
+        "recursos/tableros/estilo_tableros.css",
+        "recursos/tableros/controles_tableros.js"
+      ],
+      "plantillas": [
+        "plantillas/seguridad/kit/plantilla_seguridad.html"
+      ],
+      "recursos": [
+        "recursos/tableros/seguridad_kit",
+        "recursos/tableros/echarts-5.5.0.min.js"
+      ],
+      "referencias": [
+        "datos/datos_crudos/seguridad",
+        "datos/datos_procesados/seguridad",
+        "docs/indicadores/seguridad"
+      ],
+      "fuentes": "Registros de delitos de la Policía Nacional y población DANE para las tasas, según la bitácora.",
+      "salida_predeterminada": "tableros/para_revision/seguridad_kit/seguridad.html",
+      "notas": [
+        "Lee el JSON del HTML aprobado: existe una dependencia del propio producto aprobado.",
+        "Escribe datos.json y procedencia.json en codigo/seguridad/kit/ y actualiza recursos compartidos.",
+        "Su main(dest=...) permite una salida alternativa desde Python; la CLI no ofrece --salida."
+      ],
+      "estado": "aprobado",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/seguridad/kit/build_seguridad_kit.py",
+      "depende_de": []
+    },
+    {
+      "id": "educacion",
+      "nombre": "Educación",
+      "html": "tableros/aprobados/sociales/educacion/educacion.html",
+      "generador": "codigo/educacion/aplicar_kit_educacion.py",
+      "modo": "html_embebido",
+      "entradas": [
+        "archivo_versiones/educacion/2026-12-08-antes-kit/educacion.html",
+        "archivo_versiones/educacion/2026-12-08-antes-kit/plantilla_educacion.html",
+        "archivo_versiones/educacion/2026-12-08-antes-kit/build_educacion.py",
+        "tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html",
+        "recursos/tableros/mercado_laboral_kit/cabecera.css",
+        "recursos/tableros/mercado_laboral_kit/cabecera.js",
+        "recursos/tableros/mercado_laboral_kit/estilos.css",
+        "recursos/tableros/mercado_laboral_kit/vendor"
+      ],
+      "plantillas": [
+        "archivo_versiones/educacion/2026-12-08-antes-kit/plantilla_educacion.html"
+      ],
+      "recursos": [
+        "recursos/tableros/educacion_kit"
+      ],
+      "referencias": [
+        "datos/datos_crudos/educacion",
+        "datos/datos_procesados/educacion",
+        "codigo/educacion/educacion_sineb.py"
+      ],
+      "fuentes": "MEN/SINEB y resultados Saber 11, con definiciones conservadas en el tablero y scripts de procesamiento.",
+      "depende_de": [
+        "mercado_laboral"
+      ],
+      "notas": [
+        "Adapta el HTML histórico; la plantilla y el constructor archivados se verifican como archivos preservados.",
+        "Usa el HTML y recursos de Mercado laboral para el bloque de portada.",
+        "Escribe SHA256.txt en el archivo histórico; aislar esa escritura al unificar los generadores."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/sociales/educacion/educacion.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/educacion/aplicar_kit_educacion.py"
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud",
+      "html": "tableros/aprobados/sociales/salud/salud.html",
+      "generador": "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/build_salud.py",
+      "modo": "csv_procesados",
+      "entradas": [
+        "tableros/para_revision/kit_tableros_revision.py",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_afiliacion.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_vacunacion.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_vacunacion_municipio.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/indicadores_mortalidad_eevv.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_mortalidad_eevv_departamento.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_mortalidad_eevv_municipio.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_capinstalada.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_estado_red.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_servicios.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/salud/fact_sedes.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/_dimensiones/dim_territorio.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/Demografia/demografia.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/Desempleo/tablero_v3c/retrato_informal_v2_2022.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/Desempleo/tablero_v3c/retrato_informal_v2_2023.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/Desempleo/tablero_v3c/retrato_informal_v2_2024.csv",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/CSV_Indicadores/Desempleo/tablero_v3c/retrato_informal_v2_2025.csv",
+        "archivo_versiones/salud/2026-12-09-fuentes-drive/geografia/bolivar_municipios.geojson"
+      ],
+      "plantillas": [
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/plantilla_salud.html"
+      ],
+      "recursos": [
+        "recursos/tableros/mercado_laboral_kit",
+        "kit_diseno_bolivar_en_cifras/paisaje-cartagena.svg"
+      ],
+      "referencias": [
+        "datos/datos_crudos/salud",
+        "archivo_versiones/salud/2026-12-09-fuentes-drive/fuentes_drive_manifest.json",
+        "archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/README.md"
+      ],
+      "fuentes": "Fuentes de afiliación, vacunación, REPS y Estadísticas Vitales descritas en los CSV preservados y el manifiesto; usa población DANE y resúmenes GEIH.",
+      "estado_reconstruccion": "requiere_adaptacion",
+      "depende_de": [
+        "mercado_laboral"
+      ],
+      "bloqueos": [
+        "El import kit_tableros_revision busca en la carpeta padre del constructor archivado; el módulo está en tableros/para_revision/.",
+        "BEC_PROCESADO debe apuntar a la instantánea CSV_Indicadores de revision_aprobada; el valor por defecto apunta a otra carpeta.",
+        "BEC_GEO debe señalar la geometría preservada y BEC_SALIDA una carpeta de revisión.",
+        "El integrador contiene rutas de recursos relativas a una salida antigua; deben adaptarse antes de considerar reproducible el resultado vigente."
+      ],
+      "notas": [
+        "El constructor ejecuta lecturas y escrituras al importarlo; no usar runpy para un inventario de solo lectura.",
+        "El globo del retrato informal permite omitir silenciosamente los CSV si la carpeta está mal configurada.",
+        "La instantánea trae los insumos identificados, pero no se ha conciliado una nueva salida con el HTML aprobado."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/sociales/salud/salud.html",
+      "comando": "uv run --locked python archivo_versiones/salud/2026-12-09-aprobacion-kit/revision_aprobada/build_salud.py"
+    },
+    {
+      "id": "pobreza_servicios",
+      "nombre": "Pobreza y condiciones de vida",
+      "html": "tableros/aprobados/sociales/pobreza_servicios/pobreza_servicios.html",
+      "generador": "codigo/pobreza/kit/build_pobreza_servicios_kit.py",
+      "modo": "html_embebido",
+      "entradas": [
+        "archivo_versiones/pobreza_servicios/2026-12-09-aprobacion-kit/fuentes_originales/pobreza_servicios.html"
+      ],
+      "plantillas": [
+        "archivo_versiones/pobreza_servicios/2026-12-09-aprobacion-kit/fuentes_originales/pobreza_servicios.html"
+      ],
+      "recursos": [
+        "recursos/tableros/pobreza_servicios_kit",
+        "recursos/tableros/echarts-5.5.0.min.js"
+      ],
+      "referencias": [
+        "datos/datos_crudos/pobreza",
+        "datos/datos_procesados/pobreza",
+        "docs/indicadores/pobreza"
+      ],
+      "fuentes": "DANE: pobreza monetaria y desigualdad, y Encuesta Nacional de Calidad de Vida para servicios públicos y déficit habitacional, según las notas del HTML preservado.",
+      "notas": [
+        "La estructura y el JSON se extraen del HTML fuente preservado; usa el kit para la adaptación.",
+        "La CLI y construir(salida=...) admiten una salida alternativa; --salida no aísla la escritura de recursos compartidos."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/sociales/pobreza_servicios/pobreza_servicios.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/pobreza/kit/build_pobreza_servicios_kit.py",
+      "depende_de": [],
+      "salida_argumento": true
+    },
+    {
+      "id": "pib",
+      "nombre": "Producto interno bruto",
+      "html": "tableros/aprobados/economicos/pib/pib.html",
+      "generador": "codigo/pib/kit/build_pib.py",
+      "modo": "json_preservado",
+      "entradas": [
+        "codigo/pib/kit/datos.json",
+        "codigo/pib/kit/procedencia.json",
+        "recursos/tableros/pib_kit/bec.css",
+        "recursos/tableros/pib_kit/pib.css"
+      ],
+      "plantillas": [
+        "plantillas/pib/kit/plantilla_pib.html",
+        "plantillas/pib/kit/portada.html"
+      ],
+      "recursos": [
+        "recursos/tableros/pib_kit"
+      ],
+      "referencias": [
+        "datos/datos_crudos/pib",
+        "datos/datos_procesados/pib",
+        "docs/indicadores/pib"
+      ],
+      "fuentes": "Cuentas nacionales departamentales y valor agregado municipal del DANE según los anexos y la bitácora PIB.",
+      "notas": [
+        "Comprueba la huella de datos.json; el builder del kit no lee directamente los CSV ni los anexos DANE.",
+        "Reescribe estilos_bec.css y la cabecera en recursos/tableros/pib_kit/."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/economicos/pib/pib.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/pib/kit/build_pib.py",
+      "depende_de": []
+    },
+    {
+      "id": "costo_de_vida",
+      "nombre": "Costo de vida",
+      "html": "tableros/aprobados/economicos/costo_de_vida/costo_de_vida.html",
+      "generador": "codigo/costo_de_vida/kit/build_costo_de_vida_kit.py",
+      "modo": "html_embebido",
+      "entradas": [
+        "archivo_versiones/costo_de_vida/2026-12-08-aprobacion-kit/fuentes_originales/v7_original/precios_7.html",
+        "codigo/costo_de_vida/kit/procedencia.json",
+        "codigo/costo_de_vida/kit/ajustes.css",
+        "codigo/costo_de_vida/kit/interacciones.js"
+      ],
+      "plantillas": [
+        "archivo_versiones/costo_de_vida/2026-12-08-aprobacion-kit/fuentes_originales/v7_original/precios_7.html"
+      ],
+      "recursos": [
+        "recursos/tableros/costo_de_vida_kit"
+      ],
+      "referencias": [
+        "datos/datos_crudos/costo_de_vida",
+        "datos/datos_procesados/costo_de_vida",
+        "docs/indicadores/costo_de_vida"
+      ],
+      "fuentes": "Inflación, precios de Bazurto y Cultivos y ganado, con las fuentes y coberturas conservadas en v7.",
+      "salida_argumento": true,
+      "notas": [
+        "Conserva el bloque de datos de precios_7.html y comprueba la procedencia.",
+        "No ejecuta automáticamente los scripts de descarga o cálculo de inflación."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/economicos/costo_de_vida/costo_de_vida.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/costo_de_vida/kit/build_costo_de_vida_kit.py",
+      "depende_de": []
+    },
+    {
+      "id": "finanzas_publicas",
+      "nombre": "Finanzas públicas",
+      "html": "tableros/aprobados/economicos/finanzas_publicas/finanzas_publicas.html",
+      "generador": "codigo/finanzas_publicas/kit/build_finanzas_publicas_kit.py",
+      "modo": "html_embebido",
+      "entradas": [
+        "archivo_versiones/finanzas_publicas/2026-12-09-aprobacion-kit/fuentes_originales/finanzas_publicas_5.html",
+        "codigo/finanzas_publicas/kit/ajustes.css",
+        "codigo/finanzas_publicas/kit/interacciones.js"
+      ],
+      "plantillas": [
+        "archivo_versiones/finanzas_publicas/2026-12-09-aprobacion-kit/fuentes_originales/finanzas_publicas_5.html"
+      ],
+      "recursos": [
+        "recursos/tableros/finanzas_publicas_kit"
+      ],
+      "referencias": [
+        "datos/datos_crudos/finanzas_publicas",
+        "datos/datos_procesados/finanzas_publicas",
+        "docs/indicadores/finanzas_publicas"
+      ],
+      "fuentes": "Contaduría General de la Nación: CUIPO y CHIP, según las notas y los datos de procedencia del HTML preservado.",
+      "notas": [
+        "Usa el HTML fuente y sus datos embebidos; el kit aporta la estructura visual.",
+        "La CLI y construir(salida=...) admiten una salida alternativa; --salida no aísla la escritura de recursos compartidos."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/economicos/finanzas_publicas/finanzas_publicas.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/finanzas_publicas/kit/build_finanzas_publicas_kit.py",
+      "depende_de": [],
+      "salida_argumento": true
+    },
+    {
+      "id": "competitividad",
+      "nombre": "Competitividad",
+      "html": "tableros/aprobados/economicos/competitividad/competitividad.html",
+      "generador": "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/build_competitividad.py",
+      "modo": "csv_procesados",
+      "entradas": [
+        "tableros/para_revision/kit_tableros_revision.py",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/Competitividad/catalogo_idc.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/Competitividad/catalogo_icc.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/Competitividad/fact_idc.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/Competitividad/fact_icc.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/Competitividad/ciudades_icc.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/Competitividad/datos_basicos_idc.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/CSV_Indicadores/_dimensiones/dim_territorio.csv",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/geo/mgn2024_departamentos_simplificado.geo.json"
+      ],
+      "plantillas": [
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/plantilla_competitividad.html"
+      ],
+      "recursos": [
+        "recursos/tableros/mercado_laboral_kit"
+      ],
+      "referencias": [
+        "archivo_versiones/competitividad/2026-12-09-fuentes-drive/fuentes_drive_manifest.json",
+        "archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/README.md"
+      ],
+      "fuentes": "Índices IDC e ICC de los CSV y catálogos preservados; definiciones y periodos en el propio tablero.",
+      "estado_reconstruccion": "requiere_adaptacion",
+      "depende_de": [
+        "mercado_laboral"
+      ],
+      "bloqueos": [
+        "El import kit_tableros_revision busca en la carpeta padre del constructor archivado; el módulo está en tableros/para_revision/.",
+        "BEC_PROCESADO debe señalar CSV_Indicadores dentro de competitividad_kit; el valor por defecto apunta a otra carpeta.",
+        "BEC_SALIDA debe señalar una carpeta de revisión y el integrador necesita adaptar las rutas relativas de recursos.",
+        "Los archivos de trabajo siguen bajo archivo_versiones; falta fijar un constructor y una plantilla activos."
+      ],
+      "notas": [
+        "El constructor ejecuta lecturas y escrituras al importarlo.",
+        "Los archivos necesarios están preservados; no se ha conciliado una nueva salida con el HTML aprobado."
+      ],
+      "estado": "aprobado",
+      "salida_predeterminada": "tableros/aprobados/economicos/competitividad/competitividad.html",
+      "comando": "uv run --locked python archivo_versiones/competitividad/2026-12-09-aprobacion-kit/revision_aprobada/competitividad_kit/build_competitividad.py"
+    },
+    {
+      "id": "comercio_exterior",
+      "nombre": "Comercio exterior",
+      "html": "tableros/aprobados/comercio_exterior/comercio_exterior/comercio_exterior.html",
+      "generador": "codigo/comercio_exterior/kit/build_comercio_exterior_kit.py",
+      "modo": "json_y_detalle_comprimido",
+      "entradas": [
+        "codigo/comercio_exterior/kit/datos.json",
+        "codigo/comercio_exterior/kit/procedencia.json",
+        "codigo/comercio_exterior/kit/datos_detalle.json.gz",
+        "codigo/comercio_exterior/kit/importaciones_fob.json.gz",
+        "codigo/comercio_exterior/kit/ajustes.css",
+        "recursos/tableros/comercio_exterior_kit/ne_50m_admin_0_countries.geojson"
+      ],
+      "plantillas": [
+        "plantillas/comercio_exterior/kit/plantilla_comercio_exterior.html",
+        "kit_diseno_bolivar_en_cifras/plantilla_fuente.html"
+      ],
+      "recursos": [
+        "recursos/tableros/comercio_exterior_kit",
+        "recursos/tableros/echarts-5.5.0.min.js"
+      ],
+      "referencias": [
+        "datos/datos_crudos/comercio_exterior",
+        "datos/datos_procesados/comercio_exterior",
+        "docs/indicadores/comercio_exterior",
+        "codigo/comercio_exterior/kit/generar_datos_detalle.py",
+        "codigo/comercio_exterior/kit/generar_importaciones_fob.py"
+      ],
+      "fuentes": "Comercio exterior DANE/DIAN y cartografía mundial local; valoración FOB−FOB documentada en la bitácora.",
+      "salida_argumento": true,
+      "salida_predeterminada": "tableros/para_revision/comercio_exterior_kit/comercio_exterior.html",
+      "notas": [
+        "El kit consume JSON base y detalle comprimido, no una descarga directa de las fuentes.",
+        "Los scripts generar_datos_detalle.py y generar_importaciones_fob.py son pasos previos separados."
+      ],
+      "estado": "aprobado",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/comercio_exterior/kit/build_comercio_exterior_kit.py --salida tableros/aprobados/comercio_exterior/comercio_exterior/comercio_exterior.html",
+      "depende_de": []
+    },
+    {
+      "id": "construccion",
+      "nombre": "Construcción",
+      "estado": "revision",
+      "html": "tableros/para_revision/construccion/construccion.html",
+      "generador": "codigo/construccion/build_construccion.py",
+      "modo": "csv_y_excel_procesados",
+      "entradas": [
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/fact_elic.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/fact_ceed.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/icoced.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/ICOCED_.xlsx",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_destino.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_estrato.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_modalidad.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_visnovis.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_destino_ceed.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_estrato_ceed.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_estado_ceed.csv",
+        "datos/datos_procesados/csv_indicadores_drive/Construcción/tabla_cambioest_ceed.csv",
+        "datos/datos_procesados/dimensiones/dim_territorio.csv"
+      ],
+      "plantillas": [
+        "codigo/construccion/construccion.template.html"
+      ],
+      "recursos": [
+        "recursos/tableros/construccion_kit",
+        "codigo/construccion/construccion.js"
+      ],
+      "referencias": [
+        "datos/datos_crudos/Construcción",
+        "tableros/para_revision/construccion/README.md"
+      ],
+      "fuentes": "ELIC, ICOCED y CEED del DANE según las tablas procesadas locales.",
+      "notas": [
+        "El generador no utiliza despacho_cemento.csv.",
+        "Continúa en revisión. Las limitaciones de 2026 y la agregación derivada de ICOCED están documentadas en su README."
+      ],
+      "salida_predeterminada": "tableros/para_revision/construccion/construccion.html",
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
+      "comando": "uv run --locked python codigo/construccion/build_construccion.py",
+      "depende_de": []
+    }
+  ]
+}

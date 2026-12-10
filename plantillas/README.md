@@ -1,5 +1,7 @@
 # Plantillas recuperadas
 
+Inventario vigente del 10-dic-2026: el [mapa de dependencias](../docs/mapa-de-dependencias.md) identifica la plantilla o el HTML fuente que utiliza cada constructor. Algunas versiones actuales reutilizan HTML históricos y no las plantillas recuperadas que se describen a continuación. Salud y Competitividad conservan sus plantillas en el archivo histórico y requieren adaptar sus constructores.
+
 Actualización 8-dic-2026: Comercio exterior utiliza el kit BEC aprobado y la plantilla `comercio_exterior/kit/plantilla_comercio_exterior.html`, con el generador `../codigo/comercio_exterior/kit/build_comercio_exterior_kit.py`. El compilador general de aprobados delega en él para conservar el diseño y la balanza FOB−FOB vigentes.
 
 Restauradas el 7 de diciembre de 2026. No había una copia de esta carpeta en el historial Git local.
