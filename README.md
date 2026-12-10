@@ -91,6 +91,8 @@ Sus coberturas y límites están en [`tableros/para_revision/construccion/README
 
 ## Demostración de la infraestructura
 
+La [guía de procesamiento](docs/procesamiento.md) documenta la etapa 3 y los módulos activos de rutas y dimensiones. El primer caso adaptado es `codigo/pib/pib.py`: escribe en `.trabajo_datos/procesados/pib/` y reproduce las seis tablas locales de referencia sin modificar los anexos originales.
+
 El comando `bolivar` valida y compila una demostración con datos ficticios. Esta salida es independiente de la portada y los tableros reales.
 
 ```powershell
@@ -110,7 +112,7 @@ uv run --locked pytest -q
 uv pip check
 ```
 
-Las **22 pruebas** verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas.
+Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves y la reproducción aislada de las seis tablas PIB.
 
 Durante el traslado de la portada se ejecutaron el generador del kit y los diez generadores de tableros listados arriba en una copia temporal con otro nombre y sin portada externa. Las auditorías estadísticas y funcionales de cada indicador están en `pruebas/tableros/`; la suite general no reemplaza el cotejo con las fuentes oficiales.
 

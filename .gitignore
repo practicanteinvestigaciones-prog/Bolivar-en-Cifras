@@ -1,5 +1,6 @@
 /.python/
 /.venv/
+/.trabajo_datos/
 /dist/
 /test-results/
 /.compilacion.lock
