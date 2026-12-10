@@ -9,6 +9,8 @@ import sys
 from html import escape, unescape
 from pathlib import Path
 
+from bolivar_en_cifras.rutas import PORTADA
+
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[2]
 SOURCE = SITE / 'archivo_versiones/costo_de_vida/2026-12-08-aprobacion-kit/fuentes_originales/v7_original/precios_7.html'
@@ -49,7 +51,7 @@ def main(salida=OUT):
     shutil.copytree(KIT/'vendor', RES/'vendor', dirs_exist_ok=True)
     sys.path.insert(0, str(SITE/'codigo/demografia'))
     from marco_tableros import extraer_componente, enlace_desde_tablero
-    root = (SITE.parent/'Bolivar-en-Cifras.html.html').read_text('utf-8')
+    root = PORTADA.read_text('utf-8')
     header = extraer_componente(root, 'header', 'cabecera-sitio')[0]
     header = re.sub(r'href="([^"]+)"', lambda m:'href="'+escape(enlace_desde_tablero(unescape(m[1]),salida.parent),quote=True)+'"',header)
     font = next(x for x in re.findall(r'@font-face\s*\{[^}]*\}',root) if 'font-family:DM;' in x)

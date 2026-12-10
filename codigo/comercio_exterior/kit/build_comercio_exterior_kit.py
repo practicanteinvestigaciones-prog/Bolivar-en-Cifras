@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 SITIO = RAIZ.parents[2]
-PROYECTO = next((p for p in SITIO.parents if (p / "Bolivar-en-Cifras.html.html").is_file()), None)
+from bolivar_en_cifras.rutas import PORTADA
 PLANTILLA = SITIO / "plantillas/comercio_exterior/kit/plantilla_comercio_exterior.html"
 DATOS = RAIZ / "datos.json"
 DETALLE = RAIZ / "datos_detalle.json.gz"
@@ -73,12 +73,12 @@ def css_kit():
 
 
 def encabezado_compartido(destino):
-    if PROYECTO is None:
+    if not PORTADA.is_file():
         raise FileNotFoundError("No se encontro Bolivar-en-Cifras.html.html")
     sys.path.insert(0, str(SITIO / "codigo/demografia"))
     from marco_tableros import extraer_componente, enlace_desde_tablero
 
-    portada = (PROYECTO / "Bolivar-en-Cifras.html.html").read_text(encoding="utf-8")
+    portada = PORTADA.read_text(encoding="utf-8")
     cabecera = extraer_componente(portada, "header", "cabecera-sitio")[0]
 
     def ajustar(match):

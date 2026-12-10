@@ -1,6 +1,14 @@
 # Memoria de contexto — Bolívar en cifras
 
-Actualizado: 8 de diciembre de 2026
+Actualizado: 10 de diciembre de 2026
+
+## Estado vigente del repositorio: 10 de diciembre de 2026
+
+Esta actualización sustituye los estados pendientes descritos en las notas anteriores. Hay 11 tableros aprobados: Demografía, Mercado laboral, Seguridad, Salud, Educación, Pobreza y condiciones de vida, PIB, Costo de vida, Finanzas públicas, Competitividad y Comercio exterior. Solo Construcción permanece en revisión.
+
+Por instrucción del usuario, la portada se trasladó a `pagina principal/Bolivar-en-Cifras.html.html`, dentro del repositorio. Los enlaces activos y los generadores utilizan esa ubicación, definida en `src/bolivar_en_cifras/rutas.py`. Los históricos y las fuentes originales se conservaron. Se declararon e instalaron las dependencias de procesamiento y Excel con `uv`; los pasos están en el README.
+
+La suite general pasa 19 pruebas, incluyendo navegación entre la portada y los 11 tableros a 390/1440 px. Se comprobó por separado que el cambio de rutas conserva los scripts y los datos embebidos de los aprobados. Los scripts heredados del procesamiento original de Drive todavía requieren una adaptación integral de sus módulos auxiliares y rutas; no confundirlos con los generadores actuales de tableros.
 
 ## Instrucciones del usuario — 8 de diciembre de 2026
 

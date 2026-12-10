@@ -9,6 +9,8 @@ import sys
 from html import escape, unescape
 from pathlib import Path
 
+from bolivar_en_cifras.rutas import PORTADA
+
 SITIO = Path(__file__).resolve().parents[3]
 ORIGEN = SITIO / 'archivo_versiones/mercado_laboral/2026-12-08-aprobacion-kit/fuentes_originales'
 KIT = SITIO / 'kit_diseno_bolivar_en_cifras'
@@ -40,7 +42,7 @@ def main(salida=SALIDA):
     # La cabecera proviene de la portada vigente, con rutas para esta copia.
     sys.path.insert(0, str(SITIO / 'codigo/demografia'))
     from marco_tableros import extraer_componente, enlace_desde_tablero
-    portada = (SITIO.parent / 'Bolivar-en-Cifras.html.html').read_text(encoding='utf-8')
+    portada = PORTADA.read_text(encoding='utf-8')
     cabecera = extraer_componente(portada, 'header', 'cabecera-sitio')[0]
     cabecera = re.sub(r'href="([^"]+)"', lambda m: 'href="' + escape(enlace_desde_tablero(unescape(m[1]), SALIDA.parent), quote=True) + '"', cabecera)
     css_cabecera = extraer_componente(portada, 'style', 'estilos-cabecera')[1]

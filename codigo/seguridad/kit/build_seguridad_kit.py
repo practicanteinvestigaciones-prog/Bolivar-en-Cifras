@@ -13,7 +13,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[2]
-ROOT = SITE.parent
 sys.path.insert(0, str(SITE / "codigo" / "demografia"))
 from marco_tableros import PORTADA, extraer_componente, enlace_desde_tablero  # noqa: E402
 

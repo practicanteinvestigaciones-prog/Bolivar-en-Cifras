@@ -4,6 +4,7 @@
 
 ```text
 sitio/
+├── pagina principal/Bolivar-en-Cifras.html.html
 ├── datos/
 │   ├── datos_crudos/<indicador>/
 │   └── datos_procesados/<indicador>/
@@ -22,7 +23,9 @@ sitio/
 
 La [guía de datos](../datos/README.md), el [inventario de Drive](datos/indice_drive.md), las [fichas de indicadores](indicadores/) y el [índice de tableros en revisión](../tableros/para_revision/index.html) complementan este mapa.
 
-La primera etapa implementa el flujo local. El sitio público previsto consume archivos estáticos. Python y sus dependencias se usan durante la validación, la compilación y las pruebas.
+La portada real y los 11 tableros aprobados están integrados mediante enlaces y recursos locales dentro del repositorio. La ubicación de la portada se define en `src/bolivar_en_cifras/rutas.py`; la navegación se adapta mediante `codigo/demografia/marco_tableros.py`. Construcción permanece en revisión.
+
+El comando `bolivar` conserva, por separado, la demostración de la primera etapa con datos ficticios. Esta etapa implementa el flujo local. El sitio público previsto consume archivos estáticos. Python y sus dependencias se usan durante la validación, la compilación y las pruebas.
 
 ```mermaid
 flowchart LR

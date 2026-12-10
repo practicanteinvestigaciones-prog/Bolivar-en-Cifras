@@ -3,7 +3,16 @@ name = "bolivar-en-cifras"
 version = "0.1.0"
 description = "Validación de datos y generación del sitio Bolívar en Cifras"
 requires-python = "==3.14.10"
-dependencies = ["jinja2==3.1.6"]
+dependencies = [
+    "jinja2==3.1.6",
+    "msoffcrypto-tool>=6.1.0",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "python-calamine>=0.10.0",
+    "requests>=2.34.2",
+    "xlrd>=2.0.2",
+]
 
 [project.scripts]
 bolivar = "bolivar_en_cifras.cli:main"

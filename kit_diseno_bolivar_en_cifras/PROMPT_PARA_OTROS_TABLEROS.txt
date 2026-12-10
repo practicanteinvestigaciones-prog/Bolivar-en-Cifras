@@ -31,7 +31,7 @@ Marca y cabecera compartida (regla obligatoria):
 
 - La marca Bolívar en Cifras con el icono de barras blanco, dorado y naranja aparece una sola vez, dentro de la cabecera principal, reemplazando la marca anterior. Utiliza marca_cabecera.html y marca_cabecera.css; conserva sus proporciones, tipografía, colores y animación. Sobre una cabecera blanca, conserva el fondo azul del bloque de marca para que el texto blanco y dorado sea legible.
 - No coloques ni repitas esa marca encima del título del indicador, dentro de la portada azul ni junto al título. Elimina la antigua instancia del bloque marca al trasladarla; no añadas rótulos institucionales adicionales.
-- Usa la cabecera vigente de Bolivar-en-Cifras.html.html, con Inicio, Sociales, Económicos y Comercio exterior. Conserva su estructura, enlaces, submenús, teclado y adaptación móvil; solo ajusta las rutas relativas. La marca de esa cabecera ya incorpora el diseño del kit.
+- Usa la cabecera vigente de pagina principal/Bolivar-en-Cifras.html.html, con Inicio, Sociales, Económicos y Comercio exterior. Conserva su estructura, enlaces, submenús, teclado y adaptación móvil; solo ajusta las rutas relativas. La marca de esa cabecera ya incorpora el diseño del kit.
 - Mantén aislados los estilos de los tableros para que no alteren la cabecera compartida. La plantilla del kit utiliza estilos_bec.css dentro de .tablero-bec y archivos cabecera.html, cabecera.css y cabecera.js para la navegación común.
 - La nueva ubicación de la marca tiene prioridad sobre cualquier referencia antigua que la muestre sobre el título del indicador. Comprueba que exista una sola marca en la cabecera y ninguna en la portada del indicador, tanto a 1440 px como a 390 px.
 
@@ -66,7 +66,7 @@ Entrega el tablero adaptado y funcional, los archivos necesarios para ejecutarlo
 
 
 ESTANDARIZACIÓN VIGENTE QUE TIENE PRIORIDAD SOBRE REFERENCIAS ANTERIORES
-- Toma la cabecera vigente de Bolivar-en-Cifras.html.html, con Inicio, Sociales,
+- Toma la cabecera vigente de pagina principal/Bolivar-en-Cifras.html.html, con Inicio, Sociales,
   Económicos y Comercio exterior. La marca de barras aparece una sola vez en
   esa cabecera, usando marca_cabecera.html y marca_cabecera.css; no la repitas
   junto al título ni dentro de la portada del indicador. Ajusta solo rutas.

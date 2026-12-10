@@ -5,13 +5,19 @@ import re
 import sys
 
 O = Path(__file__).resolve().parent
-PROYECTO = O.parent.parent
+try:
+    from bolivar_en_cifras.rutas import PORTADA
+except ModuleNotFoundError:
+    # Una copia independiente del kit puede reutilizar la cabecera incluida.
+    PORTADA = O.parent / "pagina principal/Bolivar-en-Cifras.html.html"
+
+SITIO = O.parent
 
 
 def main():
-    portada = PROYECTO / "Bolivar-en-Cifras.html.html"
+    portada = PORTADA
     if portada.is_file():
-        sys.path.insert(0, str(PROYECTO / "sitio/codigo/demografia"))
+        sys.path.insert(0, str(SITIO / "codigo/demografia"))
         from marco_tableros import extraer_componente, enlace_desde_tablero
         fuente = portada.read_text(encoding="utf-8")
         cabecera = extraer_componente(fuente, "header", "cabecera-sitio")[0]

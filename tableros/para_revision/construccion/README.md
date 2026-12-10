@@ -7,10 +7,10 @@ Versión inicial del tablero de Construcción con tres secciones: Licencias (ELI
 Desde la raíz del proyecto:
 
 ```powershell
-python -X utf8 sitio/codigo/construccion/build_construccion.py
+uv run --locked python -X utf8 codigo/construccion/build_construccion.py
 ```
 
-El proceso genera `construccion.html` en esta carpeta. El controlador está en `sitio/codigo/construccion/construccion.js` y los recursos locales del kit en `sitio/recursos/tableros/construccion_kit/`.
+El proceso genera `construccion.html` en esta carpeta. El controlador está en `codigo/construccion/construccion.js` y los recursos locales del kit en `recursos/tableros/construccion_kit/`.
 
 ## Cobertura y reglas
 
