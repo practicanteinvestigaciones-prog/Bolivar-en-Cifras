@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulación: el tablero dentro del micrositio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:#fff;color:#3b4250}
+.sim{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#22262e;color:#fff;font-size:14px;padding:9px 16px;position:sticky;top:0;z-index:5}
+.sim button{font:inherit;border:1px solid #59606e;background:none;color:#fff;border-radius:100px;padding:5px 14px;cursor:pointer}.sim button[aria-pressed=true]{background:#fff;color:#22262e;font-weight:600}
+.cab{height:78px;border-bottom:1px solid #e3e6eb;display:flex;align-items:center;gap:26px;padding:0 5vw}.g{background:#e3e6eb;border-radius:5px}
+.cont{max-width:1280px;margin:0 auto;padding:30px 20px 60px}.t{height:26px;width:340px;margin-bottom:12px}.l{height:12px;margin:8px 0}
+iframe{display:block;width:100%;border:0;background:#EEF2F8}.inc iframe{height:690px;border-radius:14px;margin:24px 0;box-shadow:0 2px 18px rgba(4,39,90,.16)}
+.lanza{display:none;align-items:center;gap:22px;width:100%;margin:24px 0;border:0;border-radius:14px;background:#0B3777;color:#fff;padding:24px 28px;text-align:left;font:inherit;cursor:pointer}.lanza:hover{background:#04275A}
+.lanza b{display:block;font-size:22px}.lanza em{margin-left:auto;font-style:normal;font-weight:700;background:#FC8900;color:#04275A;border-radius:100px;padding:10px 20px;white-space:nowrap}
+.ven .lanza{display:flex}.ven .inc iframe{display:none}
+dialog{width:96vw;height:94vh;max-width:none;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden}dialog::backdrop{background:rgba(4,20,48,.72)}dialog iframe{height:100%}
+.x{position:absolute;right:14px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid #DDE3EC;background:#fff;color:#0B3777;font-size:20px;line-height:1;cursor:pointer}
+</style></head><body>
+<div class="sim" role="group"><span>Simulación. Lo gris es relleno del micrositio.</span><button aria-pressed="true" data-m="inc">Insertado en la página</button><button aria-pressed="false" data-m="ven">Se abre en una ventana</button></div>
+<div class="cab"><div class="g" style="width:150px;height:38px"></div><div class="g" style="width:80px;height:12px;margin-left:auto"></div><div class="g" style="width:80px;height:12px"></div><div class="g" style="width:80px;height:12px"></div></div>
+<div class="cont" id="c"><div class="g t"></div><div class="g l"></div><div class="g l" style="width:70%"></div>
+<div class="inc"><iframe src="tablero_global.html" title="Bolívar en Cifras" allow="fullscreen" allowfullscreen></iframe></div>
+<button class="lanza"><svg width="56" height="56" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#04275A"/><rect x="8" y="19" width="5" height="9" rx="1" fill="#F25100"/><rect x="15.5" y="14" width="5" height="14" rx="1" fill="#FC8900"/><rect x="23" y="8" width="5" height="20" rx="1" fill="#FFB600"/></svg><span><b>Bolívar en Cifras</b>15 temas del departamento en un tablero</span><em>Abrir tablero</em></button>
+<div class="g l"></div><div class="g l" style="width:85%"></div><div class="g l" style="width:60%"></div></div>
+<dialog id="d" aria-label="Bolívar en Cifras"><button class="x" aria-label="Cerrar">×</button></dialog>
+<script>
+const d=document.getElementById('d');
+document.querySelector('.sim').onclick=e=>{const m=e.target.dataset.m;if(!m)return;document.body.className=m==='ven'?'ven':'';document.querySelectorAll('.sim button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))};
+document.querySelector('.lanza').onclick=()=>{if(!d.querySelector('iframe'))d.insertAdjacentHTML('afterbegin','<iframe src="tablero_global.html?ventana" title="Bolívar en Cifras" allow="fullscreen" allowfullscreen></iframe>');d.showModal()};
+d.querySelector('.x').onclick=()=>d.close();
+</script></body></html>

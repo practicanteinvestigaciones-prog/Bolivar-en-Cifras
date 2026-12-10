@@ -7,6 +7,8 @@ Estas páginas son prototipos o entregas de Drive pendientes de aprobación form
 | Tema | HTML para revisar | Archivo de construcción | Estado |
 | --- | --- | --- | --- |
 | Construcción | [construccion/construccion.html](construccion/construccion.html) | `../../codigo/construccion/build_construccion.py` | En revisión |
+| Construcción, tablero completo | [construccion_completo/construccion_v11.html](construccion_completo/construccion_v11.html) | `../../codigo/construccion/construir_completo.py` | En revisión |
+| Tablero global | [tablero_global/tablero_global.html](tablero_global/tablero_global.html) | `../../codigo/tablero_global/construir.py` | En revisión |
 
 Abre el [índice](index.html) para navegar a cada HTML. Los datos procesados están en `../../datos/datos_procesados/<tema>/`. Los originales disponibles están en `../../datos/datos_crudos/<tema>/`. Las plantillas y los recursos reutilizables están en la raíz del proyecto; las bitácoras, en `../../docs/indicadores/`.
 

@@ -76,6 +76,8 @@ La revisión de la etapa 2 comprobó 168 rutas locales sin faltantes. Salud y Co
 | Educación | `codigo/educacion/aplicar_kit_educacion.py` |
 | Seguridad | `codigo/seguridad/kit/build_seguridad_kit.py` |
 | Construcción | `codigo/construccion/build_construccion.py` |
+| Construcción, tablero completo (en revisión) | `codigo/construccion/construir_completo.py` |
+| Tablero global (en revisión) | `codigo/tablero_global/construir.py` · [cómo agregar un tema](codigo/tablero_global/README.md) |
 
 Los archivos de trabajo de Salud y Competitividad se conservan en `archivo_versiones/<tema>/2026-12-09-aprobacion-kit/revision_aprobada/`; sus HTML vigentes están en `tableros/aprobados/`.
 

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>/*__TITULO__*/</title>
+<style>/*__FUENTES__*/</style><style>/*__ESTILOS__*/</style><style>/*__ARMAZON_CSS__*/</style><style>/*__CSS_TEMA__*/</style></head>
+<body class="tema-doc">
+<div class="app">
+  <div class="barra">
+    <button class="ico" id="az-casa" title="Volver al inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <h1>/*__TITULO__*/</h1>
+    <div class="vistas" id="az-vistas" role="group" aria-label="Vista del tema"></div>
+    <div class="filtros"><div id="az-campos"></div>
+      <button class="ico" id="az-reset" title="Restablecer" aria-label="Restablecer filtros"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+      <button class="ico" id="az-csv" title="Descargar los datos (CSV)" aria-label="Descargar los datos"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+      <button class="ico" id="az-bnotas" title="Fuente, método y definiciones" aria-label="Fuente, método y definiciones"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></svg></button>
+      <button class="btn-p" id="az-pres" title="Pantalla completa con las ideas clave" aria-label="Presentar"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z"/></svg><span>Presentar</span></button>
+    </div>
+  </div>
+  <section class="mapa" aria-label="Mapa del tema">
+    <header><label class="indm"><span class="oculto">Indicador del mapa</span><select id="az-ind"></select></label><p><b id="az-mt"></b> <span id="az-ms"></span></p></header>
+    <div id="lienzo"></div><button class="zoom" id="az-zoom"></button>
+    <div class="tira" id="az-tira"></div><p class="fuente" id="az-fuente"></p>
+  </section>
+  <main class="cuerpo" id="az-cuerpo"></main>
+  <footer class="pie"><button class="play" id="az-play"></button><div class="anios" id="az-anios" role="group" aria-label="Año"></div><div class="lectura" id="az-lectura" aria-live="polite"></div></footer>
+  <div class="pres"><p id="az-ptxt" aria-live="polite"></p><div class="ctl"><button class="ico" id="az-pant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="az-pn"></span><button class="ico" id="az-psig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="ico" id="az-px" aria-label="Salir de la presentación"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+</div>
+<div id="tip" role="tooltip"></div>
+<dialog id="az-notas" aria-label="Fuente, método y definiciones"></dialog>
+<div id="original" hidden>
+<!--__ORIGINAL__-->
+</div>
+</body></html>

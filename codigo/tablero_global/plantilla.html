@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolívar en Cifras (prototipo)</title>
+<style id="css-f">/*__FUENTES__*/</style>
+<style id="css-e">/*__ESTILOS__*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pers" viewBox="0 0 20 33"><circle cx="10" cy="6" r="4.6"/><path d="M3.2 19.5c0-4.4 2.6-7 6.8-7s6.8 2.6 6.8 7v3.200c0 1-.8 1.600-1.700 1.600h-.5l-.7 6.200c-.1.900-.8 1.500-1.600 1.500H7.700c-.8 0-1.500-.6-1.600-1.500l-.7-6.200h-.5c-.9 0-1.700-.6-1.700-1.600z"/></symbol></svg>
+<div class="app">
+  <div class="rail"><nav id="temas" aria-label="Temas de Bolívar en Cifras"></nav></div>
+  <div class="barra">
+    <button class="ico" id="b-casa" title="Volver al inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <h1 id="titulo">Bolívar en Cifras</h1>
+    <div class="vistas" id="vistas" role="group" aria-label="Vista del tema"></div>
+    <div class="filtros" id="filtros">
+      <label class="campo" title="Departamento"><i></i><select id="f-d" aria-label="Departamento"></select></label>
+      <label class="campo" title="Comparar con otro departamento"><i class="c"></i><select id="f-c" aria-label="Comparar con"></select></label>
+      <div class="seg" id="f-s" role="group" aria-label="Sexo"><button data-s="total">Todos</button><button data-s="mujer">Mujeres</button><button data-s="hombre">Hombres</button></div>
+      <button class="ico" id="b-reset" title="Restablecer" aria-label="Restablecer filtros"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+      <button class="ico" id="b-csv" title="Descargar los datos de la selección (CSV)" aria-label="Descargar los datos de la selección"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+      <button class="ico" id="b-notas" title="Fuente, método y definiciones" aria-label="Fuente, método y definiciones"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.2"/></svg></button>
+      <button class="btn-p" id="b-pres" title="Pantalla completa con las ideas clave" aria-label="Presentar"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z"/></svg><span>Presentar</span></button>
+    </div>
+  </div>
+  <section class="mapa" aria-label="Mapa de departamentos">
+    <header><h2 id="m-t"></h2><p id="m-s"></p></header>
+    <div id="lienzo"></div><button class="zoom" id="b-zoom"></button>
+    <div class="tira" id="tira"></div>
+    <p class="fuente" id="fuente">Fuente: DANE, GEIH 2022-2025. Cálculos: Investigaciones Económicas, CCC.</p>
+  </section>
+  <main class="cuerpo" id="cuerpo"></main>
+  <footer class="pie" id="pie">
+    <button class="play" id="b-play"></button>
+    <div class="anios" id="anios" role="group" aria-label="Año"></div>
+    <p class="lectura" id="lectura" aria-live="polite"></p>
+  </footer>
+  <div id="marcos"></div>
+  <div class="pres"><p id="p-txt" aria-live="polite"></p><div class="ctl"><button class="ico" id="p-ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="p-n"></span><button class="ico" id="p-sig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="ico" id="p-x" aria-label="Salir de la presentación"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+</div>
+<div id="tip" role="tooltip"></div>
+<template id="pai">/*__PAISAJE__*/</template>
+<dialog id="notas" aria-labelledby="nt"></dialog>
+<!-- cada tema integrado va comprimido (gzip en base64) y se abre solo cuando se elige -->
+/*__TEMAS__*/
+<script>
+const D=/*__DATOS__*/null;
+const INICIO=/*__INICIO__*/null;
+/*__DEFS__*/
+/*__CODIGO__*/
+</script>
+</body></html>
