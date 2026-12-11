@@ -1,6 +1,6 @@
 # Recuperación y localización de fuentes — 10 de diciembre de 2026
 
-Se verificaron **80 archivos únicos, 149.079.448 bytes**, contra el tamaño y MD5 de Drive; se registró SHA256 local. Las copias existentes idénticas se reutilizaron y los nombres originales requeridos por los procesos se conservaron sin reemplazar archivos. Drive se consultó en lectura.
+Se verificaron **80 archivos originales, 149.079.448 bytes**, contra el tamaño y MD5 de Drive; se registró SHA256 local. El total cuenta rutas de originales, incluidos los nombres distintos con contenido idéntico explicados más abajo. Las copias existentes idénticas se reutilizaron y los nombres originales requeridos por los procesos se conservaron sin reemplazar archivos. Drive se consultó en lectura.
 
 ## Recuperado y reproducido
 
@@ -39,5 +39,13 @@ La vía siguiente es recuperar/consolidar esos extractos y conciliar la valoraci
 - [Guía de procesamiento](../procesamiento.md): comandos, configuración y límites de la etapa 3.
 
 Los libros grandes de SINEB e ICA utilizan Git LFS. Los CSV y Markdown originales recuperados tienen `-text` para conservar exactamente sus bytes. Tras clonar se requiere `git lfs pull`.
+
+## Aclaraciones verificadas el 11 de diciembre de 2026
+
+- Los JSON de recuperación y verificación tienen funciones distintas: el primero es el manifiesto de originales que leen las pruebas y el segundo registra resultados y cortes. Las fechas de esta revisión y los cortes de 2025–2026 son coherentes con la fecha de trabajo.
+- Las huellas se calculan por bloques de 1 MiB. MD5 permite cotejar metadatos de Drive, sin uso de seguridad; SHA-256 también se exige para cada original. El mayor de los 80 archivos ocupa 14.201.300 bytes. Los 8,43 GB de GEIH siguen fuera del manifiesto de recuperados.
+- `censo-bufalo-202.xlsx` conserva el nombre original de Drive y del índice del ICA. Su fila en `datos/datos_crudos/inflacion/ica_censo/indice.csv` asigna explícitamente 2021; el procesamiento obtiene el año de esa columna, sin inferirlo del nombre.
+- Los tres libros `equinos-caprinos-ovinos-censos-2020[-1|-2].xlsx` tienen contenido idéntico comprobado por SHA-256. El índice utiliza sus nombres para seleccionar, respectivamente, Equinos (sin sufijo), Ovinos (`-1`) y Caprinos (`-2`). Se conservan como originales; eliminarlos requiere adaptar antes las referencias del índice. El procesamiento descarta repeticiones por municipio, especie y año.
+- Las dos copias de `imp_202407.csv`, con IDs `13lo7vyoVsc4fTa7KX2Xr77V5z3o0Ukxu` y `1EXsv6J6N1vcAGZ3nhpZi7n4qEyFErlim`, tienen igual tamaño, MD5 y SHA-256 en los metadatos actuales de Drive. La evidencia se añadió en `comercio.conciliacion_copias` del catálogo de pendientes. Se deben conservar ambos IDs y procesar una sola copia al materializarlas. La comprobación no incluyó descarga ni validación de registros y no resuelve la conciliación FOB–FOB.
 
 Además de las fuentes anteriores, siguen pendientes la conciliación de Seguridad con toda la cobertura aprobada, los constructores de Salud y Competitividad (etapa 4), el paquete publicable (etapa 5) y la automatización (etapa 6).
