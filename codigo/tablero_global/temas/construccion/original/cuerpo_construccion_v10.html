@@ -1,0 +1,973 @@
+<style>
+  .ctrl[hidden] { display:none !important; }
+  .ctrl { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:4px 0 10px; font-size:.85rem; color:var(--brand); }
+  .ctrl label { display:flex; align-items:center; gap:8px; font-weight:600; }
+  .ctrl input[type=range] { width:min(380px, 60vw); accent-color:var(--acento); }
+  .ctrl .per { font-weight:700; color:var(--serie2); min-width:110px; }
+  .play { font:inherit; font-size:.85rem; font-weight:700; width:38px; height:38px; border-radius:50%; border:0; background:var(--acento); color:#fff; cursor:pointer; box-shadow:0 6px 14px rgba(252,137,0,.35); }
+  .play:hover { transform:scale(1.06); }
+  .lead { background:#fff; border-left:5px solid var(--acento); border-radius:14px; padding:12px 16px; margin:4px 0 14px; font-size:.98rem; line-height:1.55; box-shadow:0 18px 40px rgba(112,144,176,.10); }
+  .lead b { color:var(--brand); }
+  .eq { display:block; margin-top:6px; font-size:.72rem; color:var(--serie2); font-weight:600; }
+  .casitas { display:grid; grid-template-columns:repeat(10, 1fr); gap:5px; max-width:430px; }
+  .casitas svg { width:100%; height:auto; opacity:0; transform:scale(.3); transition:opacity .3s ease, transform .3s ease; }
+  .casitas.vivo svg { opacity:1; transform:none; }
+  .leyenda-c { display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0 0; font-size:.84rem; }
+  .leyenda-c span { display:inline-flex; align-items:center; gap:6px; } .leyenda-c i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  .ficha { background:var(--fondo); border-radius:16px; padding:14px 16px; }
+  .ficha h3 { margin:0; color:var(--brand); font-size:1.2rem; } .ficha .big { font-size:1.6rem; font-weight:700; color:var(--serie2); margin:4px 0; }
+  .ficha p { margin:4px 0; font-size:.86rem; color:#374151; line-height:1.45; }
+  .comp { width:100%; border-collapse:collapse; font-size:.86rem; }
+  .comp th { text-align:left; color:var(--gris); font-weight:600; font-size:.76rem; padding:6px 6px; border-bottom:1px solid var(--linea); }
+  .comp td { padding:7px 6px; border-bottom:1px solid var(--linea); vertical-align:middle; }
+  .comp td { text-align:left; } .comp td.ind { color:#1F2937; width:34%; } .comp td.ind small { display:block; color:var(--gris); font-size:.72rem; }
+  .comp .barra { position:relative; height:18px; border-radius:6px; background:#EEF1F6; overflow:hidden; }
+  .comp .barra i { position:absolute; left:0; top:0; bottom:0; border-radius:6px; transition:width .8s cubic-bezier(.2,.7,.2,1); }
+  .comp .barra span { position:relative; z-index:1; padding-left:6px; font-size:.78rem; font-weight:600; line-height:18px; }
+  .comp .gana { color:var(--serie2); font-weight:700; }
+  .embudo-txt { font-size:.95rem; line-height:1.55; }
+  .calc-c { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; align-items:end; }
+  .calc-c label { display:flex; flex-direction:column; gap:4px; font-size:.82rem; font-weight:600; color:var(--brand); }
+  .calc-c input { font:inherit; padding:7px 12px; border:1.5px solid var(--acento); border-radius:100px; }
+  .res-c { margin-top:12px; background:var(--fondo); border-radius:14px; padding:12px 14px; }
+  .res-c .big { font-size:1.6rem; font-weight:700; color:var(--brand); }
+  .aviso { font-size:.78rem; color:#8A4B00; background:#FFF4E6; border-radius:10px; padding:6px 10px; margin:6px 0; }
+  .graf.xalto { height:680px; } .graf.bajo { height:260px; } .graf.reloj { height:520px; }
+  h3.st { margin:14px 0 2px; font-size:1rem; color:var(--brand); }
+  @media (max-width:620px) { .graf.xalto { height:760px; } .graf.reloj { height:420px; } .calc-c { grid-template-columns:1fr; } }
+  .marco { display:block !important; max-width:1180px !important; margin:0 auto !important; padding:0 !important; } .marco main { max-width:1180px !important; margin:0 auto !important; }
+  .depsel { display:flex; flex-direction:column; justify-content:center; gap:3px; padding:8px 14px; border-radius:18px; background:var(--acento); color:#fff; box-shadow:0 12px 26px rgba(252,137,0,.28); }
+  .depsel span { font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; } .depsel small { font-size:.7rem; opacity:.9; }
+  .depsel select { font:inherit; font-weight:700; font-size:1rem; color:var(--brand); border:0; border-radius:10px; padding:5px 8px; background:#fff; cursor:pointer; }
+  .tarjeta.sd .v { color:var(--gris); font-size:1.4rem; }
+  .nd, .nc, .nca, .nic, .nlg { display:contents; }
+  @media (max-width:760px) { .depsel { grid-column:1 / -1; flex-direction:row; align-items:center; padding:6px 10px; } .depsel small { display:none; } .depsel select { flex:1; } }
+  .secciones { position:sticky; top:0; z-index:20; display:grid; grid-template-columns:minmax(190px, .8fr) repeat(3, 1fr); gap:12px; padding:12px 16px 10px; background:rgba(245,247,251,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .secciones button { display:flex; align-items:center; gap:12px; text-align:left; font:inherit; padding:12px 16px; border-radius:18px; border:1.5px solid var(--linea); background:#fff; color:var(--brand); cursor:pointer; box-shadow:0 12px 26px rgba(112,144,176,.14); transition:background .25s, color .25s, transform .2s, box-shadow .25s; }
+  .secciones button:hover { transform:translateY(-2px); border-color:var(--acento); }
+  .secciones button b { display:block; font-size:1rem; } .secciones button small { display:block; font-size:.76rem; color:var(--gris); margin-top:2px; }
+  .secciones button .ic { flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:#FFF4E6; color:var(--brand); }
+  .secciones button[aria-selected="true"] { background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 14px 30px rgba(11,55,119,.28); }
+  .secciones button[aria-selected="true"] small { color:rgba(255,255,255,.75); } .secciones button[aria-selected="true"] .ic { background:rgba(255,255,255,.14); color:#fff; }
+  [data-tab][hidden] { display:none !important; }
+  .sigue { display:flex; justify-content:flex-end; margin:-4px 0 18px; } .sigue .btn { border-color:var(--acento); }
+  @media (max-width:760px) { .secciones { gap:6px; padding:8px; grid-template-columns:repeat(3, 1fr); } .secciones button { flex-direction:column; text-align:center; gap:4px; padding:8px 6px; } .secciones button small { display:none; } .secciones button b { font-size:.78rem; } .secciones button .ic { width:30px; height:30px; } }
+  h3.st, .panel > h2 { display:flex; align-items:center; gap:8px; }
+  .bi { flex:none; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--acento); background:#fff; color:var(--acento); font:700 12px/1 Georgia, serif; font-style:italic; cursor:pointer; display:inline-grid; place-items:center; padding:0; transition:background .2s, color .2s, transform .2s; }
+  .bi:hover { transform:scale(1.1); } .bi.on { background:var(--acento); color:#fff; }
+  .fi { margin:6px 0 12px; padding:12px 16px; background:#F5F8FC; border-left:4px solid var(--brand); border-radius:0 12px 12px 0; font-size:.84rem; line-height:1.5; color:#1F2937; }
+  .fi p { margin:0 0 6px; } .fi b { color:var(--brand); } .fi i { color:#4B5563; }
+  .fi .dgs { margin-top:8px; padding-top:8px; border-top:1px solid var(--linea); } .fi .dgs > b { display:block; margin-bottom:4px; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+  .dg summary { cursor:pointer; color:var(--brand); font-weight:600; padding:2px 0; } .dg p { margin:4px 0 6px 14px; } .dg .fte, .fte { font-size:.72rem; color:var(--gris); }
+  .leer { display:block; margin:4px 0 10px; padding:10px 14px; background:#FFF7EC; border-radius:12px; font-size:.84rem; line-height:1.5; color:#374151; }
+  .leer .lt { display:inline-block; margin-right:8px; font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--acento); border-radius:6px; padding:2px 8px; } .leer b { color:var(--brand); }
+  #t-glos td { vertical-align:top; text-align:left; font-size:.8rem; line-height:1.45; } #t-glos td:last-child { min-width:220px; }
+  @keyframes abre { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .fi { animation:none; } }
+  .filtros.barra { position:sticky; top:var(--tabsH, 84px); z-index:19; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 26px; margin:0 16px 16px; padding:10px 18px 8px; background:#fff; border:1px solid var(--linea); border-radius:16px; box-shadow:0 10px 24px rgba(112,144,176,.14); }
+  .filtros.barra label { font-size:.86rem; color:var(--brand); font-weight:600; display:flex; align-items:center; gap:8px; }
+  .filtros.barra .fnota { flex-basis:100%; text-align:center; font-size:.74rem; color:var(--gris); } .filtros.barra .fnota b { color:var(--brand); font-weight:600; }
+  @media (max-width:760px) { .filtros.barra { position:static; margin:0 8px 12px; gap:8px 12px; } .filtros.barra label { flex:1 1 45%; flex-direction:column; align-items:stretch; gap:2px; font-size:.78rem; } }
+</style>
+<div class="marco">
+<nav class="secciones" id="tabs" aria-label="Departamento y secciones del tablero">
+    <label class="depsel"><span>Departamento</span><select id="f-dep" aria-label="Departamento que muestra el tablero"></select><small>todo el tablero cambia</small></label>
+    <button role="tab" data-t="1" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="#FC8900" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b>Panorama</b><small>El ciclo hoy, PIB y empleo</small></span></button>
+    <button role="tab" data-t="2" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20V9l5-4 5 4v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 20v-7h6v7M2 20h20" fill="none" stroke="#FC8900" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b>Licencias y obras</b><small>Lo que se aprueba y se construye</small></span></button>
+    <button role="tab" data-t="3" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20h18M6 20v-6M11 20V9M16 20v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 8l6-4 4 3 6-3" fill="none" stroke="#FC8900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Insumos, costos y financiación</b><small>Cemento, concreto, precios y créditos</small></span></button>
+  </nav>
+  <div class="filtros barra" data-tab="1" role="group" aria-label="Filtros de Panorama"><label>Comparar con departamento <select id="f-comp"></select></label><label>Año <select id="f-pib-a"></select></label><span class="fnota"><span class="nd">Bolívar</span> aparece siempre (se cambia arriba, en <b>Departamento</b>). <b>Comparar:</b> se suma a los gráficos del PIB, al mapa y al comparador · <b>Año:</b> mapa del PIB departamental.</span></div>
+  <div class="filtros barra" data-tab="2" role="group" aria-label="Filtros de Licencias y obras"><label>Año <select id="f-a2"></select></label><label>Municipio <select id="f-cas-m"></select></label><label>Tipo de obra <select id="f-dur-s"></select></label><label>Comparar con ciudad <select id="f-dur-k"></select></label><span class="fnota"><b>Año y municipio:</b> viviendas por tipo y mapa municipal (el viaje de 100 m² muestra el acumulado y, en letra pequeña, el año elegido) · <b>Tipo de obra y ciudad:</b> cuánto tarda una obra (el Censo de Edificaciones mide ciudades, no departamentos).</span></div>
+  <div class="filtros barra" data-tab="3" role="group" aria-label="Filtros de Insumos, costos y financiación"><label>Comparar con departamento <select id="f-dep3"></select></label><label>Comparar con ciudad <select id="f-ciu3"></select></label><span class="fnota"><b>Departamento:</b> carrera del cemento y crédito promedio · <b>Ciudad:</b> costos por ciudad y precio de la vivienda nueva (estos índices se miden por ciudad).</span></div>
+<style>@media print { .revela { opacity: 1 !important; transform: none !important; } }</style>
+<main>
+  <p class="lead" id="lead" data-tab="1"></p>
+  <section class="tarjetas" id="tarjetas" data-tab="1"></section>
+
+  <section class="panel" id="s-reloj" data-tab="1">
+    <h2 data-i="reloj">El reloj del ciclo de la construcción en <span class="nd">Bolívar</span></h2>
+    <p class="sub">Hasta cinco indicadores de la construcción en <span class="nd">Bolívar</span>, cada uno en su fase del ciclo. Los indicadores suelen girar en el sentido del reloj: recuperación → auge → desaceleración → contracción. La estela muestra los cuatro trimestres anteriores.</p>
+    <p class="clave" id="k-reloj"></p>
+    <div class="ctrl"><button class="play" id="p-reloj" aria-label="Reproducir">▶</button><input type="range" id="r-reloj" aria-label="Trimestre"><span class="per" id="t-reloj"></span></div>
+    <div class="graf reloj" id="g-reloj"></div>
+    <p class="nota">Método tipo «business cycle tracer» (Statistics Netherlands): suma de 4 trimestres, tendencia con filtro Hodrick-Prescott (λ = 1.600), brecha estandarizada. Licencias: solo municipios con cobertura desde 2015. Obras iniciadas: área urbana de <span class="nc">Cartagena</span> (si el departamento tiene una en el CEED), con la serie publicada más larga de municipios constantes. <b>El último trimestre es provisional:</b> la tendencia se recalcula con cada dato nuevo. <span id="est-reloj"></span> <span id="cem-reloj"></span> Fuentes: DANE (ELIC, ECG, CEED, FIVI). Cálculos propios.</p>
+  </section>
+
+  <section class="panel" id="s-peso" data-tab="1">
+    <h2>Peso en la economía</h2>
+    <p class="sub"><span id="sub-peso"></span> PIB: DANE, cuentas departamentales base 2015 (2024 provisional, 2025 preliminar). Empleo: DANE, GEIH (anexo departamental y cálculos propios de informalidad).</p>
+    <p class="clave" id="k-peso"></p>
+    <div class="dos"><div><h3 class="st" data-i="pib">Construcción como % del PIB</h3><div class="graf medio" id="g-pib"></div></div>
+      <div><h3 class="st" data-i="pibcr">Crecimiento real del valor agregado de la construcción (%)</h3><div class="graf medio" id="g-pibcr"></div></div></div>
+    <div class="dos"><div><h3 class="st" data-i="mapapib">% del PIB departamental, <span id="pib-a-t">2025</span> (clic para comparar)</h3><div class="graf mapa" id="g-mapa-pib"></div></div>
+      <div><h3 class="st" data-i="emp">Ocupados en construcción e informalidad</h3><div class="graf medio" id="g-emp"></div>
+        <p class="nota">Informalidad: definición DANE (resolución OIT), calculada con el factor de expansión departamental; disponible 2022-2025. Sin Bogotá (no está en el anexo departamental) ni los nueve departamentos que la GEIH no publica por separado.<span id="enc-emp"></span></p></div></div>
+    <h3 class="st" data-i="comp"><span class="nd">Bolívar</span> frente a otro departamento</h3>
+    <div class="tabla-scroll"><table class="comp" id="t-comp"></table></div>
+  </section>
+
+  <div class="sigue" data-tab="1"><button class="btn" data-ir="2">Seguir con: Licencias y obras →</button></div>
+  <section class="panel" id="s-lic" data-tab="2">
+    <h2 data-i="licmes">Lo que se aprueba: licencias de construcción</h2>
+    <p class="sub">Área aprobada en licencias (obra nueva y ampliaciones), todos los municipios de <span class="nd">Bolívar</span> desde 2019. DANE, Estadísticas de Licencias de Construcción (ELIC). <span id="corte-lic"></span></p>
+    <p class="clave" id="k-lic"></p>
+    <div class="graf" id="g-lic-mes"></div>
+    <div class="dos">
+      <div><h3 class="st" data-i="casitas">De cada 100 viviendas licenciadas…</h3>
+        <div class="ctrl" hidden><select id="f-cas-a" aria-hidden="true"></select></div>
+        <div class="casitas" id="casitas"></div><div class="leyenda-c" id="ley-cas"></div><p class="embudo-txt" id="txt-cas"></p></div>
+      <div><h3 class="st" data-i="licvis">Unidades de vivienda licenciadas en <span class="nd">Bolívar</span></h3><div class="graf medio" id="g-lic-vis"></div>
+        <p class="nota">VIP: vivienda de interés prioritario. VIS: vivienda de interés social (aquí, sin la VIP). Clasificación declarada en la licencia.</p></div>
+    </div>
+    <h3 class="st" data-i="mpio">Municipio por municipio</h3>
+    <div class="ctrl"><button class="play" id="p-mpio" aria-label="Reproducir">▶</button><input type="range" id="r-mpio" aria-label="Año"><span class="per" id="t-mpio"></span></div>
+    <div class="dos"><div class="graf mapa" id="g-mapa-mpio"></div>
+      <div><div class="ficha" id="ficha-mpio"></div><div class="graf bajo" id="g-mpio-serie"></div><p class="nota" id="nota-mpio"></p></div></div>
+    <div class="graf" id="g-mpio-rank"></div>
+    <h3 class="st" data-i="licdpto">Los departamentos: área licenciada en lo corrido del año frente al mismo periodo del año anterior</h3>
+    <div class="graf xalto" id="g-lic-dpto"></div>
+    <div class="dos"><div><h3 class="st" data-i="licdest">Destinos no residenciales en <span class="nd">Bolívar</span>, último año completo</h3><div class="graf medio" id="g-lic-dest"></div></div>
+      <div><h3 class="st" data-i="liclarga">Serie larga: <span class="nlg">Cartagena y Magangué</span>, 2005-2025</h3><div class="graf medio" id="g-lic-larga"></div>
+        <p class="nota" id="nota-larga"></p></div></div>
+  </section>
+
+  <section class="panel" id="s-obras" data-tab="2">
+    <h2>Lo que se construye: obras en el área urbana de <span class="nc">Cartagena</span></h2>
+    <p class="sub">DANE, Censo de Edificaciones (CEED): <span class="nca">Cartagena, Turbaco y Clemencia</span>. El CEED no mide departamentos sino 23 áreas urbanas; la comparación es entre ciudades.</p>
+    <p class="clave" id="k-obras"></p>
+    <h3 class="st" data-i="embudo">El viaje de 100 m², acumulado desde 2021</h3>
+    <div class="ctrl" hidden><select id="f-emb" aria-hidden="true"></select></div>
+    <div class="dos"><div class="graf bajo" id="g-embudo"></div><p class="embudo-txt" id="txt-emb"></p></div>
+    <p class="nota"><b>Cálculo propio con dos fuentes del DANE; no es un indicador oficial.</b> Suma lo licenciado, lo iniciado y lo culminado en esos años; no sigue las mismas obras. Licencias (ELIC): suelo urbano, suburbano y rural. Obras (CEED): todas las manzanas de las cabeceras, más los centros poblados y secciones rurales donde se construye, con o sin licencia. Municipios: <span class="nca">Cartagena, Turbaco y Clemencia</span>.</p>
+    <h3 class="st" data-i="obrastrim">Área iniciada, culminada y paralizada, por trimestre</h3>
+    <div class="graf" id="g-obras-trim"></div>
+    <p class="nota"><b>Desde el II trimestre de 2024</b> el DANE verificó en campo obras que figuraban paralizadas y actualizó su estado; en el II de 2026 creó la «obra culminada parcial», que suma a las culminadas. Parte de la baja del área paralizada y del alza de la culminada puede venir de esa revisión: el DANE no publica cuánto.<span id="sismo"></span></p>
+    <h3 class="st" data-i="km">¿Cuánto tarda una obra? Porcentaje de obras que sigue sin terminar tras cada trimestre</h3>
+    <div class="dos"><div class="graf medio" id="g-km"></div><div class="graf medio" id="g-dur-mapa"></div></div>
+    <p class="nota">Ejercicio propio con el microdato del CEED (seguimiento de cada obra por su número de formulario): obras que entran como nuevas entre 2012 y 2025; curva de Kaplan-Meier (las que aún no terminan cuentan hasta el último censo, II trimestre de 2026). «Se paralizó» = estuvo detenida al menos un trimestre hasta el último censo; las obras recientes han tenido menos tiempo para detenerse, así que el total subestima. Para comparar ciudades con más tiempo de seguimiento, elija una cohorte en «Tipo de obra». Cada obra cuenta igual, sin importar su tamaño. El microdato oculta el municipio de ~4 % del área; afecta los totales de algunas áreas metropolitanas, no la duración típica.</p>
+    <div class="dos"><div><h3 class="st" data-i="obrasareas">Área iniciada en los últimos 4 trimestres, por área urbana (m²)</h3><div class="graf alto" id="g-obras-areas"></div></div>
+      <div><h3 class="st" data-i="obrasvis">Viviendas iniciadas en el área urbana de <span class="nc">Cartagena</span></h3><div class="graf alto" id="g-obras-vis"></div><p class="nota">* Año incompleto: 2020 desde el III trimestre (inicio de la serie publicada); 2026 hasta el III trimestre. Unidades del anexo N del CEED.</p></div></div>
+  </section>
+
+  <div class="sigue" data-tab="2"><button class="btn" data-ir="3">Seguir con: Insumos, costos y financiación →</button></div>
+  <section class="panel" id="s-ins" data-tab="3">
+    <h2>Insumos: cemento y concreto</h2>
+    <p class="sub">DANE, Estadísticas de Cemento Gris (ECG) y de Concreto Premezclado (EC). El cemento se mide por despachos al departamento.</p>
+    <p class="clave" id="k-ins"></p>
+    <p class="aviso" id="av-cem" hidden></p>
+    <h3 class="st" data-i="calor">Mapa de calor: cemento despachado a <span class="nd">Bolívar</span> cada mes (miles de toneladas)</h3>
+    <div class="graf alto" id="g-cem-calor"></div>
+    <h3 class="st" data-i="race">La carrera del cemento: toneladas de los últimos 12 meses</h3>
+    <div class="ctrl"><button class="play" id="p-race" aria-label="Reproducir">▶</button><input type="range" id="r-race" aria-label="Mes"><span class="per" id="t-race"></span></div>
+    <div class="graf alto" id="g-cem-race"></div>
+    <p class="nota">Solo los 19 departamentos con serie propia en el DANE; el resto se publica agrupado y no se muestra. * El DANE cuenta en Bogotá los despachos a Soacha, Funza, Chía y Mosquera; Cundinamarca va sin esos municipios.</p>
+    <div class="dos"><div><h3 class="st" data-i="canal">¿Por dónde se vende el cemento en <span class="nd">Bolívar</span>? (% de las toneladas)</h3><div class="graf medio" id="g-cem-canal"></div><p class="nota" id="nota-canal"></p></div>
+      <div><h3 class="st" data-i="conc">Concreto premezclado en <span class="nd">Bolívar</span> por destino (m³)</h3><div class="graf medio" id="g-conc"></div>
+        <p class="aviso">Desde enero de 2024 el DANE amplió el directorio de concreteras: la serie anterior no es comparable y no se muestra.</p></div></div>
+  </section>
+
+  <section class="panel" id="s-costos" data-tab="3">
+    <h2>Costos y precio de la vivienda nueva</h2>
+    <p class="sub">DANE, Índice de Costos de la Construcción de Edificaciones (ICOCED, desde 2022) e Índice de Precios de la Vivienda Nueva (IPVN). Cada departamento se ve con la ciudad que el DANE mide en cada índice; si no la mide, el gráfico lo dice. Cartagena AU reúne a Cartagena y Turbaco en los dos índices.</p>
+    <p class="clave" id="k-costos"></p>
+    <h3 class="st" data-i="tijera">La tijera: costos de construir vs. precio de la vivienda nueva en <span class="nic">Cartagena</span> (I trimestre de 2022 = 100)</h3>
+    <div class="graf" id="g-tijera"></div>
+    <p class="nota">El costo es el de todas las edificaciones, no solo vivienda. <span id="n-tij"></span></p>
+    <div class="dos">
+      <div><h3 class="st" data-i="calc">¿Cuánto costaría hoy?</h3>
+        <div class="calc-c"><label>Valor de la obra (pesos) <input id="c-monto" type="text" inputmode="numeric" value="100.000.000"></label><label>Presupuestada en <select id="c-mes"></select></label></div>
+        <div class="res-c" id="c-res"></div>
+        <p class="nota">Actualiza un presupuesto con el ICOCED de <span class="nic">Cartagena</span> (todas las edificaciones). Es una referencia promedio: cada obra tiene su propia mezcla de insumos.</p></div>
+      <div><h3 class="st" data-i="cont">Qué empujó el costo en el último año (puntos de la variación anual)</h3><div class="graf medio" id="g-cont"></div></div>
+    </div>
+    <div class="dos"><div><h3 class="st" data-i="insumos">Insumos que más subieron en <span class="nic">Cartagena</span> (variación anual, %)</h3><div class="graf alto" id="g-insumos"></div></div>
+      <div><h3 class="st" data-i="icorank">Costos: variación anual por ciudad (%)</h3><div class="graf alto" id="g-icoced-rank"></div></div></div>
+    <h3 class="st" data-i="ipvn">Precio de la vivienda nueva: variación anual (%)</h3>
+    <div class="graf medio" id="g-ipvn"></div>
+  </section>
+
+  <section class="panel" id="s-fin" data-tab="3">
+    <h2>Financiación de vivienda</h2>
+    <p class="sub">DANE, Estadísticas de Financiación de Vivienda (FIVI): créditos de vivienda desembolsados, incluidas subrogaciones y sin leasing habitacional. <b>El departamento es donde se solicitó el crédito; la vivienda puede quedar en otro.</b> Valores en pesos constantes del IV trimestre de 2021 (DANE). El DANE publica el número de viviendas financiadas; aquí se lee como número de créditos. El corte VIS / No VIS solo existe para el total nacional.</p>
+    <p class="clave" id="k-fin"></p>
+    <div class="dos"><div><h3 class="st" data-i="fivi">Créditos de vivienda solicitados en <span class="nd">Bolívar</span>, por trimestre de desembolso</h3><div class="graf medio" id="g-fivi"></div></div>
+      <div><h3 class="st" data-i="credprom">Crédito promedio por departamento de solicitud, último año completo (millones de pesos constantes de IV-2021)</h3><div class="graf xalto" id="g-credprom"></div></div></div>
+  </section>
+
+  <div class="sigue" data-tab="3"><button class="btn" data-ir="1">Volver al panorama ↑</button></div>
+  <section class="panel" id="s-notas">
+    <h2>Datos y notas</h2>
+    <div class="acciones"><button class="btn" id="b-json">Descargar los datos del tablero (JSON)</button></div>
+    <details open><summary>Fuentes y cortes</summary><div class="tabla-scroll"><table class="comp" id="t-fuentes"></table></div></details>
+    <details><summary>Glosario: definiciones oficiales del DANE</summary><p class="nota">Definiciones copiadas textualmente de los boletines técnicos y la metodología de la GEIH del DANE, con una explicación en palabras sencillas.</p><div class="tabla-scroll"><table class="comp" id="t-glos"></table></div></details>
+    <details><summary>Advertencias metodológicas</summary>
+      <p class="nota"><strong>Cifras provisionales:</strong> el DANE publica como provisionales o preliminares los datos recientes de licencias, obras, cemento, concreto, financiación y PIB, y puede revisarlos.</p>
+      <p class="nota"><strong>Censo de Edificaciones, III trimestre de 2026:</strong> el DANE no hizo el barrido completo en Pereira, Armenia, Manizales y Cali por el terremoto del 10 de agosto, ni en algunas manzanas de otras diez áreas, entre ellas Cartagena.</p>
+      <p class="nota"><strong>Licencias:</strong> el DANE amplió la cobertura municipal en 2015 y 2019. La serie principal (2019 en adelante) incluye todos los municipios; la serie larga solo los municipios con cobertura desde 2005 (en Bolívar, Cartagena y Magangué). 2026 es año corrido y se compara con los mismos meses de 2025.</p>
+      <p class="nota"><strong>Censo de Edificaciones:</strong> cubre 23 áreas urbanas, no departamentos. Las comparaciones entre áreas usan las cifras publicadas por el DANE; la duración de las obras, el microdato (cuadra con lo publicado dentro de ±0,5 % en Cartagena). El área paralizada se muestra solo como total.</p>
+      <p class="nota"><strong>Concreto:</strong> el número de concreteras que mide el DANE cambia en el tiempo: 67 en 2022, 71 en 2023 y 77 desde 2024 (<i>anex-EC-InfCobertura-oct2026.xlsx</i>). En 2024 el concreto de Bolívar casi se duplica (de 213 mil a 422 mil m³) mientras el cemento despachado a concreteras cae 15 %; por eso solo se muestra desde 2024.</p>
+      <p class="nota"><strong>Equivalencias:</strong> un bulto de cemento = 50 kg; una piscina olímpica = 2.500 m³ (50 × 25 × 2 m). Son ilustrativas.</p>
+      <p class="nota"><strong>Reloj del ciclo:</strong> describe la posición de cada serie frente a su propia tendencia; no es un pronóstico. El filtro HP se recalcula con cada dato nuevo: la fase del último trimestre es provisional.</p>
+      <p class="nota"><strong>Mapas:</strong> límites del DANE, Marco Geoestadístico Nacional 2024, simplificados para la web.</p>
+    </details>
+  </section>
+</main>
+</div>
+<footer><div class="linea"></div>Fuentes: DANE (ELIC, CEED, ECG, EC, ICOCED, IPVN, FIVI, GEIH, cuentas departamentales). Cálculos: Área de Investigaciones Económicas, Cámara de Comercio de Cartagena. <span id="version"></span></footer>
+<script>
+const D = /*__DATA__*/null;
+const C = { brand:'#0B3777', acento:'#FC8900', serie2:'#D96A00', oro:'#FFB600', gris:'#66728A', t1:'#2F5E9E', t2:'#6F95CF', t3:'#A9C3E8', neg:'#1493A3', linea:'#DDE3EC' };
+const FONT = "'IBM Plex Sans', system-ui, sans-serif";
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => x == null || isNaN(x) ? '—' : Number(x).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtN = x => x == null || isNaN(x) ? '—' : Math.round(x).toLocaleString('es-CO');
+const fmtV = x => x == null || isNaN(x) ? '—' : (x > 0 ? '+' : '') + fmt(x) + ' %';
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const TR = ['I', 'II', 'III', 'IV'];
+const QUIETO = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ANIM = QUIETO ? { animation: false } : { animation: true, animationDuration: 900, animationEasing: 'cubicOut', animationDurationUpdate: 600 };
+const charts = {};
+const chart = id => charts[id] || (charts[id] = (() => { const c = echarts.init($(id), null, { renderer: 'canvas' }); c.getDom().setAttribute('role', 'img'); const so = c.setOption.bind(c);
+  c.setOption = (o, ...r) => so(conEjes(Object.assign({}, ANIM, o)), ...r); return c; })());
+const movil = () => window.innerWidth < 620;
+const sum = a => a.reduce((s, x) => s + (+x || 0), 0);
+const by = (arr, f) => arr.filter(f);
+const pct = (a, b) => b ? 100 * (a / b - 1) : null;
+const AX = { axisLine: { lineStyle: { color: C.linea } }, splitLine: { lineStyle: { color: '#EEF1F6' } } };
+// el rótulo por defecto de cada eje se completa aquí, sin pisar el formato propio de cada gráfico
+const ejeN = v => Number(v).toLocaleString('es-CO', { maximumFractionDigits: 1 }), ejeP = v => ejeN(v) + ' %';
+const ejeM = v => Math.abs(v) >= 1e6 ? ejeN(v / 1e6) + ' M' : Math.abs(v) >= 1e3 ? ejeN(v / 1e3) + ' mil' : ejeN(v);
+const conEjes = o => { ['xAxis', 'yAxis'].forEach(k => { if (!o[k]) return; const f = a => Object.assign({}, a, { axisLabel: Object.assign({ color: C.gris, fontSize: 11 }, a.type === 'value' ? { formatter: ejeN } : {}, a.axisLabel) }); o[k] = Array.isArray(o[k]) ? o[k].map(f) : f(o[k]); }); return o; };
+const base = o => Object.assign({ textStyle: { fontFamily: FONT, color: '#2D2727' }, grid: { left: 10, right: 16, top: 34, bottom: 30, containLabel: true },
+  tooltip: { trigger: 'axis', confine: true, textStyle: { fontFamily: FONT } }, legend: { top: 0, textStyle: { color: C.gris, fontSize: 11 }, itemWidth: 12, itemHeight: 8 } }, o);
+const miles = x => Math.abs(x) >= 1e6 ? fmt(x / 1e6) + ' M' : Math.abs(x) >= 1e3 ? fmt(x / 1e3, 0) + ' mil' : fmtN(x);
+function cuenta(el, fin, f, dur = 900) { const ini = +el.dataset.v || 0; el.dataset.v = fin; if (QUIETO) { el.textContent = f(fin); return; }
+  const t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = f(ini + (fin - ini) * e); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
+function play(btn, rng, n, paso, ms) { let t = null; const r = $(rng), b = $(btn); r.min = 0; r.max = n - 1;
+  const stop = () => { clearInterval(t); t = null; b.textContent = '▶'; };
+  b.addEventListener('click', () => { if (t) return stop(); if (+r.value >= n - 1) r.value = 0; b.textContent = '❚❚';
+    t = setInterval(() => { if (+r.value >= n - 1) return stop(); r.value = +r.value + 1; paso(+r.value); }, ms); });
+  r.addEventListener('input', () => { stop(); paso(+r.value); }); }
+
+// ---- nombres y códigos de departamento ----
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/,?\s*D\.?\s?C\.?$/, '').replace(/[0-9]+$/, '').trim();
+const COD = { 'VALLE': '76', 'NTE SANTANDER': '54', 'BOGOTA': '11', 'SAN ANDRES': '88' }, NOMB = {};
+D.geo_dpto.features.forEach(f => { COD[norm(f.properties.nom)] = f.properties.name; });
+D.elic_dpto_anual.forEach(r => { NOMB[r.c] = r.n.replace(/, D\.C\./, ''); });
+const cod = n => COD[norm(n)];
+const nomD = c => NOMB[c] || c;
+echarts.registerMap('col', D.geo_dpto);
+const tit = s => s.toLowerCase().replace(/(^|\s|-|\()(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|El|Los|Las|Y) /g, s => s.toLowerCase());
+const NOMM = {}; D.geo_mpio.features.forEach(f => { NOMM[f.properties.name] = tit(f.properties.nom); });
+D.elic_mpio.forEach(r => { NOMM[String(r.c)] = r.n; });
+// ciudad de cada departamento en las operaciones que se miden por ciudad (CEED, ICOCED, IPVN)
+const AREA = { '05': 'MEDELLIN', '08': 'BARRANQUILLA', '11': 'BOGOTA', '13': 'CARTAGENA', '15': 'TUNJA', '17': 'MANIZALES', '18': 'FLORENCIA', '19': 'POPAYAN', '20': 'VALLEDUPAR',
+  '23': 'MONTERIA', '25': 'CUNDINAMARCA', '41': 'NEIVA', '47': 'SANTA', '50': 'VILLAVICENCIO', '52': 'PASTO', '54': 'CUCUTA', '63': 'ARMENIA', '66': 'PEREIRA', '68': 'BUCARAMANGA',
+  '70': 'SINCELEJO', '73': 'IBAGUE', '76': 'CALI', '85': 'YOPAL' };
+const ICO = { '05': 'Valle del Aburra', '08': 'Barranquilla AM', '11': 'Bogotá Cundinamarca AR', '25': 'Bogotá Cundinamarca AR', '13': 'Cartagena AU', '15': 'Tunja AU', '17': 'Manizales AU',
+  '19': 'Popayán AU', '20': 'Valledupar AU', '23': 'Montería AU', '41': 'Neiva AU', '47': 'Santa Marta AU', '50': 'Villavicencio AU', '52': 'Pasto AU', '54': 'Cúcuta AM', '63': 'Armenia AU',
+  '66': 'Centro Occidente AM', '68': 'Bucaramanga AM', '73': 'Ibagué AU', '76': 'Cali AU' };
+const IPV = { '05': 'Medellín AM', '08': 'Barranquilla AM', '11': 'Bogotá + Soacha', '25': 'Cundinamarca', '13': 'Cartagena AU', '17': 'Manizales AU', '19': 'Popayán AU', '41': 'Neiva AU',
+  '50': 'Villavicencio AU', '52': 'Pasto AU', '54': 'Cúcuta AM', '63': 'Armenia AU', '66': 'Pereira AM', '68': 'Bucaramanga AM', '73': 'Ibagué AU', '76': 'Cali AU' };
+const nomA = {}; D.ceed_areas.forEach(r => nomA[r.k] = r.n);
+// el DANE suma a Bogotá el cemento y el concreto que van a Soacha, Funza, Chía y Mosquera (ECG, anexo 6, nota 1; EC, anexo 3, nota 1)
+const VEC = 'Soacha, Funza, Chía y Mosquera', cemTxt = c => c === '11' ? `incluye ${VEC}` : c === '25' ? `sin ${VEC}` : '';
+const ocuR = x => x >= 10000 ? `${fmtN(x / 1000)} mil` : `${fmt(x / 1000)} mil`;   // la GEIH es una encuesta: se redondea a miles
+const sinSufijo = s => s.replace('Bogotá Cundinamarca', 'Bogotá y Cundinamarca').replace(/ (AU|AM|AR)$/, '').replace('Aburra', 'Aburrá');
+const y = (arr, sep = ' y ') => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + sep + arr[arr.length - 1];
+// gráfico sin dato: lo limpia y explica por qué
+function nada(id, txt) { const c = chart(id); c.clear(); c.setOption({ graphic: [{ type: 'text', left: 'center', top: 'middle', style: { text: txt, width: Math.max(220, $(id).clientWidth - 60), overflow: 'break', fill: C.gris, font: `14px ${FONT}`, align: 'center', lineHeight: 20 } }] }, { notMerge: true }); }
+
+// ---- corte y estado del departamento principal ----
+const UA = D.elic_corte.a, UM = D.elic_corte.m;
+const acTxt = `ene–${MES[UM - 1]} ${UA}`;
+const cemU = D.cem.reduce((m, r) => Math.max(m, r.a * 100 + r.m), 0), CA = Math.floor(cemU / 100), CM = cemU % 100;
+const FIVI_U = Math.max(...D.fivi.filter(r => D.fivi.some(q => q.a === r.a && q.t === 4)).map(r => r.a));
+const MY = [...new Set(D.elic_mpio.map(r => r.a))].sort();
+const RP = [...new Set(D.reloj.map(r => r.a * 4 + r.t - 1))].sort((a, b) => a - b);
+let B = '13', K = null, CIU = null, IC = null, IP = null, cemB = [], ceedC = [], icC = [], icU = null, ipC = [], ipU = null, REL = [], RS = [], RMX = 1, RMY = 1, mpioSel = null, mpVis = [], AMP = [];
+function setDep(c) {
+  B = c; K = AREA[c] || null; CIU = K ? nomA[K] : null; IC = ICO[c] || null; IP = IPV[c] || null;
+  cemB = by(D.cem, r => r.c === B);
+  ceedC = K ? by(D.ceed_areas, r => r.k === K).sort((a, b) => a.a * 4 + a.t - b.a * 4 - b.t) : [];
+  icC = IC ? by(D.icoced, r => r.d === IC) : []; icU = icC.length ? icC[icC.length - 1] : null;
+  ipC = IP ? by(D.ipvn, r => r.n === IP && r.i != null) : []; ipU = ipC.length ? ipC[ipC.length - 1] : null;
+  REL = by(D.reloj, r => r.c === B); RS = [...new Set(REL.map(r => r.s))];
+  RMX = REL.length ? Math.ceil(Math.max(...REL.map(r => Math.abs(r.z))) * 10) / 10 + .2 : 1; RMY = REL.length ? Math.ceil(Math.max(...REL.map(r => Math.abs(r.i || 0))) * 10) / 10 + .1 : 1;
+  echarts.registerMap('dep', { type: 'FeatureCollection', features: D.geo_mpio.features.filter(f => f.properties.d === B) });
+  AMP = K ? by(D.ceed_mpios, r => r.k === K).map(r => NOMM[r.c] || r.c) : [];
+  // selectores que dependen del departamento
+  const otros = Object.keys(NOMB).filter(x => x !== B).sort((a, b) => nomD(a).localeCompare(nomD(b), 'es')).map(x => [x, nomD(x)]);
+  const cmp = $('f-comp').value && $('f-comp').value !== B ? $('f-comp').value : (B === '08' ? '13' : '08');
+  opt('f-comp', otros); opt('f-dep3', otros); $('f-comp').value = cmp; $('f-dep3').value = cmp;
+  mpVis = [...new Set(D.elic_mpio_vis.filter(r => r.und > 0 && String(r.c).slice(0, 2) === B).map(r => String(r.c)))].sort((a, b) => (NOMM[a] || a).localeCompare(NOMM[b] || b, 'es'));
+  opt('f-cas-m', [['B', `${nomD(B)} (todos)`]].concat(mpVis.map(x => [x, NOMM[x] || x])));
+  const mps = D.geo_mpio.features.filter(f => f.properties.d === B).map(f => f.properties.name);
+  // abre en la capital; Cundinamarca no tiene capital propia en el mapa: abre en el municipio con más área licenciada
+  const mayor = D.elic_mpio_ac.filter(r => mps.includes(String(r.c))).sort((p, q) => q.area - p.area)[0];
+  mpioSel = B !== '25' && mps.includes(B + '001') ? B + '001' : mayor ? String(mayor.c) : mps[0];
+  const E = by(D.embudo, r => r.k === K).map(r => r.a); opt('f-emb', E.map(a => [a, a]).reverse()); { const ok = E.filter(a => a <= +$('f-a2').value); if (ok.length) $('f-emb').value = Math.max(...ok); } $('f-emb').hidden = !E.length;
+  const ks = [...new Set(D.dur_res.map(r => r.k))].filter(k => k !== K).sort((a, b) => nomA[a].localeCompare(nomA[b], 'es'));
+  const kv = ks.includes($('f-dur-k').value) ? $('f-dur-k').value : (K === 'BARRANQUILLA' ? 'CARTAGENA' : 'BARRANQUILLA');
+  opt('f-dur-k', ks.map(k => [k, nomA[k]])); $('f-dur-k').value = kv;
+  const ds = [...new Set(D.icoced.map(r => r.d))].filter(d => d !== 'Total' && d !== IC).sort((a, b) => a.localeCompare(b, 'es'));
+  const dv = ds.includes($('f-ciu3').value) ? $('f-ciu3').value : (IC === 'Barranquilla AM' ? 'Cartagena AU' : 'Barranquilla AM');
+  opt('f-ciu3', ds.map(d => [d, sinSufijo(d)])); $('f-ciu3').value = dv;
+  if (icC.length) { opt('c-mes', icC.map(r => [`${r.a}-${r.m}`, `${MESL[r.m - 1]} ${r.a}`]).reverse()); $('c-mes').value = '2022-1'; }
+  // textos con el nombre del departamento y de su ciudad
+  document.querySelectorAll('.nd').forEach(s => s.textContent = nomD(B));
+  document.querySelectorAll('.nc').forEach(s => s.textContent = CIU || 'la ciudad');
+  document.querySelectorAll('.nca').forEach(s => s.textContent = AMP.length ? y(AMP) : `ningún municipio de ${nomD(B)}`);
+  document.querySelectorAll('.nic').forEach(s => s.textContent = IC ? sinSufijo(IC) : 'la ciudad');
+  const lm = by(D.elic_dlarga_m, r => r.c === B).map(r => r.n);
+  document.querySelectorAll('.nlg').forEach(s => s.textContent = lm.length ? y(lm) : 'sin serie larga');
+  $('sismo').textContent = ['PEREIRA', 'ARMENIA', 'MANIZALES', 'CALI'].includes(K) ? ` En el III trimestre de 2026 el censo no pudo recorrer algunos sectores de ${CIU} afectados por el terremoto del 10 de agosto.` : ['MEDELLIN', 'BARRANQUILLA', 'BOGOTA', 'CARTAGENA', 'NEIVA', 'SANTA', 'BUCARAMANGA', 'VILLAVICENCIO', 'CUCUTA', 'IBAGUE'].includes(K) ? ` En el III trimestre de 2026 el censo no pudo recorrer algunas manzanas de ${CIU}.` : '';
+  $('n-tij').textContent = B === '11' ? 'El costo se mide para Bogotá y Cundinamarca juntas; el precio, para Bogotá y Soacha.' : B === '25' ? 'El costo se mide para Bogotá y Cundinamarca juntas; el precio, solo para Cundinamarca.' : '';
+  $('cem-reloj').textContent = cemTxt(B) ? `El cemento de ${nomD(B)} va ${B === '11' ? 'con' : 'sin'} ${VEC}.` : '';
+  $('av-cem').hidden = !cemTxt(B); $('av-cem').textContent = cemTxt(B) ? `El DANE cuenta en Bogotá el cemento y el concreto que van a ${VEC}. ${B === '11' ? 'Estas cifras no son solo de la ciudad.' : 'Por eso las cifras de Cundinamarca no incluyen esos municipios.'}` : '';
+  encabezado();
+}
+
+// ---- portada ----
+function portada() {
+  const l = by(D.elic_dpto_ac, r => r.c === B), l1 = l.find(r => r.a === UA) || {}, l0 = l.find(r => r.a === UA - 1) || {};
+  const oU = ceedC[ceedC.length - 1], oP = oU ? ceedC.find(r => r.a === oU.a - 1 && r.t === oU.t) : null;
+  const c1 = sum(by(cemB, r => r.a === CA && r.m <= CM).map(r => r.t)), c0 = sum(by(cemB, r => r.a === CA - 1 && r.m <= CM).map(r => r.t));
+  let dias = 0; for (let m = 1; m <= CM; m++) dias += new Date(CA, m, 0).getDate();
+  const e = D.emp.find(r => r.c === B && r.a === 2025), nd = nomD(B);
+  const T = [
+    { et: 'Área licenciada', v: l1.area, f: x => fmtN(x) + ' m²', p: acTxt, ch: l0.area ? pct(l1.area, l0.area) : null, eq: l1.area ? `vivienda: ${fmt(100 * l1.viv / l1.area, 0)} % del área` : '' },
+    oU ? { et: `Obras iniciadas, ${CIU}`, v: oU.ini, f: x => fmtN(x) + ' m²', p: `${TR[oU.t - 1]} trimestre ${oU.a}`, ch: oP ? pct(oU.ini, oP.ini) : null, eq: AMP.length > 3 ? `área urbana de ${AMP.length} municipios` : `área urbana (${AMP.join(", ")})` }
+       : { et: 'Obras iniciadas', v: null, p: 'Censo de Edificaciones', eq: `El DANE no hace este censo en ${nd}` },
+    cemB.length ? { et: 'Cemento despachado', v: c1, f: x => fmtN(x / 1000) + ' mil t', p: `ene–${MES[CM - 1]} ${CA}`, ch: pct(c1, c0), eq: `≈ ${fmtN(c1 * 20 / dias)} bultos de 50 kg al día` + (cemTxt(B) ? ` · ${cemTxt(B)}` : '') }
+       : { et: 'Cemento despachado', v: null, p: `ene–${MES[CM - 1]} ${CA}`, eq: 'El DANE lo publica dentro de «Resto»' },
+    icU ? { et: 'Costo de construir', v: icU.va, f: fmtV, p: `${sinSufijo(IC)}, ${MESL[icU.m - 1]} ${icU.a}, anual`, ch: null, eq: 'ICOCED, todas las edificaciones' }
+        : { et: 'Costo de construir', v: null, p: 'ICOCED', eq: `El DANE no mide costos en ${nd}` },
+    ipU ? { et: 'Precio vivienda nueva', v: ipU.va, f: fmtV, p: `${sinSufijo(IP)}, ${TR[ipU.t - 1]} trim. ${ipU.a}, anual`, ch: null, eq: 'IPVN' }
+        : { et: 'Precio vivienda nueva', v: null, p: 'IPVN', eq: `El DANE no mide precios en ${nd}` },
+    e ? { et: 'Ocupados en construcción', v: e.ocu, f: ocuR, p: `${nd}, 2025 (encuesta, cifra aproximada)`, ch: null, eq: `${fmt(e.pct)} % de los ocupados` + (e.inf != null ? ` · ${fmt(e.inf, 0)} % informales` : '') }
+      : { et: 'Ocupados en construcción', v: null, p: 'GEIH, 2025', eq: B === '11' ? 'El anexo departamental de la GEIH no trae a Bogotá; el DANE la mide entre las 13 ciudades' : 'La GEIH no publica este departamento por separado' }];
+  $('tarjetas').innerHTML = T.map((t, i) => `<div class="tarjeta${t.v == null ? ' sd' : ''}" tabindex="0"><div class="et">${t.et}<i class="i" aria-hidden="true">i</i></div>${defHTML(TDEF[i])}<div class="v" id="tv${i}">${t.v == null ? 'Sin dato' : '—'}</div><div class="p">${t.p}</div>${t.ch != null ? `<span class="chip ${t.ch >= 0 ? 'sube' : 'baja'}">${fmtV(t.ch)} frente al año anterior</span>` : ''}<span class="eq">${t.eq}</span></div>`).join('');
+  T.forEach((t, i) => { if (t.v != null) cuenta($('tv' + i), t.v, t.f); });
+  const p = D.pib.find(r => r.c === B && r.a === 2025), pc = D.pib.find(r => r.c === '00' && r.a === 2025);
+  let s = `La construcción es el <b>${fmt(p.pct)} %</b> del PIB de ${nd} (Colombia: ${fmt(pc.pct)} %)` + (e ? ` y da empleo a cerca de <b>${ocuR(e.ocu)}</b> personas` : '') + '. ';
+  s += l1.area ? `En ${acTxt} se licenciaron <b>${fmtN(l1.area)} m²</b>` + (l0.area ? ` (${fmtV(pct(l1.area, l0.area))} frente al mismo periodo de ${UA - 1})` : '') : `En ${acTxt} no se registraron licencias`;
+  const extra = [];
+  if (cemB.length) extra.push(`el cemento despachado ${c1 >= c0 ? 'creció' : 'cayó'} <b>${fmt(Math.abs(pct(c1, c0)))} %</b>`);
+  if (icU) extra.push(`el costo de construir en ${sinSufijo(IC)} subió <b>${fmt(icU.va)} %</b> en un año`);
+  $('lead').innerHTML = s + (extra.length ? ', mientras ' + y(extra) : '') + '.';
+}
+
+// ---- 1. reloj del ciclo ----
+const RCOL = [C.acento, C.brand, C.t2, C.neg, C.oro], RLAB = [C.serie2, C.brand, C.t1, C.neg, '#9A6B00'];
+function reloj(ix) {
+  const p = RP[ix]; $('t-reloj').textContent = `${TR[p % 4]} trimestre ${Math.floor(p / 4)}`;
+  if (!RS.length) { nada('g-reloj', `No hay series suficientes para ${nomD(B)}.`); $('k-reloj').innerHTML = ''; $('est-reloj').textContent = ''; return; }
+  const cuad = (x0, y0, x1, y1, nom, col) => [{ xAxis: x0, yAxis: y0, name: nom, itemStyle: { color: col }, label: { color: C.gris, fontWeight: 600, fontSize: 12, position: [x0 < 0 ? 'insideTopLeft' : 'insideTopRight', 'insideTopRight'][0] } }, { xAxis: x1, yAxis: y1 }];
+  const ser = RS.map((s, k) => { const pts = by(REL, r => r.s === s && r.a * 4 + r.t - 1 <= p && r.a * 4 + r.t - 1 > p - 5).sort((a, b) => a.a * 4 + a.t - b.a * 4 - b.t);
+    return { name: s, type: 'line', data: pts.map((r, j) => ({ value: [r.z, r.i], symbolSize: j === pts.length - 1 ? 18 : 6 + 2 * j, fase: r.f, per: `${TR[r.t - 1]}-${r.a}`,
+      label: j === pts.length - 1 && !movil() ? { show: true, formatter: s.replace(/ \(.*\)/, ''), position: pts[j].z > RMX * .55 ? 'left' : 'right', color: RLAB[k], fontWeight: 600, fontSize: 11 } : { show: false } })),
+      lineStyle: { color: RCOL[k], width: 2, opacity: .45 }, itemStyle: { color: RCOL[k], borderColor: '#fff', borderWidth: 1.5 }, symbol: 'circle', z: 5 }; });
+  ser.push({ type: 'scatter', data: [], silent: true, markArea: { silent: true, data: [cuad(0, 0, RMX, RMY, 'Auge', 'rgba(252,137,0,.08)'), cuad(0, -RMY, RMX, 0, 'Desaceleración', 'rgba(255,182,0,.07)'),
+    cuad(-RMX, -RMY, 0, 0, 'Contracción', 'rgba(20,147,163,.07)'), cuad(-RMX, 0, 0, RMY, 'Recuperación', 'rgba(47,94,158,.07)')] } });
+  chart('g-reloj').setOption(base({ animationDurationUpdate: 500, animationDelay: 0, grid: { left: 30, right: movil() ? 10 : 24, top: movil() ? 118 : 40, bottom: 40 },
+    legend: { top: 0, data: RS, textStyle: { color: C.gris, fontSize: 11 } }, tooltip: { trigger: 'item', confine: true, formatter: q => q.data && q.data.fase ? `<b>${q.seriesName}</b><br>${q.data.per}: ${q.data.fase}<br>Nivel ${fmt(q.value[0], 2)} · impulso ${fmt(q.value[1], 2)}` : '' },
+    xAxis: Object.assign({ type: 'value', min: -RMX, max: RMX, name: '← por debajo de su tendencia · por encima →', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: C.gris } }, AX, { axisLabel: { show: false } }),
+    yAxis: Object.assign({ type: 'value', min: -RMY, max: RMY, name: 'empeora ↓ · mejora ↑', nameLocation: 'middle', nameGap: 12, nameTextStyle: { color: C.gris } }, AX, { axisLabel: { show: false } }), series: ser }), { notMerge: true });
+  const ult = RS.map(s => by(REL, r => r.s === s && r.a * 4 + r.t - 1 <= p).pop()).filter(Boolean);
+  const fases = ['Auge', 'Recuperación', 'Desaceleración', 'Contracción'].map(f => [f, ult.filter(r => r.f === f).map(r => { const t = r.s.replace(/ \(.*\)/, ''); return t.charAt(0).toLowerCase() + t.slice(1); })]).filter(x => x[1].length);
+  const es = by(D.reloj_est, r => r.c === B && RS.includes(r.s)), eg = sum(es.map(r => r.ig)), en = sum(es.map(r => r.n));
+  $('est-reloj').textContent = en ? `En ${nomD(B)}, la fase leída en su momento coincide con la que se lee hoy en ${eg} de ${en} lecturas revisadas (${fmt(100 * eg / en, 0)} %).` : '';
+  $('k-reloj').innerHTML = `${TR[p % 4]} trimestre de ${Math.floor(p / 4)}${ix === RP.length - 1 ? ' (provisional)' : ''}: ` + fases.map(([f, l]) => `<b>${f.toLowerCase()}</b> en ${l.join(', ')}`).join('; ') + '.' + (RS.length < 5 ? ` <span class="aviso">Para ${nomD(B)} hay ${RS.length} de los 5 indicadores: los demás no se miden en el departamento o tienen trimestres en cero.</span>` : '');
+}
+
+// ---- 2. peso en la economía ----
+function peso() {
+  const nd = nomD(B), cK = $('f-comp').value, pK = by(D.pib, r => r.c === cK), pb = by(D.pib, r => r.c === B), pc = by(D.pib, r => r.c === '00'), yr = pb.map(r => r.a + (r.e ? r.e : ''));
+  chart('g-pib').setOption(base({ xAxis: Object.assign({ type: 'category', data: yr }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeP, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: v => fmt(v) + ' %' },
+    series: [{ name: nd, type: 'line', data: pb.map(r => r.pct), lineStyle: { width: 3, color: C.acento }, itemStyle: { color: C.acento }, areaStyle: { color: 'rgba(252,137,0,.10)' }, symbolSize: 5 },
+      { name: 'Colombia', type: 'line', data: pc.map(r => r.pct), lineStyle: { width: 2, color: C.brand }, itemStyle: { color: C.brand }, symbolSize: 4 },
+      { name: nomD(cK), type: 'line', data: pc.map(q => (pK.find(r => r.a === q.a) || {}).pct), lineStyle: { width: 2, color: C.neg, type: 'dashed' }, itemStyle: { color: C.neg }, symbolSize: 4 }] }), { notMerge: true });
+  const y15 = r => r.a >= 2015;
+  chart('g-pibcr').setOption(base({ xAxis: Object.assign({ type: 'category', data: by(pb, y15).map(r => r.a + (r.e || '')) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeP, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: v => fmtV(v) },
+    series: [{ name: nd, type: 'bar', data: by(pb, y15).map(r => r.cr), itemStyle: { color: C.acento, borderRadius: 3 } }, { name: 'Colombia', type: 'bar', data: by(pc, y15).map(r => r.cr), itemStyle: { color: C.t2, borderRadius: 3 } }, { name: nomD(cK), type: 'bar', data: by(pc, y15).map(q => (pK.find(r => r.a === q.a) || {}).cr), itemStyle: { color: C.neg, borderRadius: 3 } }] }), { notMerge: true });
+  const p25 = by(D.pib, r => r.a === 2025 && r.c !== '00'), pa = +$('f-pib-a').value, pM = by(D.pib, r => r.a === pa && r.c !== '00'); $('pib-a-t').textContent = pa + (pM[0] && pM[0].e ? pM[0].e : '');
+  chart('g-mapa-pib').setOption({ textStyle: { fontFamily: FONT }, tooltip: { trigger: 'item', formatter: q => `${nomD(q.name)}<br>Construcción: <b>${fmt(q.value)} %</b> del PIB` },
+    visualMap: { min: Math.min(...pM.map(r => r.pct)), max: Math.max(...pM.map(r => r.pct)), left: 4, bottom: 10, itemHeight: 110, text: ['más', 'menos'], textStyle: { color: C.gris, fontSize: 10 }, inRange: { color: ['#E8EEF7', C.t2, C.brand] }, calculable: false },
+    series: [{ type: 'map', map: 'col', roam: false, layoutCenter: ['55%', '50%'], layoutSize: '100%', selectedMode: false, emphasis: { label: { show: false }, itemStyle: { areaColor: C.oro } },
+      data: pM.map(r => ({ name: r.c, value: r.pct, itemStyle: r.c === B ? { borderColor: C.acento, borderWidth: 2.5 } : r.c === cK ? { borderColor: C.neg, borderWidth: 2.5 } : { borderColor: '#fff', borderWidth: .6 } })) }] });
+  const em = by(D.emp, r => r.c === B);
+  if (!em.length) nada('g-emp', B === '11' ? 'Este gráfico usa el anexo departamental de la GEIH, que no trae a Bogotá. El DANE la mide aparte, entre las 13 ciudades.' : `La GEIH del DANE no publica el empleo de ${nd} por separado (solo 23 departamentos).`);
+  else { const xe = em.map(r => r.a), gx = i => Object.assign({ type: 'category', gridIndex: i, data: xe }, AX), tx = (s, top) => ({ text: s, left: 0, top, textStyle: { fontSize: 12, color: C.gris, fontWeight: 600, fontFamily: FONT } });
+    chart('g-emp').setOption(base({ legend: { show: false }, axisPointer: { link: [{ xAxisIndex: 'all' }] }, title: [tx('Ocupados en construcción', 0), tx('Informalidad (% de los ocupados del sector)', '55%')],
+      grid: [{ left: 58, right: 16, top: 26, height: '36%' }, { left: 58, right: 16, top: '64%', bottom: 24 }], xAxis: [gx(0), gx(1)],
+      yAxis: [Object.assign({ type: 'value', splitNumber: 3, axisLabel: { formatter: ejeM } }, AX), Object.assign({ type: 'value', gridIndex: 1, min: 0, max: 100, interval: 50, axisLabel: { formatter: ejeP } }, AX)],
+      series: [{ name: 'Ocupados en construcción', type: 'bar', data: em.map(r => r.ocu), itemStyle: { color: C.t2, borderRadius: [4, 4, 0, 0] }, tooltip: { valueFormatter: v => v == null ? 'sin dato' : 'cerca de ' + ocuR(v) } },
+        { name: 'Informalidad', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: em.map(r => r.inf), lineStyle: { color: C.acento, width: 3 }, itemStyle: { color: C.acento }, symbolSize: 8, label: { show: true, position: 'top', color: C.serie2, fontSize: 11, formatter: q => q.value == null ? '' : movil() ? fmt(q.value, 0) : fmt(q.value) + ' %' }, tooltip: { valueFormatter: v => v == null ? 'sin dato' : fmt(v) + ' %' }, connectNulls: false }] }), { notMerge: true }); }
+  const eU = em.filter(r => r.inf != null).pop();
+  $('enc-emp').textContent = eU ? ` Es una encuesta: en ${eU.a} entrevistó a ${fmtN(eU.enc)} ocupados en construcción de ${nd}. Los ocupados y la informalidad son aproximados: la construcción pesa menos del 10 % de la fuerza de trabajo y el DANE advierte que en esos casos el error de muestreo supera el 5 %. Los cambios de un año a otro pueden deberse a la muestra.` : '';
+  const pB = p25.find(r => r.c === B), pN = D.pib.find(r => r.c === '00' && r.a === 2025);
+  $('k-peso').innerHTML = `En 2025 la construcción de ${nd} generó <b>${fmt(pB.nac)} %</b> del valor agregado de la construcción del país y pesó <b>${fmt(pB.pct)} %</b> en su PIB, puesto <b>${p25.filter(r => r.pct > pB.pct).length + 1}</b> de ${p25.length} departamentos. En términos reales ${pB.cr >= 0 ? 'creció' : 'cayó'} ${fmt(Math.abs(pB.cr))} % (Colombia: ${fmtV(pN.cr)}).`;
+  $('sub-peso').textContent = `En ${nd} la construcción es el ${fmt(pB.pct)} % del PIB (Colombia: ${fmt(pN.pct)} %), 2025 preliminar.`;
+}
+// comparador
+function indicadores(c) {
+  const p = D.pib.find(r => r.c === c && r.a === 2025) || {}, e = D.emp.find(r => r.c === c && r.a === 2025) || {};
+  const l1 = D.elic_dpto_ac.find(r => r.c === c && r.a === UA) || {}, l0 = D.elic_dpto_ac.find(r => r.c === c && r.a === UA - 1) || {};
+  const ce = by(D.cem, r => r.c === c && r.a === CA && r.m <= CM), fv = by(D.fivi, r => r.c === c && r.a === FIVI_U);
+  const nu = sum(by(fv, r => r.med === 'numero').map(r => r.tot)), va = sum(by(fv, r => r.med === 'valor').map(r => r.tot));
+  return [
+    { k: 'PIB de la construcción', s: '% del PIB departamental, 2025pr', v: p.pct, f: x => fmt(x) + ' %' },
+    { k: 'Crecimiento real de la construcción', s: '2025pr, %', v: p.cr, f: fmtV, nobar: true },
+    { k: 'Participación en la construcción del país', s: '% del valor agregado nacional, 2025pr', v: p.nac, f: x => fmt(x, 2) + ' %' },
+    { k: 'Ocupados en construcción', s: '2025, cifra aproximada (encuesta)', v: e.ocu, f: ocuR },
+    { k: 'Peso en el empleo', s: '% de los ocupados, 2025', v: e.pct, f: x => fmt(x) + ' %' },
+    { k: 'Informalidad en construcción', s: '% de los ocupados del sector, 2025', v: e.inf, f: x => fmt(x) + ' %', menos: true },
+    { k: 'Área licenciada', s: acTxt + ', m²', v: l1.area, f: fmtN },
+    { k: 'Variación del área licenciada', s: `frente a ene–${MES[UM - 1]} ${UA - 1}`, v: l1.area && l0.area ? pct(l1.area, l0.area) : null, f: fmtV, nobar: true },
+    { k: 'Vivienda social en lo licenciado', s: '% del área de vivienda que es VIS o VIP, ' + acTxt, v: l1.viv ? 100 * l1.vis / l1.viv : null, f: x => fmt(x) + ' %' },
+    { k: 'Cemento despachado', s: `ene–${MES[CM - 1]} ${CA}, toneladas${[B, $('f-comp').value].some(cemTxt) ? `. Bogotá incluye ${VEC}; Cundinamarca va sin ellos` : ''}`, v: ce.length ? sum(ce.map(r => r.t)) : null, f: fmtN },
+    { k: 'Créditos de vivienda solicitados en el departamento', s: `número, ${FIVI_U}`, v: fv.length ? nu : null, f: fmtN },
+    { k: 'Crédito promedio', s: `millones de pesos constantes de IV-2021, ${FIVI_U}`, v: nu ? va / nu : null, f: x => fmt(x) }];
+}
+function comparar() {
+  const c = $('f-comp').value, a = indicadores(B), b = indicadores(c);
+  $('t-comp').innerHTML = `<thead><tr><th>Indicador</th><th>${nomD(B)}</th><th>${nomD(c)}</th></tr></thead><tbody>` + a.map((x, i) => {
+    const yy = b[i], mx = Math.max(Math.abs(x.v || 0), Math.abs(yy.v || 0)) || 1;
+    const cel = (z, col, gana) => z.v == null ? '<td>sin dato</td>' : z.nobar ? `<td class="${gana ? 'gana' : ''}">${z.f(z.v)}</td>` :
+      `<td><div class="barra"><i style="width:${(100 * Math.abs(z.v) / mx).toFixed(1)}%;background:${col}"></i><span>${z.f(z.v)}</span></div></td>`;
+    const ga = x.v != null && yy.v != null && (x.menos ? x.v < yy.v : x.v > yy.v);
+    return `<tr><td class="ind">${x.k}<small>${x.s}</small></td>${cel(x, 'rgba(252,137,0,.55)', ga)}${cel(yy, 'rgba(111,149,207,.55)', !ga && yy.v != null && x.v != null)}</tr>`; }).join('') + '</tbody>';
+}
+
+// ---- 3. licencias ----
+function licencias() {
+  const nd = nomD(B), m = by(D.elic_dmes, r => r.c === B), x = m.map(r => `${MES[r.m - 1]} ${r.a}`), tot = m.map(r => r.viv + r.nores);
+  const mm = tot.map((v, i) => i < 11 ? null : sum(tot.slice(i - 11, i + 1)) / 12);
+  chart('g-lic-mes').setOption(base({ xAxis: Object.assign({ type: 'category', data: x }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : fmtN(v) + ' m²' }, dataZoom: [{ type: 'slider', height: 16, bottom: 4, start: 0, end: 100, borderColor: C.linea }], grid: { left: 10, right: 16, top: 34, bottom: 44, containLabel: true },
+    series: [{ name: 'Vivienda', type: 'bar', stack: 'a', data: m.map(r => r.viv), itemStyle: { color: C.t1 } }, { name: 'No residencial', type: 'bar', stack: 'a', data: m.map(r => r.nores), itemStyle: { color: C.t3 } },
+      { name: 'Promedio de 12 meses', type: 'line', data: mm, symbol: 'none', lineStyle: { color: C.acento, width: 3 } }] }), { notMerge: true });
+  const v = by(D.elic_dvis, r => r.c === B), yrs = [...new Set(v.map(r => r.a))].sort(), cats = ['VIP', 'VIS (sin VIP)', 'No VIS'], col = [C.acento, C.oro, C.t1];
+  chart('g-lic-vis').setOption(base({ xAxis: Object.assign({ type: 'category', data: yrs.map(a => a === UA ? acTxt : a) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: fmtN }, series: cats.map((k, i) => ({ name: k, type: 'bar', stack: 'v', data: yrs.map(a => (v.find(r => r.a === a && r.v === k) || {}).und || 0), itemStyle: { color: col[i] } })) }), { notMerge: true });
+  const ld = by(D.elic_dpto_ac, r => r.a === UA).sort((a, b) => a.area - b.area), prev = c => (D.elic_dpto_ac.find(r => r.c === c && r.a === UA - 1) || {}).area;
+  // el porcentaje va a la derecha del punto que quede más a la derecha, para que no lo tape el otro
+  const rot = (r, act) => ({ show: !movil() && (r.area >= (prev(r.c) || 0)) === act, position: 'right', distance: 8, fontSize: 10, color: C.gris, formatter: () => fmtV(pct(r.area, prev(r.c))) });
+  chart('g-lic-dpto').setOption(base({ grid: { left: 10, right: 60, top: 30, bottom: 20, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtN(v) + ' m²' },
+    yAxis: Object.assign({ type: 'category', data: ld.map(r => nomD(r.c)), axisLabel: { color: C.gris, fontSize: 11, formatter: s => s === nd ? `{b|${s}}` : s, rich: { b: { color: C.serie2, fontWeight: 700 } } } }, { axisLine: { lineStyle: { color: C.linea } } }),
+    xAxis: Object.assign({ type: 'log', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    series: [{ name: `ene–${MES[UM - 1]} ${UA - 1}`, type: 'scatter', data: ld.map(r => ({ value: prev(r.c), label: rot(r, false) })), itemStyle: { color: C.t3 }, symbolSize: 9 },
+      { name: acTxt, type: 'scatter', data: ld.map(r => ({ value: r.area, itemStyle: { color: r.c === B ? C.acento : C.brand }, label: rot(r, true) })), symbolSize: 11 }] }), { notMerge: true });
+  const ult = UA - 1, nr = by(D.elic_ddest, r => r.c === B && r.a === ult && r.d !== 'Vivienda').sort((a, b) => a.area - b.area);
+  if (!nr.length) nada('g-lic-dest', `No hubo licencias no residenciales en ${nd} en ${ult}.`);
+  else chart('g-lic-dest').setOption(base({ legend: { show: false }, grid: { left: 10, right: 60, top: 10, bottom: 30, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtN(v) + ' m²' }, yAxis: Object.assign({ type: 'category', data: nr.map(r => r.d) }, AX),
+    xAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX), series: [{ type: 'bar', data: nr.map(r => r.area), itemStyle: { color: C.t2, borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => miles(q.value) } }] }), { notMerge: true });
+  const lg = by(D.elic_dlarga, r => r.c === B), lm = by(D.elic_dlarga_m, r => r.c === B);
+  if (!lg.length) { nada('g-lic-larga', `${nd} no tiene municipios con serie de licencias desde 2005.`); $('nota-larga').textContent = ''; }
+  else { chart('g-lic-larga').setOption(base({ xAxis: Object.assign({ type: 'category', data: lg.map(r => r.a) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+      tooltip: { trigger: 'axis', valueFormatter: v => fmtN(v) + ' m²' }, series: [{ name: 'Vivienda', type: 'line', stack: 'l', areaStyle: { color: 'rgba(47,94,158,.55)' }, lineStyle: { width: 0 }, symbol: 'none', data: lg.map(r => r.viv), itemStyle: { color: C.t1 } },
+        { name: 'No residencial', type: 'line', stack: 'l', areaStyle: { color: 'rgba(169,195,232,.8)' }, lineStyle: { width: 0 }, symbol: 'none', data: lg.map(r => r.nores), itemStyle: { color: C.t3 } }] }), { notMerge: true });
+    const sh = by(lg, r => r.a >= 2019).map(r => { const t = (D.elic_dpto_anual.find(q => q.c === B && q.a === r.a) || {}).area; return t ? 100 * (r.viv + r.nores) / t : null; }).filter(z => z != null);
+    $('nota-larga').textContent = `Solo ${lm.length === 1 ? 'el municipio' : `los ${lm.length} municipios`} de ${nd} que el DANE mide desde 2005` + (sh.length ? ` (${fmt(Math.min(...sh), 0) === fmt(Math.max(...sh), 0) ? fmt(sh[0], 0) : `${fmt(Math.min(...sh), 0)}-${fmt(Math.max(...sh), 0)}`} % del área del departamento en 2019-${UA - 1}).` : '.'); }
+  const l1 = D.elic_dpto_ac.find(r => r.c === B && r.a === UA) || {}, l0 = D.elic_dpto_ac.find(r => r.c === B && r.a === UA - 1) || {};
+  const vi = by(D.elic_dvis_ac, r => r.c === B && r.a === UA), vu = sum(vi.map(r => r.und)), vs = sum(vi.filter(r => r.v !== 'No VIS').map(r => r.und));
+  $('k-lic').innerHTML = `En ${acTxt} ${nd} licenció <b>${fmtN(l1.area || 0)} m²</b>` + (l0.area ? `, <b>${fmtV(pct(l1.area, l0.area))}</b> frente al mismo periodo de ${UA - 1}; la vivienda cambió ${fmtV(pct(l1.viv, l0.viv))}` : '') + '.' + (vu ? ` De las ${fmtN(vu)} viviendas licenciadas, <b>${fmt(100 * vs / vu, 0)} %</b> son de interés social (VIS o VIP).` : '');
+  $('nota-mpio').textContent = `* ${UA}: enero a ${MESL[UM - 1]}.`;
+  $('corte-lic').textContent = `Último dato: ${MESL[UM - 1]} de ${UA}.`;
+}
+// casitas
+const CASA = col => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z" fill="${col}"/></svg>`;
+function casitas() {
+  const a = +$('f-cas-a').value, mu = $('f-cas-m').value, src = a === UA ? D.elic_mpio_vis_ac : D.elic_mpio_vis;
+  const rows = by(src, r => r.a === a && (mu === 'B' ? String(r.c).slice(0, 2) === B : String(r.c) === mu)), cats = ['VIP', 'VIS (sin VIP)', 'No VIS'], col = [C.acento, C.oro, C.t1];
+  const u = cats.map(k => sum(rows.filter(r => r.v === k).map(r => r.und))), tot = sum(u);
+  let n = u.map(x => tot ? Math.floor(100 * x / tot) : 0); const rest = u.map((x, i) => tot ? 100 * x / tot - n[i] : 0);
+  while (tot && sum(n) < 100) { const i = rest.indexOf(Math.max(...rest)); n[i]++; rest[i] = -1; }
+  const icons = []; n.forEach((k, i) => { for (let j = 0; j < k; j++) icons.push(CASA(col[i])); }); while (icons.length < 100) icons.push(CASA('#E3E8F0'));
+  const box = $('casitas'); box.classList.remove('vivo'); box.innerHTML = icons.join('');
+  [...box.children].forEach((s, i) => s.style.transitionDelay = (QUIETO ? 0 : i * 8) + 'ms'); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('vivo')));
+  $('ley-cas').innerHTML = cats.map((k, i) => `<span><i style="background:${col[i]}"></i>${k}: ${n[i]}</span>`).join('');
+  const lugar = mu === 'B' ? nomD(B) : NOMM[mu], per = a === UA ? acTxt : a;
+  $('txt-cas').innerHTML = tot ? `En ${lugar} (${per}) se licenciaron <b>${fmtN(tot)}</b> viviendas: de cada 100, <b>${n[0]}</b> son VIP, <b>${n[1]}</b> VIS y <b>${n[2]}</b> No VIS.` + (tot < 50 ? ' <span class="aviso">Pocas viviendas: los porcentajes cambian mucho con pocas licencias.</span>' : '') : `En ${lugar} no se licenciaron viviendas en ${per}.`;
+}
+// mapa municipal
+function areaMpio(c, a) { const src = a === UA ? D.elic_mpio_ac : D.elic_mpio, r = src.find(q => String(q.c) === c && q.a === a); return r ? r.area : 0; }
+function mapaMpio(ix) {
+  const a = MY[ix]; $('t-mpio').textContent = a === UA ? acTxt : a; $('f-a2').value = a;
+  const fs = D.geo_mpio.features.filter(f => f.properties.d === B);
+  const data = fs.map(f => ({ name: f.properties.name, value: areaMpio(f.properties.name, a), itemStyle: f.properties.name === mpioSel ? { borderColor: C.acento, borderWidth: 2.5 } : { borderColor: '#fff', borderWidth: .6 } }));
+  chart('g-mapa-mpio').setOption({ textStyle: { fontFamily: FONT }, animationDurationUpdate: 500, tooltip: { trigger: 'item', formatter: q => `${NOMM[q.name]}<br><b>${fmtN(q.value)} m²</b> licenciados` },
+    visualMap: { type: 'piecewise', left: 4, bottom: 6, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 10, color: C.gris },
+      pieces: [{ value: 0, label: 'Sin licencias', color: '#EEF1F6' }, { gt: 0, lte: 2000, label: 'Hasta 2 mil m²', color: '#C9D8EE' }, { gt: 2000, lte: 10000, label: '2-10 mil', color: C.t3 },
+        { gt: 10000, lte: 50000, label: '10-50 mil', color: C.t2 }, { gt: 50000, lte: 300000, label: '50-300 mil', color: C.t1 }, { gt: 300000, label: 'Más de 300 mil', color: C.brand }] },
+    series: [{ type: 'map', map: 'dep', roam: false, selectedMode: false, layoutCenter: ['55%', '50%'], layoutSize: '98%', emphasis: { label: { show: false }, itemStyle: { areaColor: C.oro } }, data }] });
+  const rk = fs.map(f => ({ c: f.properties.name, v: areaMpio(f.properties.name, a) })).filter(r => r.v > 0).sort((p, q) => q.v - p.v), top = rk.slice(0, 15).reverse(), tot = sum(rk.map(r => r.v));
+  chart('g-mpio-rank').setOption(base({ legend: { show: false }, title: { text: `${rk.length > 1 ? `Los ${Math.min(15, rk.length)} municipios` : 'Municipio'} con más área licenciada · ${a === UA ? acTxt : a}`, textStyle: { fontSize: 12, color: C.gris, fontWeight: 600 }, left: 0, top: 0 },
+    grid: { left: 10, right: 110, top: 30, bottom: 10, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtN(v) + ' m²' },
+    yAxis: Object.assign({ type: 'category', data: top.map(r => NOMM[r.c]) }, AX), xAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    series: [{ type: 'bar', data: top.map(r => ({ value: r.v, itemStyle: { color: r.c === mpioSel ? C.acento : C.t2, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => `${fmtN(q.value)} · ${fmt(100 * q.value / tot)} %` } }] }), { notMerge: true });
+  ficha(a, rk);
+}
+function ficha(a, rk) {
+  const c = mpioSel, v = areaMpio(c, a), pos = rk.findIndex(r => r.c === c) + 1, tot = sum(rk.map(r => r.v));
+  const r = (a === UA ? D.elic_mpio_ac : D.elic_mpio).find(q => String(q.c) === c && q.a === a);
+  $('ficha-mpio').innerHTML = `<h3>${NOMM[c] || c}</h3><div class="big">${fmtN(v)} m²</div><p>Área licenciada en ${a === UA ? acTxt : a}${pos && rk.length > 1 ? ` · puesto ${pos} de ${rk.length} municipios con licencias · ${fmt(100 * v / tot)} % de ${nomD(B)}` : ''}.</p>` +
+    (r && r.area ? `<p>Vivienda: ${fmt(100 * r.viv / r.area, 0)} % del área${r.und != null ? ` (${fmtN(r.und)} unidades)` : ''}.</p>` : '') + '<p style="color:var(--gris);font-size:.78rem">Haga clic en un municipio del mapa para ver su ficha.</p>';
+  chart('g-mpio-serie').setOption(base({ legend: { show: false }, grid: { left: 6, right: 6, top: 12, bottom: 4, containLabel: true }, tooltip: { trigger: 'axis', valueFormatter: v => fmtN(v) + ' m²' },
+    xAxis: Object.assign({ type: 'category', data: MY.map(yy => yy === UA ? `${yy}*` : yy) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    series: [{ type: 'bar', data: MY.map(yy => ({ value: areaMpio(c, yy), itemStyle: { color: yy === a ? C.acento : C.t3, borderRadius: [3, 3, 0, 0] } })) }] }), { notMerge: true });
+}
+
+// ---- 4. obras ----
+const SIN_CEED = () => `El Censo de Edificaciones del DANE no cubre ningún municipio de ${nomD(B)}: mide 23 áreas urbanas.`;
+function embudo() {
+  const r = D.embudo.find(q => q.k === K && q.a === +$('f-emb').value);
+  if (!K || !r) { nada('g-embudo', SIN_CEED()); $('txt-emb').innerHTML = ''; return; }
+  // acumulado desde 2021: cobertura municipal fija (91 municipios) y varios años, porque una licencia dura 36 meses + 12 de prórroga, o más con las normas transitorias
+  const S = by(D.embudo, q => q.k === K && q.a >= 2021), A = { lic: sum(S.map(q => q.lic)), ini: sum(S.map(q => q.ini)), cul: sum(S.map(q => q.cul)) }, ua = Math.max(...S.map(q => q.a));
+  const ini = 100 * A.ini / A.lic, cul = 100 * A.cul / A.lic;
+  chart('g-embudo').setOption(base({ legend: { show: false }, tooltip: { show: false }, grid: { left: 10, right: 40, top: 10, bottom: 10, containLabel: true },
+    yAxis: Object.assign({ type: 'category', inverse: true, data: ['Licenciados', 'Iniciados', 'Culminados'] }, AX, { axisLabel: { color: C.brand, fontWeight: 600 } }),
+    xAxis: Object.assign({ type: 'value', max: Math.max(130, Math.ceil(Math.max(ini, cul) / 10) * 10) }, AX, { axisLabel: { show: false } }),
+    series: [{ type: 'bar', barWidth: '58%', data: [{ value: 100, itemStyle: { color: C.t2 } }, { value: ini, itemStyle: { color: C.acento } }, { value: cul, itemStyle: { color: C.brand } }],
+      itemStyle: { borderRadius: [0, 8, 8, 0] }, label: { show: true, position: 'right', fontWeight: 700, color: C.brand, formatter: q => fmt(q.value, 0) + ' m²' } }] }), { notMerge: true });
+  $('txt-emb').innerHTML = `Entre <b>2021 y ${ua}</b>, por cada <b>100 m²</b> licenciados en ${AMP.length > 3 ? `los ${AMP.length} municipios que cubre el censo en ${CIU.replace(' (municipios)', '')}` : y(AMP)} el Censo de Edificaciones registró <b>${fmt(ini, 0)} m²</b> iniciados y <b>${fmt(cul, 0)} m²</b> culminados.<br><small>${fmtN(A.lic)} m² licenciados · ${fmtN(A.ini)} m² iniciados · ${fmtN(A.cul)} m² culminados.</small>`
+    + `<br><small>Solo en ${r.a}: ${fmt(100 * r.ini / r.lic, 0)} iniciados y ${fmt(100 * r.cul / r.lic, 0)} culminados por cada 100. Un año suelto salta mucho.</small>`;
+}
+function obras() {
+  const ult4 = k => { const s = by(D.ceed_areas, r => r.k === k).sort((a, b) => b.a * 4 + b.t - a.a * 4 - a.t).slice(0, 4); return sum(s.map(r => r.ini)); };
+  const ar = [...new Set(D.ceed_areas.map(r => r.k))].map(k => ({ k, v: ult4(k) })).sort((a, b) => a.v - b.v);
+  chart('g-obras-areas').setOption(base({ legend: { show: false }, grid: { left: 10, right: 60, top: 10, bottom: 10, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtN(v) + ' m²' },
+    yAxis: Object.assign({ type: 'category', data: ar.map(r => nomA[r.k]) }, AX), xAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    series: [{ type: 'bar', data: ar.map(r => ({ value: r.v, itemStyle: { color: r.k === K ? C.acento : C.t2, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => miles(q.value) } }] }), { notMerge: true });
+  if (!K) { nada('g-obras-trim', SIN_CEED()); nada('g-obras-vis', SIN_CEED());
+    $('k-obras').innerHTML = `${SIN_CEED()} Abajo se comparan esas áreas entre sí; elija una ciudad en la barra para ver cuánto tardan sus obras.`; return; }
+  const x = ceedC.map(r => `${TR[r.t - 1]}-${r.a}`), U = ceedC[ceedC.length - 1];
+  chart('g-obras-trim').setOption(base({ xAxis: Object.assign({ type: 'category', data: x }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: v => fmtN(v) + ' m²' },
+    series: [{ name: 'Iniciada (obras nuevas)', type: 'bar', data: ceedC.map(r => r.ini), itemStyle: { color: C.acento, borderRadius: [3, 3, 0, 0] } }, { name: 'Culminada', type: 'bar', data: ceedC.map(r => r.cul), itemStyle: { color: C.brand, borderRadius: [3, 3, 0, 0] } },
+      { name: 'Paralizada (total en el trimestre)', type: 'line', data: ceedC.map(r => r.par), lineStyle: { color: C.neg, width: 2.5, type: 'dashed' }, itemStyle: { color: C.neg }, symbolSize: 5,
+        markLine: { silent: true, symbol: 'none', lineStyle: { color: C.gris, type: 'dashed' }, label: { formatter: 'revisión del DANE', color: C.gris, fontSize: 10, position: 'insideMiddleTop' }, data: x.includes('II-2024') ? [{ xAxis: 'II-2024' }] : [] } }] }), { notMerge: true });
+  const un = by(D.ceed_uni, r => r.k === K && r.tipo === 'iniciadas'), ys = [...new Set(un.map(r => r.a))], nt = a => un.filter(r => r.a === a).length;
+  chart('g-obras-vis').setOption(base({ xAxis: Object.assign({ type: 'category', data: ys.map(a => nt(a) < 4 ? `${a}*` : a) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: fmtN },
+    series: [{ name: 'VIS', type: 'bar', stack: 'u', data: ys.map(a => sum(un.filter(r => r.a === a).map(r => r.vis))), itemStyle: { color: C.oro } },
+      { name: 'No VIS', type: 'bar', stack: 'u', data: ys.map(a => sum(un.filter(r => r.a === a).map(r => r.novis))), itemStyle: { color: C.t1 } }] }), { notMerge: true });
+  const rC = D.dur_res.find(r => r.k === K && r.s === 'Todas'), todas = by(D.dur_res, r => r.s === 'Todas');
+  const rV = D.dur_res.find(r => r.k === K && r.s === 'Cohorte 2016-2019');
+  $('k-obras').innerHTML = `En el ${TR[U.t - 1]} trimestre de ${U.a} se iniciaron <b>${fmtN(U.ini)} m²</b> de obras en el área urbana de ${CIU}.` + (rC ? ` La mitad de las obras, grandes o pequeñas, termina en <b>${rC.med} trimestres</b> o menos (en ${todas.filter(r => r.med < rC.med).length} de las ${todas.length} áreas el plazo es más corto). De las iniciadas entre 2012 y 2025, <b>${fmt(rC.par, 0)} %</b> se había detenido al menos un trimestre hasta el último censo usado (II-2026)${rV ? `; entre las de 2016-2019, que ya tuvieron más tiempo, <b>${fmt(rV.par, 0)} %</b>` : ''}.` : '');
+}
+const SEGS = ['Todas', 'Apartamentos', 'Casas', 'No residencial', 'Vivienda VIS', 'Vivienda No VIS', 'Cohorte 2012-2015', 'Cohorte 2016-2019', 'Cohorte 2020-2025'];
+function duracion() {
+  const s = $('f-dur-s').value, k2 = $('f-dur-k').value;
+  const curva = k => by(D.dur_km, r => r.k === k && r.s === s).map(r => [r.t, r.st]);
+  const ml = { silent: true, symbol: 'none', lineStyle: { color: C.gris, type: 'dashed' }, label: { formatter: 'la mitad terminó', position: 'insideEndTop', color: C.gris, fontSize: 10 }, data: [{ yAxis: 50 }] };
+  const ser = (K ? [{ name: CIU, type: 'line', step: 'end', data: curva(K), symbol: 'none', lineStyle: { color: C.acento, width: 3 }, itemStyle: { color: C.acento }, markLine: ml }] : [])
+    .concat([{ name: nomA[k2] || k2, type: 'line', step: 'end', data: curva(k2), symbol: 'none', lineStyle: { color: C.t1, width: 2 }, itemStyle: { color: C.t1 }, markLine: K ? undefined : ml }]);
+  chart('g-km').setOption(base({ tooltip: { trigger: 'axis', valueFormatter: v => fmt(v) + ' %' }, xAxis: Object.assign({ type: 'value', min: 0, max: 24, name: 'trimestres desde el inicio', nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: C.gris } }, AX),
+    yAxis: Object.assign({ type: 'value', min: 0, max: 100, axisLabel: { formatter: ejeP, color: C.gris } }, AX), grid: { left: 10, right: 16, top: 34, bottom: 34, containLabel: true }, series: ser }), { notMerge: true });
+  const sinC = [K, k2].filter(k => k && !curva(k).length).map(k => nomA[k]);
+  if (sinC.length) chart('g-km').setOption({ title: { text: `${y(sinC)}: menos de 100 obras en «${s}», no se calcula`, right: 20, top: '16%', textStyle: { fontSize: 12, color: C.gris, fontWeight: 400, fontFamily: FONT } } });
+  const rs = by(D.dur_res, r => r.s === s);
+  chart('g-dur-mapa').setOption(base({ legend: { show: false }, tooltip: { trigger: 'item', formatter: q => `<b>${nomA[q.data.k]}</b><br>Sin terminar a los 2 años: ${fmt(q.value[0])} %<br>Se ha paralizado hasta II-2026: ${fmt(q.value[1])} %<br>Mediana: ${q.data.med} trimestres · ${fmtN(q.data.obras)} obras` },
+    xAxis: Object.assign({ type: 'value', scale: true, name: '% sin terminar a los 2 años →', nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: C.gris } }, AX),
+    yAxis: Object.assign({ type: 'value', scale: true, name: '% que se ha paralizado hasta II-2026', nameTextStyle: { color: C.gris, align: 'left' } }, AX), grid: { left: 10, right: 20, top: 34, bottom: 34, containLabel: true },
+    series: [{ type: 'scatter', data: rs.map(r => ({ value: [r.st8, r.par], k: r.k, med: r.med, obras: r.obras, symbolSize: r.k === K ? 18 : 10, itemStyle: { color: r.k === K ? C.acento : r.k === k2 ? C.t1 : C.t3 },
+      label: { show: r.k === K || r.k === k2, formatter: nomA[r.k], position: 'top', fontSize: r.k === K ? 12 : 9, color: r.k === K ? C.serie2 : C.gris, fontWeight: r.k === K ? 700 : 400 } })) }] }), { notMerge: true });
+}
+
+// ---- 5. insumos ----
+function insumos() {
+  const nd = nomD(B), co = by(D.conc, r => r.c === B);
+  if (!cemB.length) { nada('g-cem-calor', `El DANE publica el cemento de ${nd} dentro del grupo «Resto», sin cifra propia.`); nada('g-cem-canal', 'Sin dato por departamento.'); }
+  else {
+    const ys = [...new Set(cemB.map(r => r.a))].sort(), data = cemB.map(r => [r.m - 1, ys.indexOf(r.a), Math.round(r.t / 100) / 10]);
+    chart('g-cem-calor').setOption({ textStyle: { fontFamily: FONT }, tooltip: { formatter: q => `${MESL[q.value[0]]} ${ys[q.value[1]]}: <b>${fmt(q.value[2])} mil t</b>` }, grid: { left: 10, right: 16, top: 10, bottom: 50, containLabel: true },
+      xAxis: { type: 'category', data: MES, position: 'top', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.gris } }, yAxis: { type: 'category', data: ys, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.gris } },
+      visualMap: { min: Math.min(...data.map(d => d[2])), max: Math.max(...data.map(d => d[2])), orient: 'horizontal', left: 'center', bottom: 4, itemWidth: 12, itemHeight: 160, calculable: false, text: ['más', 'menos'], textStyle: { color: C.gris, fontSize: 10 }, inRange: { color: ['#EEF3FA', C.t3, C.t1, C.brand] } },
+      series: [{ type: 'heatmap', data, itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 4 }, emphasis: { itemStyle: { borderColor: C.acento, borderWidth: 2 } } }] }, { notMerge: true });
+    const can = by(cemB, r => r.a >= 2020 && r.conc != null), cy = [...new Set(can.map(r => r.a))];
+    const sh = (a, k) => { const rr = can.filter(r => r.a === a), t = sum(rr.map(r => r.conc + r.com + r.cons)); return t ? 100 * sum(rr.map(r => r[k])) / t : null; };
+    if (!can.length) nada('g-cem-canal', `El DANE no publica los canales de venta del cemento de ${nd}.`);
+    else chart('g-cem-canal').setOption(base({ xAxis: Object.assign({ type: 'category', data: cy.map(a => a === CA && CM < 12 ? `${a}*` : a) }, AX), yAxis: Object.assign({ type: 'value', max: 100, axisLabel: { formatter: ejeP, color: C.gris } }, AX),
+      tooltip: { trigger: 'axis', valueFormatter: v => fmt(v) + ' %' }, series: [['Comercialización y otros', 'com', C.t3], ['Concreteras', 'conc', C.acento], ['Constructores', 'cons', C.brand]].map(([n, k, c]) => ({ name: n, type: 'bar', stack: 'c', data: cy.map(a => sh(a, k)), itemStyle: { color: c } })) }), { notMerge: true });
+  }
+  $('nota-canal').textContent = cemB.length && CM < 12 ? `* ${CA}: enero a ${MESL[CM - 1]}.` : '';
+  if (!co.length) nada('g-conc', `El DANE no publica el concreto premezclado de ${nd} por separado (solo 10 departamentos).`);
+  else chart('g-conc').setOption(base({ xAxis: Object.assign({ type: 'category', data: co.map(r => `${MES[r.m - 1]} ${r.a}`) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: v => fmtN(v) + ' m³' }, series: [['Vivienda', 'viv', C.t1], ['Obras civiles', 'oc', C.acento], ['Edificaciones', 'ed', C.t3], ['Otros', 'ot', '#C9CED8']].map(([n, k, c]) => ({ name: n, type: 'bar', stack: 'k', data: co.map(r => r[k]), itemStyle: { color: c } })) }), { notMerge: true });
+  const c25 = sum(by(co, r => r.a === 2025).map(r => r.t)), c1 = sum(by(cemB, r => r.a === CA && r.m <= CM).map(r => r.t)), c0 = sum(by(cemB, r => r.a === CA - 1 && r.m <= CM).map(r => r.t));
+  const t = [];
+  if (cemB.length) t.push(`Entre enero y ${MESL[CM - 1]} de ${CA} llegaron a ${nd} <b>${fmtN(c1 / 1000)} mil toneladas</b> de cemento (${fmtV(pct(c1, c0))})${cemTxt(B) ? `; la cifra ${B === '11' ? 'incluye' : 'no incluye'} ${VEC}` : ''}.`);
+  if (c25) t.push(`En 2025 se produjeron <b>${fmtN(c25)} m³</b> de concreto premezclado, suficiente para llenar unas <b>${fmtN(c25 / 2500)} piscinas olímpicas</b>; ${fmt(100 * sum(by(co, r => r.a === 2025).map(r => r.oc)) / c25, 0)} % fue para obras civiles.`);
+  $('k-ins').innerHTML = t.length ? t.join(' ') : `El DANE no publica cemento ni concreto de ${nd} por separado; abajo, la carrera de los 19 departamentos que sí tienen cifra propia.`;
+}
+// carrera del cemento (12 meses móviles)
+const RACE = (() => { const deps = [...new Set(D.cem.filter(r => r.c !== '99').map(r => r.c))], per = [...new Set(D.cem.map(r => r.a * 100 + r.m))].sort((a, b) => a - b);
+  const idx = {}; D.cem.forEach(r => { idx[r.c + '|' + (r.a * 100 + r.m)] = r.t; });
+  const fr = []; per.forEach((p, i) => { if (i < 11) return; const ventana = per.slice(i - 11, i + 1); fr.push({ p, v: deps.map(c => sum(ventana.map(q => idx[c + '|' + q] || 0))) }); });
+  return { deps, fr }; })();
+function carrera(ix) {
+  const f = RACE.fr[ix], a = Math.floor(f.p / 100), m = f.p % 100; $('t-race').textContent = `${MES[m - 1]} ${a}`;
+  chart('g-cem-race').setOption({ textStyle: { fontFamily: FONT }, animationDuration: 0, animationDurationUpdate: 380, animationEasing: 'linear', animationEasingUpdate: 'linear', grid: { left: 10, right: 70, top: 10, bottom: 20, containLabel: true },
+    xAxis: Object.assign({ type: 'value', max: 'dataMax', axisLabel: { formatter: ejeM, color: C.gris } }, AX),
+    yAxis: { type: 'category', inverse: true, max: 18, data: RACE.deps.map(c => nomD(c) + (cemTxt(c) ? '*' : '')), axisLabel: { color: C.gris, fontSize: 11 }, animationDuration: 300, animationDurationUpdate: 300, axisLine: { lineStyle: { color: C.linea } } },
+    series: [{ type: 'bar', realtimeSort: true, data: f.v.map((v, i) => ({ value: v, itemStyle: { color: RACE.deps[i] === B ? C.acento : RACE.deps[i] === $('f-dep3').value ? C.neg : C.t2, borderRadius: [0, 4, 4, 0] } })),
+      label: { show: true, position: 'right', valueAnimation: true, fontSize: 10, color: C.gris, formatter: q => fmtN(q.value / 1000) + ' mil t' } }],
+    graphic: [{ type: 'text', right: 80, bottom: 40, style: { text: `${MES[m - 1]} ${a}`, font: `700 34px ${FONT}`, fill: 'rgba(11,55,119,.18)' } }] });
+}
+
+// ---- 6. costos y precio ----
+const w1 = s => norm(s).split(' ')[0];
+function ipvnCiudad(ipT) {   // la ciudad elegida en la barra, si el IPVN la publica (los nombres del ICOCED y el IPVN difieren)
+  const c3 = $('f-ciu3').value, alias = { 'Valle del Aburra': 'Medellín AM', 'Centro Occidente AM': 'Pereira AM', 'Bogotá Cundinamarca AR': 'Bogotá + Soacha' };
+  const ns = [...new Set(D.ipvn.map(r => r.n))], n = alias[c3] || ns.find(q => q === c3) || ns.find(q => w1(q) === w1(c3)); if (!n || n === IP) return [];
+  const s = by(D.ipvn, r => r.n === n && r.va != null);
+  return [{ name: sinSufijo(n), type: 'line', data: ipT.map(t => (s.find(r => r.a === t.a && r.t === t.t) || {}).va), lineStyle: { color: C.neg, width: 2, type: 'dashed' }, itemStyle: { color: C.neg }, symbolSize: 4 }];
+}
+function costos() {
+  const nd = nomD(B), ciu = IC ? sinSufijo(IC) : null;
+  if (icC.length && ipC.length) {
+    const q = {}; icC.forEach(r => { const k = r.a * 4 + Math.floor((r.m - 1) / 3); (q[k] = q[k] || []).push(r.i); });
+    const qs = Object.keys(q).map(Number).filter(k => q[k].length === 3).sort((a, b) => a - b), k0 = 2022 * 4;
+    const ic = qs.map(k => sum(q[k]) / 3), b0 = ic[qs.indexOf(k0)];
+    const ipi = {}; ipC.forEach(r => ipi[r.a * 4 + r.t - 1] = r.i);
+    const per = qs.filter(k => ipi[k] != null), pc = per.map(k => 100 * ipi[k] / ipi[k0]), cc = per.map(k => 100 * ic[qs.indexOf(k)] / b0);
+    const xt = per.map(k => `${TR[k % 4]}-${Math.floor(k / 4)}`), gt = i => Object.assign({ type: 'category', gridIndex: i, data: xt }, AX);
+    chart('g-tijera').setOption(base({ legend: { top: 0, data: ['Precio de la vivienda nueva (IPVN)', 'Costo de construir (ICOCED)'], textStyle: { color: C.gris, fontSize: 11 } }, axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      title: { text: 'Diferencia: precio menos costo (puntos del índice)', left: 0, top: '66%', textStyle: { fontSize: 12, color: C.gris, fontWeight: 600, fontFamily: FONT } },
+      grid: [{ left: 44, right: 20, top: 34, height: '50%' }, { left: 44, right: 20, top: '75%', bottom: 24 }], xAxis: [Object.assign(gt(0), { axisLabel: { show: false } }), Object.assign(gt(1), { axisLine: { onZero: false, lineStyle: { color: C.linea } } })],
+      yAxis: [Object.assign({ type: 'value', scale: true }, AX), Object.assign({ type: 'value', gridIndex: 1, splitNumber: 3 }, AX)],
+      tooltip: { trigger: 'axis', confine: true, valueFormatter: v => fmt(v) },
+      series: [{ name: 'Precio de la vivienda nueva (IPVN)', type: 'line', data: pc, lineStyle: { color: C.acento, width: 3 }, itemStyle: { color: C.acento }, symbolSize: 6 },
+        { name: 'Costo de construir (ICOCED)', type: 'line', data: cc, lineStyle: { color: C.brand, width: 3 }, itemStyle: { color: C.brand }, symbolSize: 6 },
+        { name: 'Diferencia (precio − costo)', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: pc.map((v, i) => +(v - cc[i]).toFixed(2)), itemStyle: { color: q => q.value >= 0 ? C.acento : C.neg, borderRadius: 2 }, barWidth: '55%' }] }), { notMerge: true });
+    var dif = pc[pc.length - 1] - cc[cc.length - 1];
+  } else nada('g-tijera', IC ? `El DANE mide los costos de ${ciu}, pero no el precio de su vivienda nueva: no se puede armar la tijera.` : `El DANE no mide costos ni precios de vivienda nueva en ${nd}.`);
+  const gr = IC ? D.icoced_grupos.filter(g => w1(g.d) === w1(IC)).sort((a, b) => a.ca - b.ca) : [], ins = IC ? D.icoced_insumos.filter(r => w1(r.d) === w1(IC) && r.peso >= .5).slice(0, 12).reverse() : [];
+  if (!gr.length) { nada('g-cont', `El ICOCED no se calcula para ${nd}.`); nada('g-insumos', `El ICOCED no se calcula para ${nd}.`); }
+  else {
+    chart('g-cont').setOption(base({ legend: { show: false }, grid: { left: 10, right: 60, top: 10, bottom: 10, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const g = gr[p[0].dataIndex]; return `<b>${g.g}</b><br>Peso: ${fmt(g.peso)} %<br>Variación anual: ${fmtV(g.va)}<br>Aporte: ${fmt(g.ca, 2)} pp`; } },
+      yAxis: Object.assign({ type: 'category', data: gr.map(g => g.g.replace('Servicios Especializados De La Construcción', 'Servicios especializados').replace('Equipo Especial Para Obra', 'Equipo especial').replace('Mano De Obra', 'Mano de obra').replace('Herramienta Menor', 'Herramienta menor')) }, AX),
+      xAxis: Object.assign({ type: 'value', axisLabel: { color: C.gris } }, AX),
+      series: [{ type: 'bar', data: gr.map(g => ({ value: g.ca, itemStyle: { color: g.ca === Math.max(...gr.map(x => x.ca)) ? C.acento : C.t2, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => fmt(q.value, 2) + ' pp' } }] }), { notMerge: true });
+    chart('g-insumos').setOption(base({ legend: { show: false }, grid: { left: 10, right: 60, top: 10, bottom: 10, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const r = ins[p[0].dataIndex]; return `<b>${r.i}</b> (${r.g})<br>Variación anual: ${fmtV(r.va)}<br>Peso en el índice: ${fmt(r.peso, 2)} %`; } },
+      yAxis: Object.assign({ type: 'category', data: ins.map(r => r.i) }, AX), xAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeP, color: C.gris } }, AX),
+      series: [{ type: 'bar', data: ins.map(r => ({ value: r.va, itemStyle: { color: /obra/i.test(r.g) ? C.acento : /Servicios/i.test(r.g) ? C.oro : C.t2, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => fmtV(q.value) } }] }), { notMerge: true });
+  }
+  const uI = D.icoced.reduce((m, r) => Math.max(m, r.a * 100 + r.m), 0), rk = by(D.icoced, r => r.a * 100 + r.m === uI).sort((a, b) => a.va - b.va);
+  chart('g-icoced-rank').setOption(base({ legend: { show: false }, grid: { left: 10, right: 50, top: 10, bottom: 10, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: fmtV },
+    yAxis: Object.assign({ type: 'category', data: rk.map(r => sinSufijo(r.d)) }, AX), xAxis: Object.assign({ type: 'value', scale: true, axisLabel: { formatter: ejeP, color: C.gris } }, AX),
+    series: [{ type: 'scatter', symbolSize: 12, data: rk.map(r => ({ value: r.va, symbolSize: r.d === $('f-ciu3').value || r.d === IC ? 16 : 11, itemStyle: { color: r.d === IC ? C.acento : r.d === $('f-ciu3').value ? C.neg : r.d === 'Total' ? C.brand : C.t3 } })), label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => fmt(q.value, 2) } }] }), { notMerge: true });
+  const ipT = by(D.ipvn, r => r.n === 'Total' && r.va != null && r.a >= 2017), ipK = IP ? by(D.ipvn, r => r.n === IP && r.va != null && r.a >= 2017) : [];
+  chart('g-ipvn').setOption(base({ xAxis: Object.assign({ type: 'category', data: ipT.map(r => `${TR[r.t - 1]}-${r.a}`) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: ejeP, color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: fmtV }, series: (ipK.length ? [{ name: sinSufijo(IP), type: 'line', data: ipT.map(t => (ipK.find(r => r.a === t.a && r.t === t.t) || {}).va), lineStyle: { color: C.acento, width: 3 }, itemStyle: { color: C.acento }, symbolSize: 5 }] : [])
+      .concat([{ name: 'Total (53 municipios)', type: 'line', data: ipT.map(r => r.va), lineStyle: { color: C.brand, width: 2 }, itemStyle: { color: C.brand }, symbolSize: 4 }], ipvnCiudad(ipT)) }), { notMerge: true });
+  const mx = gr[gr.length - 1], t = [];
+  if (typeof dif === 'number') t.push(`Desde inicios de 2022 el precio de la vivienda nueva en ${sinSufijo(IP)} subió <b>${fmt(Math.abs(dif))} puntos ${dif >= 0 ? 'más' : 'menos'}</b> que el costo de construir edificaciones (I trimestre de 2022 = 100).`);
+  if (icU && mx) t.push(`En el último año el costo de construir en ${ciu} subió <b>${fmt(icU.va)} %</b>, y lo que más empujó fue <b>${mx.g.toLowerCase()}</b> (${fmtV(mx.va)}, aporta ${fmt(mx.ca, 2)} de esos puntos).`);
+  $('k-costos').innerHTML = t.length ? t.join(' ') : `El DANE no mide costos de construcción ni precios de vivienda nueva en ${nd}. Abajo, las ciudades que sí mide; elija una en la barra para compararla.`;
+  calcCosto();
+}
+// lee pesos escritos como 1.500.000 · 1500000 · 1.500.000,50 · $ 1.500.000; con signo menos o letras devuelve 0
+const monto = s => { s = String(s).replace(/[$\s]/g, ''); if (/^\d{1,3}([.]\d{3})+(,\d*)?$/.test(s) || /^\d+(,\d*)?$/.test(s)) return +s.replace(/\./g, '').replace(',', '.'); return /^\d+\.\d{1,2}$/.test(s) ? +s : 0; };
+function calcCosto() {
+  if (!icU) { $('c-res').innerHTML = `La calculadora usa el ICOCED, que el DANE no calcula para ${nomD(B)}.`; return; }
+  const v = monto($('c-monto').value), r0 = icC.find(r => `${r.a}-${r.m}` === $('c-mes').value);
+  if (!v || !r0) { $('c-res').innerHTML = 'Escriba un valor mayor que cero, solo con números.'; return; }
+  const hoy = v * icU.i / r0.i;
+  $('c-res').innerHTML = `Una obra de <b>$${fmtN(v)}</b> presupuestada en ${MESL[r0.m - 1]} de ${r0.a} costaría hoy (${MESL[icU.m - 1]} de ${icU.a}) unos<div class="big">$${fmtN(hoy)}</div><span class="p">${fmtV(100 * (hoy / v - 1))} · ICOCED ${sinSufijo(IC)}</span>`;
+}
+
+// ---- 7. financiación ----
+function financiacion() {
+  const nd = nomD(B), fb = by(D.fivi, r => r.c === B && r.med === 'numero');
+  if (!fb.length) nada('g-fivi', `El FIVI publica ${nd} dentro de «Resto».`);
+  else chart('g-fivi').setOption(base({ xAxis: Object.assign({ type: 'category', data: fb.map(r => `${TR[r.t - 1]}-${r.a}`) }, AX), yAxis: Object.assign({ type: 'value', axisLabel: { formatter: v => fmtN(v), color: C.gris } }, AX),
+    tooltip: { trigger: 'axis', valueFormatter: fmtN }, dataZoom: [{ type: 'inside' }],
+    series: [{ name: 'Vivienda nueva', type: 'bar', stack: 'f', data: fb.map(r => r.nue), itemStyle: { color: C.acento } }, { name: 'Vivienda usada', type: 'bar', stack: 'f', data: fb.map(r => r.usa), itemStyle: { color: C.t2 } }] }), { notMerge: true });
+  const ds = [...new Set(D.fivi.filter(r => r.c).map(r => r.c))];
+  const cp = ds.map(c => { const f = by(D.fivi, r => r.c === c && r.a === FIVI_U); const nu = sum(by(f, r => r.med === 'numero').map(r => r.tot)), va = sum(by(f, r => r.med === 'valor').map(r => r.tot)); return { c, v: nu ? va / nu : null, nu }; }).filter(r => r.v).sort((a, b) => a.v - b.v);
+  chart('g-credprom').setOption(base({ legend: { show: false }, grid: { left: 10, right: 50, top: 10, bottom: 10, containLabel: true }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const r = cp[p[0].dataIndex]; return `<b>${nomD(r.c)}</b><br>Crédito promedio: $${fmt(r.v)} millones<br>${fmtN(r.nu)} créditos en ${FIVI_U}`; } },
+    yAxis: Object.assign({ type: 'category', data: cp.map(r => nomD(r.c)) }, AX), xAxis: Object.assign({ type: 'value', axisLabel: { formatter: v => '$' + fmt(v, 0) + ' M', color: C.gris } }, AX),
+    series: [{ type: 'bar', data: cp.map(r => ({ value: +r.v.toFixed(1), itemStyle: { color: r.c === B ? C.acento : r.c === $('f-dep3').value ? C.neg : C.t2, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', fontSize: 10, color: C.gris, formatter: q => '$' + fmt(q.value) } }] }), { notMerge: true });
+  const bB = cp.find(r => r.c === B), f25 = by(D.fivi, r => r.c === B && r.a === FIVI_U && r.med === 'numero'), nue = sum(f25.map(r => r.nue)), tot = sum(f25.map(r => r.tot));
+  $('k-fin').innerHTML = bB && tot ? `En ${FIVI_U} se desembolsaron <b>${fmtN(tot)}</b> créditos de vivienda solicitados en ${nd} (la vivienda puede quedar en otro departamento); <b>${fmt(100 * nue / tot, 0)} %</b> fue para vivienda nueva. El crédito promedio fue de <b>$${fmt(bB.v)} millones</b> (pesos constantes de IV-2021), puesto ${cp.length - cp.indexOf(bB)} de ${cp.length} departamentos.`
+    : `El FIVI del DANE no publica ${nd} por separado (lo agrupa en «Resto»). Abajo, el crédito promedio de los departamentos que sí publica.`;
+}
+
+// ---- 8. notas ----
+function notas() {
+  const F = [['PIB departamental', 'DANE, cuentas departamentales base 2015', 'anex-PIBDep-Activecono-2025pr', '2005-2025 (2025 preliminar)', 'Departamentos'],
+    ['Empleo', 'DANE, GEIH; informalidad: cálculo propio con FEX_DPTO', 'anex-GEIHDepartamentos-2025', '2015-2025 (informalidad 2022-2025)', '23 departamentos'],
+    ['Licencias', 'DANE, ELIC', 'anex-ELIC-SerieTipoBaseMun-sep2026', `2005-${MESL[UM - 1]} ${UA}`, 'Departamentos y municipios'],
+    ['Obras (Censo de Edificaciones)', 'DANE, CEED (anexos; microdato para la duración)', 'anex-CEED-EstructuraSeriesMun-IIItrim2026; anex-CEED-IIItrim2026; microdato II trim. 2026', '2012-III trim. 2026', '23 áreas urbanas'],
+    ['Cemento', 'DANE, ECG', 'anex-ECG-oct2026', `abr 2009-${MES[CM - 1]} ${CA}`, '18 departamentos y Bogotá'],
+    ['Concreto', 'DANE, EC', 'anex-EC-oct2026', '2024-oct 2026 (quiebre en 2024)', '10 departamentos'],
+    ['Costos', 'DANE, ICOCED', 'anex-ICOCED-oct2026', (() => { const u = D.icoced.reduce((m, r) => Math.max(m, r.a * 100 + r.m), 0); return `ene 2022-${MES[u % 100 - 1]} ${Math.floor(u / 100)}`; })(), '19 áreas'],
+    ['Precio vivienda nueva', 'DANE, IPVN', 'anex-IPVN-IndicesAreaUrbaMetro-IIItrim2026', '2016-III trim. 2026', '17 áreas'],
+    ['Financiación', 'DANE, FIVI', 'anex-FIVI-IIItrim2026', '2015-III trim. 2026', '23 departamentos y Bogotá, según dónde se solicitó el crédito']];
+  $('t-fuentes').innerHTML = '<thead><tr><th>Tema</th><th>Fuente</th><th>Archivo</th><th>Periodo</th><th>Cobertura</th></tr></thead><tbody>' + F.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('b-json').addEventListener('click', () => { const d = Object.assign({}, D); delete d.geo_dpto; delete d.geo_mpio;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = 'construccion_bolivar_en_cifras_todos_los_departamentos.json'; a.click(); });
+  $('version').textContent = `Versión de revisión, generada el ${D.version}.`;
+}
+
+// ---- portada: silueta del departamento (MGN 2024) ----
+function pathGeo(geoms, W, H, pad) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const anillos = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  geoms.forEach(g => anillos(g).forEach(pl => pl[0].forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); })));
+  const k = Math.cos((y0 + y1) / 2 * Math.PI / 180), sc = Math.min((W - 2 * pad) / ((x1 - x0) * k), (H - 2 * pad) / (y1 - y0));
+  const ox = (W - (x1 - x0) * k * sc) / 2, oy = (H - (y1 - y0) * sc) / 2, P = ([x, y]) => `${(ox + (x - x0) * k * sc).toFixed(1)},${(oy + (y1 - y) * sc).toFixed(1)}`;
+  return g => anillos(g).map(pl => pl.map(r => 'M' + r.map(P).join('L') + 'Z').join('')).join('');
+}
+const GD = Object.fromEntries(D.geo_dpto.features.map(f => [f.properties.name, f.geometry]));
+function encabezado() {
+  const g = GD[B]; if (!g) return;
+  $('h-silueta').innerHTML = `<defs><linearGradient id="gSil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FC8900" stop-opacity=".95"/><stop offset="1" stop-color="#FFB600" stop-opacity=".75"/></linearGradient></defs><path class="traza" d="${pathGeo([g], 260, 210, 8)(g)}"/>`;
+  const t = $('h-silueta').querySelector('.traza'); try { t.style.setProperty('--L', Math.ceil(t.getTotalLength())); } catch (e) {}
+  const up = pathGeo(Object.values(GD), 90, 120, 3); $('h-ubica').innerHTML = Object.entries(GD).map(([c, gg]) => `<path class="${c === B ? 'sel' : ''}" d="${up(gg)}"/>`).join('');
+  if ($('h-dpto')) $('h-dpto').textContent = nomD(B);
+  $('h-anio').textContent = UA;
+  document.title = `Construcción · ${nomD(B)} · Bolívar en Cifras`;
+}
+(() => { const sv = document.querySelector('.paisaje'); if (!sv) return; const mq = matchMedia('(max-width:760px)'), enc = () => sv.setAttribute('viewBox', mq.matches ? '560 40 760 200' : '0 0 1440 240'); enc(); mq.addEventListener('change', enc);
+  const capas = [...document.querySelectorAll('.paisaje .capa')]; if (QUIETO) return; let pend = false;
+  addEventListener('scroll', () => { if (pend) return; pend = true; requestAnimationFrame(() => { const y = Math.min(scrollY, 400); capas.forEach(c => c.style.transform = `translateY(${(y * +c.dataset.par).toFixed(1)}px)`); pend = false; }); }, { passive: true }); })();
+
+// ---- controles e inicio ----
+const opt = (el, arr) => { $(el).innerHTML = arr.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); };
+opt('f-dep', Object.keys(NOMB).sort((a, b) => nomD(a).localeCompare(nomD(b), 'es')).map(c => [c, nomD(c)]));
+opt('f-cas-a', MY.map(a => [a, a === UA ? acTxt : a]).reverse()); $('f-cas-a').value = UA - 1;
+opt('f-dur-s', SEGS.map(s => [s, s]));
+opt('f-pib-a', [...new Set(D.pib.map(r => r.a))].sort((a, b) => b - a).map(a => { const r = D.pib.find(q => q.a === a); return [a, a + (r.e || '')]; }));
+opt('f-a2', MY.map(a => [a, a === UA ? acTxt : a]).reverse()); $('f-a2').value = UA - 1;
+$('f-comp').addEventListener('change', () => { $('f-dep3').value = $('f-comp').value; comparar(); peso(); }); ['f-cas-a', 'f-cas-m'].forEach(id => $(id).addEventListener('change', casitas)); $('f-emb').addEventListener('change', embudo);
+['f-dur-s', 'f-dur-k'].forEach(id => $(id).addEventListener('change', duracion)); ['c-monto', 'c-mes'].forEach(id => $(id).addEventListener('input', calcCosto));
+function anio2() { const a = +$('f-a2').value, i = MY.indexOf(a); $('f-cas-a').value = a; casitas(); $('r-mpio').value = i; mapaMpio(i);
+  const E = by(D.embudo, r => r.k === K).map(r => r.a).filter(z => z <= a); if (E.length) { $('f-emb').value = Math.max(...E); embudo(); } }
+$('f-a2').addEventListener('change', anio2); $('f-pib-a').addEventListener('change', peso); $('f-ciu3').addEventListener('change', costos);
+$('f-cas-m').addEventListener('change', () => { const v = $('f-cas-m').value; if (v !== 'B') { mpioSel = v; mapaMpio(+$('r-mpio').value); } });
+$('f-dep3').addEventListener('change', () => { $('f-comp').value = $('f-dep3').value; carrera(+$('r-race').value); financiacion(); });
+const altoTabs = () => document.documentElement.style.setProperty('--tabsH', $('tabs').offsetHeight + 'px'); altoTabs(); addEventListener('resize', altoTabs);
+$('c-monto').addEventListener('blur', () => { const v = monto($('c-monto').value); if (v) $('c-monto').value = fmtN(v); });
+play('p-reloj', 'r-reloj', RP.length, reloj, 650); $('r-reloj').value = RP.length - 1;
+play('p-mpio', 'r-mpio', MY.length, i => { $('f-a2').value = MY[i]; anio2(); }, 1100); $('r-mpio').value = MY.length - 2;
+play('p-race', 'r-race', RACE.fr.length, carrera, 400); $('r-race').value = RACE.fr.length - 1;
+chart('g-mapa-pib').on('click', p => { if (p.name && p.name !== B && NOMB[p.name]) { $('f-comp').value = p.name; $('f-dep3').value = p.name; comparar(); peso(); $('t-comp').scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+chart('g-mapa-mpio').on('click', p => { if (p.name) { mpioSel = p.name; mapaMpio(+$('r-mpio').value); if (mpVis.includes(p.name)) { $('f-cas-m').value = p.name; casitas(); } } });
+const DIBUJA = { 's-reloj': () => reloj(+$('r-reloj').value), 's-peso': () => { peso(); comparar(); }, 's-lic': () => { licencias(); casitas(); mapaMpio(+$('r-mpio').value); },
+  's-obras': () => { embudo(); obras(); duracion(); }, 's-ins': () => { insumos(); carrera(+$('r-race').value); }, 's-costos': costos, 's-fin': financiacion };
+// departamento principal: ?dep=08 o #...&dep=08 en el enlace; Bolívar por defecto
+const DEP0 = (() => { const m = (location.search + location.hash).match(/dep=(\d{2})/); return m && NOMB[m[1]] ? m[1] : '13'; })();
+$('f-dep').value = DEP0;
+$('f-dep').addEventListener('change', () => { setDep($('f-dep').value); portada(); fichas(true); altGraf(); const t = (document.querySelector('#tabs button[aria-selected="true"]') || {}).dataset; verTab(t ? t.t : '1', false); altoTabs(); });
+// ---- definiciones oficiales (textuales de los glosarios DANE) y fichas de cada gráfico ----
+const BT = (op, per) => `DANE, Boletín técnico ${op}, ${per}, glosario.`;
+const DEFS = {
+  LIC: { n: 'Licencia de construcción', t: 'Definición oficial: licencia de construcción', f: BT('Licencias de Construcción (ELIC)', 'septiembre 2026'),
+    o: 'De acuerdo con el decreto 1469 de 2010 se define como “la autorización previa para desarrollar edificaciones, áreas de circulación y zonas comunales en uno o varios predios, de conformidad con lo previsto en el Plan de Ordenamiento Territorial, los instrumentos que lo desarrollen y complementen, los Planes Especiales de Manejo y Protección de Bienes de Interés Cultural, y demás normatividad que regule la materia. En las licencias de construcción se concretarán de manera específica los usos, edificabilidad, volumetría, accesibilidad y demás aspectos técnicos aprobados para la respectiva edificación”.',
+    e: 'el permiso que da la curaduría o la alcaldía antes de construir. Mide lo que se <i>piensa</i> construir, no lo que ya se está construyendo.' },
+  DEST: { n: 'Destino de la edificación', t: 'Definición oficial: destino de la edificación', f: BT('Licencias de Construcción (ELIC)', 'septiembre 2026'),
+    o: 'Finalidad aprobada en la licencia de construcción de una edificación, como: vivienda, industria, oficina, bodega, comercio, alojamiento, educación, salud-asistencial, administración pública, social-recreacional y otro no residencial.',
+    e: 'para qué se va a usar lo que se construye: vivienda, comercio, hotel, bodega, etc.' },
+  VIS: { n: 'Vivienda de interés social (VIS)', t: 'Definición oficial: vivienda de interés social (VIS)', f: BT('Financiación de Vivienda (FIVI)', 'III trimestre de 2026'),
+    o: 'Es aquella vivienda cuyo precio máximo de venta no excede el tope en salarios mínimos mensuales legales vigentes (SMMLV) de conformidad con la normatividad vigente contenida en el Artículo 91 de la Ley 388 de 1997, CONPES 3819 de 2014, Decreto 1467 de 2019, y Artículo 85 de la Ley 1955 de 2019.',
+    e: 'vivienda con precio tope fijado por ley (hasta 150 salarios mínimos en las aglomeraciones urbanas que fijan los Decretos 1467 de 2019 y 1607 de 2022, como las de Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Cúcuta y Cartagena; 135 en el resto). Puede recibir subsidios.' },
+  VIP: { n: 'Vivienda de interés prioritario (VIP)', t: 'Definición oficial: vivienda de interés prioritario (VIP)', f: BT('Censo de Edificaciones (CEED)', 'III trimestre de 2026'),
+    o: 'Es aquella vivienda de interés social cuyo valor máximo es de noventa salarios mínimos legales mensuales vigentes (90 SMMLV). (Artículo 85 Ley 1955 de 2019).',
+    e: 'la vivienda social más económica: hasta 90 salarios mínimos.' },
+  INI: { n: 'Iniciación (obras iniciadas)', t: 'Definición oficial: iniciación', f: BT('Censo de Edificaciones (CEED)', 'III trimestre de 2026'),
+    o: 'Comprende todas aquellas edificaciones cuyo proceso de construcción se inició con fecha posterior al último censo.',
+    e: 'obras que arrancaron (excavación, cimientos) en los últimos tres meses. Es lo que de verdad empezó a construirse.' },
+  CUL: { n: 'Obras culminadas', t: 'Definición oficial: obras culminadas', f: BT('Censo de Edificaciones (CEED)', 'III trimestre de 2026'),
+    o: 'Son todas aquellas obras que durante el periodo intercensal finalizaron actividad constructora.',
+    e: 'obras que se terminaron en los últimos tres meses.' },
+  PAR: { n: 'Obras paralizadas', t: 'Definición oficial: obras paralizadas', f: BT('Censo de Edificaciones (CEED)', 'III trimestre de 2026'),
+    o: 'Son todas aquellas edificaciones que al momento del censo no están generando ninguna actividad constructora. Se incluyen las obras paralizadas realizadas por constructores formales para todos los estratos y las obras de autoconstrucción con o sin licencia en los estratos 3, 4, 5 y 6. Igualmente se incluyen las obras paralizadas por autoconstrucción en los estratos 1 y 2 superiores o iguales a los 500 metros cuadrados.',
+    e: 'obras detenidas cuando pasó el encuestador: nadie estaba trabajando en ellas.' },
+  ATC: { n: 'Área total construida', t: 'Definición oficial: área total construida', f: BT('Censo de Edificaciones (CEED)', 'III trimestre de 2026'),
+    o: 'Corresponde al metraje total del destino encontrado en proceso. El área construida incluye únicamente los espacios cubiertos, sean comunes o privados, de las edificaciones.',
+    e: 'los metros cuadrados techados de la obra, incluidas zonas comunes.' },
+  DESP: { n: 'Despachos nacionales de cemento', t: 'Definición oficial: despachos nacionales', f: BT('Estadísticas de Cemento Gris (ECG)', 'octubre 2026'),
+    o: 'Corresponde a la cantidad de cemento gris que es distribuida en el mercado nacional durante el período de análisis.',
+    e: 'toneladas de cemento que las cementeras enviaron a cada departamento. Es un termómetro rápido de la actividad: sale cada mes.' },
+  CANAL: { n: 'Canal de distribución del cemento', t: 'Definición oficial: canal de distribución', f: BT('Estadísticas de Cemento Gris (ECG)', 'octubre 2026'),
+    o: 'Comprende el segmento del mercado al que se despacha el cemento gris durante un período. Existen los siguientes tipos de canales de distribución: concreteras; comercialización; constructores y contratistas, y otros.',
+    e: 'a quién le vende la cementera: a quien hace concreto, a ferreterías y distribuidores, o directo a constructoras.' },
+  CONC: { n: 'Concreto premezclado', t: 'Definición oficial: concreto premezclado', f: BT('Estadística de Concreto Premezclado (EC)', 'octubre 2026'),
+    o: 'Resultado del proceso de mezcla de materias primas (cemento, agua, aditivos, grava y arena) realizado en una planta para ser llevado a una obra con una frecuencia y calidad estipulada.',
+    e: 'el concreto que llega listo en camión mezclador. Se usa sobre todo en obras grandes: edificios, vías, puertos.' },
+  ICOCED: { n: 'Índice de Costos de la Construcción de Edificaciones (ICOCED)', t: 'Definición oficial: ICOCED', f: 'DANE, Boletín técnico ICOCED, octubre 2026, introducción.',
+    o: 'Un indicador que permite conocer la variación promedio mensual de los precios de una canasta representativa de los insumos requeridos en la construcción de edificaciones en el país.',
+    e: 'cuánto sube lo que cuesta construir: materiales, mano de obra, equipos, transporte. No incluye el lote ni la ganancia del constructor.' },
+  IPVN: { n: 'Índice de Precios de la Vivienda Nueva (IPVN)', t: 'Definición oficial: IPVN', f: 'DANE, Boletín técnico IPVN, III trimestre 2026, introducción.',
+    o: 'El Índice de Precios de la Vivienda Nueva -IPVN- es una operación estadística que permite medir la variación porcentual promedio de los precios de venta de la vivienda nueva en proceso de construcción y/o hasta la última unidad vendida.',
+    e: 'cuánto sube el precio al que se vende la vivienda nueva. A diferencia del costo, sí incluye lote, financiación, ventas y margen.' },
+  INDICE: { n: 'Número índice', t: 'Definición oficial: número índice', f: BT('Índice de Precios de la Vivienda Nueva (IPVN)', 'III trimestre 2026'),
+    o: 'Medida estadística que permite conocer los cambios registrados de una variable a través del tiempo.',
+    e: 'un número que arranca en 100; si llega a 120, el valor subió 20 % desde el punto de partida.' },
+  CRED: { n: 'Créditos de vivienda', t: 'Definición oficial: créditos de vivienda', f: BT('Financiación de Vivienda (FIVI)', 'III trimestre de 2026'),
+    o: 'Son, aquellos otorgados a personas naturales destinados a la adquisición de vivienda nueva o usada, o a la construcción de vivienda individual.',
+    e: 'préstamos hipotecarios a personas para comprar casa o apartamento.' },
+  SUBR: { n: 'Subrogaciones de vivienda', t: 'Definición oficial: subrogaciones de vivienda', f: BT('Financiación de Vivienda (FIVI)', 'III trimestre de 2026'),
+    o: 'Mecanismo por el cual se traslada la obligación de constructora a individual en el caso de vivienda nueva o de individual a individual para la compra de vivienda usada.',
+    e: 'cuando el comprador asume el crédito que tenía la constructora (o el dueño anterior). Se cuentan como créditos desembolsados.' },
+  VAB: { n: 'Valor agregado bruto', t: 'Definición oficial: valor agregado bruto', f: 'DANE, Boletín técnico PIB departamental 2025 preliminar, glosario.',
+    o: 'Valor de la producción menos el valor del consumo intermedio. El valor agregado neto es igual al valor agregado bruto menos el consumo de capital fijo.',
+    e: 'lo que la construcción produce, descontando lo que compra a otros sectores (cemento, acero…). Su peso en el PIB dice qué tan importante es para la economía.' },
+  OCU: { n: 'Población ocupada', t: 'Definición oficial: población ocupada (OC)', f: 'DANE, Metodología general Gran Encuesta Integrada de Hogares (DSO-GEIH-MET-001, versión 11, 2023).',
+    o: 'Corresponde a las personas de 15 años y más que, durante el período de referencia: trabajaron por lo menos una hora remunerada en la semana de referencia; no trabajaron la semana de referencia, pero tenían un trabajo o negocio, y trabajaron en la semana de referencia por lo menos una hora sin remuneración.',
+    e: 'personas que trabajaron al menos una hora en la semana de la encuesta, con o sin pago, o que tienen un trabajo aunque esa semana no fueron.' },
+  INF: { n: 'Proporción de informalidad', t: 'Definición oficial: proporción de informalidad (PI)', f: 'DANE, Boletín técnico GEIH, ocupación informal, mayo - julio 2026, ficha metodológica y glosario.',
+    o: 'Es la relación porcentual de la población ocupada informal (I) y el número de personas que integran la población ocupada (OC). <i>Población ocupada informal:</i> son todos los asalariados o empleados domésticos que no cuentan con cotizaciones de salud ni a pensión por concepto de su vínculo laboral con el empleador que los contrató. De igual forma, comprende a los trabajadores por cuenta propia y patrones o empleadores que hayan quedado clasificados en el sector informal, todos los trabajadores familiares sin remuneración y demás personas sobre las que no se dispone de suficiente información sobre su situación en la ocupación para ser clasificadas en las categorías anteriores. Se excluyen los obreros y empleados del Gobierno.',
+    e: 'de cada 100 personas que trabajan en construcción, cuántas lo hacen sin salud y pensión pagadas por su empleador o en un negocio no registrado.' }
+};
+const TDEF = ['LIC', 'INI', 'DESP', 'ICOCED', 'IPVN', 'OCU'];   // una por tarjeta de portada, en orden
+const defHTML = k => { const d = DEFS[k]; return `<div class="def" role="tooltip"><div class="oficial">${d.t}</div>${d.o}<div class="sencillo"><b>En resumen:</b> ${d.e}</div><div class="fte">${d.f}</div></div>`; };
+
+// q: qué muestra · l: cómo leerlo (tarjeta visible) · f: de dónde sale · m: método (cálculos propios) · d: definiciones relacionadas
+const ELIC_F = 'DANE, ELIC: <i>anex-ELIC-SerieTipoBaseMun-sep2026.xlsx</i>, hoja «elic» (área aprobada en m² y unidades de vivienda por municipio, mes, destino y clase VIS/VIP/No VIS).';
+const FICHA = {
+  reloj: { q: 'En qué fase del ciclo está cada indicador de la construcción en Bolívar: si va por encima o por debajo de lo normal, y si está mejorando o empeorando.',
+    l: 'Mire dónde cae cada punto. <b>Arriba a la derecha (auge):</b> por encima de lo normal y mejorando. <b>Abajo a la derecha (desaceleración):</b> todavía alto, pero frenando. <b>Abajo a la izquierda (contracción):</b> bajo y empeorando. <b>Arriba a la izquierda (recuperación):</b> bajo, pero mejorando.',
+    f: 'DANE: ELIC (licencias de vivienda y no residenciales, municipios con cobertura desde 2015), ECG (cemento despachado a Bolívar, anexo 6), CEED (área iniciada en el área urbana de Cartagena: <i>anex-CEED-EstructuraSeriesMun-IIItrim2026.xlsx</i>, la serie más larga de cobertura constante que incluye el área), FIVI (número de créditos de vivienda solicitados en Bolívar, anexo A18).',
+    m: 'Cálculo propio, método «business cycle tracer» de Statistics Netherlands: (1) suma móvil de 4 trimestres para quitar la estacionalidad; (2) logaritmo; (3) tendencia con filtro Hodrick-Prescott (λ = 1.600); (4) brecha = serie − tendencia, estandarizada (eje horizontal); (5) impulso = cambio de la brecha frente al trimestre anterior (eje vertical). Un trimestre sin licencias cuenta como cero. La estabilidad se midió recortando cada serie en 16 trimestres pasados y comparando la fase de ese momento con la de hoy. Código: <i>code/14_correcciones_v6.R</i>.', d: ['LIC', 'INI', 'DESP', 'CRED'] },
+  pib: { q: 'Qué parte de toda la economía de Bolívar (PIB) produce la construcción, comparada con Colombia.',
+    f: 'DANE, Cuentas departamentales base 2015: <i>anex-PIBDep-Activecono-2025pr.xlsx</i>, Cuadro 1 (precios corrientes), rama «Construcción» ÷ PIB. 2024 provisional, 2025 preliminar.', d: ['VAB'] },
+  pibcr: { q: 'Si la construcción produjo más o menos que el año anterior, descontando la inflación.',
+    l: 'Barra hacia arriba: la construcción creció en términos reales. Hacia abajo: cayó. 2020 es la pandemia.',
+    f: 'DANE: <i>anex-PIBDep-Activecono-2025pr.xlsx</i>, Cuadro 2 (volumen encadenado), variación anual de la rama «Construcción».', d: ['VAB'] },
+  mapapib: { q: 'El peso de la construcción en el PIB de cada departamento. Haga clic en uno para llevarlo al comparador de abajo.',
+    f: 'DANE: <i>anex-PIBDep-Activecono-2025pr.xlsx</i>, Cuadro 1, 2025 preliminar. Mapa: DANE, Marco Geoestadístico Nacional 2024 (simplificado).', d: ['VAB'] },
+  emp: { q: 'Cuántas personas trabajan en construcción en Bolívar y qué porcentaje lo hace en la informalidad.',
+    f: 'Ocupados: DANE, GEIH, <i>anex-GEIHDepartamentos-2025.xlsx</i>, hoja «Ocu ramas anual Dptos CIIU 4», rama «Construcción». Informalidad: cálculo propio con el microdato GEIH.',
+    m: 'Microdato GEIH 2022-2025 (Sistema de inteligencia económica, cubo por rama <i>cubo_ramas_&lt;año&gt;.csv</i>): ocupados de las divisiones CIIU 41, 42 y 43 (variable RAMA4D_R4), clasificados formal/informal con la definición DANE y expandidos con FEX_DPTO. Se validó que el total de ocupados coincide con el anexo en los 23 departamentos y 4 años. La cifra de un solo año puede moverse por tamaño de muestra.', d: ['OCU', 'INF'] },
+  comp: { q: 'Bolívar cara a cara con el departamento que elija, en los indicadores del tablero que existen por departamento.',
+    f: 'Mismas fuentes de cada indicador (PIB, GEIH, ELIC, ECG, FIVI). El cemento y la informalidad no existen para todos los departamentos: ahí aparece «sin dato».' },
+  licmes: { q: 'Los metros cuadrados aprobados cada mes en licencias en Bolívar, separando vivienda del resto.',
+    l: 'Las barras saltan mucho de un mes a otro porque un solo proyecto grande mueve el total. Para ver la tendencia, siga la <b>línea naranja</b> (promedio de 12 meses).',
+    f: ELIC_F, d: ['LIC', 'DEST'] },
+  casitas: { q: 'De cada 100 viviendas aprobadas, cuántas son de interés prioritario (VIP), de interés social (VIS) o de precio libre (No VIS), por año y municipio.',
+    f: ELIC_F + ' Clase declarada en la licencia.', d: ['VIS', 'VIP'] },
+  licvis: { q: 'El número de viviendas aprobadas cada año en Bolívar, por tipo de vivienda.',
+    f: ELIC_F + ' 2026: enero a septiembre.', d: ['VIS', 'VIP'] },
+  mpio: { q: 'El área licenciada {NM}, año por año. Haga clic en un municipio para ver su ficha.',
+    f: ELIC_F + ' Mapa: DANE, MGN 2024 (servicio DIVIPOLA, capa municipal).', d: ['LIC'] },
+  licdpto: { q: 'Cuánto cambió el área licenciada en cada departamento en lo que va del año, frente a los mismos meses del año anterior.',
+    l: 'Compara periodos iguales (enero a septiembre de 2026 contra enero a septiembre de 2025), así no se mezcla un año completo con uno a medias.',
+    f: ELIC_F, d: ['LIC'] },
+  licdest: { q: 'Para qué se aprobó el área que no es vivienda: comercio, bodegas, hoteles, educación, etc.',
+    f: ELIC_F, d: ['DEST'] },
+  liclarga: { q: 'La serie más larga disponible, solo para los municipios que el DANE mide desde 2005.',
+    f: 'DANE, ELIC: <i>anex-ELIC-SerieTipoBaseMun-sep2026.xlsx</i>, municipios de cobertura histórica (Cartagena y Magangué).', d: ['LIC'] },
+  embudo: { q: 'Desde 2021, cuántos m² se aprobaron, cuántos arrancaron obra y cuántos se terminaron en Cartagena, Turbaco y Clemencia, tomando 100 m² licenciados como referencia.',
+    l: 'Compara tamaños, <b>no mide qué parte de los proyectos aprobados se ejecuta</b>. Lo que falta para 100 no es obra perdida: una licencia puede vencer sin usarse o arrancar después. Y la cifra puede pasar de 100, porque el censo también cuenta obras sin licencia y obras licenciadas en años anteriores.',
+    f: 'Licencias: DANE, ELIC, <i>anex-ELIC-SerieTipoBaseMun-sep2026.xlsx</i> (todas las clases de suelo). Iniciadas y culminadas: DANE, CEED, <i>anex-CEED-EstructuraSeriesMun-IIItrim2026.xlsx</i>, serie de 91 municipios desde 2021; para años anteriores, 57 municipios en 2019 y 66 en 2020, con las licencias de esos mismos municipios.',
+    m: 'Cálculo propio: área iniciada (o culminada) de todos los años desde 2021 ÷ área licenciada de los mismos años × 100. <b>Por qué todo el suelo:</b> las licencias cubren «las áreas urbana, suburbana y rural» (DANE, boletín ELIC, septiembre de 2026, ficha metodológica) y el censo de obras, el 100 % de las manzanas de las cabeceras «y aquellos centros poblados y secciones rurales donde se desarrolla algún proceso de construcción» (DANE, Metodología general CEED, DSO-CEED-MET-001, versión 11, 2024, numeral 2.2.10). <b>Por qué varios años:</b> una licencia de obra nueva dura 36 meses, prorrogables por 12 (Decreto 1783 de 2021, artículo 27). Varias normas transitorias han alargado ese plazo. Las más recientes son una segunda prórroga de 12 meses, que se podía pedir hasta el 30 de junio de 2026 (Decreto 074 de 2025), y 12 meses automáticos para las licencias vigentes el 10 de agosto de 2026 en 16 departamentos{L16} por el sismo (Decreto 1448 de 2026). Así, lo aprobado en un año puede iniciar obra años después. La oficina de censos de Estados Unidos hace la misma advertencia al comparar permisos e inicios: hay que tener en cuenta lo autorizado que aún no inicia y lo que se abandona (U.S. Census Bureau, <i>Data Relationships between Permits, Starts, and Completions</i>).', d: ['LIC', 'INI', 'CUL'] },
+  obrastrim: { q: 'Cada trimestre: cuánta área empezó obra, cuánta se terminó y cuánta estaba detenida en el área urbana de Cartagena.',
+    f: 'DANE, CEED: <i>anex-CEED-EstructuraSeriesMun-IIItrim2026.xlsx</i>, hoja «Serie 23 áreas (91_mpios)» (área en proceso nueva, culminada y paralizada, m²).', d: ['INI', 'CUL', 'PAR', 'ATC'] },
+  km: { q: 'Cuánto se demora una obra en terminarse en Cartagena frente a otra ciudad: el porcentaje de obras que todavía no había terminado después de 1, 2, 3… trimestres.',
+    l: 'Todas las curvas empiezan en 100 % y bajan a medida que las obras terminan. <b>Curva que baja rápido = obras que terminan pronto.</b> Donde la curva cruza la línea del 50 % está la duración típica (mediana). A la derecha, cada punto es una ciudad: más arriba, más obras se paralizaron alguna vez; más a la derecha, más obras seguían sin terminar a los 2 años.',
+    f: 'DANE, CEED, microdato anonimizado (<i>DATO_ANONIM_119_IITRIM2026.csv</i>, catálogo 873), 2012-II trimestre de 2026.',
+    m: 'Cálculo propio. Se sigue cada obra por su número de formulario (NOFORMULAR) dentro del municipio. Entran las obras que aparecen como nuevas entre 2012 y 2025; el «evento» es el primer trimestre en que figura culminada (variable ESTADO_ACT / MOVIMIENTO). Las que no han terminado al último censo cuentan hasta ahí (censura), y se estima la curva de Kaplan-Meier. «Se paralizó» = figuró paralizada al menos un trimestre. Obras de uso mixto traen una fila por destino y se unen en una sola. Código: <i>code/10_duracion_obras.R</i>.', d: ['INI', 'CUL', 'PAR'] },
+  obrasareas: { q: 'El área que empezó obra en el último año en cada área urbana que mide el CEED.',
+    f: 'DANE, CEED: <i>anex-CEED-EstructuraSeriesMun-IIItrim2026.xlsx</i>, hoja «Serie 23 áreas (91_mpios)», área nueva en proceso, suma de los últimos 4 trimestres.', d: ['INI'] },
+  obrasvis: { q: 'Cuántas viviendas empezaron a construirse cada año en el área urbana de Cartagena, VIS y No VIS.',
+    f: 'DANE, CEED: <i>anex-CEED-IIItrim2026.xlsx</i>, anexo N (unidades iniciadas por área y clase VIS/No VIS).', d: ['INI', 'VIS'] },
+  calor: { q: 'Las toneladas de cemento despachadas a Bolívar cada mes desde 2009.',
+    l: 'Cada fila es un año y cada casilla un mes. <b>Más oscuro = más cemento.</b> Leyendo hacia abajo se ve si los años recientes son más oscuros que los anteriores; las casillas claras de abril y mayo de 2020 son el confinamiento.',
+    f: 'DANE, ECG: <i>anex-ECG-oct2026.xlsx</i>, anexo 6 (despachos por departamento y tipo de empaque, toneladas).', d: ['DESP'] },
+  race: { q: 'Qué departamentos reciben más cemento, en una ventana móvil de 12 meses. Dele ▶ para ver cómo cambian de puesto desde 2010.',
+    f: 'DANE, ECG: <i>anex-ECG-oct2026.xlsx</i>, anexo 6. Solo los 19 departamentos con serie propia; el resto se publica como «Resto».', d: ['DESP'] },
+  canal: { q: 'A quién se le vende el cemento que llega a Bolívar: concreteras, constructoras o comercio (ferreterías y distribuidores).',
+    f: 'DANE, ECG: <i>anex-ECG-oct2026.xlsx</i>, anexo 7.1 (departamento × canal desde enero de 2020; «comercialización» y «otros» vienen juntos).', d: ['CANAL'] },
+  conc: { q: 'Los metros cúbicos de concreto premezclado producidos en Bolívar cada mes, según para qué se usaron.',
+    f: 'DANE, EC: <i>anex-EC-oct2026.xlsx</i>, anexos 3 y 4 (producción por departamento y destino, m³). Desde enero de 2024, por cambio de directorio.', d: ['CONC'] },
+  tijera: { q: 'Cuánto subieron desde 2022 el costo de construir y el precio de venta de la vivienda nueva en Cartagena, ambos partiendo de 100.',
+    l: 'Las dos líneas parten de 100 en el I trimestre de 2022. Si la naranja (precio) va por encima de la azul (costo), la vivienda se encareció más de lo que se encareció construirla: las barras de abajo muestran esa diferencia en puntos. <b>No es la ganancia del constructor:</b> el precio también depende del lote, la financiación, la demanda y otros factores que el índice de costos no incluye. El tamaño de la diferencia cambia según el trimestre que se tome como punto de partida.',
+    f: 'Costo: DANE, ICOCED, <i>anex-ICOCED-oct2026.xlsx</i>, anexo 1 (índice mensual, Cartagena; promedio del trimestre). Precio: DANE, IPVN, <i>anex-IPVN-IndicesAreaUrbaMetro-IIItrim2026.xlsx</i> (Cartagena AU).',
+    m: 'Cálculo propio: los dos índices se llevan a base I trimestre de 2022 = 100 (cada valor ÷ el del I-2022 × 100). El ICOCED es mensual y se promedia por trimestre. Se usa el total de edificaciones (vivienda y otros usos).', d: ['ICOCED', 'IPVN', 'INDICE'] },
+  calc: { q: 'Una referencia de cuánto costaría hoy una obra presupuestada en un mes anterior.',
+    f: 'DANE, ICOCED, <i>anex-ICOCED-oct2026.xlsx</i>, anexo 1 (Cartagena, total edificaciones).',
+    m: 'Valor de hoy = valor presupuestado × (índice del último mes ÷ índice del mes elegido).', d: ['ICOCED'] },
+  cont: { q: 'Cuánto aportó cada tipo de gasto (mano de obra, materiales, equipos…) a la subida del costo de construir en Cartagena en el último año.',
+    l: 'Las barras suman la variación anual total. Un grupo aporta mucho si subió mucho <b>y</b> pesa mucho en la obra: por eso la mano de obra, que pesa bastante, empuja más que la herramienta menor.',
+    f: 'DANE, ICOCED, <i>anex-ICOCED-oct2026.xlsx</i>, anexo 6.7 (Cartagena: variación, contribución y peso por grupo de costo).', d: ['ICOCED'] },
+  insumos: { q: 'Los insumos de construcción cuyo precio más subió en Cartagena en el último año.',
+    f: 'DANE, ICOCED, <i>anex-ICOCED-oct2026.xlsx</i>, anexo 7.1 (Cartagena, variación anual por insumo). Solo insumos con peso de 0,5 % o más en la canasta.', d: ['ICOCED'] },
+  icorank: { q: 'Cuánto subió el costo de construir en el último año en cada una de las 19 áreas que mide el ICOCED.',
+    f: 'DANE, ICOCED, <i>anex-ICOCED-oct2026.xlsx</i>, anexo 1 (variación anual por dominio geográfico).', d: ['ICOCED'] },
+  ipvn: { q: 'Cuánto subió el precio de la vivienda nueva en Cartagena frente al mismo trimestre del año anterior, comparado con el total de las áreas que mide el DANE.',
+    f: 'DANE, IPVN: <i>anex-IPVN-VarAnualAreaUrbaMetro-IIItrim2026.xlsx</i> (variación anual, Cartagena AU: Cartagena y Turbaco).', d: ['IPVN'] },
+  fivi: { q: 'Cuántos créditos de vivienda solicitados en Bolívar se desembolsaron cada trimestre, para vivienda nueva y usada. El DANE los ubica donde se solicitó el crédito, no donde queda la vivienda.',
+    f: 'DANE, FIVI: <i>anex-FIVI-IIItrim2026.xlsx</i>, anexos A19 y A20 (número de viviendas financiadas por departamento, nueva y usada; incluye subrogaciones).', d: ['CRED', 'SUBR'] },
+  credprom: { q: 'El valor promedio de los créditos de vivienda solicitados en cada departamento. La vivienda puede quedar en otro.',
+    l: 'Está en <b>pesos constantes del IV trimestre de 2021</b>: el DANE descuenta lo que subió el <b>costo de construir vivienda</b> (ICOCED residencial), no la inflación general (IPC), para poder comparar los años. Por eso no es el valor que aparece en el pagaré, sino un valor «a precios fijos».',
+    f: 'DANE, FIVI: <i>anex-FIVI-IIItrim2026.xlsx</i>, anexo A15 (valor en millones de pesos a precios constantes del IV trimestre de 2021, incluye subrogaciones) y anexo A18 (número de viviendas financiadas).',
+    m: 'Crédito promedio = valor desembolsado del año ÷ número de viviendas financiadas del año.', d: ['CRED', 'SUBR'] }
+};
+// los textos de las fichas están escritos para Bolívar; se adaptan al departamento elegido
+const KIC = ['tijera', 'calc', 'cont', 'insumos', 'ipvn', 'icorank'];
+function loc(s, k) {
+  const nm = D.geo_mpio.features.filter(f => f.properties.d === B).length;
+  s = s && s.replace('{NM}', nm > 1 ? `en cada uno de los ${nm} municipios` : 'en el municipio');
+  // departamentos del Decreto 1448 de 2026, artículo 1
+  s = s && s.replace('{L16}', ['05', '13', '17', '18', '19', '25', '27', '41', '52', '54', '63', '66', '68', '70', '73', '76'].includes(B) ? `, incluido ${nomD(B)},` : '');
+  if (!s || B === '13') return s;
+  const lg = by(D.elic_dlarga_m, r => r.c === B).map(r => r.n), ciu = KIC.includes(k) ? (IC ? sinSufijo(IC) : 'la ciudad (el DANE no la mide en este departamento)') : (CIU || 'el área urbana (el CEED no cubre este departamento)');
+  return s.replace(/Cartagena y Magangué/g, lg.length ? y(lg) : 'ningún municipio con serie desde 2005').replace(/Cartagena, Turbaco y Clemencia/g, AMP.length ? y(AMP) : 'sin área urbana en el CEED')
+    .replace(/\(?Cartagena AU: Cartagena y Turbaco\)?/g, IP ? IP : 'sin dato').replace(/Cartagena AU/g, IP || 'sin dato').replace(/Cartagena/g, ciu).replace(/Bolívar/g, nomD(B));
+}
+// encabezado → ficha (al cambiar de departamento solo se reescriben los textos)
+function fichas(refrescar) {
+  document.querySelectorAll('[data-i]').forEach(h => {
+    const k = h.dataset.i, F = FICHA[k]; if (!F) return;
+    const defs = (F.d || []).map(x => `<details class="dg"><summary>${DEFS[x].n}</summary><p>${DEFS[x].o}</p><p class="fte">${DEFS[x].f}</p></details>`).join('');
+    const html = `<p><b>Qué muestra:</b> ${loc(F.q, k)}</p><p><b>De dónde sale:</b> ${loc(F.f, k)}</p>` + (F.m ? `<p><b>Cómo se calculó:</b> ${loc(F.m, k)}</p>` : '') + (defs ? `<div class="dgs"><b>Definiciones oficiales del DANE</b>${defs}</div>` : '');
+    if (refrescar) { const bx = $('fi-' + k); if (bx) bx.innerHTML = html; const lr = document.querySelector(`.leer[data-k="${k}"]`); if (lr && F.l) lr.innerHTML = `<span class="lt">Cómo leerlo</span>${loc(F.l, k)}`; return; }
+    const b = document.createElement('button'); b.className = 'bi'; b.type = 'button'; b.textContent = 'i';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'fi-' + k); b.title = 'Qué muestra y de dónde sale';
+    h.appendChild(b);
+    const box = document.createElement('div'); box.className = 'fi'; box.id = 'fi-' + k; box.hidden = true; box.innerHTML = html;
+    const leer = F.l ? Object.assign(document.createElement('div'), { className: 'leer', innerHTML: `<span class="lt">Cómo leerlo</span>${loc(F.l, k)}` }) : null;
+    if (leer) leer.dataset.k = k;
+    h.after(box); if (leer) { const g = h.tagName === 'H2' ? h.parentElement.querySelector('.ctrl, .graf') : null; g ? g.before(leer) : box.after(leer); }
+    b.addEventListener('click', () => { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); b.classList.toggle('on', !box.hidden); });
+  });
+}
+// texto alternativo de cada gráfico: el título que lo encabeza
+function altGraf() { document.querySelectorAll('.graf').forEach(g => { let e = g, h = null; while (e && !h && e.tagName !== 'SECTION') { let p = e.previousElementSibling; while (p && !h) { if (/^H[23]$/.test(p.tagName)) h = p; p = p.previousElementSibling; } e = e.parentElement; }
+  if (h) g.setAttribute('aria-label', 'Gráfico: ' + [...h.childNodes].filter(n => !(n.classList && n.classList.contains('bi'))).map(n => n.textContent).join('').trim()); }); }
+// al imprimir se dibujan todas las secciones de la pestaña abierta, aunque no se hayan recorrido
+addEventListener('beforeprint', () => { const b = document.querySelector('#tabs button[aria-selected="true"]'); if (!b) return; document.querySelectorAll('section.panel').forEach(s => s.classList.add('visto')); TABS[b.dataset.t].forEach(id => DIBUJA[id]()); Object.values(charts).forEach(c => { c.resize({ animation: { duration: 0 } }); }); });
+function glosario() {
+  $('t-glos').innerHTML = '<tr><th>Concepto</th><th>Definición oficial (textual)</th><th>En palabras sencillas</th></tr>' +
+    Object.values(DEFS).map(d => `<tr><td class="ind">${d.n}</td><td>${d.o}<div class="fte">${d.f}</div></td><td>${d.e.charAt(0).toUpperCase() + d.e.slice(1)}</td></tr>`).join('');
+}
+// ---- pestañas: tres secciones; cada una dibuja sus gráficos al abrirse ----
+const TABS = { '1': ['s-reloj', 's-peso'], '2': ['s-lic', 's-obras'], '3': ['s-ins', 's-costos', 's-fin'] };
+const HASH = { '1': 'panorama', '2': 'licencias-y-obras', '3': 'insumos-costos-financiacion' };
+function verTab(t, subir) {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
+  document.querySelectorAll('[data-tab]').forEach(el => { el.hidden = el.dataset.tab !== t; });
+  try { history.replaceState(null, '', '#' + HASH[t]); } catch (e) {}
+  if (subir) { const y = $('tabs').getBoundingClientRect().top + scrollY - 2; if (scrollY > y) scrollTo({ top: y, behavior: QUIETO ? 'auto' : 'smooth' }); }
+  requestAnimationFrame(() => TABS[t].forEach(id => { $(id).querySelectorAll('[_echarts_instance_]').forEach(el => { const c = echarts.getInstanceByDom(el); if (c) { c.resize(); c.clear(); } }); DIBUJA[id](); }));
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => verTab(b.dataset.t, true)));
+document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => verTab(b.dataset.ir, true)));
+setDep(DEP0); portada(); notas(); fichas(); altGraf(); glosario();
+verTab(Object.keys(HASH).find(k => location.hash === '#' + HASH[k]) || '1', false);
+const IO = 'IntersectionObserver' in window && !QUIETO ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('visto'); IO.unobserve(e.target);
+  e.target.querySelectorAll('[_echarts_instance_]').forEach(el => { const c = echarts.getInstanceByDom(el); if (c) c.clear(); }); if (DIBUJA[e.target.id]) setTimeout(DIBUJA[e.target.id], 120); }), { threshold: 0 }) : null;
+document.querySelectorAll('section.panel').forEach(el => { if (IO) { el.classList.add('revela'); IO.observe(el); } });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => Object.values(charts).forEach(c => c.resize()), 150); });
+</script>
+</body>
+</html>
