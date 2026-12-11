@@ -114,6 +114,34 @@
     "complemento_2022": "ZIP local de noviembre; no equivale a la base anual completa"
   },
   "comercio": {
+    "conciliacion_copias": [
+      {
+        "fecha_verificacion": "2026-12-11",
+        "nombre": "imp_202407.csv",
+        "metodo": "Consulta de metadatos actuales de ambos objetos con Google Drive files.get; sin descarga ni lectura de registros",
+        "estado": "Mismo tamaño, MD5 y SHA-256 en Drive; pendiente materialización y validación de registros",
+        "copias": [
+          {
+            "id": "13lo7vyoVsc4fTa7KX2Xr77V5z3o0Ukxu",
+            "inventario": "extractos_raiz",
+            "bytes": 6892315,
+            "md5_drive": "9ce276fac66d540de26a35184ecb8e61",
+            "sha256_drive": "68b7e506352dfd83c2365ddbeb318e50e015953029e4302ed5658722bfced829",
+            "modificado_drive": "2026-10-16T15:16:07.852Z"
+          },
+          {
+            "id": "1EXsv6J6N1vcAGZ3nhpZi7n4qEyFErlim",
+            "inventario": "extractos_mensuales",
+            "bytes": 6892315,
+            "md5_drive": "9ce276fac66d540de26a35184ecb8e61",
+            "sha256_drive": "68b7e506352dfd83c2365ddbeb318e50e015953029e4302ed5658722bfced829",
+            "modificado_drive": "2026-10-15T16:28:41.485Z"
+          }
+        ],
+        "tratamiento_al_ingestar": "Procesar una sola copia y conservar ambos IDs como procedencia, comprobando las huellas al descargar; no sumar ambos objetos como extractos distintos",
+        "limite": "La equivalencia de copias no valida cobertura ni valoración FOB–FOB y no modifica el corte aprobado"
+      }
+    ],
     "corte_aprobado": {
       "anio": 2026,
       "mes": 7,

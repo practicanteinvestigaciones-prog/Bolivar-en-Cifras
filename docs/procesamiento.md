@@ -97,6 +97,10 @@ uv run --locked python -X utf8 codigo/educacion/educacion.py
 uv run --locked python -X utf8 codigo/costo_de_vida/inflacion.py
 ```
 
+El [manifiesto de originales](datos/recuperacion_fuentes_2026-12-10.json), que carga `pruebas/test_procesamiento.py`, enumera los archivos y sus huellas. Es distinto del informe `verificacion_fuentes_recuperadas.json`, que contiene los resultados de las tablas; ambos están en `docs/datos/`. Las pruebas calculan tamaño y huellas por bloques de 1 MiB. SHA-256 es obligatorio; MD5 se conserva únicamente para cotejar el valor publicado en los metadatos de Drive (`usedforsecurity=False`). Los 80 archivos del manifiesto suman 149.079.448 bytes y el mayor ocupa 14.201.300 bytes. Los 8.428.091.344 bytes de GEIH corresponden a módulos pendientes y no forman parte de esa prueba.
+
+La revisión del 11 de diciembre de 2026 confirmó que las dos copias de `imp_202407.csv` tienen igual tamaño, MD5 y SHA-256 según los metadatos de Drive. La evidencia está en `comercio.conciliacion_copias` del [catálogo de pendientes](datos/fuentes_pendientes_2026-12-10.json). Al incorporarlas se debe procesar una sola copia y conservar los dos IDs como procedencia. Esta equivalencia no cierra la descarga, la validación de registros ni la conciliación FOB–FOB.
+
 La etapa 3 tiene resuelta la adaptación de módulos y rutas y la reproducción de siete procesos. Continúan la conciliación de Comercio exterior, la cobertura completa de Seguridad y la reconstrucción GEIH desde sus fuentes. No se modificaron las referencias procesadas ni los HTML aprobados.
 
 La unificación de constructores HTML y la adaptación de los constructores archivados de Salud y Competitividad siguen en la etapa 4.

@@ -20,13 +20,29 @@ FUENTES_RECUPERADAS = json.loads(
 )["archivos"]
 
 
+def huellas_archivo(ruta, *, incluir_md5=False):
+    """Calcula tamaño y huellas leyendo bloques de 1 MiB, sin cargar el archivo completo."""
+    sha256 = hashlib.sha256()
+    # MD5 solo permite cotejar los metadatos de Drive; SHA-256 sigue siendo obligatorio.
+    md5 = hashlib.md5(usedforsecurity=False) if incluir_md5 else None
+    tamano = 0
+    with ruta.open("rb") as archivo:
+        while bloque := archivo.read(1024 * 1024):
+            tamano += len(bloque)
+            sha256.update(bloque)
+            if md5 is not None:
+                md5.update(bloque)
+    return {"bytes": tamano, "sha256": sha256.hexdigest(),
+            "md5": md5.hexdigest() if md5 is not None else None}
+
+
 def test_fuentes_recuperadas_conservan_bytes_de_drive():
     for fuente in FUENTES_RECUPERADAS:
         ruta = RAIZ_REPOSITORIO / fuente["ruta_local"]
-        contenido = ruta.read_bytes()
-        assert len(contenido) == fuente["bytes"], ruta
-        assert hashlib.md5(contenido).hexdigest() == fuente["md5_drive"], ruta
-        assert hashlib.sha256(contenido).hexdigest() == fuente["sha256_local"], ruta
+        huellas = huellas_archivo(ruta, incluir_md5=True)
+        assert huellas["bytes"] == fuente["bytes"], ruta
+        assert huellas["md5"] == fuente["md5_drive"], ruta
+        assert huellas["sha256"] == fuente["sha256_local"], ruta
 
 
 def test_salida_no_puede_sustituir_datos_originales(monkeypatch):
@@ -73,7 +89,7 @@ def test_llaves_desconocidas_se_rechazan():
 def test_procesos_reproducen_tablas_sin_modificar_fuentes(tmp_path, tema, insumos, numero_tablas):
     carpeta_fuentes = RAIZ_REPOSITORIO / "datos/datos_crudos" / tema
     fuentes = [carpeta_fuentes / nombre for nombre in insumos]
-    huellas = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in fuentes}
+    huellas = {p: huellas_archivo(p)["sha256"] for p in fuentes}
     entorno = os.environ.copy()
     entorno["BEC_TRABAJO_DATOS"] = str(tmp_path)
     entorno[f"BEC_ENTRADA_{tema.upper()}"] = str(carpeta_fuentes)
@@ -94,7 +110,7 @@ def test_procesos_reproducen_tablas_sin_modificar_fuentes(tmp_path, tema, insumo
             pd.read_csv(nuevo, **opciones), pd.read_csv(referencia, **opciones),
             check_dtype=False, check_exact=False, rtol=1e-10, atol=1e-10,
         )
-    assert {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in fuentes} == huellas
+    assert {p: huellas_archivo(p)["sha256"] for p in fuentes} == huellas
 
 
 def test_descarga_pobreza_conserva_hoja_servicios(tmp_path, monkeypatch):
@@ -105,7 +121,7 @@ def test_descarga_pobreza_conserva_hoja_servicios(tmp_path, monkeypatch):
     with pd.ExcelWriter(original, engine="openpyxl") as writer:
         pd.DataFrame({"anterior": [1]}).to_excel(writer, sheet_name="Pobreza_departamentos", index=False)
         servicios.to_excel(writer, sheet_name="Servicios_públicos", index=False)
-    huella = hashlib.sha256(original.read_bytes()).hexdigest()
+    huella = huellas_archivo(original)["sha256"]
     monkeypatch.setenv("BEC_ENTRADA_POBREZA", str(fuentes))
     monkeypatch.setenv("BEC_TRABAJO_DATOS", str(tmp_path / "trabajo"))
     funcion = run_path(str(RAIZ_REPOSITORIO / "codigo/pobreza/descargar_pobreza.py"))["main"]
@@ -117,7 +133,7 @@ def test_descarga_pobreza_conserva_hoja_servicios(tmp_path, monkeypatch):
     funcion()
     destino = tmp_path / "trabajo/intermedios/pobreza/Matriz_Pobreza.xlsx"
     pd.testing.assert_frame_equal(pd.read_excel(destino, sheet_name="Servicios_públicos"), servicios)
-    assert hashlib.sha256(original.read_bytes()).hexdigest() == huella
+    assert huellas_archivo(original)["sha256"] == huella
 
 
 def test_descarga_vitales_acumula_historico_original(tmp_path, monkeypatch):
@@ -128,7 +144,7 @@ def test_descarga_vitales_acumula_historico_original(tmp_path, monkeypatch):
         pd.DataFrame({"AÑO": [2020, 2025], "CÓDIGO": [13001, 13001], "TOTAL": [4, 5]}).to_excel(
             writer, sheet_name="Nacimientos", index=False
         )
-    huella = hashlib.sha256(original.read_bytes()).hexdigest()
+    huella = huellas_archivo(original)["sha256"]
     monkeypatch.setenv("BEC_ENTRADA_DEMOGRAFIA", str(fuentes))
     monkeypatch.setenv("BEC_TRABAJO_DATOS", str(tmp_path / "trabajo"))
     funcion = run_path(str(RAIZ_REPOSITORIO / "codigo/demografia/descargar_nacimientos_defunciones.py"))["acumular_historico"]
@@ -136,4 +152,4 @@ def test_descarga_vitales_acumula_historico_original(tmp_path, monkeypatch):
     nuevos = pd.DataFrame({"AÑO": [2025], "CÓDIGO": [13001], "TOTAL": [8]})
     acumulado = funcion("Nacimientos", nuevos)
     assert acumulado["TOTAL"].tolist() == [4, 8]
-    assert hashlib.sha256(original.read_bytes()).hexdigest() == huella
+    assert huellas_archivo(original)["sha256"] == huella
