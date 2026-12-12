@@ -18,12 +18,17 @@ def auditar(raiz: Path, catalogo: dict) -> dict:
     if len(ids) != len(set(ids)):
         errores.append("Hay identificadores de tablero repetidos")
     registrados = set()
+    revision = set()
+    auxiliares = set(catalogo.get("paginas_auxiliares_revision", []))
+    rutas.update(auxiliares)
     for tablero in tableros:
         rutas.update([tablero["html"], tablero["generador"]])
         for campo in ("entradas", "plantillas", "recursos", "referencias"):
             rutas.update(tablero.get(campo, []))
         if tablero["estado"] == "aprobado":
             registrados.add(tablero["html"])
+        elif tablero["estado"] == "revision":
+            revision.add(tablero["html"])
         for otro in tablero.get("depende_de", []):
             if otro not in ids:
                 errores.append(f"{tablero['id']}: dependencia de tablero desconocida: {otro}")
@@ -43,6 +48,17 @@ def auditar(raiz: Path, catalogo: dict) -> dict:
             "Inventario de aprobados diferente del disco: "
             f"sin registrar={sorted(presentes - registrados)}, "
             f"sin HTML={sorted(registrados - presentes)}"
+        )
+
+    presentes_revision = {
+        ruta.relative_to(raiz).as_posix()
+        for ruta in (raiz / "tableros/para_revision").rglob("*.html")
+    }
+    if presentes_revision != revision | auxiliares:
+        errores.append(
+            "Inventario de revisión diferente del disco: "
+            f"sin registrar={sorted(presentes_revision - revision - auxiliares)}, "
+            f"sin HTML={sorted((revision | auxiliares) - presentes_revision)}"
         )
 
     # Las referencias archivadas no convierten un import heredado en ejecutable.

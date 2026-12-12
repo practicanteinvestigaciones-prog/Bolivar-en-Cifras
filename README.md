@@ -1,6 +1,6 @@
 # Bolívar en Cifras
 
-Repositorio de trabajo del micrositio y sus tableros estadísticos. Contiene la página principal, 11 tableros aprobados, el tablero de Construcción en revisión, datos locales, generadores, plantillas, recursos y pruebas. Actualizado el 10 de diciembre de 2026.
+Repositorio público de trabajo del micrositio y sus tableros estadísticos. Contiene la página principal, 11 tableros aprobados y tres propuestas en revisión: Construcción, Construcción completo v11 y tablero global. Incluye datos locales, generadores, plantillas, recursos y pruebas. Actualizado el 11 de diciembre de 2026.
 
 ## Preparar el entorno
 
@@ -55,13 +55,13 @@ La ruta común de la portada se define en `src/bolivar_en_cifras/rutas.py`. Los 
 
 Los generadores se ejecutan desde esta raíz mediante `uv run --locked python ruta/al/script.py`. Los insumos y las instrucciones de cada indicador están en `docs/indicadores/`, `codigo/README.md` y los README específicos.
 
-El [mapa de dependencias](docs/mapa-de-dependencias.md) identifica los insumos directos, plantillas, recursos, comandos y bloqueos de los 11 tableros aprobados y Construcción. Su [catálogo JSON](docs/dependencias_tableros.json) se comprueba sin ejecutar los constructores:
+El [mapa de dependencias](docs/mapa-de-dependencias.md) identifica los insumos directos, plantillas, recursos, comandos y bloqueos de los 11 tableros aprobados y las tres propuestas en revisión. Su [catálogo JSON](docs/dependencias_tableros.json) se comprueba sin ejecutar los constructores:
 
 ```powershell
 uv run --locked python -X utf8 codigo/general/verificar_dependencias.py
 ```
 
-La revisión de la etapa 2 comprobó 168 rutas locales sin faltantes. Salud y Competitividad conservan sus insumos, pero sus constructores archivados requieren adaptar imports, configuración y rutas. El informe distingue estos bloqueos de los archivos faltantes.
+El inventario actualizado comprueba 204 rutas locales sin faltantes y detecta HTML de revisión sin registrar. Salud y Competitividad conservan sus insumos, pero sus constructores archivados requieren adaptar imports, configuración y rutas. El informe distingue estos bloqueos de los archivos faltantes.
 
 | Tablero o componente | Generador vigente |
 |---|---|
@@ -116,7 +116,7 @@ uv run --locked pytest -q
 uv pip check
 ```
 
-Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y detecta insumos ausentes o rutas externas. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves, la conservación de históricos y la reproducción aislada de 35 tablas de siete procesos. La suite completa pasa 36 pruebas.
+Las pruebas verifican datos y compilación de la demo, conservación de la salida previa, escape de texto, navegación con teclado y tamaño móvil/escritorio. También comprueban que las referencias HTML locales de las páginas activas permanezcan dentro del repositorio y abren los 11 tableros desde la portada, con regreso a Inicio, a **390 y 1440 px**, controlando errores de JavaScript y de carga. El inventario de dependencias se contrasta con los aprobados y las propuestas en revisión y detecta insumos ausentes, rutas externas y HTML sin registrar. Las pruebas de procesamiento comprueban las rutas protegidas, los alias y llaves, la conservación de históricos y la reproducción aislada de 35 tablas de siete procesos. La suite general contiene 37 pruebas; los scripts de interacción y cotejo del tablero global se ejecutan además en el workflow.
 
 Durante el traslado de la portada se ejecutaron el generador del kit y los diez generadores de tableros listados arriba en una copia temporal con otro nombre y sin portada externa. Las auditorías estadísticas y funcionales de cada indicador están en `pruebas/tableros/`; la suite general no reemplaza el cotejo con las fuentes oficiales.
 
@@ -151,6 +151,8 @@ El [inventario de Drive](docs/datos/indice_drive.md) detalla las copias disponib
 
 ## Trabajo en equipo
 
-El repositorio es privado. Cada integrante trabaja en una rama y propone cambios mediante un Pull Request hacia `main`; consulte [COLABORACION.md](COLABORACION.md). Antes de editar un indicador, lea sus instrucciones, README, bitácora y la guía del kit. Registre las transformaciones y conserve las fuentes originales.
+El repositorio es público. Cada integrante trabaja en una rama y propone cambios mediante un Pull Request hacia `main`; consulte [COLABORACION.md](COLABORACION.md). Antes de editar un indicador, lea sus instrucciones, README, bitácora y la guía del kit. Registre las transformaciones y conserve las fuentes originales.
+
+El workflow [Verificación del repositorio](.github/workflows/verificacion.yml) ejecuta en Ubuntu la suite general, la comprobación de dependencias y LFS, la construcción del tablero global y las pruebas de interacción y cotejo de Construcción y Seguridad. Se activa en los PR hacia `main`, los pushes a `main` y `YB`, y manualmente. `main` exige un PR y el check `Pruebas del repositorio` aprobado sobre una rama actualizada.
 
 En el traslado del 10 de diciembre se actualizaron las rutas de navegación de los HTML aprobados y se comprobó que sus scripts y datos embebidos permanecieran intactos. La arquitectura y el alcance de la demo se describen en [docs/arquitectura.md](docs/arquitectura.md).

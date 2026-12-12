@@ -1,7 +1,7 @@
 {
-  "version": 1,
-  "fecha_revision": "2026-12-10",
-  "alcance": "11 tableros aprobados y Construcción en revisión. Inventario de dependencias locales; no certifica cifras ni equivalencia completa entre salida reconstruida y aprobada.",
+  "version": 2,
+  "fecha_revision": "2026-12-11",
+  "alcance": "11 tableros aprobados y tres propuestas en revisión: Construcción, Construcción completo y tablero global. Inventario de dependencias locales; no certifica cifras ni equivalencia completa entre salida reconstruida y aprobada.",
   "compartidas": [
     "pagina principal/Bolivar-en-Cifras.html.html",
     "src/bolivar_en_cifras/rutas.py",
@@ -492,7 +492,98 @@
       "estado_reconstruccion": "ejecutado_en_copia_2026_12_10",
       "comando": "uv run --locked python codigo/construccion/build_construccion.py",
       "depende_de": []
+    },
+    {
+      "id": "construccion_completo",
+      "nombre": "Construcción completo v11",
+      "estado": "revision",
+      "html": "tableros/para_revision/construccion_completo/construccion_v11.html",
+      "generador": "codigo/construccion/construir_completo.py",
+      "modo": "html_y_json_embebidos",
+      "entradas": [
+        "codigo/tablero_global/temas/construccion/original/portada_construccion.html",
+        "codigo/tablero_global/temas/construccion/original/cuerpo_construccion_v10.html",
+        "codigo/tablero_global/temas/construccion/original/datos_tablero_v6.json"
+      ],
+      "plantillas": [],
+      "recursos": [
+        "recursos/tableros/construccion_kit/vendor",
+        "recursos/tableros/echarts-5.5.0.min.js"
+      ],
+      "referencias": [
+        "codigo/construccion/proceso_r",
+        "datos/datos_procesados/construccion",
+        "tableros/para_revision/construccion_completo/README.md"
+      ],
+      "fuentes": "Tablas procesadas de Construcción; procesamiento R y límites descritos en codigo/construccion/proceso_r/README.md.",
+      "notas": [
+        "La construcción HTML consume el JSON preservado y no ejecuta el procesamiento R.",
+        "La regeneración estadística requiere R y fuentes adicionales; continúa en revisión."
+      ],
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_11",
+      "comando": "uv run --locked python -X utf8 codigo/construccion/construir_completo.py",
+      "depende_de": []
+    },
+    {
+      "id": "tablero_global",
+      "nombre": "Tablero global",
+      "estado": "revision",
+      "html": "tableros/para_revision/tablero_global/tablero_global.html",
+      "generador": "codigo/tablero_global/construir.py",
+      "modo": "html_autonomo_con_temas_embebidos",
+      "entradas": [
+        "codigo/tablero_global/inicio.json",
+        "tableros/aprobados/sociales/mercado_laboral/mercado_laboral_v3.html",
+        "tableros/aprobados/sociales/seguridad/seguridad.html",
+        "codigo/tablero_global/temas/construccion/preparar.py",
+        "codigo/tablero_global/temas/seguridad/preparar.py",
+        "codigo/tablero_global/temas/construccion/original/cuerpo_construccion_v10.html",
+        "codigo/tablero_global/temas/construccion/original/datos_tablero_v6.json"
+      ],
+      "plantillas": [
+        "codigo/tablero_global/plantilla.html",
+        "codigo/tablero_global/tema.html"
+      ],
+      "recursos": [
+        "codigo/tablero_global/armazon.css",
+        "codigo/tablero_global/armazon.js",
+        "codigo/tablero_global/estilos.css",
+        "codigo/tablero_global/tablero.js",
+        "codigo/tablero_global/inicio.js",
+        "codigo/tablero_global/temas/construccion/ficha.css",
+        "codigo/tablero_global/temas/construccion/ficha.js",
+        "codigo/tablero_global/temas/seguridad/ficha.css",
+        "codigo/tablero_global/temas/seguridad/ficha.js",
+        "recursos/tableros/mercado_laboral_kit/vendor",
+        "recursos/tableros/seguridad_kit",
+        "recursos/tableros/echarts-5.5.0.min.js"
+      ],
+      "referencias": [
+        "codigo/tablero_global/README.md",
+        "codigo/tablero_global/datos_inicio.py",
+        "codigo/tablero_global/temas/_ejemplo",
+        "pruebas/tableros/tablero_global",
+        "tableros/para_revision/tablero_global/README.md"
+      ],
+      "fuentes": "Reutiliza Mercado laboral y Seguridad aprobados y el JSON de Construcción; las series de portada se conservan en inicio.json.",
+      "notas": [
+        "El HTML no actualiza las fuentes estadísticas; datos_inicio.py regenera las series de portada por separado.",
+        "Mercado laboral, Construcción y Seguridad tienen contenido integrado; los demás temas conservan las vistas previstas documentadas."
+      ],
+      "estado_reconstruccion": "ejecutado_en_copia_2026_12_11",
+      "salida_argumento": true,
+      "salida_predeterminada": "tableros/para_revision/tablero_global/tablero_global.html",
+      "comando": "uv run --locked python -X utf8 codigo/tablero_global/construir.py --salida .trabajo_datos/tablero_global_revision.html",
+      "depende_de": [
+        "mercado_laboral",
+        "seguridad",
+        "construccion_completo"
+      ]
     }
   ],
-  "actualizacion_etapa3": "Módulos activos de procesamiento y rutas de trabajo. Consultar docs/procesamiento.md para resultados reproducidos y faltantes de fuentes."
+  "actualizacion_etapa3": "Módulos activos de procesamiento y rutas de trabajo. Consultar docs/procesamiento.md para resultados reproducidos y faltantes de fuentes.",
+  "paginas_auxiliares_revision": [
+    "tableros/para_revision/index.html",
+    "tableros/para_revision/tablero_global/micrositio_simulado.html"
+  ]
 }

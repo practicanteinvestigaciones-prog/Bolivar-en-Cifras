@@ -1,8 +1,8 @@
 {
-  "fecha_inventario": "2026-12-10",
+  "fecha_inventario": "2026-12-11",
   "tableros_aprobados": 11,
-  "tableros_revision": 1,
-  "rutas_unicas_comprobadas": 172,
+  "tableros_revision": 3,
+  "rutas_unicas_comprobadas": 204,
   "errores": [],
   "reconstruccion_por_adaptar": [
     {

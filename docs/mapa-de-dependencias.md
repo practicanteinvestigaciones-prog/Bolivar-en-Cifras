@@ -1,12 +1,26 @@
 # Mapa de dependencias de los tableros
 
-Revisión del 10 de diciembre de 2026. Cubre los 11 tableros aprobados y Construcción en revisión. La base del traslado de la portada y del entorno quedó registrada en el commit `7788804`.
+Actualizado el 11 de diciembre de 2026. Cubre los 11 tableros aprobados y las tres propuestas en revisión: Construcción, Construcción completo v11 y tablero global. La base del traslado de la portada y del entorno quedó registrada en el commit `7788804`.
 
 El [catálogo estructurado](dependencias_tableros.json) registra las rutas, los comandos, los insumos, las plantillas, los recursos y los pendientes por tablero. Este documento explica su uso y sus límites. Las fuentes mencionadas describen la procedencia documentada; esta revisión no vuelve a certificar las cifras frente a las entidades publicadoras.
 
-## Resultado de la etapa 2
+## Inventario vigente y verificación automática
 
-Actualización de la etapa 3: los auxiliares activos están en `src/bolivar_en_cifras/procesamiento/`. El inventario actual comprueba 172 rutas, incluidos esos cuatro archivos. Los 24 módulos de descarga y transformación, el validador GEIH y el prototipo histórico de Comercio exterior importan el paquete activo; ya no quedan imports de los auxiliares antiguos ni literales de rutas personales en `codigo/`. La [guía de procesamiento](procesamiento.md) documenta la reproducción de 16 tablas de cinco indicadores y las fuentes que faltan. Los apartados siguientes conservan el mapa de construcción HTML, cuyo alcance es distinto del procesamiento estadístico.
+El catálogo registra 14 tableros y comprueba **204 rutas locales**. El verificador compara tanto los aprobados como los HTML de revisión con el disco. El índice de revisión y `micrositio_simulado.html` están identificados como páginas auxiliares; los demás HTML deben tener una entrada de tablero.
+
+| Propuesta | Constructor | Insumos y límites |
+|---|---|---|
+| Construcción | `codigo/construccion/build_construccion.py` | CSV y Excel procesados; conserva su estado de revisión. |
+| Construcción completo v11 | `codigo/construccion/construir_completo.py` | Portada, cuerpo HTML y JSON preservados en `codigo/tablero_global/temas/construccion/original/`; incrusta fuentes y ECharts. No ejecuta los procesos R. |
+| Tablero global | `codigo/tablero_global/construir.py` | Mercado laboral y Seguridad aprobados, datos de Construcción, `inicio.json`, plantillas y fichas de temas. `datos_inicio.py` actualiza la portada en un paso separado. |
+
+La regeneración de las tablas de Construcción requiere R y los insumos descritos en [la guía del proceso R](../codigo/construccion/proceso_r/README.md). Construir el HTML no equivale a descargar ni conciliar nuevas fuentes.
+
+El workflow [Verificación del repositorio](../.github/workflows/verificacion.yml) ejecuta la suite general y el inventario, construye el tablero global en una carpeta de trabajo y comprueba sus interacciones y los cotejos de Construcción y Seguridad. Los resultados de referencia de las etapas anteriores se conservan a continuación como antecedentes.
+
+## Resultado histórico de la etapa 2
+
+Actualización de la etapa 3: los auxiliares activos están en `src/bolivar_en_cifras/procesamiento/`. En esa etapa se comprobaron 172 rutas, incluidos esos cuatro archivos. Los 24 módulos de descarga y transformación, el validador GEIH y el prototipo histórico de Comercio exterior importan el paquete activo; ya no quedan imports de los auxiliares antiguos ni literales de rutas personales en `codigo/`. La [guía de procesamiento](procesamiento.md) documenta la reproducción ampliada a 35 tablas de siete procesos y las fuentes que faltan. Los apartados siguientes conservan el mapa de construcción HTML, cuyo alcance es distinto del procesamiento estadístico.
 
 - Los 12 tableros tienen un generador identificado y sus dependencias locales registradas.
 - La etapa 2 comprobó **168 rutas únicas**, incluidas carpetas de recursos y fuentes. La actualización de la etapa 3 suma cuatro archivos del paquete activo y llega a 172 rutas.

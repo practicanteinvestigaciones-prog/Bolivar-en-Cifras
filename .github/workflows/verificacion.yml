@@ -1,0 +1,59 @@
+name: Verificación del repositorio
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, YB]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacion-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificacion:
+    name: Pruebas del repositorio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Obtener código y originales LFS
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Preparar uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.13.9"
+          enable-cache: true
+
+      - name: Instalar dependencias fijadas
+        run: uv sync --locked
+
+      - name: Preparar Chromium
+        run: uv run --locked playwright install --with-deps chromium
+
+      - name: Comprobar dependencias y originales
+        run: |
+          uv pip check
+          git lfs fsck
+          uv run --locked python -X utf8 codigo/general/verificar_dependencias.py
+
+      - name: Ejecutar suite general
+        run: uv run --locked pytest -q
+
+      - name: Reconstruir tablero global en carpeta de trabajo
+        run: uv run --locked python -X utf8 codigo/tablero_global/construir.py --salida .trabajo_datos/tablero_global_ci.html
+
+      - name: Verificar interacciones sin internet
+        run: uv run --locked python -X utf8 pruebas/tableros/tablero_global/probar_temas.py --html .trabajo_datos/tablero_global_ci.html
+
+      - name: Cotejar Construcción y Seguridad con sus referencias
+        run: |
+          uv run --locked python -X utf8 pruebas/tableros/tablero_global/cotejo_construccion.py
+          uv run --locked python -X utf8 pruebas/tableros/tablero_global/cotejo_seguridad.py

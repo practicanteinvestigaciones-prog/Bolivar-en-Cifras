@@ -23,6 +23,9 @@ def abrir(b, url, errores, ancho=1440, alto=810, celular=False):
     g.on("console", lambda m: m.type == "error" and errores.append("consola: " + m.text[:200]))
     g.on("request", lambda r: r.url.startswith("http") and errores.append("pide internet: " + r.url[:100]))
     g.goto(url)
+    # En Linux el cursor inicial puede quedar sobre el menú que se expande al pasar.
+    # Apartarlo permite comprobar clics reales en el contenido sin forzarlos.
+    g.mouse.move(ancho - 5, alto - 5)
     return g
 
 
