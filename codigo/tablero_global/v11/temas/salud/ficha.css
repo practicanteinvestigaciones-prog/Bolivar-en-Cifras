@@ -1,0 +1,9 @@
+/* Salud: las gráficas llevan la hoja de salud.html (limitada a .tablero-bec y .hoja); aquí, solo lo que la plantilla necesita. */
+.kpi h2{font-size:12.5px;font-weight:600;color:var(--gris);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi .def{display:none}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap}.kpi .v small{font-size:.55em;margin-left:4px;font-weight:600}
+.kpi .d{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--gris);white-space:nowrap;overflow:hidden}
+.hoja .cont{overflow:hidden auto;scrollbar-width:thin}.hoja .cont>*{flex:none}
+.hoja .cont>:is(#vaDots,#afComp,#afSerie,#moBarras,#moMan,#moCausas,#caConc,#caTipo){width:100%}
+#lec-sal b{color:var(--navy)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#caSel{margin:0}
+.panel .hoja{background:none}

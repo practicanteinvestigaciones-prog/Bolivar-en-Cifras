@@ -1,0 +1,8 @@
+/* Pobreza: las gráficas llevan la hoja del kit (limitada a .tablero-bec y .hoja); aquí, solo lo que la plantilla necesita. */
+.kpi h2{font-size:12.5px;font-weight:600;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap}
+.kpi :is(.d,.r){display:block;font-size:11.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi .d b{color:var(--verde)}.kpi .r>*{display:inline}.kpi .r>*+*::before{content:" · "}
+.panel .hoja{background:none;display:flex;padding:0}.hoja .cont{overflow:hidden auto;scrollbar-width:thin}.hoja .cont>*{flex:none}
+.hoja .cont>:is(#cComp,#cIngL,#cCmp,#cGen,#cSevo){width:100%}
+#clave-panel b{color:var(--navy)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}

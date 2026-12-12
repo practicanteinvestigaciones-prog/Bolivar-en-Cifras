@@ -1,0 +1,10 @@
+/* Producto interno bruto: las gráficas llevan la hoja del kit (limitada a .tablero-bec y .hoja). */
+.pib-taller{position:fixed;left:-20000px;top:0;width:860px;visibility:hidden;pointer-events:none}
+.pib-slot{display:flex;flex-direction:column;flex:1;min-height:0}
+.pib-slot>.panel{display:flex;flex-direction:column;flex:1;min-height:0;margin:0;padding:0;border:0;box-shadow:none;background:none}
+.pib-slot>.panel>h3{display:none}.pib-slot .grafico{flex:1;min-height:300px}
+.panel .hoja{background:none;display:flex;padding:0}.hoja .cont{overflow:hidden auto;scrollbar-width:thin}
+.kpi .valor{font-size:24px;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap}
+.kpi .detalle{font-size:11.5px;color:var(--gris);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .tendencia{display:block;font-size:11.5px;font-weight:600}.kpi .tendencia.buena{color:var(--verde,#0E7C66)}.kpi .tendencia.mala{color:#B4471A}
+.kpi h3{font-size:12.5px;font-weight:600;color:var(--gris);margin:0}.kpi h3 .titulo-ayuda{all:unset}

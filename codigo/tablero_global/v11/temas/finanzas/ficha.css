@@ -1,0 +1,7 @@
+/* Finanzas públicas: las gráficas llevan la hoja del kit (limitada a .tablero-bec y .hoja); aquí, solo lo que la plantilla necesita. */
+.kpi h2{font-size:12.5px;font-weight:600;color:var(--gris);margin:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}.kpi .def,.kpi .rango,.kpi .rango-t{display:none}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap}.kpi .v small{font-size:.55em;margin-left:4px}
+.kpi .d{display:block;font-size:11.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel .hoja{background:none;display:flex;padding:0}.hoja .cont{overflow:hidden auto;scrollbar-width:thin}.hoja .cont>*{flex:none}
+.hoja .cont .desliza{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
